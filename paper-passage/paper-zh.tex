@@ -1,0 +1,227 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\setlength{\emergencystretch}{1em}
+\usepackage{xeCJK}
+\xeCJKsetup{PunctStyle=plain}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei]{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{SimSun}
+\newtheorem{zthm}[theorem]{定理}
+\newtheorem{zlem}[theorem]{引理}
+\newtheorem{zpro}[theorem]{命题}
+\renewcommand\refname{参考文献}
+\renewenvironment{proof}{\par\noindent{\bfseries 证明\quad}}{\hfill\BlackBox\par\addvspace{2mm}}
+\renewenvironment{abstract}
+{\centerline{\large\bfseries 摘要}\vspace{0.7ex}%
+  \bgroup\leftskip 20pt\rightskip 20pt\small\noindent\ignorespaces}
+{\par\egroup\vskip 0.25ex}
+\renewenvironment{keywords}
+{\bgroup\leftskip 20pt\rightskip 20pt\small\noindent{\bfseries 关键词\quad}}
+{\par\egroup\vskip 0.25ex}
+\let\theorem\zthm\let\endtheorem\endzthm
+\let\lemma\zlem\let\endlemma\endzlem
+\let\proposition\zpro\let\endproposition\endzpro
+\renewcommand\figurename{图}
+\renewcommand\tablename{表}
+\hypersetup{pdftitle={数字华容道中，经过指定边的最短解是否过半？},pdfauthor={}}
+\ShortHeadings{\textnormal{数字华容道中经过指定边的最短解}}{}
+\firstpageno{1}
+\newcommand{\PP}{\mathrm{PP}}
+\newcommand{\shP}{\#\mathrm{P}}
+\newcommand{\yes}{\mathcal H}
+\newcommand{\sol}{\mathcal S}
+\begin{document}
+\title{数字华容道中，经过指定边的最短解是否过半？}
+\author{}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+在数字华容道的方格图上，以右下角为参照，预先指定一条无向边。空格经过这条边的最短解是否超过全部最短解的一半？我们证明，这个判定问题是 $\PP$ 完全的。即使空格起初就在目标位置，每个数字块距目标位置至多两步，且已知一个达到曼哈顿下界的最短解，问题仍然同样困难。对有 $v$ 个输入位的电路，我们构造的局面恰有 $2^v$ 个最短解，每种输入对应一个。空格经过指定边恰好表示电路接受该输入。即使给出经过和避开指定边的最短解各一个，困难性仍成立。只给出初始局面时，比较两个计数函数的值就能判定是否过半，无须预先知道最少步数。
+\end{abstract}
+\begin{keywords}
+数字华容道，最短解，多数判定，保数归约
+\end{keywords}
+
+\section{空格经过指定边的概率}
+
+假设已知一个最短解。若从全部最短解中等概率选取一个，空格经过指定边的概率是否超过一半？这条边可以在看到初始局面之前就选定。
+
+初始局面 $A$ 按行列出正方形网格中 $n^2$ 个格子的内容，其中 $n\ge1$。数字块编号为 $1,\ldots,n^2-1$，空格记为 $0$。目标局面中，数字块按行递增排列，右下角留空。每步将与空格水平或竖直相邻的一个数字块移入空格。空格的移动序列不同，就视为不同的解。记最少步数为 $d(A)$，无解时取 $d(A)=\infty$。各数字块到各自目标位置的曼哈顿距离之和记为 $M(A)$，最大值记为 $\Delta(A)$，没有数字块时均取零。每步使距离和增减一。恰用 $M(A)$ 步的解称为\emph{严格解}，它一定是最短解，且每步都使距离和减少一。
+
+行和列均从 $1$ 开始编号。当 $n\ge410$ 时，指定无向边
+\[
+ H_n=\{(n-9,n-409),\ (n-9,n-408)\}.
+\]
+记全部最短解的集合为 $\sol(A)$。若空格从 $H_n$ 的一个端点移到另一个端点，就称它经过这条边。把至少经过一次的解组成的集合记为 $\yes(A)$。每个解只计一次。无解时取 $\sol(A)=\varnothing$，指定边不存在时取 $\yes(A)=\varnothing$。我们判定
+\begin{equation}\label{test}
+ 2|\yes(A)|>|\sol(A)|.
+\end{equation}
+输入格式有误、两类解数相等或局面无解时均拒绝。若输入还包括一个严格解，先核验该解，有误即拒绝。给定的解仍计入最短解总数。
+
+\begin{theorem}\label{result}
+在多项式时间多一归约下，无论只给出初始局面，还是同时给出一个严格解，判定式~\eqref{test} 是否成立都是 $\PP$ 完全问题。即使空格起初就在目标位置、$\Delta(A)\le2$，且最短解总数是二的幂，困难性仍成立。
+\end{theorem}
+
+\section{从最短解中读出一个比特}\label{bit}
+
+我们采用配套论文的定理~22 \citep{companion}。给定 $a$ 个变量和 $m$ 个子句，每个子句含三个文字。允许文字重复，也允许变量不出现在任何子句中。由此可在多项式时间内构造初始局面，使空格位于右下角，且满足
+\[
+ n=136(16a+7m+1)+123,\qquad \Delta(A)\le2.
+\]
+满足赋值与严格解一一对应，两个方向的映射都能在多项式时间内计算。即使子句中有多个真文字，构造也唯一确定选取哪一个，避免重复计数。下面指定门的排列顺序。
+
+\begin{lemma}\label{bit-lemma}
+设第一个变量为 $b$。在每个满足赋值对应的严格解中，若 $b=0$，空格恰好经过 $H_n$ 一次。若 $b=1$，空格从不经过 $H_n$。对于下面这条竖直边，结论恰好相反。
+\[
+ V_n=\{(n-8,n-408),\ (n-9,n-408)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+排列调用门时，先列保底门，再依次为每个变量列出一对普通调用门，最后列选择门。在严格解中，保底门取模式 $0$，每对普通调用门中恰有一个取模式 $0$（表示真）。每对中的两个门依次编号为 $0,1$，取真值的门在这一对中的编号就是变量值。对所有门从零开始统一编号后，变量 $b$ 对应的第二个门编号为 $2$。它取模式 $1$ 当且仅当 $b=0$。
+
+调用门中心四个格子的局部坐标分别为
+\[
+ P=(0,0),\quad Z=(1,0),\quad R=(0,1),\quad Q=(1,1).
+\]
+最初位于 $R$ 的数字块要移到 $Z$，最短路线必经 $P$ 或 $Q$。调用时将它移到中间格，返回时再将它移到目标位置。根据配套论文第~3 至~5 节的局部规则和路径分解定理，图~\ref{gate} 列出了严格解中空格每次访问此门的全部走法。调用必须先于返回，直通的次序不限。
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+模式 & 调用 & 返回 & 直通 & 经过的边\\
+\midrule
+$0$ & $I_0\,P\,R\,O_C$ & $I_R\,Z\,P\,O_0$ & $I_1\,Q\,O_1$ & $V_n$\\
+$1$ & $I_1\,Q\,R\,O_C$ & $I_R\,Z\,Q\,O_1$ & $I_0\,P\,O_0$ & $H_n$\\
+\bottomrule
+\end{tabular}
+\hspace{1.4em}
+\begin{tikzpicture}[x=9.8mm,y=-9.8mm,>=stealth,baseline=(current bounding box.center)]
+  \fill[black!6] (-.5,-.5) rectangle (1.5,1.5);
+  \draw[gray] (-.5,-.5) rectangle (1.5,1.5);
+  \draw[gray] (.5,-.5)--(.5,1.5) (-.5,.5)--(1.5,.5);
+  \node at (0,0) {$Q$}; \node at (1,0) {$R$};
+  \node at (0,1) {$Z$}; \node at (1,1) {$P$};
+  \draw[->,very thick] (.22,0)--(.78,0);
+  \draw[->,very thick] (1,.78)--(1,.22);
+\end{tikzpicture}
+\caption{编号为 $2$ 的调用门。箭头表示空格进入 $R$ 的两个方向，每个严格解只取其一。}\label{gate}
+\end{figure}
+
+将编号为 $t$ 的门在布局中平移 $(136(t+1),8)$。布局中的点 $(x,y)$ 对应网格的行列坐标 $(n-y,n-x)$。取 $t=2$，空格从 $Q$ 到 $R$ 经过 $H_n$，从 $P$ 到 $R$ 经过 $V_n$。表中没有反向移动。由分解定理，空格在门中心四格之间的每步移动都属于对该门的某次访问。因此，即使网格没有障碍物，空格也不能沿相邻导线绕行而再次经过这些边。
+\end{proof}
+
+\section{每种电路输入恰好对应一个最短解}\label{circuit}
+
+有序电路 $D$ 列出 $v$ 个输入位和 $q$ 个门。每个门输出常量，或对两个已有的信号作与非运算。任一信号均可作为输出 $o$。记接受的输入数为 $N(D)$。所有输入位均参与计数，即使有些输入位不影响输出。
+
+\begin{theorem}\label{counts}
+可以在多项式时间内构造初始局面 $A_D$ 并给出一个严格解，使得
+\[
+\begin{aligned}
+ n&=136(16v+37q+31)+123, & \Delta(A_D)&\le2,\\
+ |\sol(A_D)|&=2^v, & |\yes(A_D)|&=N(D).
+\end{aligned}
+\]
+空格起初就在目标位置。每个最短解都恰好经过 $H_n,V_n$ 中的一条边，且只经过一次。从任一最短解都能在多项式时间内恢复对应的电路输入。
+\end{theorem}
+
+\begin{proof}
+在变量表的首位加入新变量 $b$，然后依次列出全部输入位和各个门的输出信号。对输入为 $x,y$、输出为 $z$ 的与非门，加入三个子句
+\[
+ (\neg x\vee\neg y\vee\neg z),\qquad (x\vee z\vee z),\qquad (y\vee z\vee z).
+\]
+只要有一个输入为零，后两个子句就要求 $z=1$。若两个输入均为一，第一个子句就要求 $z=0$。对常量门，将指定输出的文字重复三次组成子句，再将该子句写三次。另加
+\[
+ (b\vee o\vee o),\qquad (\neg b\vee\neg o\vee\neg o).
+\]
+这两个子句保证 $b=\neg o$。公式共有 $a=v+q+1$ 个变量和 $m=3q+2$ 个子句。按顺序对各门求值，每种输入就唯一地扩展为一个满足赋值。读出各输入位的值即可恢复原输入。
+
+将参数代入第~\ref{bit} 节的构造，即得所述边长。令输入位全为零，求出对应的严格解。因此 $d=M$，所有最短解都是严格解。由引理~\ref{bit-lemma}，空格经过指定横边当且仅当 $o=1$。从最短解先恢复满足赋值，再读出电路输入即可。
+\end{proof}
+
+例如，一个双输入与非门对应的网格边长为 $13723$，共有四个最短解。输入为 $00,01,10$ 时，空格经过横边，输入为 $11$ 时经过竖边。若改用第一个输入位作输出，两类解数相等。
+
+\paragraph{困难性证明。}
+采用 $\PP$ 和 $\shP$ 的定长见证定义 \citep{gill,valiant}。对给定实例和一个 $v$ 比特的见证，用多项式时间谓词判断是否接受。严格多数判定要求被接受的见证数的两倍大于 $2^v$。固定实例，将多项式步数内的计算按时间逐层展开，就得到一个多项式规模的电路，其输入恰为这 $v$ 个比特。每层用布尔运算算出下一时刻的纸带符号、读写头位置和控制状态，停机后保持配置不变。把这些运算改用与非门和常量实现，无须增加输入位。因此，定理~\ref{counts} 证明了定理~\ref{result} 中两个版本的困难性。
+
+计算比例的分母是输入总数 $2^v$。若改问中间公式的全部 $2^{v+q+1}$ 个赋值中是否有过半数满足公式，就得到了另一个问题。对三文字合取范式，后一个问题可在多项式时间内判定 \citep{akmal}。
+
+\begin{proposition}\label{both}
+即使同时给出两个严格解，其中一个经过 $H_n$，另一个避开 $H_n$，判定问题仍是 $\PP$ 完全的。即使进一步要求经过 $H_n$ 的最短解所占比例在 $[1/4,3/4]$ 内，困难性仍然成立。
+\end{proposition}
+\begin{proof}
+给电路 $D$ 增加两个输入位 $s,b'$。令新电路在 $s=1$ 时输出 $D(x)$，在 $s=0$ 时输出 $b'$。只需增加四个与非门。先计算 $\bar s=\operatorname{NAND}(s,s)$，再将 $\operatorname{NAND}(s,D(x))$ 和 $\operatorname{NAND}(\bar s,b')$ 作为最后一个与非门的输入。由定理~\ref{counts}，在全部 $4\cdot2^v$ 个最短解中，恰有 $2^v+2N(D)$ 个经过 $H_n$。这个比例在所述区间内，且超过一半当且仅当 $2N(D)>2^v$。取 $s=0$，令 $x$ 全为零，分别取 $b'$ 的两个值，即可得到所需的两个解。核验这两个解只需多项式时间，所以下一节的上界仍适用。
+\end{proof}
+
+\section{是否需要预先知道最少步数？}\label{classes}
+
+\paragraph{已知最少步数。}
+设给定步数以输入规模的多项式为上界。每步用两个比特猜测空格的移动方向，从初始位置开始模拟，记录空格是否沿任一方向经过 $H_n$。移动非法或未到达目标局面即拒绝。若要统一见证长度，只允许在末尾补零。无效输入的计数取零。因此，统计经过 $H_n$ 的严格解个数属于 $\shP$。若 $d=M$，特别是已核验过一个给定的严格解时，这也是经过 $H_n$ 的最短解个数。由定理~\ref{counts}，统计经过指定边的严格解个数，以及给定一个严格解后统计经过指定边的最短解个数，在保数归约下都是 $\shP$ 完全问题。在后一种情形下，判定有无这样的最短解也是 NP 完全的。
+
+若保证给出的最少步数正确，或给出的移动序列确为最短解，也可如此计数。对一般局面，定理~\ref{counts} 证明了计算 $|\yes(A)|$ 是 $\shP$ 困难的，本文未证明它属于 $\shP$。
+
+\paragraph{未知最少步数。}
+取多项式 $L=L(n)$ 作为步数上限，使所有可解局面的最少步数 $d(A)$ 都不超过它。利用 \citet[定理~1]{parberry} 的 $5n^3+O(n^2)$ 步构造，必要时对小规模情形适当放宽上限即可。对 $0\le j\le L$，用 $a_j,c_j$ 分别表示全部 $j$ 步解中经过和避开 $H_n$ 的解的个数。只要空格没有经过 $H_n$，就把这个解计入第二类。令
+\[
+ t_j=a_j+c_j,\quad B=4^L+1,\quad R=B^2,\qquad
+ u_j=B a_j,\quad w_j=B c_j+t_j .
+\]
+由 $t_j\le4^j<B$，两个数位都在 $[0,R)$ 内。我们把步数较少的解放在高位，让较短的解优先决定比较结果。第二个数位中额外加上了该步数下的解的总数，这样即使两类最短解一样多，也无须再比较更长的解。令
+\[
+ U=\sum_{j=0}^L u_jR^{L-j},\qquad W=\sum_{j=0}^L w_jR^{L-j}.
+\]
+
+\begin{lemma}\label{digits}
+不等式 $U>W$ 与式~\eqref{test} 等价。
+\end{lemma}
+\begin{proof}
+如果某一步数没有对应的解，两个整数在该位上都为零。否则，
+\[
+ u_j-w_j=B(a_j-c_j)-t_j.
+\]
+由 $0<t_j<B$，如果经过指定边的解比避开它的解至少多一个，上式就为正。其他情形下，包括两类解数相等时，上式都严格为负。因此，在最少步数 $j=d(A)$ 对应的数位上，两数至少相差一。两个整数各自的低位部分都小于 $R^{L-j}$，无法改变比较结果。无解时两个整数均为零。
+\end{proof}
+
+\paragraph{判定问题属于 $\PP$。}
+两个整数都是 $\shP$ 函数的值。用 $L+1$ 比特表示 $j$，用 $2L$ 比特记录方向，前 $j$ 对比特之后只准补零。若 $j>L$ 或移动序列不构成合法解，则拒绝。对每个解再用定长字段猜一个非负整数，仅当它小于下表中的相应阈值时才接受。
+\[
+\begin{array}{c@{\quad}cc}
+ &\text{经过 }H_n &\text{未经过 }H_n\\
+ U & B R^{L-j} & 0\\
+ W & R^{L-j} & (B+1)R^{L-j}
+\end{array}
+\]
+最后一个字段用 $s=4(L+1)^2$ 比特。由 $B\le4^{L+1}$ 和 $B+1\le R$，每个阈值至多为 $R^{L+1}\le2^s$。通过核验的取值个数恰等于相应的权重。整数运算只需多项式时间。
+
+两个谓词的见证长度均为 $p=(L+1)+2L+s$ 比特。若同一输入规模下需统一见证长度，可再补零。先等概率选取一个比特，再猜测 $p$ 比特的见证。第一位为零时，按 $U$ 的谓词判定。第一位为一时，将 $W$ 的谓词结果取反。全部 $2^{p+1}$ 个分支中恰有 $U+2^p-W$ 个接受。由引理~\ref{digits} 即得所需上界。若输入还包括一个严格解，先核验该解即可。至此，定理~\ref{result} 得证。
+
+\paragraph{还需核验给定的最少步数。}
+若还要判断给定的步数 $k$ 是否最少，先排除 $k>L$。保留步数为 $k$ 时的两个数位。对于其他步数，把所有解都算作避开指定边，相应的数位变为 $(0,(B+1)t_j)$。这样，最少步数不等于 $k$ 时算法一定拒绝，故可在 $\PP$ 内同时核验步数和判定是否过半。若要对给定的移动序列作最优性判定，先模拟并确认它是解，再把它的步数作为 $k$。两个版本的 $\PP$ 困难性都由定理~\ref{counts} 得到。
+
+\section{形式化证明的范围}\label{scope}
+
+Lean~4.8.0 模块 \texttt{MDBUnrestricted} 汇集了归约构造的证明和适用于任意初始局面的比较定理。下表省略了共同的命名空间前缀 \texttt{MDBudget}。
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+证明内容 & 声明名\\
+\midrule
+识别无向边与调用门编号 & \texttt{Passage.scan\_ok}, \texttt{Passage.read\_mode}\\
+电路输入与最短解的双射 & \texttt{Ballot.correspondence}, \texttt{Ballot.complete}\\
+经过指定边的条件与多数判定 & \texttt{Ballot.truth}, \texttt{Ballot.majority}\\
+初始局面、给定解和两项计数 & \texttt{Ballot.delivered}\\
+用最少步数对应的数位作比较 & \texttt{Digits.bounded}\\
+两种输入条件下的分支计数 & \texttt{Weighted.tested}, \texttt{Weighted.votes\_ok}\\
+任意局面的解数与多数判定 & \texttt{AnyBoard.genuine}, \texttt{AnyBoard.unrestricted}\\
+\bottomrule
+\end{tabular}
+\end{center}
+构造给出一个已核验的严格解和一个含 $n^2$ 个元素的初始局面数组。每步空格的移动方向用两个比特编码。核验程序从右下角出发，逐步检查空格是否经过指定边。证明还按约定的计费规则给出了有限表操作次数的上界，未估算 Lean 的实际运行时间。
+
+对一般局面，核验从空格的实际位置开始。证明按步数核对合法移动序列的数量，并验证补零规则、权重字段的位数和两种选择下的接受分支数。核验给定步数的版本见 \texttt{AnyBoard.verify\_length}。命题~\ref{both} 的电路计算见独立模块 \texttt{MDTwinMargin} 中的 \texttt{MDFlow.Boolean.Twin.both} 和 \texttt{MDFlow.Boolean.Twin.margin}。\par 步数的立方上界、标准计算模型下的多项式时间界、电路模拟和复杂性分类由正文给出数学论证。复核说明列出了从源码重新编译的命令和各项声明的依赖关系。
+
+\bibliography{references}
+\end{document}

@@ -1,0 +1,46 @@
+\appendix
+\section{How many extra singleton patterns are necessary?}\label{sec:roster}
+
+Theorem~\ref{th:signed} allows one new singleton for each numbered tile. The following example shows that its leading constant is best possible. The comparison already holds at a single board, so the replacement may be chosen specifically for that board.
+
+\begin{theorem}\label{th:roster}
+For every $n\ge3$ let $s=2\lfloor(n-1)/2\rfloor$. There is a solvable board $X$ and a sum $A_{\pm}$ of $s$ singleton tables with finite minima and signed directional prices satisfying~\eqref{eq:partition} such that
+\[
+  M(X)=2s(n-1),\qquad A_{\pm}(X)\ge M(X)+1.
+\]
+Let $A_+$ be any sum of tables of width at most one with nonnegative directional prices satisfying~\eqref{eq:partition}. If $\max\{M(X),A_+(X)\}\ge A_{\pm}(X)$, the new collection must track at least $n^2-35n+3$ distinct tiles outside the original $s$.
+\end{theorem}
+
+\heading{Proof.}Cyclically shift each of the first $s$ rows of $T$ one cell to the right. Let $E$ consist of the $s$ tiles originally in column $n$ of these rows. Each travels to column $1$, and the other $n-1$ tiles of that row move one cell each. This gives the stated Manhattan distance.
+
+The shift can be made with legal slides. In a $3\times2$ rectangle with the blank at the lower right, the following word of blank moves swaps the two tiles in each of the top two rows.
+\[
+\begin{pmatrix}a&b\\ c&d\\ e&\square\end{pmatrix}
+\quad\xrightarrow{\ \mathrm{UULDRDLUURDLDRUULDRD}\ }\quad
+\begin{pmatrix}b&a\\ d&c\\ e&\square\end{pmatrix}
+\]
+For each pair of rows use this operation on adjacent columns, starting with columns $n-1,n$ and ending with $1,2$. The blank can reach the required corner from $(n,n)$ through rows below the pair. Retracing that approach restores all tiles outside the pair.
+
+\heading{Signed prices.}Use one table for each $i\in E$. In units of $1/s$ the prices in that table are
+\[
+\begin{array}{c|rrc}
+  &\text{right}&\text{left}&\text{either vertical direction}\\ \hline
+  i&2s-1&1&1\\
+  *&-1&1&1
+\end{array}
+\]
+A real slide has total price one, except for a rightward slide of a tile outside $E$, which has total price $-1$. In the scaled units, the horizontal price is $2s$ for each rightward move of $i$ plus the change of the blank's column. The changes telescope. Every closed walk has nonnegative cost, so the minima on solvable boards are finite. On $X$ the blank must return to its column. The tile must move right at least $n-1$ times and the blank must leave the bottom row. Each table therefore costs at least $2s(n-1)+1$ in scaled units. Summing and dividing by $s$ proves the first assertion.
+
+\heading{Nonnegative prices.}Suppose the replacement tracks $m$ distinct tiles outside $E$. If every numbered tile is tracked then $m=n^2-1-s$, which suffices. Otherwise fix a tile omitted by every table. In each direction the sum of the anonymous prices is at most one by~\eqref{eq:partition} applied to this tile.
+
+For each singleton choose a projected route that moves its tracked tile only horizontally, directly to its goal. If it is home, take the empty route. Otherwise bring the blank to the cell immediately below the tile, staying below its row. From there the five blank moves $\mathrm{RULDR}$ move the tile one cell right and finish just below it. The reflected word $\mathrm{LURDL}$ moves it left. Repeat as needed and return the blank to $(n,n)$ below the row. Approach and return take at most $2n$ moves each. The transfers use at most $4(n-1)$ anonymous moves. An empty pattern needs no moves.
+
+Thus the total anonymous cost is at most $8n$ times the sum of the four anonymous price totals, at most $32n$. Even with repeated tables, the tracked moves together cost at most $s(n-1)+m$ by~\eqref{eq:partition}. Consequently
+\[
+  2s(n-1)+1\le A_+(X)\le s(n-1)+m+32n.
+\]
+Using $s\ge n-2$ gives the claim.\hfill\BlackBox
+
+For example, at $n=128$ the $126$ original tables force at least $11\,907$ new patterns. This bound concerns the number of distinct tile identities at width one. It does not require retaining the original patterns or their prices.
+
+\heading{Checks.}The file \entry{RosterResult.lean} provides \entry{Geo.Roster.additions} for the explicit list in Theorem~\ref{th:signed} and \entry{Geo.Roster.necessary} for Theorem~\ref{th:roster}. The file \entry{payer\_roster.py} replays the row shifts and all the indicated singleton routes at eleven sizes from $3$ through $128$. For $n=3,\ldots,8$ it also compares the full signed tables with shortest paths after subtracting the change in the blank's column. At $n=3$ the signed sum is $13$ and the Manhattan distance is $8$.

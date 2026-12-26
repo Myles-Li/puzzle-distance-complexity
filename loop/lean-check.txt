@@ -1,0 +1,389 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+LoopLock.lean  SHA256=d7aa541f56dd0ae32524cf9d61974a75a02a3c286cf599c26afb564649c508a8
+'LoopLock.lock_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.read_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.read_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.pin_row' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.realize_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.tight_rows' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.tight_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.dirty_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.budget' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.trip_cheap' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.read_at' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.decode' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopBasic.lean  SHA256=7a71b861290c6b44fb17172a2bb83714be96564b9f37b258405e842278e16e29
+'LoopLock.handshake' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopGraph.lean  SHA256=d8fb777b2af3702a89839c58f6d29146c16b698ead37abd1353f6974406fd72f
+'LoopLock.slots_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.slots_degree' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.slots_shared' depends on axioms: [propext, Quot.sound]
+'LoopLock.vec_distance' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.vec_mass' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopRows.lean  SHA256=ee5d3d71c93ffe9a2af9294e8fb6ac237c0415e06fb374bbf1ed304d5d603016
+'LoopLock.marks_layout' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.actual_bundle' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopWalk.lean  SHA256=ad9f4dd074896bfb8abe0f283e8301829a0b6e2f9ce4de2b03bfe9abdb9c8167
+'LoopLock.Plan.prefixWalk' depends on axioms: [Quot.sound, propext, Classical.choice]
+'LoopLock.walk_legal' depends on axioms: [Quot.sound, propext, Classical.choice]
+'LoopLock.walk_cost' depends on axioms: [propext]
+LoopRoute.lean  SHA256=fa78af1886b5f845f933afd8b989f055ea957b1100153d05b8c810bb0e544658
+'LoopLock.build_route' depends on axioms: [Quot.sound, propext, Classical.choice]
+'LoopLock.tour_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopTour.lean  SHA256=467210e682973a5132586067beecb4a5ba65482e06b64e8f01fe0b149c6e42c1
+'LoopLock.order_cost' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.charge_factor' depends on axioms: [propext]
+'LoopLock.pieces_one' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopCover.lean  SHA256=1911e4d02ea9a39f258a079e1030ca5d4632ffb37e5b8517c613abfc7fc48ed9
+'LoopLock.pc_order' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.pc_hamilton' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopBoard.lean  SHA256=8b827cdc764939f3449cfd28e6664b423b0829d55b2f5819c292963e53871daf
+'LoopLock.reaches_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Reaches.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Reaches.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Solves.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopSelect.lean  SHA256=6ada45955853a4a0a3432a415ee28385cb03d8ac5ae5723d7abf055eecd601c1
+'LoopLock.chooseRows' depends on axioms: [Quot.sound, propext, Classical.choice]
+'LoopLock.Picks.selection' depends on axioms: [Quot.sound, propext, Classical.choice]
+'LoopLock.Picks.rescan' depends on axioms: [propext, Quot.sound]
+LoopReduction.lean  SHA256=aebbf1d3c308bb1f5c3a295f0bffe452eabf9843e1466fea1160f74ac9fcc3bb
+'LoopLock.graph_perm' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.graph_solve' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.graph_decode' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopDistance.lean  SHA256=384abb815c3e4ccca238e90051e8baccab6ddfaef5102620c1886b1acde76cc8
+'LoopLock.graph_distance' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.graph_threshold' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.hamilton_reduction' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.graph_optimal' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.two_piece_optimal' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopUnion.lean  SHA256=a521f1e816acb5c58d5a0fb1c8d46c0ed99152c4e3c21afa0abacb62dce42227
+'LoopLock.SumGraph.simple_union' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SumGraph.union_graph' depends on axioms: [Quot.sound, propext, Classical.choice]
+LoopSeparate.lean  SHA256=3cd47c6f64d1df72aecd8350e17c99417f500b90c8092abadabba2e5d428c47d
+'LoopLock.SumGraph.sift_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SumGraph.sum_pc' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopNetwork.lean  SHA256=b7d0de74affe583aeaf0b7feeff23ff4a36979c0a6444f93d35a1109b74c5dc1
+'LoopLock.Network.graph_full' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Network.graph_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopLine.lean  SHA256=4c2e7f528407e84bc2031309f12012be00d0dcb4adc418c310c64010e385a572
+'LoopLock.Network.line_of_order' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Network.Line.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopTriples.lean  SHA256=fce9c83cf78c9e038464fa0a2d4717f14532ec51630ca93246348d627d3efd55
+'LoopLock.Network.DNet.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopFlow.lean  SHA256=7134e0d28c71954d62f64b622e1d4d33b618d6e2c649fe4a561d5232884dfed5
+'LoopLock.Network.flow_of_hamilton' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopFormula.lean  SHA256=6631e7349e3a1f469d488882c2b3c0e8071dd3fd170ad6854b3b6baccbcd8795
+'LoopLock.SAT.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.SAT.guard_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.SAT.A_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.SAT.B_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopSound.lean  SHA256=c4ddf1b0e5e6c465a1a1d381f27364ad5cad32006e5bac3d30ca756b2c71efbf
+'LoopLock.SAT.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.SAT.sat_sound' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopTrack.lean  SHA256=b478d2c2f8b2f286290e71e035daa46ff9903c72ec7f728d955457f1ad030f87
+'LoopLock.Network.Track.hamilton' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Network.Track.two' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopConstruct.lean  SHA256=8405fd7a2206938c7bbf7b0e9d040d873ea31ea11c2caca3439082a29dd48ca2
+'LoopLock.SAT.through_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.SAT.allowed_default' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopEnumeration.lean  SHA256=11d41d052dd3fd2673739cc88df78f8f90efbaed894f03bc4195e4289f063e28
+'LoopLock.SAT.ordered_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.SAT.fallback_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.SAT.fallback_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopSATGraph.lean  SHA256=ea2136ae50bed2442b586f9e7e0f0a263f36c1c91e2211d75034ab28eb1ecd94
+'LoopLock.SAT.hamilton_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.fallback_two' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.pc_unsat' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopClause.lean  SHA256=f9e2d8c71701e800a50c378f9105fd1d95a6332f839658019b7ea2047baeb524
+'LoopLock.SAT.parse_sat' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.parse_narrow' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.name_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopSites.lean  SHA256=21d1b946eec129e8bfbd1d16b74e7f7ed618c86382c306fbfacfa70781f45bef
+'LoopLock.Sparse.site_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.slot_cap' depends on axioms: [Quot.sound, Classical.choice, propext]
+LoopSparseFormula.lean  SHA256=8778ee6578202e28b542de1a7c6be394305e1fbd3011e271ced6227cc25f29a4
+'LoopLock.Sparse.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.guard_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.A_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.B_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopSparseConstruct.lean  SHA256=8684a8063c5a2b6ad790d00e8dcae40f6656591bcfafe01a03017098d9959a24
+'LoopLock.Sparse.through_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.choose_cover' depends on axioms: [Classical.choice]
+LoopSparseEnum.lean  SHA256=9a657aaeeac309767e00bcc9ef437542e08ec6b7a9b0a425ac82ee904041e3da
+'LoopLock.Sparse.ordered_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.fallback_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.full_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopSparseCount.lean  SHA256=7973189a92ac783b02921457455738e9426f79955b1e356fd1e135e51df7a155
+'LoopLock.Sparse.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopSparseSound.lean  SHA256=37c3a265c25c7024c2d7ba3d359d9f6f496370dbfb685f4f11d75f983d4cbec7
+'LoopLock.Sparse.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.sat_sound' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopSparseDegree.lean  SHA256=5aa6dd7835cc9db8b7bef1b50a49add0201f099ad44e34098be482107c7c317a
+'LoopLock.Sparse.port_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sparse.graph_four' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopProtect.lean  SHA256=36fc3b96ea4d2f14e4568074da4dfc53be8e6441b7f9d13da902e38e5566fd91
+'LoopLock.Sparse.protected_narrow' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.protected_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.default_almost' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopLinearGraph.lean  SHA256=aad6bd6d6660ae57a1fdb3cd990e80ccecef3d10ce095c4b9f690c387e1f4d12
+'LoopLock.Sparse.graph_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.fallback_two' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.m_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.pc_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Sparse.pc_unsat' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopReader.lean  SHA256=985f0face9b673202b7189577f4ecc2dceeb6709e7d1e64466d19e362c090741
+'LoopLock.select_spec' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.graphReadSolution_spec' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopCodec.lean  SHA256=c05b8c0a57e37cdd094f1cc8dcbdb2ed972ce4e0c5c0e2b03c7d944866bba01a
+'LoopLock.readBoard_spec' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.writeBoard_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.graph_bits_hamilton' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.graph_bits_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopLinear.lean  SHA256=8f615ee9e8339a880fe56c08b6aab7c88fbb71509f2214e207aa78c2e9989ead
+'LoopLock.Sparse.threshold_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.candidate_legal' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.distance_formula' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Sparse.bits_optimal_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.n_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopPair.lean  SHA256=9712f0fb8a98f8f97251d81890f4c1cb10deebb418bab1f164b6b8bd8faa80cc
+'LoopLock.SumGraph.pair_pc' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.SumGraph.exact_pair' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.SumGraph.pair_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopDrop.lean  SHA256=fe6b5ea67bc99dd24776027325be8fa8fb5577a112fc332d1ec0b5fcf70daa6a
+'LoopLock.Compare.remove_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.remove_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopBatch.lean  SHA256=45582d2c752555cc930ad8d0752dda3fdd600ccb16fa0b73436051c5d7e3a3f4
+'LoopLock.Compare.joined_graph' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.left_cut' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.endpoint_cut' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopSplice.lean  SHA256=09f1747d919dc5b529970553ae0f94481f0fe328b46366600b29e7709192afa3
+'LoopLock.Compare.shuffle' depends on axioms: [propext, Quot.sound]
+'LoopLock.Compare.path_splice' depends on axioms: [propext]
+LoopReady.lean  SHA256=a4a283c180e343c59d310acfa6f962e2e37e7096b8f228ecef1b9723b9635d0c
+'LoopLock.Compare.Ready.add' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.mate' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.ready_join' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.upper' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopPivot.lean  SHA256=f094fc1527968b224afe8cdda3c2ebbfa8fe283e0513c5b5fb57f92f5a54b675
+'LoopLock.Compare.pivot_value' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.pivot_necessary' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.comparator' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopResidual.lean  SHA256=5b5b6af31ba78f87b3dcb97a7f4e254f67fbbd15b027c6e42245d6e70aa05b3f
+'LoopLock.Compare.three_leaves' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.two_rest' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopFormulaBatch.lean  SHA256=6bbea9110e61d21afaadfec202f604aa2f4546b901e53ae794c79b8006ecfa36
+'LoopLock.Compare.single_profile' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.profile' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.stack_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopSharp.lean  SHA256=b4827f8d5f8115184d1b37b4ea5c71d0d177a3f9ff0d5c342c8db992e02df14e
+'LoopLock.Sharp.short_scan' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopEdgeCost.lean  SHA256=fc78194cd5643c29d531dc06fb5ca56a4c6a1caa485c98397da41c38ba5ee7e5
+'LoopLock.Sharp.first_cost' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.last_cost' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopForbidden.lean  SHA256=59138aba0fab148990a8c114fc923734d256e081cc5636a50685f7fe2d310175
+'LoopLock.Sharp.forbidden_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.forbidden_last' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopPromote.lean  SHA256=fff65c5068400a5a5ee53e9979725f836e047972d478b6cf407e8124f546285a
+'LoopLock.Sharp.promoted_first' depends on axioms: [propext]
+'LoopLock.Sharp.promoted_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sharp.promote_run' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopBoundWord.lean  SHA256=73124bce5cb97d98e2c2a639731960194e5a03b7b3e1508bd1eb1caa7aa8fff8
+'LoopLock.Sharp.bound_spec' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.promoted_ends' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopProper.lean  SHA256=b9a2854992cb8af4372c33d26ae705b9d3abb2e2dcfc5c3cfabfe7ec533e4c36
+'LoopLock.Sharp.boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Sharp.bound_proper' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopCut.lean  SHA256=08a4932dd1a4bde9a9302c1691ae4c52c1c2e2d564f17b70c63a06bfa69ccc3c
+'LoopLock.Sharp.joined_two' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.leaf_excludes' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopRotate.lean  SHA256=99ddd1efccaebf1fbcc00598f946a3fcaa100028a965bc013da7e5a6b8b5df6d
+'LoopLock.Sharp.original_cut' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.rotated_enum' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.rotated_two' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.first_non' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.last_non' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopStrong.lean  SHA256=74c89a7b9e7cc2b41ea05f3fdd73975b8f25364326653d9bbe7706aefce61d5b
+'LoopLock.Sharp.proper_subwords' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.strong_candidate' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.strong_distance' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Sharp.strong_optimal' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.strong_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopDegree.lean  SHA256=392bc82bdd66244728c4fb6d8e75292a691b155d23a902f09d8adbd843188d19
+'LoopLock.SAT.port_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.SAT.graph_five' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopSAT.lean  SHA256=9259a67276886df501eb55717365eb0d8b47ba0c2050e5ee66ac170daf1d19f0
+'LoopLock.SAT.threshold_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.candidate_legal' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.distance_formula' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.SAT.bits_optimal_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopSize.lean  SHA256=f71905cee0bf85c0ec11b20b38c8fcf18fe3565be7059685ff720f22cf7c0948
+'LoopLock.SAT.n_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.output_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopPacked.lean  SHA256=3718c4d5696e83b716cd114d70c15d9f0571f1b51ae61047fd0aff930af04abe
+'LoopLock.SAT.pack_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.unpack_pack' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.packed_threshold' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.packed_optimal' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SAT.packed_promise' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopLinearPacked.lean  SHA256=f63367d312efea091ee19053cab7784eff87a358d4d6604221b20088f4182c87
+'LoopLock.Sparse.pack_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.unpack_pack' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.packed_threshold' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.packed_optimal' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sparse.packed_promise' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopStrongPacked.lean  SHA256=074991566634c24bd17155216ecc6d26ed5e607c421ed19ffe08d082115b970b
+'LoopLock.Sharp.pack_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.unpack_pack' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.packed_threshold' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.packed_optimal' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.packed_promise' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopFirst.lean  SHA256=9daf0d524a301720f07910e57c3d287b7033cb32d34e7ab702ac269164f7fe4b
+'LoopLock.Sharp.keep_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.first_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Sharp.packed_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopEndpoint.lean  SHA256=90cceb579845ed48903c47cf72460bff151cb6878d2613cd93a57569f392ae99
+'LoopLock.Compare.cheap_bridge' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopTight.lean  SHA256=64c0d094e47a28d6fbab13b15ea671b709f00577d3e25400d90d558285701c86
+'LoopLock.Compare.tight_scan' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.leading_private' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopPrivateFirst.lean  SHA256=6ad8feddc07ff4dee9001ecee649555a615b67bdcb98cc6820b87a3e8042f55b
+'LoopLock.Compare.private_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopNeighbor.lean  SHA256=5f5c5d04a186e6d5352cab05ccf7d8ec441f71a76c361449879cc99af42b2b7f
+'LoopLock.Compare.drop_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.exact_jump' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopCompare.lean  SHA256=3bb6c10bd465517d605590ecfa57b250bf01ea45a364b0e891e626752729e0d5
+'LoopLock.Compare.exact_count' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.count_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.cmp_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.cmp_exact' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.cmp_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.cmp_adjacent' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopCommonPack.lean  SHA256=2290078012e5c45f087c92db9fbfcd0d69a5df8418fad4e6bfa4e8563a381108
+'LoopLock.Compare.unpack_measure' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.encode_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopComparePacked.lean  SHA256=d53f1ee8d24cbbba6d80661cdc61be534452463ca7a675129114c2d1dbd4be30
+'LoopLock.Compare.packed_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.packed_adjacent' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.packed_count' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.compare_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Compare.count_bit_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopPairPacked.lean  SHA256=d19c47fd11e713333d496e3035bbf786bb1e4e234d2a4a6e087eb45a79014c0c
+'LoopLock.SumGraph.pairBits_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.SumGraph.packed_pair' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopDisjunction.lean  SHA256=c536fe6fdfbc3020f2893ab1161a2d8f638cb4efc58a8318e6e67a881705d0bc
+'LoopLock.Query.build_sat' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Query.disj_sat' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Query.disj_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Query.disj_three' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopQueries.lean  SHA256=bdcb7e9992668f2fed33a4948325233d63ac577619570047242f1026621f8d17
+'LoopLock.Query.route_output' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Query.uCompile' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopQuerySize.lean  SHA256=ee937de3ef89b72e14fbae896a1f2d93106a921d59bb3f46295da9019da5461d
+'LoopLock.Query.compile_bound' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Query.batch_le' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopOracle.lean  SHA256=202e2bb6036f2a74ad837cfc85a3f9073dd488b11cd9da16c9b1c1a4fc978ce4
+'LoopLock.Query.value_recovers' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Query.oracle_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Query.oracle_neighbor' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Query.value_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Query.decision_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopBit.lean  SHA256=9d550c8c56f97a1fc25e94fcf9a3e51a34c1f5eb98272ce792747a5ba01fd47e
+'LoopLock.Query.oracle_bit' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Query.bit_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopTwin.lean  SHA256=072d965ceef885ae96db02938efc058eff804330126bca40f03504ea92ce8d29
+'LoopLock.Compare.twin_value' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.left_need' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.right_need' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.left_have' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Compare.twin_ports' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopExclusive.lean  SHA256=f67c051ad21266e3212395472afec0c180b88743794e0a26f54a79d0f8f2389f
+'LoopLock.Compare.tPacked' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Query.oracle_twin' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Query.twin_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopTranslation.lean  SHA256=a7e69202d111586b67592b43ce7a83337cef6fb6b50c32afbbb944c134ad6e4c
+'LoopLock.Translation.starts_slide' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Translation.column_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Compare.fixed_pack' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Query.oracle_fixed' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Query.fixed_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopNoSkip.lean  SHA256=e7aa5112f2e19b1fca79235cacfc3878bf0428111a3169683cd45149e13738e6
+'LoopLock.Normal.left_at_center' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Normal.left_at_above' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Normal.all_active' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopSlack.lean  SHA256=014ad377ff0c49851b09cb2f48ce1ddfed8c1c25e1b8a45193d97698a6129c43
+'LoopLock.Normal.wide_net' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopCleanOptimal.lean  SHA256=4d34c6bbb49fb98a1b97f185312ab68bb5eaac54da015884b957ef58ef75fb9a
+'LoopLock.Normal.clean_optimal' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopWideRead.lean  SHA256=29a8224d811bd094932bb4579574f1e111bc3944a8ddd8839d207440753d370e
+'LoopLock.Normal.cannot_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Normal.successor_only' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopAllReads.lean  SHA256=388bc5a0fdfa935471e4fb243b48a1c72e36c13243ed8a705be175af7a038513
+'LoopLock.Normal.CleanOpt.read' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopCompress.lean  SHA256=b24847626c3a246db57f6f1311b94374287227d94fd448e79e1406705979f9f5
+'LoopLock.Normal.squash_trip' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Normal.squash_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopRepeated.lean  SHA256=afb461c52275a8ca8824ae5e32cf4c7c920d922785aead166197e52fdc3dbffd
+'LoopLock.Normal.CleanOpt.ordered' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Normal.CleanOpt.itinerary' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopStraight.lean  SHA256=2809d42ad9076f9d1d168150202a3f8da38a7b23cd43c0228a9417ae85877773
+'LoopLock.Normal.Exact.shape' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopCanonical.lean  SHA256=b31dcc7b163cd6d19111a7014636499430ee50b61210218af421672517ccb841
+'LoopLock.Normal.NormalWord.opt' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Normal.canonical_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Normal.canonical_solution' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopAllStarts.lean  SHA256=d6f642205ff4dd91c666d8ff5b66b8096a87178d50cfcbeb03121520d1a51ce4
+'LoopLock.Normal.NormalWord.ending' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Normal.all_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopCount.lean  SHA256=bbd28dc768035bf269ec4b441e5ce9af91b3c7a759ea15e06f2ee30536f92b6c
+'LoopLock.Counting.Counts.unique' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Counting.perm_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopColumns.lean  SHA256=3f294dea7f4b0a3179501fc0fa1d31909c992ff18a72e938de09a794c6657462
+'LoopLock.Counting.gap_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopTraceCount.lean  SHA256=838d63bf489bd234f49d32250932e8dc37c61b72f9e36aa4928bd220033749f8
+'LoopLock.Counting.trace_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Counting.ways_squash' depends on axioms: [propext, Quot.sound]
+LoopVerticalFactor.lean  SHA256=1ed968e295b5ab035e19af4b74cbe1ccfb753a9eb132e09bf748e930aa2de110
+'LoopLock.Counting.vertical_factor' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Counting.trace_factor' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopRowFactor.lean  SHA256=e1adc75b85a2ef16e2b189d0b6a552f27e39a3a812e9baaa8f8f660224781f43
+'LoopLock.Counting.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Counting.fixed_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopMultiplicity.lean  SHA256=d8157b56e10cdbc9009dae41b4d457ab9e7103aa12a37bfac87704c7f6d49c94
+'LoopLock.Counting.fibre_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Counting.solution_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Counting.exact_cardinality' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopLeaves.lean  SHA256=c4317e85785b3bc08c39cdf77cbbc2f6b0e241713db3406ed94c014bd7da68c4
+'LoopLock.Counting.Ends.board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LoopLock.Counting.Ends.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopPinned.lean  SHA256=25f7ca3f4a1d11a5ab50560c8a120adeea4effb02f329cf6a9330f02778e8b1c
+'LoopLock.Counting.oriented' depends on axioms: [propext]
+'LoopLock.Counting.pinned_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LoopBoundCount.lean  SHA256=d6d821a1b0fa5402c0554beaeb6a2ec44ae6c6b4a5103fd3c3a8ca92a38ceceb
+'LoopLock.Counting.threshold_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Counting.between_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Counting.between_solution' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopCountPacked.lean  SHA256=09819263d3d8033e32bc43655825822d41b317c8010b484dde8ef4c9827a59c9
+'LoopLock.Counting.packed_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+'LoopLock.Counting.packed_known' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopExamples.lean  SHA256=584855c710160d6097727a8ac9dfa418ad24569835b35b42ac65be51a091922f
+[27, 72, 180, 159]
+[325, 865, 2161, 1909]
+[272, 722, 1802, 1592]
+[406, 1081, 2701, 2386]
+[353, 938, 2342, 2069]
+["V1+", "V0+", "H0+", "H3+", "V2+", "V1-", "H6+", "H9+", "V2-", "V0-"]
+[(12, 1), (0, 2), (12, 0)]
+[true, false]
+[2, 2]
+[4, 1]
+'LoopLock.Paper.tiny_card' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopTours.lean  SHA256=38a9ca784f3cc00d83cac0bef80d04b2c2439818b35820d20b063334194e7642
+'LoopLock.Tours.path_cover_identity' depends on axioms: [Classical.choice, propext, Quot.sound]
+LoopApprox.lean  SHA256=8a338eb33c043f522542d94637295fa696ec58b755e9845a36824bf56da667c8
+'LoopLock.Tours.transfer' depends on axioms: [propext, Quot.sound, Classical.choice]
+LoopGap.lean  SHA256=e4d132607ffbe28a5b08040203d6bdf354012c917ea968b1726f83c7a5678945
+'LoopLock.Tours.transfer_gap' depends on axioms: [Classical.choice, propext, Quot.sound]
+'LoopLock.Tours.gap_672' depends on axioms: [Classical.choice, propext, Quot.sound]
+PASS  modules=101  axiom_reports=276

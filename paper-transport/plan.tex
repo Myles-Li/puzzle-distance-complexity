@@ -1,0 +1,31 @@
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.88cm,y=-.58cm,>=Latex,font=\small]
+  \fill[lake!7] (0,0) rectangle (12,3);
+  \fill[amber!7] (8,0) rectangle (12,6);
+  \draw[ink!75] (0,0) rectangle (12,6);
+  \draw[ink!45] (4,0)--(4,6) (8,0)--(8,6) (0,3)--(12,3);
+  \draw[very thick,lake] (0,1.1)--(12,1.1);
+  \draw[very thick,amber] (10.6,0)--(10.6,.9) (10.6,1.3)--(10.6,6);
+  \draw[very thick,lake,->] (10,1.1)--(1,1.1);
+  \draw[very thick,amber,->] (10.6,1.8)--(10.6,5);
+  \draw[densely dotted,ink,thick,->] (10.6,1.8)--(10,1.1);
+  \draw[ink,thick,dashed] (1,1.1)--(.68,2.15) (10.6,5)--(9.45,5.5);
+  \fill[lake] (10,1.1) circle(2.2pt);
+  \fill[amber] (10.6,1.8) circle(2.2pt);
+  \fill[ink] (.68,2.15) circle(2pt) (9.45,5.5) circle(2pt);
+  \node[right] at (.75,2.15) {$a_j$};
+  \node[left] at (9.4,5.5) {$a_{j-1}$};
+  \node[lake,fill=lake!7,inner sep=1pt] at (5.25,.56) {\ifZH 逆序模拟水平移动\else Horizontal, reverse time\fi};
+  \node[amber,right] at (10.8,2.22) {$V$};
+  \node[ink,align=center,fill=white,inner sep=1.5pt] at (4,4.48) {\ifZH 空格的移动次序\else Blank itinerary\fi\\[3pt]
+  $a_{j-1}\ \to\ V\ \to\ H\ \to\ a_j$};
+  \node[lake,right] at (9.3,.6) {$H$};
+\end{tikzpicture}
+\ifZH
+\caption{一次转移中空格的移动次序。实线箭头表示模拟中数字块前进的方向。空格先逆着竖直箭头移动，沿点线与水平区间首格的数字块对调，再沿水平箭头方向移动，撤销水平转移。图中省略同带的其他线路和备用格。}
+\else
+\caption{One event. Solid arrows give the insertion directions in the simulations. The blank goes against the vertical arrow, jumps along the dotted segment and follows the horizontal arrow to undo the horizontal insertion. Other lines in the same bands and reserve cells are omitted.}
+\fi
+\label{fig:plan}
+\end{figure}

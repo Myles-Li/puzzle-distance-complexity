@@ -1,0 +1,1996 @@
+{
+  "axioms": {
+    "Coverage.ball": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.explicitBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopBounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopDegree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopMany": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopPath": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopSym": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loops10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopsBeyond": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopsBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopsClosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopsExact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopsSet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.loopsTen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.many": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.oneLoopTarget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.oneTileTarget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.orient": [],
+    "Coverage.pack": [],
+    "Coverage.packAt": [],
+    "Coverage.packSet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.rectBeyond": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.rectClosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.rectExact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.reversePath": [],
+    "Coverage.shiftBall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tileBall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tileDegree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tileMany": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tileRun_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tileSym": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tiles20": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tilesBeyond": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tilesBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tilesClosed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tilesExact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tilesOddCut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tilesOddCutExact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tilesSet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Coverage.tilesTwenty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residual.chosenLoops": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residual.chosenTiles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residual.cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residual.loops": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residual.radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residual.splitIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residual.tiles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Residual.unavoidable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Shortlists.countFacts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Shortlists.decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Shortlists.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Shortlists.threshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.axisStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.countAxes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.exactMD": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.fiveFloor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.halfFloor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.halfPlusTwo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.majorPlusTwo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.project": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.reach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.readGoal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.readHalf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.readStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.strictCube": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.unavoidable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SizeFloor.whitmore": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "modules": {
+    "CoverBall": {
+      "imports": [
+        "CoverDefs"
+      ],
+      "path": "CoverBall.lean",
+      "sha256": "5ae68352d6f92e92036cc097e399a81b8760a5a3d017a041d9b6b9d2400d0751",
+      "warnings": []
+    },
+    "CoverCases": {
+      "imports": [
+        "CoverBall",
+        "CoverGrid",
+        "CoverLoop",
+        "CoverPack",
+        "CoverReverse",
+        "CoverShift",
+        "CoverTiles",
+        "ShiftBall",
+        "TileBall"
+      ],
+      "path": "CoverCases.lean",
+      "sha256": "98821f199c98ce2bf8b8485872331f36ff12ebef85bfe44236ccfef19324e903",
+      "warnings": []
+    },
+    "CoverCount": {
+      "imports": [
+        "CoverFresh"
+      ],
+      "path": "CoverCount.lean",
+      "sha256": "4f012fb33971e00e6d95e6cd344f5f51e84119f1eebab848494ed0ed05d59553",
+      "warnings": []
+    },
+    "CoverDefs": {
+      "imports": [],
+      "path": "CoverDefs.lean",
+      "sha256": "45ae46c810704db2a1cf76d3fb0d4af560baecaad8a1aa2b0ac0b56823ffe79f",
+      "warnings": []
+    },
+    "CoverFresh": {
+      "imports": [
+        "CoverDefs"
+      ],
+      "path": "CoverFresh.lean",
+      "sha256": "6d6340788cb22db1002b0c16df3f63451bf4301d1ba69608665364ad4ff4c725",
+      "warnings": []
+    },
+    "CoverGrid": {
+      "imports": [
+        "CoverDefs",
+        "models.HalfTurn"
+      ],
+      "path": "CoverGrid.lean",
+      "sha256": "b373d64ed718a07f2c2c0edd6dd4aaa2711a02eaca60b1557359d8fbb386e56b",
+      "warnings": []
+    },
+    "CoverLoop": {
+      "imports": [
+        "CoverCount",
+        "RectDiameter"
+      ],
+      "path": "CoverLoop.lean",
+      "sha256": "398c3bb20dd7dbd599a605d7b744c6370686a615b3920b4609375feb81e0e437",
+      "warnings": []
+    },
+    "CoverPack": {
+      "imports": [
+        "CoverDefs"
+      ],
+      "path": "CoverPack.lean",
+      "sha256": "b4c9cdadf602feba6257d33b18870bde057d3c8619681579c5cea1e3a783d727",
+      "warnings": []
+    },
+    "CoverReverse": {
+      "imports": [
+        "CoverDefs"
+      ],
+      "path": "CoverReverse.lean",
+      "sha256": "f4172253c9f8a8df3d7306589069d0091ea5c22d7680b038e75d200e7d069c12",
+      "warnings": []
+    },
+    "CoverSets": {
+      "imports": [
+        "CoverCases",
+        "CoverFresh"
+      ],
+      "path": "CoverSets.lean",
+      "sha256": "1f2b6643a67f3eed72367a8f9cb97e0a7b4c1d7cfa88d2f0e2ea8f1d7e214688",
+      "warnings": []
+    },
+    "CoverShift": {
+      "imports": [
+        "CoverDefs",
+        "RectDiameter"
+      ],
+      "path": "CoverShift.lean",
+      "sha256": "22264ec0cc004324ebde417f94087790847f481433d210b717f4798b10bad5b3",
+      "warnings": []
+    },
+    "CoverTiles": {
+      "imports": [
+        "CoverCount",
+        "models.HalfTurn"
+      ],
+      "path": "CoverTiles.lean",
+      "sha256": "68cfa352511ee1b82a9a5ff0f2ef6a33a6734dc9f5c1ea4f1ca7ec69771e0141",
+      "warnings": []
+    },
+    "Floor": {
+      "imports": [
+        "Reach",
+        "ReadPath"
+      ],
+      "path": "Floor.lean",
+      "sha256": "08f66057bee1318d2d041277ca22f949736ece1299a3eb6788be513cc39412c3",
+      "warnings": []
+    },
+    "LaneAcross": {
+      "imports": [
+        "LaneColor",
+        "LanePlane"
+      ],
+      "path": "formal/LaneAcross.lean",
+      "sha256": "f524b97bdc1787ba539d0e2cbc6b6d46ea6f40cf94cea0c137c398ca23d3a311",
+      "warnings": []
+    },
+    "LaneBase": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "formal/LaneBase.lean",
+      "sha256": "b7fcaef1854ad4321d887fd521b8e28ebbbe33856207088710e9a4ca8119ef95",
+      "warnings": []
+    },
+    "LaneColor": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "formal/LaneColor.lean",
+      "sha256": "782f69b20cc48b149985e5658354d68a53eeb2d0511cbab9ba62a6c9246e7a56",
+      "warnings": []
+    },
+    "LaneGroup": {
+      "imports": [
+        "LaneAcross"
+      ],
+      "path": "formal/LaneGroup.lean",
+      "sha256": "b2ce25cd32c737cec2b3d88145e9b8b93da7646f10664bdcee3a115b38241881",
+      "warnings": []
+    },
+    "LaneOdd": {
+      "imports": [
+        "LaneBase"
+      ],
+      "path": "formal/LaneOdd.lean",
+      "sha256": "be4f076a473f61c2bb075f6646e77c156adb7aea67c90db65b9663d7c0362422",
+      "warnings": []
+    },
+    "LanePlane": {
+      "imports": [
+        "LaneOdd"
+      ],
+      "path": "formal/LanePlane.lean",
+      "sha256": "c403054c3e93bfc456df8ade38eef8ba11b94ade3996b9d7529cb8703187ab39",
+      "warnings": []
+    },
+    "LastLayer": {
+      "imports": [
+        "RectDiameter",
+        "SlideDiameter"
+      ],
+      "path": "LastLayer.lean",
+      "sha256": "96642bfd1d41811e19e7b05dc2a75d1dfc84cb64bf84919daf81dbc743d360be",
+      "warnings": []
+    },
+    "LastParity": {
+      "imports": [
+        "LastLayer"
+      ],
+      "path": "LastParity.lean",
+      "sha256": "337c6c92b6323e196e1ddd214297584c085d3966daed249dc7797b98c01bb0d5",
+      "warnings": []
+    },
+    "LocalTransport": {
+      "imports": [
+        "LaneGroup"
+      ],
+      "path": "formal/LocalTransport.lean",
+      "sha256": "fd136ec12975a988bd7aac6a52c67c5103649ef32cea6254287952678cbba71b",
+      "warnings": []
+    },
+    "Parity": {
+      "imports": [
+        "Floor"
+      ],
+      "path": "Parity.lean",
+      "sha256": "e6bc398d85120feed89ca6a5c6128991f45841f60f25a15e11d4a68330989755",
+      "warnings": []
+    },
+    "Reach": {
+      "imports": [
+        "models.HalfTurn"
+      ],
+      "path": "Reach.lean",
+      "sha256": "4dca945f8c2b3d0f373c7506399fa9e29a787d668395f254508dc0aabd043706",
+      "warnings": []
+    },
+    "ReadPath": {
+      "imports": [
+        "ReadStep",
+        "models.HalfTurn"
+      ],
+      "path": "ReadPath.lean",
+      "sha256": "95cc481a863137851afafa910b6c289d0867225296717ae65a7d01a99dfda4b1",
+      "warnings": []
+    },
+    "ReadStep": {
+      "imports": [
+        "Readings"
+      ],
+      "path": "ReadStep.lean",
+      "sha256": "2b03275bf926a174547ae7d12b46b7293884a5f64a78b34dc2924d5460a55b1b",
+      "warnings": []
+    },
+    "Readings": {
+      "imports": [
+        "SlideCore",
+        "models.PatternSearch"
+      ],
+      "path": "Readings.lean",
+      "sha256": "d70fc9cad8323858588f1f638a2f746d5ca35a4173537a4788383897a4ad0697",
+      "warnings": []
+    },
+    "RectCore": {
+      "imports": [],
+      "path": "audit/RectCore.lean",
+      "sha256": "dc5f28eb7081990484e8ccdd5a2f0a0286f33fabe781dde016039341cd39134a",
+      "warnings": []
+    },
+    "RectCross": {
+      "imports": [
+        "RectPairs"
+      ],
+      "path": "audit/RectCross.lean",
+      "sha256": "0e8b0c0e2dfcc94110825abb16ea4f185135c7422bba1e38139139a547760cbd",
+      "warnings": []
+    },
+    "RectDiameter": {
+      "imports": [
+        "RectLower"
+      ],
+      "path": "audit/RectDiameter.lean",
+      "sha256": "97fd3cc2d5a5a99aa876138cef6d2ed8b2e288eb791f0e8bc7261bfa61014e93",
+      "warnings": []
+    },
+    "RectHall": {
+      "imports": [
+        "RectCore"
+      ],
+      "path": "audit/RectHall.lean",
+      "sha256": "f9718c60f586f02343a9c6bb8005a35fc86d756d1e783d19298a8789fae46a6e",
+      "warnings": []
+    },
+    "RectInvol": {
+      "imports": [
+        "RectCore"
+      ],
+      "path": "audit/RectInvol.lean",
+      "sha256": "f62298ae4891818ebc517fcd168c54cc3f61f8134b3903ed430f5139460e03b3",
+      "warnings": []
+    },
+    "RectLayer": {
+      "imports": [
+        "RectHall"
+      ],
+      "path": "audit/RectLayer.lean",
+      "sha256": "4ac1204d4a0d0e66574282468d68968e30416d8710568d9220255d2d10498601",
+      "warnings": []
+    },
+    "RectLower": {
+      "imports": [
+        "RectPotential"
+      ],
+      "path": "audit/RectLower.lean",
+      "sha256": "e6db06d11c8fdbc4fe7c599ce29504bd74bcf52206dbfcc08aaaccce35786238",
+      "warnings": []
+    },
+    "RectMoves": {
+      "imports": [
+        "RectLayer",
+        "Sweep"
+      ],
+      "path": "audit/RectMoves.lean",
+      "sha256": "4520b6c7b37a8c55e4800162767dc7a7e012e5add4f9b7571115dd6e296d2197",
+      "warnings": []
+    },
+    "RectPacket": {
+      "imports": [
+        "RectInvol"
+      ],
+      "path": "audit/RectPacket.lean",
+      "sha256": "d060fa7abe1a42575259254dc8c703cff0f2e9f8671b4f5e93d4c8789f157bb9",
+      "warnings": []
+    },
+    "RectPairs": {
+      "imports": [
+        "RectSweep"
+      ],
+      "path": "audit/RectPairs.lean",
+      "sha256": "c8b118606e400ead77055a3dd4e303129df056d04209fffa60ab3126b773b00f",
+      "warnings": []
+    },
+    "RectPotential": {
+      "imports": [
+        "RectUpper"
+      ],
+      "path": "audit/RectPotential.lean",
+      "sha256": "7d4894da4ffb47b17e6d57db25504f0d0884fe19962c5ad6d03bdfc1135fc47c",
+      "warnings": []
+    },
+    "RectRadius": {
+      "imports": [
+        "RectCross"
+      ],
+      "path": "audit/RectRadius.lean",
+      "sha256": "50f965abe12f594f4f5701ba023cc6eca8cdaef44e761d88a3833b8bbc8e616d",
+      "warnings": []
+    },
+    "RectSweep": {
+      "imports": [
+        "RectMoves",
+        "RectPacket"
+      ],
+      "path": "audit/RectSweep.lean",
+      "sha256": "d68cc3596bad32dd01fa6ef6ebbcab74cfb5ce39e0a7f8eeae5e3765c03c7801",
+      "warnings": []
+    },
+    "RectUpper": {
+      "imports": [
+        "RectRadius"
+      ],
+      "path": "audit/RectUpper.lean",
+      "sha256": "eae33436e53e6f0306f5f5e13a3e0ca990f1ce466e23ff542980a29eb16c263d",
+      "warnings": []
+    },
+    "Residual": {
+      "imports": [
+        "CoverSets"
+      ],
+      "path": "Residual.lean",
+      "sha256": "47c0567fcebfef02d18f8263ea11802f87bb57bc8ce6a0ff007cd4aeda6e76ab",
+      "warnings": []
+    },
+    "ShiftBall": {
+      "imports": [
+        "ShiftBallForm"
+      ],
+      "path": "ShiftBall.lean",
+      "sha256": "c472f428dc1eda5fc8b67c6816d8d9bea8fa1aa181c90a40a0dc71c37b6c8b74",
+      "warnings": []
+    },
+    "ShiftBallForm": {
+      "imports": [
+        "CoverShift"
+      ],
+      "path": "ShiftBallForm.lean",
+      "sha256": "5e940279ca6c63afc0b28f27f9e1e911a2606877d61c7796a39a52b8dbca774d",
+      "warnings": []
+    },
+    "Shortlists": {
+      "imports": [],
+      "path": "Shortlists.lean",
+      "sha256": "91dfacf9440fc3caa9a5e29f236f8cf4e75f0019742ad9429fe4d6e7334ccb57",
+      "warnings": []
+    },
+    "SlideCore": {
+      "imports": [],
+      "path": "SlideCore.lean",
+      "sha256": "2f1fbc20210874716225bb3ed7902c68a6ee939e664ab0e419020b1da0124801",
+      "warnings": []
+    },
+    "SlideDiameter": {
+      "imports": [
+        "SlideFinite"
+      ],
+      "path": "audit/SlideDiameter.lean",
+      "sha256": "89f6cda825db5e0c9fb98307a7d6bd155099579ce850fe189e0ea6c4f49802c4",
+      "warnings": []
+    },
+    "SlideEnergy": {
+      "imports": [
+        "RectLayer",
+        "SlideFinish"
+      ],
+      "path": "audit/SlideEnergy.lean",
+      "sha256": "0460b9d279d3cdfa78f58164c046f05f78090f0fbc610a8cd2aa7144f9a264a6",
+      "warnings": []
+    },
+    "SlideFinish": {
+      "imports": [
+        "SlideParity"
+      ],
+      "path": "audit/SlideFinish.lean",
+      "sha256": "d7cc023c9aa6ff0fc889dc60792843e3694b732db2b877b1a770605e22467174",
+      "warnings": []
+    },
+    "SlideFinite": {
+      "imports": [
+        "SlideLower"
+      ],
+      "path": "audit/SlideFinite.lean",
+      "sha256": "5ae4e6fbb28c781159ac4215a3c0035d24c20c6a67a05de1b91cd6c4e2259cd1",
+      "warnings": []
+    },
+    "SlideLower": {
+      "imports": [
+        "SlideEnergy"
+      ],
+      "path": "audit/SlideLower.lean",
+      "sha256": "52194909cd5c83d96a69cb1ca3b4b4520df3091e782175b933e0f75076c50a83",
+      "warnings": []
+    },
+    "SlideParity": {
+      "imports": [
+        "SlideSign"
+      ],
+      "path": "audit/SlideParity.lean",
+      "sha256": "ce0bf973775ce92e7672a93cccb778d07135f6b395550feb85f9b0216dc2ef83",
+      "warnings": []
+    },
+    "SlideSign": {
+      "imports": [
+        "LocalTransport"
+      ],
+      "path": "audit/SlideSign.lean",
+      "sha256": "0e345915f332c79ee6567ca3fd8a8003b7284beecdb12846fc63894bba233d5f",
+      "warnings": []
+    },
+    "Sweep": {
+      "imports": [],
+      "path": "audit/Sweep.lean",
+      "sha256": "e01fe8b1d6a2352e4485849fedf9841bf8557e294a25a1587dbc9128dbd38935",
+      "warnings": []
+    },
+    "TileBall": {
+      "imports": [
+        "CoverGrid"
+      ],
+      "path": "TileBall.lean",
+      "sha256": "e5322ce3cb0d7ac92811aec563069fff420f97207fd66caf321785600f1a6252",
+      "warnings": []
+    },
+    "models.BlankNormal": {
+      "imports": [
+        "models.CoreOrder"
+      ],
+      "path": "models/BlankNormal.lean",
+      "sha256": "db896a89012513b5246f7810f3c4c5e4dd2ad8e5df407eb7ac61738b9ea5c25a",
+      "warnings": []
+    },
+    "models.CarrySort": {
+      "imports": [
+        "models.BlankNormal",
+        "models.GoodCargo",
+        "sparse.Delivery"
+      ],
+      "path": "models/CarrySort.lean",
+      "sha256": "bab667799686aa16473f97d066d9b3287d359193a83ccb5f32edcd4bdbe52723",
+      "warnings": []
+    },
+    "models.CoreOrder": {
+      "imports": [
+        "models.Tour"
+      ],
+      "path": "models/CoreOrder.lean",
+      "sha256": "b33e7ff7f4e000f00ee3cc83fc39c0ce52567ce4425d3468c332b34ffc4cee48",
+      "warnings": []
+    },
+    "models.GoodCargo": {
+      "imports": [
+        "models.CoreOrder"
+      ],
+      "path": "models/GoodCargo.lean",
+      "sha256": "dd885e5d999e80262341fbd872cfca02dfd207d3cb81c5498340d8d6177d5f3f",
+      "warnings": []
+    },
+    "models.GridPrefix": {
+      "imports": [
+        "models.GridTotal"
+      ],
+      "path": "models/GridPrefix.lean",
+      "sha256": "8c54ff98d552ba826a4ba9526b309a0cb17ae6b79c351336c386536532a0717e",
+      "warnings": []
+    },
+    "models.GridTotal": {
+      "imports": [
+        "models.Placement"
+      ],
+      "path": "models/GridTotal.lean",
+      "sha256": "78915022ebf77658b4d6f142c2a2ff0ab93c8c08bed31112fb866ffdf8981886",
+      "warnings": []
+    },
+    "models.HalfTurn": {
+      "imports": [
+        "models.MedianCost"
+      ],
+      "path": "models/HalfTurn.lean",
+      "sha256": "217558edf01a392a059e88d54f5ffb57464fbb485fbc52ac7a87f857e5268c96",
+      "warnings": []
+    },
+    "models.MedianCost": {
+      "imports": [
+        "models.UnitCost"
+      ],
+      "path": "models/MedianCost.lean",
+      "sha256": "70df4bf3b001052aa1d9bbe7774a7c9c5c524061b0a01fb49a2f10c7da82c9eb",
+      "warnings": []
+    },
+    "models.PatternSearch": {
+      "imports": [],
+      "path": "models/PatternSearch.lean",
+      "sha256": "0fdbda683e6719cd342a13bf1cca3e6ee77eed37354d268e5405bfcab305eb97",
+      "warnings": []
+    },
+    "models.Placement": {
+      "imports": [
+        "sparse.SharedGrid"
+      ],
+      "path": "models/Placement.lean",
+      "sha256": "8acd47e050ab85dff3d89b24038101c73ed4b0d8a82d3da5a752314f9d03c40e",
+      "warnings": []
+    },
+    "models.SharedBound": {
+      "imports": [
+        "SlideFinish",
+        "models.CarrySort"
+      ],
+      "path": "models/SharedBound.lean",
+      "sha256": "23a522cfe2f0799f854f3e50066b22820b96d1c5d6b97219769c28153f95800a",
+      "warnings": []
+    },
+    "models.Tour": {
+      "imports": [
+        "models.TourStep"
+      ],
+      "path": "models/Tour.lean",
+      "sha256": "859d02985fb2321fed1163559d5d4a6f79916b845404900d326a13fc6afdbcb7",
+      "warnings": []
+    },
+    "models.TourStep": {
+      "imports": [
+        "models.GridPrefix"
+      ],
+      "path": "models/TourStep.lean",
+      "sha256": "56d95dbafa043dd0bd2d5ada2628b30a05cda13f3e4c6d2e318c4a6f77c1e883",
+      "warnings": []
+    },
+    "models.UnitCost": {
+      "imports": [
+        "SlideDiameter",
+        "models.SharedBound"
+      ],
+      "path": "models/UnitCost.lean",
+      "sha256": "d46274028998ac03fb89f1cf6615c5dd1163808df7b8f69d8d1d54956e65d1a1",
+      "warnings": []
+    },
+    "sparse.Bank": {
+      "imports": [
+        "sparse.Sweep"
+      ],
+      "path": "sparse/Bank.lean",
+      "sha256": "d19f2f98162625fc1917aedc9da788671857b43223ae060de91f38de553d0200",
+      "warnings": []
+    },
+    "sparse.BoundedLines": {
+      "imports": [
+        "sparse.LineAction"
+      ],
+      "path": "sparse/BoundedLines.lean",
+      "sha256": "46ef8ef91b4ca7c8faac1e546e443e2a682052d13b255d4509f5b216fcd95436",
+      "warnings": []
+    },
+    "sparse.BoxAux": {
+      "imports": [
+        "sparse.GridMap"
+      ],
+      "path": "sparse/BoxAux.lean",
+      "sha256": "6d847cce55eb9b510a1864cd72ba10ce6b07237e7ec17fdd20817036a0bf4a1e",
+      "warnings": []
+    },
+    "sparse.CrossAux": {
+      "imports": [
+        "sparse.BoxAux"
+      ],
+      "path": "sparse/CrossAux.lean",
+      "sha256": "efe32d494788202163fdf4840711d8d3758ee52cf0fb6860bd7af19bbf7b346d",
+      "warnings": []
+    },
+    "sparse.Delivery": {
+      "imports": [
+        "sparse.Displacement"
+      ],
+      "path": "sparse/Delivery.lean",
+      "sha256": "81fc5bdcd0bb2edf0699824135930d1e882648b1c89af5314d5512fa2d0eee58",
+      "warnings": []
+    },
+    "sparse.Displacement": {
+      "imports": [
+        "sparse.GridBank"
+      ],
+      "path": "sparse/Displacement.lean",
+      "sha256": "83fc7d1fcb0dbb55adf02f2b2b6fddb2e94f350582cd145926327ff4c1c7a6a4",
+      "warnings": []
+    },
+    "sparse.Dual": {
+      "imports": [
+        "sparse.Bank"
+      ],
+      "path": "sparse/Dual.lean",
+      "sha256": "427c02dab51d9b9ecd1914d3458694998861429817000e9fd5846019a222b7bc",
+      "warnings": []
+    },
+    "sparse.GridBank": {
+      "imports": [
+        "sparse.GridCost"
+      ],
+      "path": "sparse/GridBank.lean",
+      "sha256": "0e8938fd26e11ae29ed7d2a1dc629b0ebbf937e59ae15776446da3a83bb018cc",
+      "warnings": []
+    },
+    "sparse.GridCost": {
+      "imports": [
+        "sparse.GridEvent"
+      ],
+      "path": "sparse/GridCost.lean",
+      "sha256": "b2efa5c8a91a21216567e86b429aaab79c9a56a93f7d54e714b1cae6fa54f562",
+      "warnings": []
+    },
+    "sparse.GridEvent": {
+      "imports": [
+        "sparse.CrossAux"
+      ],
+      "path": "sparse/GridEvent.lean",
+      "sha256": "a9a9513c7813d0347e64476a8554ba033128e3700f3dad0a471bac636b9dc04a",
+      "warnings": []
+    },
+    "sparse.GridMap": {
+      "imports": [
+        "sparse.SharedGrid"
+      ],
+      "path": "sparse/GridMap.lean",
+      "sha256": "d3b57903ba82dc5edaa0d13a54bfbd540d7c52fffd4f3488df06eb7c7d570e2b",
+      "warnings": []
+    },
+    "sparse.LineAction": {
+      "imports": [
+        "sparse.SharedLine"
+      ],
+      "path": "sparse/LineAction.lean",
+      "sha256": "689e02a0fe7217e36f8024d7b6c13f7ffbeb022bdb3ed86c1697c1bc25b8fc63",
+      "warnings": []
+    },
+    "sparse.PipelineCost": {
+      "imports": [
+        "LocalTransport",
+        "sparse.Dual"
+      ],
+      "path": "sparse/PipelineCost.lean",
+      "sha256": "99c94d4e89c109ebdf6b403e210cefbf61370fed22b3b246e7f9be3d82632432",
+      "warnings": []
+    },
+    "sparse.SharedGrid": {
+      "imports": [
+        "sparse.PipelineCost"
+      ],
+      "path": "sparse/SharedGrid.lean",
+      "sha256": "774daef3f12b12f0e27bfc6a613f4b812b2677a4878221a6bf3ac249d6236d2d",
+      "warnings": []
+    },
+    "sparse.SharedLine": {
+      "imports": [],
+      "path": "sparse/SharedLine.lean",
+      "sha256": "a88fc49d9db84ad0f172239322807cc5c37a409f67435cea0b037d3c924aa25d",
+      "warnings": []
+    },
+    "sparse.SlideNet": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "sparse/SlideNet.lean",
+      "sha256": "2b05af0c234cf7d5376756fef72f13bb8d29d99ea5e886ec0e0930c0bc350e7c",
+      "warnings": []
+    },
+    "sparse.Sweep": {
+      "imports": [
+        "sparse.BoundedLines",
+        "sparse.SlideNet"
+      ],
+      "path": "sparse/Sweep.lean",
+      "sha256": "30fded873b4ad8ec8a472d09d4c7d445d8c5cef4d200edd3403f11b0f8dcc5dc",
+      "warnings": []
+    }
+  },
+  "printed": {
+    "CoverBall": {
+      "Coverage.ball": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CoverCases": {
+      "Coverage.explicitBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loops10": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopsBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopsTen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.oneLoopTarget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.oneTileTarget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.tiles20": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.tilesBound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.tilesTwenty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CoverCount": {
+      "Coverage.many": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CoverLoop": {
+      "Coverage.loopMany": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CoverReverse": {
+      "Coverage.orient": [],
+      "Coverage.reversePath": []
+    },
+    "CoverSets": {
+      "Coverage.loopsSet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.packSet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.tilesSet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CoverShift": {
+      "Coverage.loopBounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopCovers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopDegree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopPath": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopReachable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopSolve": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopSteps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopSym": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "CoverTiles": {
+      "Coverage.tileMany": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Floor": {
+      "SizeFloor.exactMD": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeFloor.strictCube": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeFloor.unavoidable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeFloor.whitmore": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LaneAcross": {
+      "SlideCore.Lane.odd_hop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LaneGroup": {
+      "SlideCore.Lane.Triple.tricycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LaneOdd": {
+      "SlideCore.Lane.Pair.odd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LanePlane": {
+      "SlideCore.Lane.Plane.horizontal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LastLayer": {
+      "Coverage.loopsBeyond": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopsClosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.loopsExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.rectBeyond": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.rectClosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.rectExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.tilesBeyond": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.tilesClosed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.tilesExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LastParity": {
+      "Coverage.ExactRun.cut": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.ExactRun.parity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.run_iff_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.tilesOddCut": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.tilesOddCutExact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LocalTransport": {
+      "SlideCore.local_transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Parity": {
+      "SizeFloor.countAxes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeFloor.fiveFloor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeFloor.halfPlusTwo": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeFloor.majorPlusTwo": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Reach": {
+      "SizeFloor.reach": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ReadPath": {
+      "SizeFloor.halfFloor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeFloor.project": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ReadStep": {
+      "SizeFloor.axisStep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeFloor.readStep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectCross": {
+      "Rect.elbow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.two_sw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectDiameter": {
+      "Rect.exists_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.linear_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.pair_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.unique_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectHall": {
+      "Rect.color": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.hist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.regular_match": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectInvol": {
+      "Rect.factors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.join": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectLayer": {
+      "Rect.layer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.mass_reindex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectLower": {
+      "Rect.shifted_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.shifted_word": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.span_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectMoves": {
+      "Rect.Short.mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.Steps.rev": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectPacket": {
+      "Rect.packet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectPairs": {
+      "Rect.col_ref": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.row_ref": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectPotential": {
+      "Rect.energy_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectRadius": {
+      "Rect.strip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.two_balls": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectSweep": {
+      "Rect.comm_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.pair_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.unpack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectUpper": {
+      "Rect.balls_connected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.between": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.even_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Residual": {
+      "Residual.chosenLoops": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Residual.chosenTiles": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Residual.cut": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Residual.loops": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Residual.radius": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Residual.splitIff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Residual.tiles": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Residual.unavoidable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ShiftBall": {
+      "Coverage.Shift.grow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.Shift.ten": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Coverage.shiftBall": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ShiftBallForm": {
+      "Coverage.Shift.normalize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Shortlists": {
+      "Shortlists.countFacts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Shortlists.decode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Shortlists.first": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Shortlists.threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideDiameter": {
+      "SlideCore.cubic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.cubic_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.cubic_large": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideEnergy": {
+      "SlideCore.Finishing.box_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.Finishing.work_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideFinish": {
+      "SlideCore.Finishing.two_ready": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.sparse_finish": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideFinite": {
+      "SlideCore.Finishing.finite_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideLower": {
+      "SlideCore.Finishing.hard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.Finishing.lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideParity": {
+      "SlideCore.Finishing.no_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.Finishing.residual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideSign": {
+      "SlideCore.Finishing.sign_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Sweep": {
+      "TorusSweep.correction": [],
+      "TorusSweep.pair_sweep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TorusSweep.total_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "TileBall": {
+      "Coverage.tileBall": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.BlankNormal": {
+      "Freight.normal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.CarrySort": {
+      "Freight.freight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.CoreOrder": {
+      "Freight.Route.bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Freight.routes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.GoodCargo": {
+      "Freight.select_cargo": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.HalfTurn": {
+      "Freight.half_turn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.MedianCost": {
+      "Freight.diameter_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Freight.md_ceiling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.PatternSearch": {
+      "PatternSearch.axial_adjusted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.belt_margin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.budget_admissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.central_axis": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.central_gain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.grid_line": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.local_parking": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.lowKey": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.margin_numeric": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.markers_from_sweep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.reverse_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.search_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PatternSearch.wide_margin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.SharedBound": {
+      "Freight.delivered_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Freight.freight_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.Tour": {
+      "Freight.compress": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Freight.tour": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "models.UnitCost": {
+      "Freight.best_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Freight.every_size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Freight.md_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.Bank": {
+      "SlideNet.Bank.backward": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideNet.Bank.forward": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.BoundedLines": {
+      "SharedLine.banded_error": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharedLine.regular_bands": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.Delivery": {
+      "SharedGrid.delivery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.Displacement": {
+      "SharedGrid.post_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharedGrid.pre_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.Dual": {
+      "SlideNet.Bank.homes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideNet.pipeline": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.GridBank": {
+      "SharedGrid.Visits.asDual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.LineAction": {
+      "SharedLine.plan_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharedLine.pos_inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharedLine.pos_onto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharedLine.real_line_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.PipelineCost": {
+      "SlideNet.real_pipeline": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.SharedLine": {
+      "SharedLine.cut_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharedLine.displacement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharedLine.line_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "sparse.Sweep": {
+      "SlideNet.sweep_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "targets": [
+    "exact"
+  ],
+  "threads_per_module": 1,
+  "trust": 0
+}

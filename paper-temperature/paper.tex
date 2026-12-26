@@ -1,0 +1,526 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{lake}{HTML}{11676C}
+\definecolor{amber}{HTML}{A1461E}
+\definecolor{ink}{HTML}{1B354A}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\entry}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\cold}{\theta}
+\newcommand{\hit}{\tau}
+\newcommand{\pathhit}{\mathsf H}
+\newcommand{\bal}{\mathsf P}
+\hypersetup{pdftitle={Slow Metropolis Search on Nearly Solved Sliding-Tile Puzzles},pdfauthor={}}
+\ShortHeadings{Slow Metropolis Search on Nearly Solved Puzzles}{}
+\firstpageno{1}
+\begin{document}
+\title{Slow Metropolis Search on Nearly Solved\\ Sliding-Tile Puzzles}
+\author{}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+How well can a fixed temperature solve a sliding-tile puzzle when every numbered tile is already at most one step from home? We consider a Metropolis walk with the sum of Manhattan distances as its energy. For each sufficiently large side $n$, we construct a family of solvable boards with the bottom half correct. On all but a $2^{-\Omega(n\log n)}$ fraction of this family, the probability of hitting the goal within $2^{\Omega(n\log n)}$ proposals is at most $2^{-\Omega(n\log n)}$, simultaneously for every fixed temperature. The choice can depend on the entire input. Every board in the family has a constructive solution of length $O(n^2\log n)$. The proof counts possible first crossings of the solved region at low temperatures. At high temperatures it sums the reversed transition probabilities over the input family. A positive polynomial representation controls the cost of choosing a temperature after inspecting the board. A related argument covers a prescribed collection of nondecreasing temperature schedules.
+\end{abstract}
+\begin{keywords}
+sliding-tile puzzle, Metropolis algorithm, hitting time, energy barrier, randomized search
+\end{keywords}
+
+
+\section{One board, every fixed temperature}
+
+Start with a solved square puzzle. Far from the blank, exchange some disjoint pairs of neighboring tiles. The result looks nearly solved. One might try to lower the score at every opportunity and move uphill just often enough to let the blank reach the misplaced pairs. How effective can this strategy be if the temperature is chosen with full knowledge of the board?
+
+Two difficulties pull in opposite directions. If uphill moves are rare, the blank must overcome a long stretch of correct tiles. If uphill moves are frequent, a walk run backward from the goal must distribute its mass over many possible initial boards. The second argument initially bounds only an average for a \emph{prescribed} temperature. The order of the choices matters. Even if most starts are bad for each temperature, it could still happen that every start has a useful temperature of its own. We remove this possibility on almost all of an explicit family.
+
+\heading{Relation to previous work}
+We use the acceptance rule of \citet{metro}. Temperature schedules play a central role in optimization by simulated annealing \citep{kirk}. For the $4\times4$ puzzle, \citet{kong} reports a Metropolis--Hastings experiment with a weighted taxicab score. Our model omits the blank from the score and samples one of four directions before testing legality. \citet{chu} study mixing on a board with periodic boundaries under random moves. Here the boundary is closed and the event is a first visit to one specific goal.
+
+Exponential lower bounds for stochastic local search depend on the problem and the allowed changes of temperature. For example, \citet{chen} prove lower bounds on independent sets, including constructions for trees and nonadaptive schedules. Our bounds concern the standard sliding puzzle and its ordinary Manhattan sum. The schedule theorem below allows heating. It leaves the general cooling problem open.
+
+
+\subsection{The walk and the guarantee}
+
+There are $n^2-1$ distinct numbered tiles and one blank. The goal $T$ has its tiles in row order and the blank at bottom right. A legal slide interchanges the blank with one orthogonally adjacent tile. For any boards $X,Y$, let $D(X,Y)$ be the sum of the grid distances traveled between corresponding tile positions, excluding the blank. Write $M(Y)=D(T,Y)$. Every legal slide changes $M$ by exactly one.
+
+A tick draws a direction uniformly from up, down, left and right. If the direction is illegal, the board stays put. A move decreasing $M$ is always accepted. A move increasing $M$ is accepted with probability $z$. All draws use fresh independent randomness. We count \emph{proposals}, including rejections. For positive temperature $\mathcal T$, $z=\exp(-1/\mathcal T)$. We include both endpoints $0$ and $1$. Let $\tau$ denote the first tick at which the board is $T$, allowing time zero.
+
+\begin{theorem}\label{thm:fixed}
+Let $L=\lfloor\log_2 n\rfloor\ge128$. Define
+\begin{equation}\label{eq:tm-par}
+ r=2\left\lfloor\frac{nL}{2^{35}}\right\rfloor,\qquad
+ s=\left\lfloor\frac{2^{28}n}{L}\right\rfloor+1,\qquad t_*=2^{r/2}-1 .
+\end{equation}
+There is an explicit family $\W$ of $(4s)^r$ distinct solvable boards. Each has its last $\lfloor n/2\rfloor$ rows correct, $M=2r$, and no tile more than one step from home. Every legal first move increases $M$. For each member, a solution of length at most $2816nr$ can be constructed.
+
+There is a single exceptional set $\mathcal E\subseteq\W$ of size less than $s^r$ such that
+\begin{equation}\label{eq:tm-fail}
+  \text{for every } X\in\W\setminus\mathcal E,\qquad
+  \sup_{0\le z\le 1}\Prb_{X,z}(\tau\le t_*)\le 2^{-r}.
+\end{equation}
+Here $z$ is fixed throughout a run. Thus the exceptional fraction is less than $4^{-r}$.
+\end{theorem}
+
+In particular, $\Exp_{X,z}\tau\ge 2^{r/2}(1-2^{-r})$ outside the same set. The expectation may be infinite when $z=0$. A uniformly sampled member of $\W$ is highly likely to have this guarantee. We make no assertion about the fraction of such boards among all solvable puzzles. The exponent is in $n\log n$, with $n$ the side. It is sublinear in the $\Theta(n^2\log n)$ bits needed to print a board. The large size threshold in \eqref{eq:tm-par} keeps the constants simple. It precludes any numerical prediction for a five-by-five puzzle.
+
+The rest of the proof separates the physical construction, a counting estimate and the effect of tuning $z$. We then give sufficient conditions for a version with changing temperatures.
+
+\section{Many local minima with displacement at most one}\label{heat:tiles}
+
+Use $r,s$ from \eqref{eq:tm-par} and write $m=\lfloor n/2\rfloor$. Then $r$ is positive and even. Since $L\le n$ and $\lfloor x\rfloor\ge x/2$ for $x\ge1$,
+\[
+ \frac{nL}{2^{36}}\le r\le\frac{nL}{2^{34}},
+ \qquad 2^{28}n\le sL\le 2^{29}n .
+\]
+In particular $4rs\le n^2/8\le m^2$, using $5m\ge2n$.
+
+Starting from $T$, list the horizontal pairs $((i,2j-1),(i,2j))$ in row order for $1\le i,j\le m$.
+Divide the first $4rs$ pairs into $r$ successive groups of $4s$.
+Choose one pair per group and exchange its two tiles.
+Call the resulting family $\mathcal W$.
+The left cell of each pair reveals whether it was chosen, so $|\mathcal W|=(4s)^r$.
+Each $X\in\mathcal W$ has $M(X)=2r$, with every numbered tile at distance at most one from home.
+The bottom $m$ rows agree with $T$, so either first slide raises the score by one.
+
+\begin{lemma}\label{heat:route}
+For each $X\in\mathcal W$ the shortest solution length lies between
+$4r+2(m-1)$ and $2816nr$.
+\end{lemma}
+\begin{proof}
+On any solution, let $Y$ be the first board with the blank in row $n-m+1$.
+Only tiles initially at home in the bottom $m$ rows have moved.
+Hence $M(Y)=2r+D(X,Y)$.
+The net displacement vector of the numbered tiles cancels that of the blank, so
+$D(X,Y)\ge m-1$. The prefix already costs at least $m-1$ slides.
+Both tiles of every chosen pair are still reversed.
+When either tile first moves, its partner occupies its goal, so that slide increases its distance from one to two.
+These $r$ distinct increases occur after $Y$. Every slide changes $M$ by one in absolute value.
+The suffix therefore costs at least $M(Y)+2r$, proving the lower bound.
+
+For the upper bound we give the exchange construction, including its constants.
+A \emph{net exchange} interchanges the blank with a specified tile and restores every other cell.
+On a straight segment of odd length $2k+1$ label the cells $x_0,\ldots,x_{2k+1}$ and use a parallel neighboring line $y_0,\ldots,y_{2k+1}$.
+Move the blank from $x_0$ straight to the other end. For $k=0$ this suffices.
+Otherwise step to $y_{2k+1}$ and follow that line to $y_1$.
+At $y_{2k-1},y_{2k-3},\ldots,y_1$, rotate each corresponding triple $(x_{i-1},x_i,x_{i+1})$ one place to the right, where $y_i$ is the current stop.
+In a window with rows $(a,b,c)$ and $(u,v,w)$, start at $v$ and visit
+\[
+ u,\ a,\ b,\ c,\ w,\ v,\ b,\ a,\ u,\ v,\ w,\ c,\ b,\ a,\ u,\ v .
+\]
+The top row now contains the old entries of $(c,a,b)$, in that order. The lower row is restored.
+Successive windows overlap in one tile. They carry the tile now at $x_{2k}$ to $x_0$ and restore the intervening tiles.
+Retrace the neighboring line and step back to $x_{2k+1}$.
+The cost is at most $2k+1+2+4k+16k\le11(2k+1)$.
+
+Color the grid like a chessboard. A net exchange between opposite colors costs at most $176n$ slides.
+Indeed, write the endpoints as $x=(i,j)$ and $t=(k,l)$, transposing axes if necessary so that $i,k$ have opposite parity.
+If $j=l$, use the straight segment.
+Otherwise $j,l$ have the same parity. Choose a column $b$ of the other parity and a row $a\ne i$ of parity opposite to $k$.
+Put $y=(i,b)$, $z=(k,b)$ and $v=(k,j)$.
+Use straight net exchanges along $x,y,z,t$.
+Approach $v$ from $t$ via $(a,l),(a,b),(a,j)$, go around $v,z,y,x,v$, then undo the approach.
+The approach endpoints avoid $x,y,z$, so the loop corrects precisely those three cells, leaving the original tile of $t$ at $x$.
+All segments have odd length and there are at most sixteen.
+
+Four opposite-color exchanges around a loop through the blank realize a three-cycle whenever exactly two of its cells have color opposite to the blank.
+Reversing the loop reverses the cycle.
+Any three-cycle takes at most four such loops.
+Indeed, to realize $(x,y,z)$, apply $(v,y,z)$ and then $(x,y,v)$ for a fresh cell $v$.
+If just one cell is opposite, name it $y$ and take $v$ opposite.
+If all three are opposite, take $v$ the color of the blank.
+If none is opposite, take $v$ opposite and apply the one-opposite case twice.
+For two disjoint exchanges $(a,b),(c,d)$ insert $(b,c)$ twice between them.
+The resulting two three-cycles cost at most $2\cdot4\cdot4\cdot176n=5632n$ slides and return the blank.
+Pairing the $r$ chosen exchanges gives the claimed $2816nr$.
+\end{proof}
+
+
+\section{The first crossing at low temperature}
+\label{sec:heat-geometry}
+
+The blank must cross a region of correctly placed tiles before the
+puzzle can be solved. At the first crossing the increase in the
+Manhattan sum equals the total displacement from the initial board.
+To bound the number of possible crossing boards we use the displacement
+of the blank a second time, in the count of cycles that can be present.
+
+\subsection{A crossing that records the full displacement}
+
+Write $T$ for the row-major goal with its blank at $(n,n)$.
+For a full board $Y$, write $b(Y)$ for the cell of its blank and
+$p_i(Y)$ for the cell of tile $i$. Rows and columns are numbered
+from $1$ to $n$, down and to the right. Put
+\[
+ D(X,Y)=\sum_{i=1}^{n^2-1}\|p_i(X)-p_i(Y)\|_1,\qquad M(Y)=D(T,Y).
+\]
+The blank contributes no term to either sum. We write
+$\operatorname{dist}$ for graph distance in slides. In particular,
+$D$ depends only on the endpoints and can be far smaller than the
+number of slides taken. For any two full boards we have
+\begin{equation}
+ \|b(X)-b(Y)\|_1\le D(X,Y)\le 2(n-1)(n^2-1)\le 2n^3 .
+ \label{eq:heat-displacement}
+\end{equation}
+Indeed the sum of all position vectors, including the blank, is
+constant. Subtracting the two sums and applying the triangle
+inequality gives the first bound. The diameter of the square in the
+grid metric gives the second.
+
+Let $m=\lfloor n/2\rfloor$, $\rho=n-m$, and $d_0=m-1$. Consider an
+initial board $X$ with $b(X)=(n,n)$, every numbered tile in rows
+$\rho+1,\ldots,n$ correct, and some numbered tile elsewhere misplaced.
+Let $\mathcal C_X$ be the set of full boards $Y$ satisfying
+\begin{equation}
+ \|b(X)-b(Y)\|_1\ge d_0,\qquad D(X,Y)\ge d_0,\qquad
+ M(Y)=M(X)+D(X,Y).
+ \label{eq:heat-boundary}
+\end{equation}
+
+\begin{lemma}\label{lem:heat-crossing}
+For $n\ge 5$, every walk from $X$ to $T$ visits $\mathcal C_X$.
+The first board whose blank has row at most $\rho+1$ already belongs
+to this set. The claim allows steps that leave the board unchanged.
+\end{lemma}
+\begin{proof}
+Up to and including the first such visit, the cells in rows $1,\ldots,\rho$
+are unchanged. Indeed, when the blank is in row $\rho+2$ or below, its
+next slide uses only the bottom $m$ rows. A rejected move changes
+nothing. Inductively, every tile has either stayed at its original cell
+or has both its original and current cells in those bottom rows.
+In the latter case its original cell is its home. Thus each tile's
+contribution to $M(Y)-M(X)$ equals its contribution to $D(X,Y)$.
+
+If the walk never reaches row $\rho+1$, the misplaced tile above that
+row is never corrected. Hence the visit must occur on any solution.
+At the first visit the blank is in row $\rho+1$, so its vertical
+displacement alone is $n-(\rho+1)=d_0$. Equation~\eqref{eq:heat-displacement}
+gives the remaining inequality.
+\end{proof}
+
+\subsection{Counting a displacement layer}
+
+For integers $N,j\ge0$ let
+\[
+ \mathcal B(N,j)=\sum_{i=0}^{\min(N,j)}\binom Ni .
+\]
+This counts subsets of at most $j$ cells among $N$. Equivalently,
+$\mathcal B(0,j)=\mathcal B(N,0)=1$ and
+$\mathcal B(N+1,j+1)=\mathcal B(N,j+1)+\mathcal B(N,j)$.
+The recurrence separates subsets by whether the last cell is present.
+
+\begin{lemma}\label{lem:heat-slice}
+Fix any full board $X$. For $0\le d\le h$, the number of full boards
+$Y$ with $D(X,Y)=h$ and $\|b(X)-b(Y)\|_1\ge d$ is at most
+\begin{equation}
+  16^h\,\mathcal B\bigl(n^2,\lfloor(h-d)/2\rfloor\bigr).
+  \label{eq:heat-ticket}
+\end{equation}
+The estimate includes boards outside the component of $X$.
+\end{lemma}
+
+\begin{proof}
+Draw an arrow $p_i(Y)\to p_i(X)$ for each tile whose position has
+changed. With the fixed points restored, the arrows describe a
+bijection from the cells other than $b(Y)$ to the cells other than
+$b(X)$. Hence the nontrivial components are disjoint directed cycles
+and a single open chain from $b(X)$ to $b(Y)$. The chain is empty if
+the blanks coincide. This open-chain representation also occurs for
+nearest-neighbor spatial permutations in
+\citet[Section~2]{betztaggi}.
+Here an arrow may join any two cells, and its cost is their grid distance.
+
+The arrows have total cost $h$. The open chain costs at least $d$.
+Every cycle has at least two arrows, each of positive cost.
+Thus there are at most $j=\lfloor(h-d)/2\rfloor$ cycles. Number the
+cells in row-major order, starting at zero. Choose the largest cell
+on each cycle as its root and record this set of roots. There are at
+most $\mathcal B(n^2,j)$ possibilities. Process the chain first and
+then the cycles in decreasing root order, starting each at its root.
+
+Encode an arrow by a shortest grid path from its tail to its head,
+using, for instance, all vertical steps first. The intermediate
+points merely describe the arrow. They need not be unused cells.
+Each unit of cost records one of four directions and one of three
+flags. The first flag continues the current arrow. The other two end it
+and specify whether the arrow began at the current cell or at the next
+unused root. Only the first arrow of a cycle uses the root flag.
+There are twelve symbols, which fit in a sixteen-symbol alphabet.
+
+The decoder starts at $b(X)$. It reads directions up to the next end
+flag, obtains the tail from that flag and the ordered roots, and follows
+the recorded directions from the tail to the head. The tile at the
+head in $X$ occupies the tail in $Y$. The head becomes the current
+cell. After all $h$ symbols have been read, unmentioned tiles keep
+their positions, leaving exactly one cell for the blank. This decodes
+every valid record, including the empty record. The word and the
+root set therefore determine $Y$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=6.6mm,y=6.6mm,>=stealth,
+  cue/.style={->,very thick,teal!75!black,shorten <=1.1pt,shorten >=1.1pt},
+  arcstep/.style={->,very thick,brown!80!black,shorten <=1.3pt,shorten >=1.3pt}]
+  \foreach \dx in {0,9.6}{
+    \begin{scope}[shift={(\dx,0)}]
+      \fill[teal!7] (.5,3.5) rectangle (8.5,4.5);
+      \draw[step=1,shift={(.5,.5)},gray!50,thin] (0,0) grid (8,4);
+      \foreach \r/\h in {5/4,6/3,7/2,8/1}
+        \node[font=\scriptsize,black!70] at (.12,\h) {\r};
+      \foreach \c in {1,...,8}
+        \node[font=\scriptsize,black!70] at (\c,.14) {\c};
+    \end{scope}
+  }
+  \draw[cue] (7.85,1.09) -- (2.14,1.09);
+  \draw[cue,dashed] (2.14,.91) -- (7.85,.91);
+  \draw[arcstep] (2,1) -- (2,2);
+  \draw[arcstep] (2,2) -- (1,2);
+  \draw[arcstep] (1,2) -- (1,1);
+  \draw[arcstep] (1,1) -- (2,1);
+  \draw[thick] (7.88,.88) rectangle (8.12,1.12);
+  \node[font=\small] at (4.5,5.02) {Out, around, and back};
+  \begin{scope}[shift={(9.6,0)}]
+    \draw[arcstep] (2,2) -- (1,2);
+    \draw[arcstep] (1,2) -- (1,1);
+    \draw[arcstep] (1,1) -- (2,2);
+    \fill[brown!80!black] (1,1) circle (2pt);
+    \draw[cue] (8,1) -- (7,1);
+    \draw[cue] (7,1) -- (7,2);
+    \draw[cue] (7,2) -- (7,3);
+    \draw[cue] (7,3) -- (6,3);
+    \draw[cue] (6,3) -- (6,4);
+    \draw[thick] (5.88,3.88) rectangle (6.12,4.12);
+    \node[font=\small] at (4.5,5.02) {Displacements at the crossing};
+  \end{scope}
+\end{tikzpicture}
+\caption{Bottom four rows for $n=8$. On the left the arrows trace the blank for the first sixteen slides, with the return dashed. On the right they point from each changed tile's new cell to its original cell. The diagonal costs two units. The dot marks the root, the squares mark the blank, and row five is shaded.}
+\label{fig:heat-chain}
+\end{figure}
+
+For example, on the lower four rows of an eight-by-eight board, use
+the blank moves
+\[
+ \mathsf L^6\,\mathsf U\mathsf L\mathsf D\mathsf R\,
+ \mathsf R^6\,\mathsf L\mathsf U\mathsf U\mathsf L\mathsf U .
+\]
+The first sixteen moves leave a three-cycle. The last five reach row
+five for the first time. Figure~\ref{fig:heat-chain} gives the arrows,
+whose total cost is $5+(1+1+2)=9$ despite the $21$ slides.
+The blank has displacement five. The cycle needs just one root.
+
+\subsection{A uniform bound after weighting}
+
+Let $L=\lfloor\log_2 n\rfloor\ge128$. Write $z=A/B$ for the fixed
+uphill acceptance probability, where $A,B$ are nonnegative integers
+and $B>0$. We use the low-temperature condition
+\begin{equation}
+  z^2\le \frac{L}{2^{26}n}.
+  \label{eq:heat-cold}
+\end{equation}
+
+\begin{proposition}\label{prop:heat-cold-slice}
+For every integer $h\ge d_0$, put $j=\lfloor(h-d_0)/2\rfloor$.
+Under~\eqref{eq:heat-cold},
+\begin{equation}
+  (2n^3+1)\,2^{\lfloor nL/16\rfloor}\,
+      16^h\mathcal B(n^2,j) z^h\le 1 .
+  \label{eq:heat-cold-slice}
+\end{equation}
+Consequently, the sum of $z^{M(Y)-M(X)}$ over the members of
+$\mathcal C_X$ with $D(X,Y)=h$ is at most
+$2^{-\lfloor nL/16\rfloor}/(2n^3+1)$.
+\end{proposition}
+
+\begin{proof}
+Put $w=16z$, $u=\lfloor L/4\rfloor$, and $\delta=h-2j$.
+Then $\delta\ge d_0$ and $2^u w\le1$. To check the latter bound,
+$L\le2^{\lfloor L/2\rfloor}$ implies
+$2^{2u}L\le 2^L\le n$. Now square the claimed bound and
+apply~\eqref{eq:heat-cold}. After reserving two units per possible root,
+the remaining factor is $w^\delta$. For the remaining cost we use $0\le w\le1$ and
+the binomial expansion to obtain
+\begin{equation}
+ \mathcal B(n^2,j)w^{2j}
+ \le \sum_{i=0}^{\min(n^2,j)}\binom{n^2}{i}w^{2i}
+ \le (1+w^2)^{n^2}.
+ \label{eq:heat-generating}
+\end{equation}
+We use $w^0=1$, including at $w=0$.
+
+Take $t=\lfloor4096n/L\rfloor$ and $g=\lfloor nL/1024\rfloor$.
+Both quantities being rounded down are at least two, so
+$t\ge2048n/L$ and $g\ge nL/2048$. In particular $tg\ge n^2$.
+Also
+\[
+  2tw^2\le 2\cdot4096\cdot16^2/2^{26}\le1 .
+\]
+For $v\ge0$ and $2tv\le1$, induction gives
+$(1+v)^i\le1+2iv$ for $0\le i\le t$.
+In the inductive step $2iv^2\le v$. Hence
+$(1+w^2)^{n^2}\le ((1+w^2)^t)^g\le2^g$.
+Together these estimates give
+\[
+ 16^h\mathcal B(n^2,j)z^h\le 2^{g-u\delta}.
+\]
+
+Finally $2n^3+1\le2^{3L+5}$ since $n<2^{L+1}$.
+The bounds $n\le3\delta$ and $L\le5u$ give $u\delta\ge nL/15$.
+For $n\ge4096$ and $L\ge128$,
+\[
+  3L+5+\lfloor nL/16\rfloor+g
+  \le nL\left(\frac{4}{4096}+\frac1{16}+\frac1{1024}\right)
+  \le \frac{nL}{15}.
+\]
+This proves~\eqref{eq:heat-cold-slice}. Apply
+Lemma~\ref{lem:heat-slice} with $d=d_0$ and use
+\eqref{eq:heat-boundary} for the weighted count. The factor
+$2n^3+1$ covers all possible values of $h$ in
+\eqref{eq:heat-displacement}.
+\end{proof}
+
+
+
+\section{Bounds at a prescribed temperature}\label{sec:tm-balance}
+
+Let $\bal_z$ be the one-tick transition matrix on all boards with distinct labels. It is convenient to keep the unreachable component. A row of the matrix still sums to one. If $z>0$, then
+\begin{equation}\label{eq:tm-rev}
+ z^{M(X)}\bal_z^i(X,Y)=z^{M(Y)}\bal_z^i(Y,X).
+\end{equation}
+For one tick, an uphill edge has probability $z/4$ in one direction and $1/4$ in the other. A self-loop satisfies the identity automatically. For $i$ ticks multiply along each path and sum over the reversed paths. The matrix here continues to move after a visit to $T$.
+
+Write $\pathhit_t(X,z)=\Prb_{X,z}(\tau\le t)$ for the probability that the walk has visited $T$ by time $t$. We will bound visits at individual times and sum them. This may overcount hits. It avoids any assumption of independence between visits.
+
+\begin{lemma}\label{lem:tm-two}
+Set $\theta=(L/(2^{26}n))^{1/2}$ and $E=2r$. For every $X\in\W$ and $0\le z\le\theta$,
+\begin{equation}\label{eq:tm-low}
+ \pathhit_t(X,z)\le(t+1)2^{-\lfloor nL/16\rfloor}.
+\end{equation}
+For every subset $U\subseteq\W$ and $0<z\le1$,
+\begin{equation}\label{eq:tm-hot}
+ z^E\sum_{X\in U}\pathhit_t(X,z)\le t+1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $X\in\W$. It meets the hypotheses of Lemma~\ref{lem:heat-crossing}.
+For $z>0$, \eqref{eq:tm-rev} gives
+$\bal_z^i(X,Y)\le z^{M(Y)-M(X)}$.
+At $z=0$ the walk cannot move uphill, so this bound holds on the set $\mathcal C_X$ as well.
+By Proposition~\ref{prop:heat-cold-slice}, summing over the displacement layers in \eqref{eq:heat-boundary} bounds the probability of being in $\mathcal C_X$ at time $i$ by $2^{-\lfloor nL/16\rfloor}$. The proposition extends to real $z$ by continuity of each finite expression. Sum from $i=0$ to $t$ to get \eqref{eq:tm-low}.
+
+For \eqref{eq:tm-hot}, reverse paths to $T$ instead. All starts in $U$ have score $E$, so
+\[
+ z^E\sum_{X\in U}\bal_z^i(X,T)=\sum_{X\in U}\bal_z^i(T,X)\le 1 .
+\]
+Sum over $i$ again.
+\end{proof}
+
+The low-temperature estimate applies to each initial board separately. At high temperature, taking $U=\W$ gives a small average because
+$s z^2\ge s L/(2^{26}n)\ge4$. For a smaller set $U$ it will be useful that the right side of \eqref{eq:tm-hot} is unchanged.
+
+
+\section{Allowing the board to determine the temperature}
+
+It is tempting to maximize \eqref{eq:tm-hot} over $z$ and then to put the maximum inside the sum. That interchange would give the wrong direction of inequality. We can put the maximum inside at a known cost by using the following elementary observation.
+
+\begin{lemma}\label{lem:tm-bern}
+For any finite nonempty set $U$ of initial boards and any horizon $t$, there is a single $X\in U$ for which
+\begin{equation}\label{eq:tm-share}
+ \pathhit_t(X,z)\le
+ \frac{t+1}{|U|}\sum_{Y\in U}\pathhit_t(Y,z)
+ \qquad\text{for every }0\le z\le1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Draw $t$ independent directions and $t$ independent bits of bias $z$. Ignore the bit whenever a move is downhill or illegal. For each $X$ we have
+\[
+ \pathhit_t(X,z)=\sum_{j=0}^t c_{X,j}z^j(1-z)^{t-j}.
+\]
+Here $4^t c_{X,j}$ counts pairs of strings that give a hit by time $t$ and have exactly $j$ one bits, including unused bits. Thus $c_{X,j}\ge0$, even when the hit is well before time $t$. Let $C_j=\sum_{Y\in U}c_{Y,j}$. Omitting zero denominators, we have
+\[
+ \sum_{X\in U}\sum_{j:C_j>0}\frac{c_{X,j}}{C_j}\le t+1 .
+\]
+For at least one $X$, the inner sum is at most $(t+1)/|U|$. Every term is then at most that large. Hence $c_{X,j}\le (t+1)C_j/|U|$ for all $j$, including the omitted ones. Multiply by the nonnegative basis functions and add.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:fixed}}
+\begin{proof}
+Section~\ref{heat:tiles} gives the boards and the routes. Set $t=t_*$ and put
+\[
+ U=\{X\in\W:\text{ some }z\in[0,1]\text{ has }\pathhit_t(X,z)>2^{-r}\}.
+\]
+Suppose $|U|\ge s^r$. Choose $X$ by Lemma~\ref{lem:tm-bern}. At $z\le\theta$, \eqref{eq:tm-low} gives $\pathhit_t(X,z)\le 2^{-r}$ because $\lfloor nL/16\rfloor\ge 2r$ and $t+1=2^{r/2}$. At $z\ge\theta$, combine \eqref{eq:tm-share} and \eqref{eq:tm-hot} to get
+\[
+ \pathhit_t(X,z)\le\frac{(t+1)^2}{|U|z^{2r}}
+ \le\frac{2^r}{(s\theta^2)^r}\le 2^{-r}.
+\]
+This contradicts $X\in U$. Take $\mathcal E=U$.
+\end{proof}
+
+\begin{corollary}\label{cor:tm-reset}
+Outside $\mathcal E$, start each of at most $k$ attempts at the same $X$. An attempt can use a new fixed rate selected from the entire previous history. Give it fresh randomness and at most $t_*$ proposals. The probability of any hit is at most
+\[
+ 1-(1-2^{-r})^k\le k2^{-r}.
+\]
+\end{corollary}
+\begin{proof}
+After any history of failures, condition on the chosen rate. Even an attempt run for the full horizon has conditional success probability at most $2^{-r}$. Averaging over the rate preserves this bound. Multiply the conditional failure bounds, padding with empty attempts if needed. The last inequality follows by induction on $k$.
+\end{proof}
+
+A restart discards all changes to the board. Retaining a board reached in a failed attempt could give a very different process.
+
+\section{A prescribed collection of heating schedules}\label{sec:tm-rise}
+
+A schedule fixes one rate $z_i$ for proposal $i$. It is a heating schedule if
+$0\le z_1\le\cdots\le z_{t_*}\le1$. The schedule cannot depend on what happens during the run.
+
+\begin{theorem}\label{thm:tm-menu}
+Fix any list of $Q$ heating schedules before seeing the board. The fraction of $\W$ on which \emph{some} schedule on the list hits $T$ by $t_*$ with probability greater than $2^{-r}$ is at most $Q\,4^{-r}$. There is no restriction on the number of strict increases within a schedule.
+\end{theorem}
+
+The list can, for example, contain $2^r$ schedules and still leave an exceptional fraction at most $2^{-r}$. Theorem~\ref{thm:fixed} treated a continuum of constant rates without paying for the size of a list. Its coefficient argument would be too expensive with separate indeterminates at every tick.
+
+\begin{proof}
+Fix one schedule. Write $t=t_*$ and $z_0=z_1$. First assume all rates positive. Take an arbitrary $U\subseteq\W$ with $|U|\ge s^r$. Launch a unit of probability mass at each $X\in U$, remembering which unit each path came from. Stop a path at $T$. Also stop a path from $X$ whenever its board is in $\mathcal C_X$ at a time $i$ with $z_i<\theta$. The probability of hitting $T$ in the original walk is bounded above by the total mass stopped for either reason, per start.
+
+Let $F_i(Y)$ be the sum over starts of the mass arriving at $Y$ at time $i$ that was not stopped earlier. This is measured just before the test at $i$. We claim that
+\begin{equation}\label{eq:tm-dom}
+ F_i(Y)\le g_i(Y),\qquad
+ g_i(Y)=\frac{z_i^{M(Y)}}{\min(z_i,\theta)^E}.
+\end{equation}
+At time zero all starts are distinct and have score $E$, so the bound holds. Delete the mass stopped at $i$. On every cell of the state space with surviving mass, $g_{i+1}(Y)\ge g_i(Y)$. Indeed if $z_i\ge\theta$ the denominator stays fixed. If $z_i<\theta$ then all earlier times were cold. By Lemma~\ref{lem:heat-crossing} no surviving path has reached row $n-m+1$ with its blank. The misplaced pairs are unchanged and hence $M(Y)\ge E$. For such scores $z^{M(Y)}/\min(z,\theta)^E$ is nondecreasing on both sides of $\theta$ and continuous there. The surviving mass is thus bounded by $g_{i+1}$. Applying $\bal_{z_{i+1}}$ preserves this bound because \eqref{eq:tm-rev} and the row sums give $g_{i+1}\bal_{z_{i+1}}=g_{i+1}$.
+
+At a cold time, arrival at $T$ is impossible without a previous stop. For a given $X$, its share of the mass at a board $Y\in\mathcal C_X$ is at most $F_i(Y)\le z_i^{D(X,Y)}$. Proposition~\ref{prop:heat-cold-slice} bounds the mass stopped for this start by $2^{-\lfloor nL/16\rfloor}\le 4^{-r}$. At a hot time only $T$ is tested. The mass stopped from \emph{all} starts together is at most
+\[
+ g_i(T)=\theta^{-2r}\le s^r4^{-r}\le |U|4^{-r}.
+\]
+Consequently the mean success probability on $U$ is at most $(t+1)4^{-r}\le2^{-r}$. This estimate for the original success event is continuous in the finitely many rates. Replacing $z_i$ by $\max(z_i,\epsilon)$ and letting $\epsilon$ tend down to zero includes schedules with zeros. The auxiliary stopping rule itself need not vary continuously.
+
+If at least $s^r$ starts had success probability greater than $2^{-r}$ we could take these starts for $U$, a contradiction. Take the union over the list and divide by $(4s)^r$.
+\end{proof}
+
+Monotonicity is needed in \eqref{eq:tm-dom}. Upon cooling, the proposed upper bound may shrink on states where there is still mass. Neither this argument nor Theorem~\ref{thm:fixed} bounds arbitrary cooling schedules or feedback rules that inspect the current board before each proposal.
+
+\section{What the finite proofs check}
+
+A finite horizon permits a direct treatment of real rates without assuming that the walk has mixed. To specify a rate, choose an infinite binary expansion after the point, using all ones for one. Preassign a fair binary stream to each tick, including those where the bit will be ignored. Compare its first $k$ bits to the first $k$ bits of the rate. If the latter have integer value $p$, there are $p$ prefixes below, $2^k-1-p$ above and exactly one still undecided. Declare a hit certain only on fully resolved strings that hit, and count every unresolved string towards the upper bound. The resulting lower and upper probabilities are nested under refinement, with gap at most
+\[
+ 1-(1-2^{-k})^t\le t\,2^{-k}.
+\]
+In particular, the two bounds specify the same probability in the limit. For equal dyadic rates use the same expansion. For a heating schedule the positive rates $(p_i+1)/2^k$ remain ordered and include every fully resolved successful history. If a finite set of initial boards each beats a strict threshold, the lower bounds witness this at a common finite precision. These observations justify using integer comparisons throughout the finite proofs.
+
+The supplementary Lean development uses the following entry points in the namespace \entry{Geo.Basin.Temp}.
+\begin{itemize}\raggedright
+ \item \entry{typical} combines the family, the actual slides, both length bounds and the rational-rate exceptional set. \entry{Poly.uniform} implements the simultaneous coefficient comparison.
+ \item \entry{binary} and \entry{real\_typical} give the bounds for binary streams with an explicit error at each required precision. \entry{Reset.\allowbreak typical\_restart} handles finite trees of attempts. It gives both restart inequalities for rational trials and the linear bound for the limiting representation.
+ \item \entry{Rise.\allowbreak average} checks the stopped-mass calculation for positive rational rates. \entry{Rise.\allowbreak one\_ramp}, \entry{Rise.\allowbreak all\_ramps} and \entry{Rise.\allowbreak guarantee} bound the number of exceptions and the success probability for streams.
+\end{itemize}
+The statements about expectations, the identification of binary streams with real numbers, the elementary conditional-probability reading for arbitrary histories and the asymptotic notation are supplied in the text. The finite theorems do not depend on a mixing-time estimate, random samples, or the numerical evaluation of any exponential-sized board family.
+\bibliography{references}
+\end{document}
+

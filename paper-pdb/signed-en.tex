@@ -1,0 +1,43 @@
+\section{Negative prices and separate directions}\label{sec:signed}
+
+Can one recover the two missing steps by charging a negative price to a move in one table, so that another table can charge more than one? General operator cost partitioning can improve heuristics in planning \citep{pommerening2015}. For our choice of price arguments there is an exact conversion on \emph{all} solvable boards. It uses only the move rules.
+
+\begin{theorem}\label{th:signed}
+Let $n\ge2$ and $b\ge1$. Fix a collection of patterns of width at most $b$. Give every physical tile $i$ a nonnegative rational budget $B_{i,d}$ for each axis $d$. Replace the right side of~\eqref{eq:partition} by $B_{i,d}$ and allow signed rational prices. Suppose each table has a finite minimum at some board. There is a single collection of nonnegative axis prices obeying those budgets whose sum of distances dominates the original sum at every solvable board. It uses the original patterns of width at most $b$ and at most one additional singleton per tile.
+
+If both signs of every budget are fully allocated, the replacement needs no new patterns and the sums are identical.
+\end{theorem}
+
+\heading{Proof.}First consider one table. A pair of opposite moves of the same class along one axis must have nonnegative total price whenever the class occurs on a projected path to the goal. Otherwise one could reach its edge from the projected goal by reversing a path, repeat the edge back and forth as often as desired, and return. Appending these walks makes any finite minimum impossible.
+
+This applies to every class of the form $\pi_P(i)$ on either axis. At $T$ the blank can approach an axial neighbor of $i$ without touching $i$, slide $i$ and return. Indeed, deleting one vertex of a square grid of side at least two leaves it connected. To see this, use the remaining boundary path and connect each interior point to it along a horizontal ray avoiding the deleted vertex. Prices of classes that are never used can be set to zero.
+
+For table $j$ and class $a$ write
+\[
+ \bar c_j(a,d)=\tfrac12(c_j(a,d,+)+c_j(a,d,-)),\qquad
+ \eta_j(a,d)=\tfrac12(c_j(a,d,+)-c_j(a,d,-)).
+\]
+Thus $\bar c_j$ is nonnegative. Write $\Delta_{i,d}$ for the signed displacement of tile $i$ from $x$ to $T$. Throughout this proof $x$ is an arbitrary solvable board. Every projected path to the goal has the same signed count difference for each class. For the anonymous class this follows by subtracting the tracked displacements from the negative blank displacement, as in Section~\ref{sec:common}. Consequently the change of price adds the same constant to every path. Taking minima gives
+\begin{equation}\label{eq:offset}
+ D_{P_j,c_j}(x)=D_{P_j,\bar c_j}(x)
+     +\sum_{i,d}\eta_j(\pi_{P_j}(i),d)\,\Delta_{i,d}.
+\end{equation}
+In particular any one finite entry suffices for the argument at every solvable board.
+
+Let the residual budget and the total signed adjustment be
+\[
+ R_{i,d}=B_{i,d}-\sum_j\bar c_j(\pi_{P_j}(i),d),\qquad
+ E_{i,d}=\sum_j \eta_j(\pi_{P_j}(i),d).
+\]
+The two budget inequalities give $-R_{i,d}\le E_{i,d}\le R_{i,d}$. Add a singleton table for tile $i$ that charges $R_{i,d}$ for each move of $i$ on axis $d$ and zero for every anonymous move. Its value is at least
+\[
+ \sum_d R_{i,d}\,|\Delta_{i,d}|\ \ge\ \sum_d E_{i,d}\,\Delta_{i,d}.
+\]
+Summing over $i$ pays the entire adjustment in~\eqref{eq:offset}. The resulting axis prices exhaust each budget. If the two original inequalities were equalities then $R_{i,d}=E_{i,d}=0$, proving the last statement.\hfill\BlackBox
+
+The conversion uses the given prices and budgets alone. Therefore the best possible value over all such collections of a fixed width is unchanged by allowing signs and negative prices. This also holds with a new choice at each evaluation. The cost in extra patterns can be large. Theorem~\ref{th:roster} in Appendix~\ref{sec:roster} shows that nearly all singletons can be necessary at width one.
+
+\begin{corollary}\label{cor:signed}
+The expansion lower bounds of Theorem~\ref{th:main} still hold for arbitrary signed prices satisfying~\eqref{eq:partition} with finite table values. The same is true of~\eqref{eq:mix} with signed prices in $A$ and the two $A_d$.
+\end{corollary}
+\heading{Proof.}Take $B_{i,d}=1$ for $A$. For $A_d$ take a unit budget on $d$ and zero on the other axis. The converted tables are covered by the common budget. A width of zero can be included under the width-one bound. The search proof uses only the inequalities between the estimate, $M$ and $\J_{b,r}$.\hfill\BlackBox

@@ -1,0 +1,190 @@
+\section{Concentration and conditional counting}\label{app:spread}
+
+On a uniformly chosen solvable board, the optimum, the Manhattan sum, and their difference all fluctuate on a scale of at most $n^2$. This statement needs no prior estimate of the mean excess. A separate argument gives a tail bound for the length of a solution that can be found in polynomial time.
+
+\subsection{A finite bound for two permutations}
+
+Bounded differences for permutation groups are classical \citep[Theorem~4.2]{luczak2003}. We give a direct estimate with integer parameters. Its proof also works with denominators cleared, as in the formal verification.
+
+Let $X,Y$ be independent uniform permutations of $m$ objects. Suppose an integer function $f$ changes by at most one under each transposition. For an integer $z\ge1$, put $q=1+1/z$. Then
+\begin{equation}\label{eq:spread-moment}
+ \E q^{f(X)-f(Y)}\le (1+z^{-2})^m .
+\end{equation}
+To prove this, condition both permutations on a common fixed prefix and use the number of remaining positions as the exponent on the right. With no positions left the product of the two means is one. Otherwise partition the permutations by the next label $i$, and let $a_i,b_i$ be the class means of $q^f,q^{-f}$. Classes have equal size. Exchanging labels $i,j$ pairs their members, so both $a_i/a_j$ and $b_i/b_j$ lie in $[q^{-1},q]$. Thus
+\[
+ a_i b_j+a_j b_i-(a_i b_i+a_j b_j)
+ =(a_i-a_j)(b_j-b_i)
+ \le z^{-2}\min(a_i,a_j)\min(b_i,b_j).
+\]
+Averaging over all ordered pairs bounds the product of the two overall means by $1+z^{-2}$ times the average of $a_i b_i$. Induction proves \eqref{eq:spread-moment}.
+
+For $m=n^2$ and $1\le r\le n$ integral, choose
+\[
+ z=\lfloor n/r\rfloor+1,\qquad d=3zr^2\le 6nr .
+\]
+Then $m\le z^2r^2$, $q^z\ge2$, and $(1+z^{-2})^{z^2}\le4$ by the binomial theorem. In particular,
+\begin{equation}\label{eq:spread-scale}
+ \E q^{f(X)-f(Y)}\le 2^{2r^2},\qquad q^d\ge2^{3r^2}.
+\end{equation}
+
+\subsection{Optimal distance, Manhattan sum, and excess}
+
+\begin{theorem}\label{th:spread}
+Let $n\ge5$, let the board be uniform over the solvable permutations, and let $F$ be any of $\OPT,M,\OPT-M$. With $U=294000n^2$, every integer $r\ge1$ satisfies
+\[
+ \Pr\{|F-\E F|\ge Ur\}\le 8\cdot2^{-r^2},
+ \qquad
+ \operatorname{Var}(F)\le 41U^2 .
+\]
+\end{theorem}
+\begin{proof}
+Write $h(A,B)$ for the number of differing cells, counting the blank. Two solvable boards at Hamming distance $h$ are joined by at most $5984n(h+5)$ slides. To see this, relabel each object by its cell in $B$. If necessary put the blank at its destination by a blank swap, coupled with a swap of two spare tiles for equal checkerboard colors. This changes at most four cells. The residual permutation fixes the blank and is even, since it can be solved by a walk returning the blank to its starting color. Splitting its cycles uses at most $h+4$ transpositions of numbered tiles. Execute them in pairs. The explicit local constructions underlying Lemma~\ref{lem:local} give a cost of at most $2992(n+n)$ for the blank operation and for each pair, including a pair sharing one cell.
+
+The two Manhattan sums differ by at most $2nh$, and the triangle inequality bounds the difference of the optima by the slide count above. Thus, for $K=42000n$,
+\[
+ |F(A)-F(B)|\le K\lceil h(A,B)/2\rceil .
+\]
+Indeed $5984(h+5)+2h\le42000\lceil h/2\rceil$ for $h\ge1$, and identical boards require no moves. Define on \emph{all} permutations
+\[
+ f(A)=\min_{B\ \mathrm{solvable}}
+ \bigl(\lfloor F(B)/K\rfloor+\lceil h(A,B)/2\rceil\bigr).
+\]
+The bound just proved shows that $f(A)=\lfloor F(A)/K\rfloor$ on solvable boards. Exchanging two labels changes each candidate by at most one, hence also its minimum.
+
+Let $\E_s,\Pr_s$ refer to uniform solvable boards. Assume $1\le r\le n$. Conditioning both samples in \eqref{eq:spread-scale} on solvability multiplies the upper bound by at most four, since half of all boards are solvable. Independence and convexity give
+\[
+ \E_s q^{f(X)-\E_s f}
+ \le \E_s q^{f(X)-f(Y)}\le 4\cdot2^{2r^2}.
+\]
+If $F(X)\ge\E_s F+K(d+1)$, then $f(X)>\E_s f+d$. Markov's inequality bounds the probability by $4\cdot2^{-r^2}$. Apply the same argument to $\max F-F$ on solvable boards for the other tail. Now $K(d+1)\le Ur$. For $r>n$ the stability bound alone makes the event empty.
+
+For $x=|F-\E_s F|/U$ use
+\[
+ x^2\le1+\sum_{j\ge1}(2j+1)\ind_{\{x\ge j\}}.
+\]
+Take expectations and use $2^{-j^2}\le 2^{-j}$ and $\sum_{j\ge1}(2j+1)2^{-j}=5$.
+\end{proof}
+
+For $g=n^{2+\delta}(\log n)^\lambda$ with $0<\delta<1$ and $\lambda\ge0$ fixed, a mean excess of order $O(g)$ therefore gives, with a suitable constant $C$,
+\[
+ \Pr_s\{\OPT-M>Cg\}
+ \le\exp\bigl(-\Omega(n^{2\delta}(\log n)^{2\lambda})\bigr).
+\]
+Take $r=\lfloor g/n^2\rfloor$ in Theorem~\ref{th:spread}. The means in Theorems~\ref{th:main} and~\ref{thm:fold} yield exponents $n^{16/17}(\log n)^4$ and $n^{4/5}(\log n)^{10}$, respectively. This argument controls the optimum. A bound for the output length of an algorithm requires additional work.
+
+\subsection{Finding a nearby board by conditional counting}
+
+\begin{theorem}\label{th:spread-repair}
+A deterministic polynomial-time variant of the construction in Theorem~\ref{thm:fold} retains the worst-case excess $O(n^{5/2})$. Its output length $L_*$ satisfies, for a constant $C_*$,
+\[
+ \Pr_s\{L_*-M>C_* n^{12/5}(\log n)^5\}
+ \le \exp\bigl(-\Omega(n^{4/5}(\log n)^{10})\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+\heading{An explicit list of tests.}
+We first describe which boards we seek. All counts in Section~\ref{sec:fold} have the form
+\[
+ H_{U,V}(X)=\#\{a\in U:X(a)\in V\}
+\]
+for fixed sets $U$ of cells and $V$ of labels, with the labels identified by their home cells. Call $U\times V$ a rectangle. Neither set needs to be contiguous on the board. Use the parameters of that section, including $m=n^2$ and $u=\lfloor n^{1/20}\rfloor$. For large $n$, make the following list $\mathcal L$ of inequalities, with each inequality counting hits in just one rectangle.
+\begin{itemize}
+\item Include all lower bounds on protected supply and all upper bounds on protected leaf counts.
+\item For each group, region at level $i$ and end, require at most $w_z d_i^2+3u^5d_i$ offers there, where $z$ is its batch.
+\end{itemize}
+Passing every inequality implies the test of Section~\ref{sec:fold}, since the individual upper bounds on regional excess imply $A\le4096u^{48}$. That section also gives $|\mathcal L|\le64u^{36}$ and bounds the failure probability of each inequality by $2^{-u^2}$ under the uniform law on \emph{all} permutations. Define
+\[
+ f(X)=\ind_{\{X\text{ unsolvable}\}}+
+       \sum_{w\in\mathcal L}\ind_{\{X\text{ fails }w\}} .
+\]
+Then $\E f\le1/2+64u^{36}2^{-u^2}\le3/4$. A board with $f=0$ is solvable and qualifies for folded routing.
+
+We will change a few choices in a permutation encoding. Multiplicative comparisons of conditional expectations also appear in the MUCIO algorithm of \citet{etesami2020} for computational concentration on product spaces. Here each comparison uses a lower bound on the number of successful completions. The bound adds the individual failure counts, which we can compute exactly even when the tests overlap. We compare the proposed child directly with a maximizing child and bound the exponential moment of the number of changes.
+
+\heading{Conditional counts.}
+Always fill the cells in descending order of their row-major indices. For a fixed suffix and $r$ cells still unfilled, define its score by
+\begin{equation}\label{eq:steer-score}
+ S=\pos{r!-\sum_{Y} f(Y)},
+\end{equation}
+where the sum runs over all completions of the suffix. Each unsuccessful completion contributes at least one to the sum, so $S$ is a lower bound on the number of successful completions. Initially $S\ge m!/4$. If $r>0$ and the scores obtained by the $r$ choices for the next label are $S_0,\ldots,S_{r-1}$, then
+\[
+ S\le\sum_{i=0}^{r-1} S_i .
+\]
+Indeed the completions are partitioned by the next choice, and taking the positive part before summing can only increase the result.
+
+For one inequality let $b$ be the number of remaining labels in $V$, and $c$ the number of hits in the fixed suffix. The next cell has a known indicator $x$ of membership in $U$. Write $D(r,b,c)$ for the number of completions failing this inequality. Compute it by
+\begin{align*}
+ D(0,0,c)&=\ind_{\{c\text{ fails the inequality}\}},\\
+ D(r,b,c)&=b\,D(r-1,b-1,c+x)+(r-b)D(r-1,b,c).
+\end{align*}
+Omit a term if its multiplier is zero. The first term chooses a label in $V$, the second one outside $V$. The fixed order makes $x$ a function of $r$. Equivalently, if $a$ of the remaining cells lie in $U$, the number of completions with $j$ further hits is
+\[
+ \binom{a}{j}\binom{r-a}{b-j}\, b!(r-b)! .
+\]
+Choose the cells for the $b$ labels in $V$ and then order both sets of labels. Sum over the $j$ for which $c+j$ fails.
+
+For the unsolvability term, if $r\ge3$ there are two remaining numbered labels. Exchanging them pairs solvable and unsolvable completions, keeping the blank position fixed within each pair. The count is $r!/2$. For $r\le2$ test the at most two completions by parity. Adding these counts and the individual $D$ values evaluates \eqref{eq:steer-score} exactly.
+
+\heading{An input and a second permutation.}
+Run the descending Fisher--Yates construction on two arrays, both initially the identity. In the first array, with $r$ positions left, let $i<r$ be the index now holding the label $X(r-1)$, where $X$ is the input. Exchange positions $i$ and $r-1$ and freeze position $r-1$. This uniquely decodes $X$ into indices. A uniform permutation gives independent uniform choices on the successive ranges, since each index sequence yields exactly one permutation.
+
+In the second array let $S_j$ be the score after exchanging $j$ and $r-1$ and freezing the latter. Put $R=\max_j S_j$ and $q=1+1/z$ for a positive integer $z$ specified below. If $qS_i\ge R$, use index $i$ in the second array too. Otherwise use the least index attaining $R$. The parent score is positive, so $R>0$ and every selected score stays positive. At a leaf the score is $\pos{1-f(Y)}$, so the second array ends at a solvable board $Y$ passing all tests.
+
+Let $K_X$ count the changed choices. An equal pair of exchanges preserves the number of differing cells. A differing pair touches at most three cells since both exchanges use position $r-1$. Thus the final Hamming distance satisfies
+\[
+ h(X,Y)\le3K_X.
+\]
+The exchanges in the arrays compute $Y$. The physical slides to reach it are charged below.
+
+\heading{Number of changes.}
+Continue to use the uniform law on all permutations. Condition on the indices already decoded. The next original index $i$ remains uniform even if the arrays differ. Write $\delta_i$ for the indicator of a change at this step and $S'_i$ for the selected score in the second array. We have
+\begin{equation}\label{eq:steer-rate}
+ \frac{q^{\delta_i}}{S'_i}
+ \le \frac1R+\frac{q(R-S_i)}{R^2}.
+\end{equation}
+When keeping $i$, use $1/S_i\le q/R$ in the difference $1/S_i-1/R$. When changing $i$, use $qS_i<R$ to bound $q/R$. Let $\alpha=S/(rR)\le1$. Averaging \eqref{eq:steer-rate} and using $\sum_i S_i\ge S$ yields
+\[
+ \frac Sr\,\E_i\!\left[\frac{q^{\delta_i}}{S'_i}\right]
+ \le\alpha\bigl(1+q(1-\alpha)\bigr)\le1+z^{-2}.
+\]
+For the last inequality, put $v=1-\alpha$. The middle expression is $1+v/z-qv^2$.
+
+By induction the conditional expectation of $q$ raised to the number of \emph{remaining} changes is at most
+\[
+ \frac{r!}{S}(1+z^{-2})^r .
+\]
+The terminal score is one. For the induction step use the child bound $(r-1)!(1+z^{-2})^{r-1}/S'_i$, multiply by $q^{\delta_i}$ and average. Initially this gives $\E q^{K_X}\le4(1+z^{-2})^m$. Thus whenever $m\le tz^2$ for a positive integer $t$, we have
+\begin{equation}\label{eq:steer-tail}
+ \Pr_s\{K_X\ge3zt\}\le8\cdot2^{-t}.
+\end{equation}
+Indeed $q^z\ge2$ and $(1+z^{-2})^{z^2}\le4$. Apply Markov's inequality before conditioning on solvability, then multiply the bound by two.
+
+\heading{Parameters and slides.}
+Take
+\[
+ y=u+1,\qquad v=(\lfloor\log_2 y\rfloor+1)^5,\qquad
+ z=\lfloor y^{12}/v\rfloor+1,\qquad t=y^{16}v^2 .
+\]
+Since $v\le y^{12}$, we have $y^{12}\le vz\le2y^{12}$. Hence $m=n^2<y^{40}\le tz^2$ and $3zt\le6y^{28}v$. For a solvable input $X$, both $X$ and $Y$ belong to the target component. By the construction in the proof of Theorem~\ref{th:spread}, going from $X$ to $Y$ costs at most $5984n(3K_X+5)$ slides. Also $M(Y)\le M(X)+6nK_X$. Now solve $Y$ by Section~\ref{sec:fold}. If $K_X<3zt$, the excess over $M(X)$ is at most
+\[
+ O\bigl(n y^{28}v+n^{12/5}(\log n)^5\bigr)
+ = O\bigl(n^{12/5}(\log n)^5\bigr).
+\]
+Keep the shorter of this route and the all-input solution of Section~\ref{sec:all}. Use the latter alone for small boards. The worst-case guarantee follows, and \eqref{eq:steer-tail} gives the claimed probability since $t=\Theta(n^{4/5}(\log n)^{10})$.
+
+\heading{Running time.}
+The rectangle list comes from the fixed ticket indices and region sets. It has polynomial size, and its membership tables can be formed by scanning cells and labels. There are at most $m(m+1)/2$ candidate scores to compute over the whole decoding. For one inequality at one candidate, tabulating $D$ needs $O(m^3)$ states. Each genuine completion count is at most $m!$. Even in a padded table with $b\le m$ and $c\le2m$, where subtraction on unused indices is truncated at zero, both coefficients are at most $m$, so entries after $r$ layers are bounded by $(2m)^r$. Summing over the list and comparing scores after multiplication by $z$ or $z+1$ still uses $O(m\log m)$ bits. Thus even recomputing the tables at every candidate costs polynomial time in the explicit input size, including bit operations. Together with the slide constructions this proves the theorem.
+\end{proof}
+
+\heading{Verification boundary.}
+In the accompanying \entry{audit} directory, \entry{AvgShort.lean} proves the slide bound between two solvable boards using \entry{SlideCore.local\_transport}. The finite moment estimate is in \entry{AvgMoment.lean}. The entry \entry{BoardSpread.statistics} in \entry{AvgStats.lean} proves Theorem~\ref{th:spread}, including the variance bound. The entries \entry{BoardSpread.forty\_two} and \entry{BoardSpread.explicit\_tail} give integer versions of the two upper tails for the optimum.
+
+For Theorem~\ref{th:spread-repair} the modules in \entry{formal} use the namespace \entry{BoardSpread.Steer}. The test list and initial score are in \entry{SteerGuard.lean}. The exponential moment and \eqref{eq:steer-tail} are in \entry{SteerMass.lean} and \entry{SteerTail.lean}. In \entry{SteerResult.lean}, \entry{planned} supplies a list and a slide budget on large boards, and \entry{every\_size} gives a budget $F$ for all $n\ge5$. With $K$ as in Section~\ref{sec:verify}, there are integers $d,t$ such that
+\begin{align*}
+ d^5&\le(10^{27})^5n^{12}(\lfloor\log_2 n\rfloor+2)^{25},\\
+ n^4(\lfloor\log_2 n\rfloor+1)^{50}&\le20^{50}t^5,\\
+ (F(X)-M(X))^2&\le K^2 n^5\quad\text{for every solvable }X,\\
+ \Pr_s\{F-M>d\}&\le8\cdot 2^{-t}.
+\end{align*}
+Every solvable input has a run within its budget. The entry \entry{score\_fast} in \entry{SteerCount.lean} proves that the table lookup and parity count give exactly the score in \eqref{eq:steer-score}. For any given test list and input, \entry{execute\_eq} in \entry{SteerExec.lean} proves that using these counts returns exactly the same pair $(K_X,Y)$ as summing over all completions. The construction of the list in polynomial time, the bit complexity and the running time for generating individual slides are justified by the mathematical arguments above.

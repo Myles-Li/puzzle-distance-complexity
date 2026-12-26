@@ -1,0 +1,18 @@
+% 五阶段边界位置，横向漂移已计入各阶段的入口。
+\begin{table}[!htbp]
+\centering
+\caption{\ifChinese 每条行带的操作次序。$u,w$ 是各阶段开始时左、右边界所在的列号。
+\else Order of operations in each band. The columns $u,w$ are measured before the first lap of each phase.\fi}
+\label{tab:band}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\ifChinese 阶段\else Phase\fi &\ifChinese 轮数\else Ticks\fi &$X$&$Y$&$b$&$u$&$w$\\
+\midrule
+$1$&$4q$&$B$&$C$&$140q$&$4$&$n-1$\\
+$2$&$4q$&$B$&$A$&$132q$&$5+8q$&$n-1-8q$\\
+$3$&$4q$&$F$&$C$&$140q$&$6+16q$&$n-1-16q$\\
+\ifChinese 平移\else Shift\fi &$8q$&$C$&$-$&$-$&$7+24q$&$n-1-24q$\\
+$4$&$4q$&$B$&$C$&$124q$&$8+40q$&$n-1-40q$\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,54 @@
+\section{复核与适用范围}\label{sec:checks}
+
+\subsection{在有限实例上逐步复核}
+
+当 $n=512$ 时，上部有两个水平带，每带有两个置换可选。我们逐步执行了全部四种组合对应的移动序列。四个中间局面的数组两两不同，尽管其中两种选择对应的四个逆序数完全相同。所有路径到达终点时，数组逐项相同。根据精确的宽度条件，此时可取 $b=7\,624$ 和 $r=7\,685$。各中间局面均有 $M_{\colaxis}=216\,971$ 和 $M_{\rowaxis}=33\,391$。表~\ref{tab:replay} 列出了沿每个轴按两种顺序读取编号时所得逆序数的较大值。
+
+\begin{table}[htbp]
+\centering
+\caption{$n=512$ 时的复核结果。两带自上而下编号，$0$ 表示恒等置换，$1$ 表示对换。$M$ 的单位为步，最后两列统计相对次序颠倒的数字块对数。}
+\label{tab:replay}
+\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+第一带 & 第二带 & $M(U)$ & $\Iv_{\colaxis}(U)$ & $\Iv_{\rowaxis}(U)$\\
+\midrule
+$0$ & $0$ & $250\,362$ & $76\,340\,903$ & $14\,052\,285$\\
+$0$ & $1$ & $250\,362$ & $76\,340\,927$ & $14\,052\,293$\\
+$1$ & $0$ & $250\,362$ & $76\,340\,927$ & $14\,052\,293$\\
+$1$ & $1$ & $250\,362$ & $76\,340\,935$ & $14\,052\,301$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+此时 $M(S)=377\,116$，$D=377\,118$。对这一规模的下部构造，我们抽取四个入口、三处投影路径的缩短和八组零费用交换逐步核对。对 $n=17,32$，则检查了下部的所有适用入口、窗口和交换。以上检验只需直接更新数组和计算费用，无需建立大规模模式表，也无需遍历数字华容道的整个状态图。
+
+另一项计算只使用下部构造，令 $q=0$，实际建立按跨界规则分摊费用的单块模式表。对 \mbox{$n=12,16,17$}，在每个投影图上运行零一广度优先搜索，得到各表估计值之和分别为 $76,112,214$。当 $n=17$ 时，共检查 $288$ 张表、$23\,970\,816$ 个表项。跟踪数字块 $247$ 的表给出的估计值为四，其余每张表的估计值恰好等于相应数字块的曼哈顿距离。对 $n=512,513,768$，我们逐边检查了 $\Phi$ 的性质，没有建立全部模式表。
+
+我们还在三阶数字华容道的全部 $181\,440$ 个可解局面上核对了负费用转换。先选取七个可重叠的模式，费用函数中共有 $29$ 项负值，再补充八张单块模式表，用满各方向的预算。对允许负费用的图用 Bellman--Ford 算法求最短路径，改用正反方向的平均费用后则用 Dijkstra 算法。用满预算后，在每个可解局面上，两组表的估计值之和都相等。补足预算前，原估计值在每个非目标局面上都严格更小。作为对照，我们分别在七张原表中人为引入一条可达的、往返总费用为负的边，七次都检出了负费用环路。
+
+\subsection{形式化验证与复现}
+
+形式化证明只依赖 Lean 4.8.0 自带的初始化库。\entry{PayerClaims.lean} 中的 \entry{Geo.PDB.complete} 对同一组局面给出两种费用分摊规则下的结论和按输入位数计算的搜索下界。下面列出证明中各个关键步骤所对应的 Lean 声明。
+
+\begin{itemize}
+\raggedright
+\item \entry{Geo.Comb.large} 构造下部的合法移动序列。\entry{Geo.Comb.collected} 将各候选入口对应的路径与上部实现置换的路径相接，证明它们适用于同一组局面。
+\item \entry{Geo.Axis.Vault.pay} 和 \entry{Geo.Axis.Doors.cover} 证明可用未跟踪的数字块缩短投影路径。\entry{Geo.Comb.BandZero.verify} 和 \entry{Geo.Axis.Verified.inversions\_ok} 验证两种逐行读法下的逆序数上界。
+\item \entry{Geo.Comb.gate\_bypass} 在合法路径中插入一对方向相反的交换。\entry{Geo.Axis.Bypass.replay} 逐项核对移动次数。\entry{Geo.Axis.trial\_bound} 将此项检验与保留各数字块行号或列号的步行距离联系起来。
+\item \entry{Geo.Axis.Permitted} 定义共用预算。移动次数用数字块与坐标轴组成的有序对列表表示，各项检验可分别重排列表。\entry{Geo.Axis.optimal\_prefix} 证明所选路径各前缀上的等式。\entry{Geo.Axis.mixture\_check} 比较不同估计值，\entry{Geo.Axis.Panels.force} 据此证明优先值严格低于最优费用的路径如何给出展开数下界。
+\item \entry{Geo.Wind.equivalence} 把沿各轴的移动次数细分到各个方向。\entry{Geo.Wind.aggregate\_check} 处理按四个方向分别分摊费用的情形。
+\item \entry{Geo.Drift.supported} 排除往返总费用为负的情形。\entry{Geo.Drift.finite\_symmetrize} 给出适用于所有可解局面的统一转换。\entry{Geo.Drift.exact\_conversion} 处理预算已用满的情形。
+\item \entry{Geo.Cut.located} 给出各单块模式表的势函数，包括折叠映射。\entry{Geo.Cut.sharp} 证明估计值在每条最短路径上都取等。\entry{Geo.Cut.no\_scan} 验证两种最优性判定算法都在根结点停止。
+\end{itemize}
+
+形式化证明将费用统一缩放为整数。沿各轴取最大值时，零费用交换给出的下界不低于步行距离，省去某些项不会使估计值增大。按类别合并数字块的等价性和有理数费用的通分方法已在上文说明。表中数据来自独立的有限实例计算。
+
+在配套源码的 \entry{certificate} 目录中运行以下命令。第一条用 Lean 4.8.0 在空目录中重新编译证明，其余四条分别核查数组、跨界费用、负费用转换和附录中的实例。
+
+\begin{quote}\small\ttfamily python -B verify\_roster.py\\ python -B payer\_replay.py \mbox{-}\mbox{-}check payer-replay.json\\ python -B payer\_cut.py \mbox{-}\mbox{-}check payer-cut.json\\ python -B payer\_signed.py \mbox{-}\mbox{-}check payer-signed.json\\ python -B payer\_roster.py \mbox{-}\mbox{-}check payer-roster.json\end{quote}
+\section{投影丢失了哪些信息}
+
+在数字华容道中，空格首次进入 $Z$ 时，必有一个数字块远离目标位置。按数字块和移动方向分摊费用时，不同的小模式可以选择不同窗口来缩短路径。即使每个数字块沿每个方向的移动次数都受一组共用预算约束，这两步仍可能被忽略。跨界规则则利用了所有窗口共有的性质。无论从哪里进入，空格都必须再离开，两次跨界都计入同一张表。
+
+本文根据实例的构造预先选定了边界。还有两个问题值得研究。如何自动找到能提高估计值的边界？对于其他最短解也比曼哈顿距离之和多两步的局面，需要多少种跨界条件才能识别这两步？

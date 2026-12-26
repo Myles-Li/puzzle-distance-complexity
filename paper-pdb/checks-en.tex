@@ -1,0 +1,54 @@
+\section{Checks and scope}\label{sec:checks}
+
+\subsection{A finite replay}
+
+At $n=512$ there are two upper bands, with two possible permutations in each. We ran all four combinations. The four intermediate arrays are pairwise different, although two choices give the same four inversion counts. All final arrays agree entry by entry. For these parameters, the full width conditions allow $b=7\,624$ and $r=7\,685$. The intermediate boards have $M_{\colaxis}=216\,971$ and $M_{\rowaxis}=33\,391$. Table~\ref{tab:replay} gives the larger count for each axis.
+
+\begin{table}[htbp]
+\centering
+\caption{Replay at $n=512$. Each permutation is the identity ($0$) or the transposition ($1$), in order from the upper band to the lower. Counts are numbers of slides for $M$ and pairs for the inversion columns.}
+\label{tab:replay}
+\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+First band & Second band & $M(U)$ & $\Iv_{\colaxis}(U)$ & $\Iv_{\rowaxis}(U)$\\
+\midrule
+$0$ & $0$ & $250\,362$ & $76\,340\,903$ & $14\,052\,285$\\
+$0$ & $1$ & $250\,362$ & $76\,340\,927$ & $14\,052\,293$\\
+$1$ & $0$ & $250\,362$ & $76\,340\,927$ & $14\,052\,293$\\
+$1$ & $1$ & $250\,362$ & $76\,340\,935$ & $14\,052\,301$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here $M(S)=377\,116$ and $D=377\,118$. In the lower part we replayed four entrances, three anonymous shortcuts and eight exchange tests at this size. For $n=17,32$ we checked every applicable entrance, window and exchange in the lower construction. These are direct array and cost checks. They require neither the materialization of wide databases nor a search of the whole puzzle graph.
+
+A separate calculation builds the singleton tables with the boundary bit for the lower construction alone, taking $q=0$. For $n=12,16,17$, a zero-one breadth-first search on every projected graph gives sums $76,112,214$ respectively. At $n=17$ this checks $288$ tables with $23\,970\,816$ entries in total. The table for tile $247$ contributes four. Each other table contributes just the displacement of its own tile. At $n=512,513,768$ we check the map $\Phi$ on every grid edge without constructing the tables.
+
+We tested the signed-price conversion independently on all $181\,440$ solvable boards of side three. Seven overlapping tables with $29$ negative prices were supplemented with eight singleton tables to fill each directional budget. Bellman--Ford on the signed graphs and Dijkstra's algorithm on the averaged graphs gave identical sums on every solvable board after filling the budgets. Before that supplementation the sum was strictly smaller on every non-goal board. As a control, making one reachable round trip negative in each original table led to seven negative-cycle detections.
+
+\subsection{Formal verification and reproduction}
+
+The Lean development uses version 4.8.0 and its standard initialization library. The joint statement \entry{Geo.PDB.complete} in \entry{PayerClaims.lean} gives both price regimes, the common boards and the bounds in bits. Its main ingredients are listed below.
+
+\begin{itemize}
+\raggedright
+\item \entry{Geo.Comb.large} constructs the physical lower walk. \entry{Geo.Comb.collected} combines its marked tiles with the permutation paths on the same labeled boards.
+\item \entry{Geo.Axis.Vault.pay} and \entry{Geo.Axis.Doors.cover} verify the anonymous shortcut. \entry{Geo.Comb.BandZero.verify} and \entry{Geo.Axis.Verified.inversions\_ok} discharge the two row readings.
+\item \entry{Geo.Comb.gate\_bypass} builds the two balanced exchanges between genuine walks. \entry{Geo.Axis.Bypass.replay} checks every paid count. \entry{Geo.Axis.trial\_bound} relates this test to walking distance with individual tile labels.
+\item \entry{Geo.Axis.Permitted} encodes the common budget. A list of tile-axis pairs represents counts, with tests free to reorder them. \entry{Geo.Axis.optimal\_prefix} gives equality along the selected prefixes. \entry{Geo.Axis.mixture\_check} proves the estimate comparison, and \entry{Geo.Axis.Panels.force} passes the strict paths to the search proofs.
+\item \entry{Geo.Wind.equivalence} passes from axis counts to directional counts. \entry{Geo.Wind.aggregate\_check} handles prices for all four directions.
+\item \entry{Geo.Drift.supported} excludes negative round trips. \entry{Geo.Drift.finite\_symmetrize} converts the prices simultaneously on all solvable boards. \entry{Geo.Drift.exact\_conversion} handles fully allocated budgets.
+\item \entry{Geo.Cut.located} supplies the single-tile potentials, including the folded grid. \entry{Geo.Cut.sharp} proves equality on every shortest path. \entry{Geo.Cut.no\_scan} checks both verification procedures at the root.
+\end{itemize}
+
+The formal statements use integer prices with a common scale. In the per-axis maximum, the exchange term already dominates walking distance. Dropping a term only weakens the bound. The identification with the usual grouped representation of walking distance and the interpretation of rational prices by denominator clearing were explained above. The replay table is a separate finite computation.
+
+In the companion source tree, enter \entry{certificate} with Lean 4.8.0 available. The first command rebuilds the proofs in a fresh directory. The others repeat the array, boundary-price, signed-price and singleton checks.
+
+\begin{quote}\small\ttfamily python -B verify\_roster.py\\ python -B payer\_replay.py \mbox{-}\mbox{-}check payer-replay.json\\ python -B payer\_cut.py \mbox{-}\mbox{-}check payer-cut.json\\ python -B payer\_signed.py \mbox{-}\mbox{-}check payer-signed.json\\ python -B payer\_roster.py \mbox{-}\mbox{-}check payer-roster.json\end{quote}
+\section{What the projections lose}
+
+In the real puzzle the first entrance into $Z$ must cost a step away from a destination. Under direction prices each small projection can hide this cost in a different window. A common count for each tile and direction leaves this choice open. The boundary price singles out the event that all windows have in common and makes two of its occurrences unavoidable in just one table.
+
+Here the boundary is known in advance from the construction. It remains open how to find useful boundaries automatically, and how large a family of such predicates is needed to cover other puzzles with the same two-move gap.

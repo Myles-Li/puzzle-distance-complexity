@@ -1,0 +1,114 @@
+[
+  {
+    "q": 0,
+    "n": 97,
+    "K": 18,
+    "restricted": null,
+    "costs": [
+      18
+    ],
+    "cells": [],
+    "candidates": 1,
+    "permutations": 1
+  },
+  {
+    "q": 1,
+    "n": 295,
+    "K": 67,
+    "restricted": null,
+    "costs": [
+      67,
+      67
+    ],
+    "cells": [
+      84671,
+      84967,
+      85261
+    ],
+    "candidates": 8,
+    "permutations": 2
+  },
+  {
+    "q": 1,
+    "n": 295,
+    "K": 63,
+    "restricted": 0,
+    "costs": [
+      63,
+      65
+    ],
+    "cells": [
+      84670,
+      84966,
+      85260
+    ],
+    "candidates": 8,
+    "permutations": 2
+  },
+  {
+    "q": 2,
+    "n": 493,
+    "K": 116,
+    "restricted": null,
+    "costs": [
+      116,
+      116,
+      116,
+      116
+    ],
+    "cells": [
+      236158,
+      236652,
+      237144,
+      239118,
+      239612,
+      240104
+    ],
+    "candidates": 64,
+    "permutations": 4
+  },
+  {
+    "q": 2,
+    "n": 493,
+    "K": 112,
+    "restricted": 0,
+    "costs": [
+      112,
+      112,
+      114,
+      114
+    ],
+    "cells": [
+      236157,
+      236651,
+      237143,
+      239117,
+      239611,
+      240103
+    ],
+    "candidates": 64,
+    "permutations": 4
+  },
+  {
+    "q": 2,
+    "n": 493,
+    "K": 112,
+    "restricted": 1,
+    "costs": [
+      112,
+      114,
+      112,
+      114
+    ],
+    "cells": [
+      236157,
+      236651,
+      237143,
+      239117,
+      239611,
+      240103
+    ],
+    "candidates": 64,
+    "permutations": 4
+  }
+]

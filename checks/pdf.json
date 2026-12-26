@@ -1,0 +1,178 @@
+{
+  "paper-size/paper.pdf": {
+    "pages": 18,
+    "title": "Encoding the Worst-Case Distance of Two Permutation Puzzles",
+    "sha256": "3fc69b3e965da7c8731cba5a1507d47f6e1f1d7eac558d5deab6283a611932f6",
+    "direct_fonts": 20,
+    "flags": [],
+    "source_sha256": "a5703c2eb3507cb3143f9170e6f51624e0d840af0eddb39f433f489d1ab64f27"
+  },
+  "paper-size/paper-zh.pdf": {
+    "pages": 17,
+    "title": "数字华容道与普通 Loopover 的最坏距离判定",
+    "sha256": "20f57d4635425aea2d83b6a351593872b5d1be8c38fe323dc40be2d4296b53b5",
+    "direct_fonts": 24,
+    "flags": [],
+    "source_sha256": "7d3d646370065dd8ee3df1c253fc2d8fe04ddbe0cce68f3f03ee1796ff214112"
+  },
+  "paper-grid/paper.pdf": {
+    "pages": 55,
+    "title": "Optimal Moves and Worst Completions in the Sliding-Tile Puzzle",
+    "sha256": "4403df5f10217daa5f6be31e795d5095b9fc721d127407a77d1715df5690920d",
+    "direct_fonts": 23,
+    "flags": [],
+    "source_sha256": "8d28f0cba2832874d77a7ce200fdd09ffbc997c3f6b5f276c4208d4446a38767"
+  },
+  "paper-grid/paper-zh.pdf": {
+    "pages": 46,
+    "title": "数字华容道的最短解与最坏补全",
+    "sha256": "cbcd04ac1f7b3168ba02b8d7f22e0a50e69ffa88b7600a6bc2bc686b5e8155c2",
+    "direct_fonts": 28,
+    "flags": [],
+    "source_sha256": "718be36af5ea93d8dcdbb25db58b67224170ae8904790e94f7f81412ef435219"
+  },
+  "paper-loop/paper.pdf": {
+    "pages": 24,
+    "title": "The Complexity of Shortest Torus Puzzle Solutions",
+    "sha256": "51389283192e2397d03b4f0548c736949ba4dedaa925444044df989030378da3",
+    "direct_fonts": 20,
+    "flags": [],
+    "source_sha256": "7e4f4afe9de966c5e5514a45bbeab3d617696fd250c8a73e80214c89ee4923b6"
+  },
+  "paper-loop/paper-zh.pdf": {
+    "pages": 23,
+    "title": "普通 Loopover 最短解问题的计算复杂度",
+    "sha256": "86fb708a6f009350fef90d6ec00f7a44503cadce988c52faa0f169ea7f10f2bf",
+    "direct_fonts": 24,
+    "flags": [],
+    "source_sha256": "d910859585945e923c8bb5c998d95ab17b2bfd2a2ce369ab4a81103b0e2fd4b0"
+  },
+  "paper-uncertain/paper.pdf": {
+    "pages": 17,
+    "title": "Worst Completions of Two Puzzle Boards with Known Optimal Solutions",
+    "sha256": "9ad5b5aaed3d87a0b163d2ce1bd2d6e1d29dbc2a025ee7054a60fc77f6a7a907",
+    "direct_fonts": 17,
+    "flags": [],
+    "source_sha256": "b3af26a16e174a649dbbc73981419c013f3300ea06898a6d33910b3c8e788ae2"
+  },
+  "paper-uncertain/paper-zh.pdf": {
+    "pages": 15,
+    "title": "数字华容道与普通 Loopover 的局面补全问题",
+    "sha256": "a1fecdd9c8cb5c3e82b2a3afa4531c5d57a5b9fcdbe0ca3c682494a1b6f69350",
+    "direct_fonts": 21,
+    "flags": [],
+    "source_sha256": "e5177c3c12f0444ecfc4413d5d5e055759f61f7e4b58aea570171035d18c82ea"
+  },
+  "manuscript/paper.pdf": {
+    "pages": 14,
+    "title": "Exponential Search with a Two-Move Manhattan Gap in the Sliding-Tile Puzzle",
+    "sha256": "ac57ddaf335932b97a09382f36e23e8bfaac1fcd1cca8ad6962a71113aaad04b",
+    "direct_fonts": 20,
+    "flags": [],
+    "source_sha256": "f78d4d8d7eb27dec53e464895fa72cb016e1e4bc61dc7a5b5406888a6daafe66"
+  },
+  "manuscript/paper-zh.pdf": {
+    "pages": 14,
+    "title": "数字华容道中曼哈顿距离仅低估两步时的指数搜索下界",
+    "sha256": "de144986172c1474c778463e3f7df0392a61ae8bc31306c2f83da155f1d9dd64",
+    "direct_fonts": 22,
+    "flags": [],
+    "source_sha256": "3b7f70a0ef0a08d4ff7995c3fdc21cdd948ccc3dc3568f379efbbc5618b98c93"
+  },
+  "paper-pdb/paper.pdf": {
+    "pages": 25,
+    "title": "An Exponential Search Lower Bound for Sliding-Tile Pattern Databases",
+    "sha256": "26af560cb86b4c3d4b9d1b2569612ea4e7fba1630c4ceb5a97674478ad1f04ec",
+    "direct_fonts": 21,
+    "flags": [],
+    "source_sha256": "ff290deebbf68e1040a79ccc208426a7ec98baaae4de073c51f80d932d4487f0"
+  },
+  "paper-pdb/paper-zh.pdf": {
+    "pages": 24,
+    "title": "数字华容道中模式数据库启发式搜索的指数下界",
+    "sha256": "dc644b916589aea9397b6d3266423a6e84f70e21b1df723c7e94fe82f38f8a98",
+    "direct_fonts": 24,
+    "flags": [],
+    "source_sha256": "edee0f999c927a2d3c913c140e1b6b6e1a3c730a4b051ee59afcc672b4bd895b"
+  },
+  "paper-excess/paper.pdf": {
+    "pages": 30,
+    "title": "Attaining the Manhattan Bound in Sliding Puzzles",
+    "sha256": "a511349796e893ff46c2368c082fbf4a2f284fdfea3c421be80352be4d9e68d4",
+    "direct_fonts": 16,
+    "flags": [],
+    "source_sha256": "0b7ec1d0824bd6a5b651d12d20f476e755e237a7b4795d29e6ab44d0d4e848ed"
+  },
+  "paper-excess/paper-zh.pdf": {
+    "pages": 27,
+    "title": "数字华容道的最少步数能否达到曼哈顿下界",
+    "sha256": "e74dd082852c6ae772ed0a427895af00609a525de61505f46da83c903d6a245a",
+    "direct_fonts": 19,
+    "flags": [],
+    "source_sha256": "f474e09e7676072fe9f0668a77592efd5c32c1c49e178619b3d5c33a92719b7c"
+  },
+  "paper-passage/paper.pdf": {
+    "pages": 6,
+    "title": "Do Most Shortest Sliding Puzzle Solutions Cross a Fixed Edge?",
+    "sha256": "55ee20ad37a5d36870b4f3c420c9649c545ef1d0aca63b5faa8db9f4b785e913",
+    "direct_fonts": 15,
+    "flags": [],
+    "source_sha256": "201b4782ffade459ec5229aa0d8fa1ac77fc7094ed69a365bbfe3c8ac7b54825"
+  },
+  "paper-passage/paper-zh.pdf": {
+    "pages": 5,
+    "title": "数字华容道中，经过指定边的最短解是否过半？",
+    "sha256": "2daf53e5c776a43bc5927e8ec4398a1fda4d7e4614da7e8b69038f640e935dd1",
+    "direct_fonts": 17,
+    "flags": [],
+    "source_sha256": "79f4ed769eb1d1a86c9b9988c3f072858ef4e3dbf343b311c75f21057e823747"
+  },
+  "paper-basin/paper.pdf": {
+    "pages": 20,
+    "title": "Deep Local Minima of the Manhattan Heuristic in Sliding-Tile Puzzles",
+    "sha256": "15c6052a63ba845e592c042457960759d9cd7cec2fdf23513c4bf78caae695a6",
+    "direct_fonts": 23,
+    "flags": [],
+    "source_sha256": "dff092bb2c1b2bbe4a3272a81c473a3a013440b93c1a77d459d0790a091f4e53"
+  },
+  "paper-basin/paper-zh.pdf": {
+    "pages": 19,
+    "title": "数字华容道中曼哈顿距离和的局部极小值与线性势垒",
+    "sha256": "7ca858982e5f18f6667260ba1675bbe007d3ad669e11e3487bb10e9f4dc667e5",
+    "direct_fonts": 26,
+    "flags": [],
+    "source_sha256": "122249fb9f7306f03c9d4cfaf91baea09cf2c27c786791aca8fc3840fc02b1e8"
+  },
+  "paper-temperature/paper.pdf": {
+    "pages": 11,
+    "title": "Slow Metropolis Search on Nearly Solved Sliding-Tile Puzzles",
+    "sha256": "7366abbf7f00b5e9b61f806316a3fc9d24b90ba4bab561d2a518d1595763ff93",
+    "direct_fonts": 22,
+    "flags": [],
+    "source_sha256": "0dd42026d834cfe0affb2d9bbfbf00eba9331cbe2b2610bab55c5fa77b3a6dea"
+  },
+  "paper-temperature/paper-zh.pdf": {
+    "pages": 10,
+    "title": "数字华容道中近乎复原的局面与 Metropolis 搜索的时间下界",
+    "sha256": "021477241881597ecccb5f07b08716181c3b1febf29bbd84d50cefe732297cc1",
+    "direct_fonts": 25,
+    "flags": [],
+    "source_sha256": "56a625bda3cb5e180a3d7187a2cf756c1691dd105a94cbd71f503df08419d409"
+  },
+  "paper-transport/paper.pdf": {
+    "pages": 32,
+    "title": "Manhattan Distance and Shared Lines in the Sliding-Tile Puzzle",
+    "sha256": "090cb45a831a948ae09ad462a32d06de47e938441abe6443c5dbe6d37bdbc3b6",
+    "direct_fonts": 21,
+    "flags": [],
+    "source_sha256": "38cc3ede2297500a1a30880c093bcd7a9f412294e487ba0849c8207e2e569125"
+  },
+  "paper-transport/paper-zh.pdf": {
+    "pages": 29,
+    "title": "数字华容道中的曼哈顿距离与共享线路",
+    "sha256": "7f734fd1087a3b24b73a09f0cb9d7d3480b79db47b052542a2e38e57c6cad40d",
+    "direct_fonts": 23,
+    "flags": [],
+    "source_sha256": "8aea4e5605a5cbb270c21bf923bf84f6b5e2c7f31be8a1b4238631d1c4e1218f"
+  }
+}

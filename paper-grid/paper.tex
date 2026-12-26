@@ -1,0 +1,3190 @@
+% 正文采用 CC BY 4.0
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+% title-en.tex
+% Original text, CC BY 4.0
+\newcommand{\GridTitle}{Optimal Moves and Worst Completions\\in the Sliding-Tile Puzzle}
+\newcommand{\GridShortTitle}{Optimal Moves and Worst Completions}
+\newcommand{\GridPDFTitle}{Optimal Moves and Worst Completions in the Sliding-Tile Puzzle}
+
+\hypersetup{pdftitle={\GridPDFTitle},pdfauthor={}}
+\ShortHeadings{\GridShortTitle}{}
+\firstpageno{1}
+\begin{document}
+\title{\GridTitle}
+\author{}
+\maketitle
+\thispagestyle{plain}
+% opening-en.tex
+% Original text, CC BY 4.0
+\begin{abstract}
+Suppose that a solution of the sliding-tile puzzle is shortest on every proper contiguous segment. Can it still be hard to tell whether the whole solution is shortest? We prove coNP-completeness even when the only possible improvement saves two slides. For a satisfiable formula, our construction encodes the minimum cost of a satisfying assignment in the distance to a fixed goal. The first slide of any optimal solution reveals a designated bit. The blank starts at its goal corner, and each tile starts within two steps of home. We also consider initial positions specified by two permutations of the labels. Each cell can take either listed label, subject to using each label once. Deciding whether every reachable completion admits a solution within a given budget is \(\Pi_2^{\mathrm P}\)-complete, even when all completions are solvable and at most two distinct distances occur. The same construction controls the connected components of shortest solutions and gives an exact query bound for minimizing distance over completions.
+\end{abstract}
+\begin{keywords}
+sliding-tile puzzle, optimality testing, shortest paths, reconfiguration, quantified satisfiability
+\end{keywords}
+
+\section{What a shortest solution reveals}\label{grid:intro}
+
+A solver returns a walk of length \(L\) from a given board to the standard goal. Suppose we can certify that the first \(L-1\) moves are shortest between their endpoints, and that the last \(L-1\) moves are also shortest between theirs. Together these certificates cover every proper contiguous segment. They even give a lower bound of \(L-2\) on the distance to the goal, by appending the reverse of the last move to any solution. All solutions have the same parity. Only two values remain.
+
+Distinguishing those values encodes Boolean satisfiability. Our reduction supplies the walk, with the local optimality properties guaranteed by construction. In the shorter case every improvement starts by sending the blank along the other edge of its corner. It must also return along that edge and avoid the neighbor used by the supplied solution. This statement about \emph{all} improvements is what makes the local guarantees possible. A shortcut to a proper segment could keep at least one end of the original walk.
+
+\paragraph{One construction, several choices of input.}
+The central result, Theorem~\ref{grid:realization}, translates a Boolean formula into a square board. There is one blank. All slides have unit cost and the only boundary is the perimeter of the square. The formula can have a distinguished bit, a string of visible bits and any number of auxiliary bits. The visible bits are printed as local permutations. A satisfying assignment costs a base amount plus two slides for each visible disagreement, with the option of charging two more slides for one setting of the distinguished bit. For a satisfiable formula this rule gives the \emph{exact} minimum over all legal solutions. An arbitrary shortest solution can be decoded, even if its route differs from all the routes used to prove the upper bound.
+
+This allows three kinds of questions.
+\begin{itemize}
+\item On one board, does an optimum have a prescribed first move? Is a given length the exact distance? These questions are complete for \(\Theta_2^{\mathrm P}\) and \(\mathrm{DP}\), respectively (Corollary~\ref{qnt:single}). A single optimal word also suffices to recover an optimal witness for a general class of polynomially bounded minimization problems (Proposition~\ref{grid:optimize}).
+\item If a contiguous portion of a walk may be replaced while keeping its endpoints fixed, how large a portion must change? In our example a direct improvement changes the entire walk. Even allowing any number of intermediate walks of length at most \(L\), the minimum replacement size for an improvement is \(L-1\) whenever an improvement exists (Theorem~\ref{plt:threshold}).
+\item If the initial board is uncertain, is a budget sufficient in every case? We give two tables of labels and allow either entry at each site, subject to the permutation constraint. Theorem~\ref{qnt:worst} gives \(\Pi_2^{\mathrm P}\)-completeness. A second use of the tables produces a family with exactly \(2^p-1\) strict local minima above the global minimum, under changes to three cells. In a specified oracle model, \(2^p-1\) queries are necessary and sufficient in the deterministic worst case (Theorems~\ref{land:minima} and~\ref{land:lower}).
+\end{itemize}
+
+\paragraph{Why the input matters.}
+It is tempting to remove the two tables from the third question. One would then be testing whether the greatest distance to the goal over \emph{all} reachable positions on a board of side \(n\) is at most \(k\). With \(n\) in unary this question too belongs to \(\Pi_2^{\mathrm P}\), by Lemma~\ref{grid:short}. However, its answers depend on just one cutoff per side. For clarity we give a short argument, in the spirit of the sparse-set theorem of \citet{grid:mahaney}, showing why the hardness proof cannot simply carry over.
+
+Suppose there were a polynomial-time many-one reduction from satisfiability to this last test. Starting with one formula, branch on the next variable in each retained formula and run the reduction on every child. For each output side, retain only a child with the \emph{largest} budget. If a discarded child is satisfiable, then the retained child for that side is also satisfiable. Malformed outputs can be discarded. At every depth the surviving formulas therefore include a satisfiable one exactly when the original is satisfiable. All restrictions have polynomial size and the unary sides have polynomially bounded value, so only polynomially many formulas survive at a depth. Evaluate the leaves directly. This would give \(\mathrm P=\mathrm{NP}\) \citep{grid:karp}. The proof works even for unrestricted binary budgets. The two input tables in our completeness result let many different constraints coexist at the same side and budget.
+
+\paragraph{Background and proof strategy.}
+\citet{grid:ratner} proved NP-completeness of the bounded-length problem for the generalized sliding puzzle. \citet{grid:dr} gave a shorter proof via rectilinear Steiner trees, using three-cycles near the terminals. The fact that tiles can start very close to home already occurs in that proof. The cubic upper bound on solution length is also classical \citep{grid:parberry}. Our interest is the extra information that can be forced at a specified length, including the endpoint moves, the values of many bits simultaneously and the price of changing each of them.
+
+The proof first turns logical choices into a drawing in which a connected tree records a full accepting input. This part uses ideas from planar Hamiltonicity and tree-residue vertex-breaking, with the precise antecedents described in Section~\ref{rgb:section}. We place small cyclic permutations along the drawing. Each active block requires a certain number of slides, and the exterior cells visited to connect the blocks carry a second cost. The upper bound builds a walk from a tree. The converse counts the slides in an arbitrary walk, recovers a tree at the target scale, and accounts for every disagreement. All cells remain available. In particular, the converse must allow the blank to cross open regions of the drawing.
+
+For context on the later classifications, \(\mathrm{DP}\) consists of intersections of an NP language and a coNP language. The class \(\Theta_2^{\mathrm P}\) allows polynomially many simultaneous NP questions, equivalently logarithmically many adaptive ones, with polynomial-time processing \citep{plt:py,plt:wagner}. The distinction between a length and a witness follows the optimization viewpoint of \citet{qnt:krentel}. Sections~\ref{plt:section} and~\ref{qnt:section} specify the replacement, decision and counting conventions at their first use.
+
+% model-en.tex
+\section{Sliding tiles and the construction used below}\label{grid:model}
+
+The board has \(n\) rows and \(n\) columns, with \(n\ge1\).  Its
+goal has distinct numbered tiles in row-major order followed by
+one blank.  A slide exchanges the blank with one tile sharing an
+edge.  Name each label by its goal site, including the blank
+\(\beta\), and write \(A(p)\) for the label initially at \(p\).
+The goal is the identity.  Write \(D(A)\) for the minimum number
+of slides to the goal, or \(+\infty\) if there is no solution.
+A half turn of sites and labels preserves all slides.  We often
+use this turn to put \(\beta=(0,0)\) at the northwest corner,
+with \(x\) increasing east and \(y\) south.  The neighbors
+\(H=(1,0)\) and \(V=(0,1)\) represent directions zero and one.
+
+Inputs contain an explicit table of labels for each board.
+A solution word lists the successive destinations of the blank,
+one per slide.  A length threshold is a nonnegative integer in
+binary.  The decision questions use polynomial-time many-one
+reductions unless another reduction is specified.  We check the
+shape and permutation of the input tables and the legality of
+any supplied word.  A malformed input fails the test.  The
+optimality language consists of pairs \((A,w)\) for which \(w\)
+is legal from \(A\), ends at the goal, and has length \(D(A)\).
+There is no validity promise.
+These conventions distinguish the problem on one board from the
+question about \emph{all} boards specified only by \(n\) and a
+threshold.
+
+\subsection{Why short certificates suffice}
+
+\begin{lemma}\label{grid:short}
+Reachability is decidable in polynomial time.  Every reachable
+board admits a solution of length \(O(n^3)\).
+\end{lemma}
+\begin{proof}
+Move the blank to \(\beta\) along a shortest grid path.  A
+closed blank walk has even length by checkerboard parity, so the
+remaining permutation must be even.  We explain sufficiency
+and the length estimate together.  The case \(n=1\) is immediate.
+
+For each unit square use the triple of its cells other than the
+northwest corner.  A path east and south to that corner avoids
+the triple.  Tour the square and reverse the approach.  This
+cycles precisely the three labels, in either chosen direction.
+The triples cover the nonblank sites, and triples of neighboring
+squares intersect.  They generate all even permutations.  Indeed,
+add one intersecting triple at a time.  With one new point,
+conjugation by the old alternating group and inversion give its
+cycles with any two old points, since the group is transitive on
+unordered pairs.  With two new points \(a,b\), conjugation gives
+\((x,a,b)\) for every old \(x\).  For distinct old \(x,y\), the
+identity \((x,a,b)(y,b,a)=(x,a,y)\), composing from right to
+left, reduces this case to two one-point extensions.
+
+For the cost bound assume \(n\ge6\), since smaller boards form
+a finite set.  We first implement any three-cycle in one row in
+\(O(n)\) slides.  Exclude the blank from the row.  For three
+consecutive sites use the squares immediately above the row,
+or immediately below for the top row.  Two consecutive squares
+suffice above and three suffice below.  Their triples cover the
+three sites.  By the preceding generation argument a bounded
+word in those square tours realizes the requested cycle and
+fixes the other sites, since the local set has bounded size.
+
+To bring three designated labels in order to the first three
+sites, fix one label per pass.  Within the remaining suffix move
+it one site left at a time by a consecutive three-cycle.  Use the
+pair of sites involved and the site on their right, or on their
+left at the right end.  At least three sites remain throughout.
+Cycle the first three labels and undo the passes.  In each pass
+the consecutive triples move monotonically, so the total
+horizontal variation of the square origins, including their
+bounded local words, is \(O(n)\).  Approach each origin by moving
+south first and then east.  Between consecutive tours, the reverse
+and forward copies of a common approach cancel, leaving only the
+horizontal difference.  The bounded number of passes therefore
+costs \(O(n)\) altogether.  Transposition gives the column version.
+
+Three sites in distinct rows can be put in column one by at most
+one three-cycle in each row, cycled there, and restored by undoing
+the row moves.  Use the transpose for three distinct columns.
+Besides the single-line cases, the only remaining pattern consists
+of three corners of a rectangle.  Move the site alone in its row
+to a fresh column by a row three-cycle, use the distinct-column
+case and undo the move.  Thus any three-cycle costs \(O(n)\).
+Decompose the even permutation into at most \(n^2\) transpositions,
+pair them and replace each pair by at most two three-cycles.
+This proves the bound.
+\end{proof}
+
+\subsection{From a Boolean condition to a distance}
+
+Use \(d_{\mathrm H}\) for Hamming distance.  The construction has
+one distinguished bit \(z\) and a word \(y\) of \(h\) visible
+bits.  A prescribed word \(y_0\) is printed on the board.  The
+other \(r\) bits \(x\) are private.  A Boolean formula may use
+constants and arbitrary binary truth tables.  Its size \(s\)
+counts nodes, and its input lists are explicit.
+
+\begin{theorem}[Distance and direction]\label{grid:realization}
+Given \(F(z,y,x)\) and \(\delta\in\{0,1\}\), a polynomial-time
+construction gives a base \(K\) and a common template.  Printing
+any \(y_0\) gives a solvable board \(A(y_0)\) with
+\[
+ n=O\bigl((h+1)(h+r+s+1)^4\bigr),\qquad
+ K+2(h+\delta)\le 2n^2.
+\]
+The blank starts at the goal corner.  Every numbered tile starts
+at Manhattan distance at most two from its goal.  Each satisfying
+assignment gives, in polynomial time, a solution of length
+\begin{equation}\label{grid:price}
+             K+2\bigl(\delta z+d_{\mathrm H}(y,y_0)\bigr).
+\end{equation}
+The word so constructed begins in direction \(z\).
+Conversely, for every solution of length at most
+\(K+2(h+\delta)\) one can recover in polynomial time a
+satisfying assignment whose price in \eqref{grid:price} is at most that length.  At equality the
+blank leaves and returns by the edge of direction \(z\) and
+never visits the other corner neighbor.
+\end{theorem}
+
+For satisfiable \(F\) the distance is therefore the minimum of
+\eqref{grid:price}, and the optimal first directions are exactly
+the values of \(z\) attaining it.  For unsatisfiable \(F\) the
+distance exceeds the stated budget.  In particular a tie in the
+minimum may give optimal solutions using different first edges.
+
+\begin{proof}
+Here is how the parts of the construction fit together.
+Section~\ref{asm:compile} converts \(F\) into a circuit, keeping
+\(z\) as a distinguished input.  Theorem~\ref{rgb:projection}
+turns the circuit into an incidence table and an integer drawing.
+A tree order is a list of junctions growing a tree from a root
+edge.  Its choice of root gives \(z\), and selected endpoints
+of the \(h\) marked pipes give \(y\).  These are exactly the
+projections of the satisfying assignments.  Theorem~\ref{asm:construct}
+realizes the table on an integer grid.  Lemma~\ref{print:emit}
+turns the order into a legal slide word of price
+\eqref{grid:price}.  Theorem~\ref{pay:read} extracts a tree order
+from any solution in the budget and gives the lower bound and
+the assertion at equality.  The extraction uses a scan of the
+walk and connected components of visited sites.  The reverse
+translation of the resulting junction list recovers the full
+assignment in polynomial time.
+
+For the size estimate, \eqref{rgb:sizes} gives \(m=O(h+r+s+1)\)
+and \(T,M=O(m^2)\).  By \eqref{print:scale} the scale is
+\(J=O((h+1)m^2)\) and \(n=130JM+17\).  With \(B\) the number
+of disjoint blocks and \(A\) the allowance in \eqref{print:scale},
+we have \(4B\le n^2\) and \(40A<n\).  Equations
+\eqref{print:length} and \eqref{pay:constants} give
+\(K+2(h+\delta)\le 6B+2A\le 2n^2\).
+Finally, the permutation is a product of disjoint three-cycles,
+each on three cells of a unit square.  Their displacements are
+\(1,1,2\).  Lemma~\ref{grid:short} gives solvability even if
+no assignment satisfies the formula.
+\end{proof}
+
+\begin{corollary}[One initial board]\label{grid:single}
+Testing \(D(A)\le k\) is NP-complete.  Testing whether a supplied
+solution is shortest is coNP-complete.  Both lower bounds hold
+with the displacement and corner restrictions of
+Theorem~\ref{grid:realization}.  In the second problem every
+proper contiguous subwalk of the supplied solution is shortest
+between its endpoints on every instance produced by the reduction.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{grid:short} for the first upper bound.  For the
+complement of the second test, accept immediately on an invalid
+pair.  Otherwise guess a solution strictly shorter than the
+explicit word and check it by simulation.  For hardness,
+given a formula \(q(x)\), take \(F=z\lor q(x)\), \(h=0\),
+\(\delta=1\).  Setting \(z=1\) gives an explicit solution of
+length \(K+2\).  The distance is \(K\) if \(q\) is satisfiable,
+and \(K+2\) otherwise.  The supplied solution uses the vertical edge at both ends.
+An improvement has even length by checkerboard parity and thus
+has length \(K\).  It attains equality with \(z=0\), so both end
+edges are horizontal.  Replacing a proper contiguous segment by a
+shorter walk between the same two board states would preserve at
+least one vertical end edge, a contradiction.
+\end{proof}
+
+\subsection{Recovering a solution}\label{grid:search}
+
+Test reachability first, reporting failure on unreachable boards.
+Finding a shortest word and computing the length are equivalent
+under polynomial-time oracle reductions.  From a positive distance
+\(d\), test the at most four successors and take one at distance
+\(d-1\).  Lemma~\ref{grid:short} bounds the number of repetitions.
+In the other direction take the length of the returned word.
+For a single call, there is a stronger reason to ask for the word.
+
+\begin{proposition}[Reading an optimal witness]\label{grid:optimize}
+Consider a minimization problem with polynomial-length witnesses,
+a polynomial-time feasibility test, and polynomial-time computable
+nonnegative integer costs bounded by a known polynomial \(U\).
+In polynomial time one can produce a solvable board and recover
+an optimum witness or a report of infeasibility from \emph{any}
+shortest solution.  The board satisfies the restrictions of
+Theorem~\ref{grid:realization}.
+\end{proposition}
+
+\begin{proof}
+Pad the witnesses to a fixed length with the original length
+recorded.  Set \(\delta=0\), use \(U+1\) visible bits \(y\)
+prescribed to be zero, and allow the all-one word without
+conditions.  Otherwise require a feasible witness of cost \(c\)
+and \(y=1^c0^{U+1-c}\).  A polynomial-time computation can be
+unrolled into a polynomial-size Boolean circuit.  Introduce
+private bits for its gate values and conjoin their truth-table
+constraints and acceptance.  Each feasible witness supplies a
+solution of length \(K+2c\).  The all-one choice gives length
+\(K+2(U+1)\), optimal exactly in the infeasible case.
+
+To recover the witness, trace the blank on the supplied shortest
+solution.  Construct the visited exterior components and read
+their incident pipe names as in Section~\ref{pay:recover}.
+The component containing the corner gives the branch, and each
+component incident with four pipes identifies a selected junction.
+The lookup can also use its location in the drawing.
+The proof of Theorem~\ref{rgb:projection} reads the accepting
+circuit input from these junctions.  This recovers the private
+bits as well as \(y\).  All steps take polynomial time, since
+the drawing, the board, and the word have polynomial size.
+Theorem~\ref{grid:realization} forces the decoded price to equal
+the shortest length, which proves optimality.
+\end{proof}
+
+For example, a single shortest solution suffices to answer any
+polynomial list of nonadaptive NP queries.  Use one claimed
+answer per query, require a separate witness for each yes, and
+minimize the number of no answers.  Every minimizer gives the
+true answer vector.  Any polynomial-time processing of that
+vector can follow the one call.  This conclusion concerns
+recovery from a solution word.  The value problem is classified
+in Theorem~\ref{qnt:exact}.
+
+The next five sections prove the construction.
+Readers taking Theorem~\ref{grid:realization} as given can
+continue with the decision problems in Section~\ref{plt:section}.
+The geometric estimates there also refer to the construction's
+coordinates.
+
+% compile-en.tex
+\section{Preparing the circuit}\label{asm:compile}
+
+The basic input is a binary formula $q$ with arbitrary two-input Boolean truth tables, constants, and variable names. Let $s$ be its node count. The bit length of the names is part of the input length. Only comparisons of names are needed. We use a circuit of AND gates in which any input occurrence of a gate and the final output may be inverted.
+
+\begin{lemma}\label{asm:chip}
+In polynomial time one can prepare an acyclic circuit with a distinguished input $z$, at most $s+2$ inputs and at most $4s+1$ gates, computing $z\lor q$ after renaming variables. Fixing $z=0$ preserves satisfiability and fixing $z=1$ allows every assignment. The same equivalence holds when any variables occurring in the formula are assigned prescribed values.
+\end{lemma}
+\begin{proof}
+List variable occurrences in leaf order and use the position of the first occurrence as the index of each name. Reserve one extra index so that an input $u$ is available even for a constant formula. Unused indices are unconstrained. Assignments to the names fill the occurrence list, and reading the first occurrence recovers each assigned value. Conversely evaluating with the indexed inputs depends only on the chosen index of each name. Thus large names do not enlarge the circuit.
+
+Allocate a gate $u\wedge\neg u$ at each leaf. A constant uses this zero or its complement. A variable uses its input wire directly. For an internal node with child signals $x,y$ and truth table $F$, first form another zero $o=u\wedge\neg u$. For $i=0,1$ the row $F(i,y)$ is one of $o,\neg o,y,\neg y$. Choose that literal $r_i$ and form three more gates
+\[
+ l=\neg x\wedge r_0,\qquad h'=x\wedge r_1,\qquad
+ v=\neg l\wedge\neg h'.
+\]
+The output $\neg v$ equals $F(x,y)$. Each child circuit is used once, with no expansion of its gates when its output is used twice. The output complement of one final gate $\neg z\wedge\neg q$ gives the claimed circuit. The construction order is a topological order. A scan for the first occurrence of each variable and one bottom-up pass over the tree suffice.
+\end{proof}
+
+To compile $F(z,y,x)$ for Theorem~\ref{grid:realization}, omit the final gate and use the given input indices. All occurrences of $z$ refer to the distinguished input. If $z$ is absent, either value can be used. The zero gates can take $z$ as their reference. With $h$ visible and $r$ private inputs the circuit has $h+r+1$ inputs and at most $4s$ gates, even when some inputs do not occur in the formula.
+
+For the guarded version of Lemma~\ref{asm:chip}, if $a,b$ denote the resulting input and gate counts, the occurrence count of the next construction satisfies
+\[
+ m=21+3a+39b\le 66+159s.
+\]
+These choices agree with \texttt{PuzzleLogic.Chip.compile}, \texttt{TileNet.Formula.accepts} and \texttt{TileNet.Formula.terminals}.
+
+% ribbon-en.tex
+\section{From a circuit to an orthogonal drawing with readable inputs}
+\label{rgb:section}
+
+A distance reduction needs to preserve choices that may be specified
+\emph{after} the drawing has been made.  For example, a single circuit
+can be queried with every setting of a set of input bits.  We give one
+drawing for all these queries.  It also supports a designated bit that
+selects the initial branch of a tree.  Its two roles are independent in
+the construction, so the bit still has an ordinary readable edge.
+
+The starting point is the planar Hamiltonicity construction of
+\citet{rgb:plesnik} and the positive one-in-three construction of
+\citet[Theorem~3.1 and Figures~6--9 of the full version]{rgb:bosboom}.
+The conversion of a directed cycle into a tree follows
+\citet[Definition~4.8 and Lemma~5.1 of the full version]{rgb:rudoy}.
+For related solution-preserving reductions see
+\citet[Theorems~3.1--3.4]{rgb:mit}.
+We specify the order of all insertions, give integer coordinates for
+each path, and track both ports of every marked edge.  We will also
+count the different trees that can encode one input.  These details
+matter when a witness, the cost of writing it, or a prescribed set of
+bits is part of the question.
+
+\subsection{Output and interpretation}
+\label{rgb:output}
+
+Let \(C\) be an acyclic circuit with \(a\geq 1\) inputs, \(b\) two-input
+AND gates, optional inversion on each incoming wire and on the output,
+and a distinguished input \(z\).  A wire name denotes an input or a
+gate.  Repeated arguments, unused inputs, and an output taken directly
+from an input are allowed.  The input and gate lists have fixed orders.
+Any guard input and guard gate already belong to these lists.
+
+A \emph{matched digraph} has pairs \(B_v,A_v\) and a required arc
+\(B_v\to A_v\) for each index \(v\).  The two optional arcs out of
+each \(A_v\) occupy slots \(0,1\).  They are matched bijectively to
+the two incoming slots at each \(B_w\).  Parallel arcs have distinct
+names.  Every Hamiltonian cycle contains the required arcs since they
+are the only exits of the \(B\)'s.  Contracting those arcs gives a
+directed graph with two incoming and two outgoing arcs per vertex.
+A choice of optional arcs gives a Hamiltonian cycle precisely when
+the chosen arcs have one incoming and one outgoing arc per index and
+their successor permutation has a single orbit.
+
+The drawing uses east and south as positive coordinate directions.  It
+shows the matched digraph before contraction, with one convention at
+the root \(o\).  The path of \(B_o\to A_o\) starts at the origin
+instead of \(B_o\).  Thus \(B_o\) has only its two optional incidences
+in the drawing.  The combinatorial Hamiltonian test still uses the
+whole matching.
+
+The second output is a finite incidence table.  A row, called a
+\emph{junction}, lists four distinct pipe numbers.  Each ordinary pipe
+has two distinct ends.  The exceptional pipes are \(P=0\), with two
+ends, and \(Q_0=1,Q_1=2\), with one end each.  For branch \(i\in\{0,1\}\)
+join \(P\) to \(Q_i\) by one initial edge.  A \emph{tree order} is a list
+of distinct junctions.  Start with these two pipes reached.  Each listed
+junction must meet exactly one reached pipe and add its other three.
+At the end all pipes must have been reached.  For a set \(U\) of
+junctions write \(\mathcal T_i(U)\) if some such order lists precisely
+\(U\).  Equivalently, make every pipe a vertex, add the initial edge,
+and attach one four-edge star at each junction in \(U\).  The result
+must be a tree.  Indeed, each legal addition grows a tree.  Conversely,
+root a tree at the initial edge and add the stars in order of
+increasing distance from that edge.
+
+\begin{theorem}[Simultaneous input projection]\label{rgb:projection}
+From \(C,z\) one can construct a matched digraph, its integer drawing,
+and an incidence table.  Each input \(j\) has a distinct ordinary pipe
+with endpoints \(J_{j,0},J_{j,1}\).  All these endpoints are distinct.
+For every branch \(i\), every list \(j_1,\ldots,j_h\) of input indices,
+and every \(d\in\{0,1\}^h\), including the empty specification,
+\begin{equation}\label{rgb:iff}
+\begin{aligned}
+ &\exists x\quad C(x)=1,\quad x_z=i,\quad
+                   x_{j_s}=d_s\quad(1\leq s\leq h)\\
+ &\quad\Longleftrightarrow\quad
+ \exists U\quad \mathcal T_i(U),\quad
+ U\cap\{J_{j_s,0},J_{j_s,1}\}=\{J_{j_s,d_s}\}
+                         \quad(1\leq s\leq h).
+\end{aligned}
+\end{equation}
+Every tree order decodes a full accepting input, including all the
+unspecified bits.  Every accepting input yields a tree order.  These
+maps use the same table for all specifications.
+
+Let \(m\) be the number of occurrences in the positive one-in-three
+formula below and \(c\) the number of adjacent exchanges.  The number
+\(N\) of matched pairs, the length \(T\) of a tree order, and the
+nominal side \(M\) of the drawing satisfy
+\begin{equation}\label{rgb:sizes}
+\begin{aligned}
+ m&=21+3a+39b, & m^2/32&\leq c\leq m(m-1)/2,\\
+ N&=52+8a+98b+4m+20c, & T&=4N-3,\\
+ M&=500+100m+400c, & M&\leq500+200m^2.
+\end{aligned}
+\end{equation}
+There are \(6N-4\) junctions and \(3T+2\) pipes.  The three incident
+paths at \(A_o=(170,100)\) use, respectively, its west, north and
+east neighbours for the required incoming path and optional slots
+\(0,1\).  Each arc has a simple unit-step path in \([0,M)^2\).
+Distinct paths can meet only at common ends, with no shared unit edge.
+\end{theorem}
+
+We prove the theorem in stages.  The lower bound on \(c\) concerns
+the explicit order used here.  Section~\ref{rgb:cost} gives tight
+bounds for writing this representation.
+
+\subsection{Positive one-in-three constraints}
+\label{rgb:logic}
+
+For Boolean values write \(E(p,q,r)\) for \(p+q+r=1\) over the
+integers.  Introduce a variable for each wire.  For a gate of value
+\(w\) with arguments \(u,v\) after their possible inversions, use the
+three disjunctions
+\[
+ (\bar u,\bar v,w),\qquad (u,\bar w,\bar w),\qquad
+ (v,\bar w,\bar w).
+\]
+Use one more disjunction containing the output literal three times.
+The first clause forces \(w\) when \(u=v=1\), and the other two
+force \(u=v=1\) whenever \(w=1\).  Thus the wire values for any
+given input are uniquely determined in topological order.
+
+Use four fresh variables \(e,o_1,o_2,o_3\) and the rows
+\[
+ E(e,o_1,o_2),\qquad E(e,o_2,o_3),\qquad E(e,o_1,o_3).
+\]
+Subtracting pairs of equations gives three equal \(o\)'s, whence
+\(e=1\) and \(o_1=o_2=o_3=0\).  For each wire \(w\) use distinct
+positive variables \(w^+,w^-\) and the row \(E(w^+,w^-,o_1)\).
+Write \([\ell]\) for the variable representing literal \(\ell\).
+For each disjunction \(D=(\ell_1,\ell_2,\ell_3)\) introduce three
+selectors \(s_{D,k}\) and three slack bits \(t_{D,k}\), and append
+\begin{equation}\label{rgb:selector}
+ E(s_{D,1},s_{D,2},s_{D,3}),\qquad
+ E(s_{D,k},[\bar\ell_k],t_{D,k})\quad (1\leq k\leq 3).
+\end{equation}
+Each row contains three distinct variables, including when two
+literals name the same wire.
+
+\begin{lemma}\label{rgb:lift}
+The positive formula has \(V=10+2a+20b\) variables and
+\(r=7+a+13b\) rows.  Its satisfying assignments project onto precisely
+the accepting inputs of \(C\).  For an accepting input \(x\), let
+\(u_0(x)\) and \(u_1(x)\) count gates with respectively zero and one
+true argument, after inversion.  The number of extensions of \(x\)
+is \(3\cdot 8^{u_0(x)}6^{u_1(x)}\).
+\end{lemma}
+\begin{proof}
+There are \(a+b\) wire pairs and \(1+3b\) disjunctions.  Counting the
+fresh variables and rows gives the stated sizes, with \(m=3r\).
+Equation~\eqref{rgb:selector} says that one true position is selected.
+The slack of a position is its literal value minus its selector.
+Consequently the number of extensions of each disjunction is the
+number of true positions.  Taking the first true position gives a
+deterministic extension.  For a gate the three counts are \(2,2,2\)
+when both arguments are false, \(1,2,3\) in some order when exactly
+one is true, and \(1,1,1\) when both are true.  The output contributes
+three.  All selector and slack variables are private to a disjunction,
+so multiplication gives the claim.
+\end{proof}
+
+Fix the following orders throughout.  Put \(z^-\) first, followed by
+\(e,o_1,o_2,o_3\), the wire pairs in input then gate order
+(positive before negative, skipping \(z^-\)), all selectors, then
+all slack bits.  The output disjunction precedes the gate disjunctions.
+Within any group use the displayed row or position order.  List the
+three constant rows first, then the wire rows, then the four rows of
+each disjunction in turn.  This fixes all \(m\) occurrence names,
+each consisting of a row and a position.  Every variable occurs.
+
+\subsection{One directed cycle}
+\label{rgb:cycle}
+
+Place a main segment for each variable, followed by a main segment
+for each of the three positions of each row.  A segment has an
+entrance of type \(A\) and an exit of type \(B\).  Required arcs
+connect each exit to the next entrance cyclically.  The first entrance
+is \(A_o\), for \(z^-\).  A variable has two parallel optional arcs,
+the outer one for zero and the inner one for one.
+
+In a row number its positions \(k=1,2,3\) cyclically.  Besides the
+main entrance and exit \(A_k,B_k\) introduce \(A'_k,B'_k\).  Here
+indices are local segment names, so a required arc pairs an exit
+with a possibly different segment's entrance.  The four optional
+arcs at position \(k\) form the complete bipartite graph from
+\(A_k,A'_k\) to \(B_k,B'_k\).  Add the required arc
+\(B'_k\to A'_{k-1}\).  The direct arc \(A_k\to B_k\) and the inner
+arc of the variable occurring at \(k\) must have opposite selection
+bits.  At this stage this last relation is a constraint on two arcs.
+The number of pairs is \(V+6r\).
+
+\begin{lemma}\label{rgb:base}
+Cycles satisfying all the opposite-bit constraints are in bijection
+with satisfying assignments of the positive formula.
+\end{lemma}
+\begin{proof}
+One incoming and one outgoing choice at every segment force either
+the two direct arcs or the two crossed arcs of each four-arc block.
+The crossed positions are exactly the true occurrences.  If a row
+has none, its three auxiliary segments form an isolated directed
+cycle.  If it has just one, the path detours through all three
+auxiliary segments and returns to the matching main exit.  If there
+are at least two, choose two consecutive crossed positions \(k<l\)
+in the linear row order.  From \(A_l\) the detour runs backwards to
+\(B_k\).  The main path then runs forwards to \(A_l\).  This proper
+cycle omits every variable.  Thus exactly one detour per row is
+necessary, and taking those detours in the main cycle is sufficient.
+All choices are forced by the variable values.
+\end{proof}
+
+\paragraph{Replacing an opposite-bit constraint.}
+At a marked place on each of two different optional arcs put a
+\emph{port}.  In the original direction of the arc a port has the
+form
+\[
+ A_{\rm in}\longrightarrow B_1\longleftarrow A_2
+ \longrightarrow B_3\longleftarrow A_4\longrightarrow B_{\rm out}.
+\]
+Only the four middle vertices are new.  Along an arc with several
+ports join the last \(A\) of one port to the first \(B\) of the next
+by a single optional arc.  The four new vertices of a port each need
+one incident required arc.  Connect the two ports by four such arcs,
+each directed from \(B\) to \(A\).  To specify the pairing exactly,
+contract these four arcs and name the resulting vertices \(0,1,2,3\).
+The four middle vertices along the first port have names \(3,2,1,0\),
+and those along the second have names \(0,1,2,3\).
+We call this installation a four-strand ribbon.
+
+\begin{lemma}\label{rgb:xor}
+Installing the ribbon enforces opposite selection of its two original
+arcs.  It gives a unique extension of each admissible cycle, preserving
+the selection bit on both exposed pieces of each arc.
+\end{lemma}
+\begin{proof}
+After contraction the internal graph is a bidirected path on
+\(0,1,2,3\), with external arcs only at the ends.  A vertex in the
+middle cannot have the same predecessor and successor, since that
+would make a two-cycle missing the original vertices.  Thus the
+middle vertices force the whole path in one of the directions.
+The direction \(3,2,1,0\) connects the first arc to its own exit,
+and the reverse direction connects the second.  Contracting this
+traversal recovers the original cycle.  Expanding the selected arc
+gives the unique inverse.  In particular the first, third and fifth
+edges of a selected port are used, whereas an unselected port uses
+the second and fourth.  These choices also prove the assertion for
+a port inserted between earlier and later marks on the same arc.
+\end{proof}
+
+\paragraph{One exchange.}
+Call the left ribbon active and the right one passive.  Each of
+the four required strands of the active ribbon is split by inserting
+a new \(A,B\) joined by two parallel optional arcs.  The resulting
+piece in the direction of travel is
+\(B_{\rm old}\to A\rightrightarrows B\to A_{\rm old}\).
+Exactly one of the two branches is taken.  Number the strands from
+east to west \(0,1,2,3\), and write \(E_k,W_k\) for the east and
+west branches.  Replace the pending constraint on the two passive
+ends \(u,v\) by the five constraints
+\begin{equation}\label{rgb:five}
+ (u,E_0),\quad (W_0,E_1),\quad (W_1,E_2),\quad
+ (W_2,E_3),\quad (W_3,v).
+\end{equation}
+Each pair requires opposite bits.
+
+\begin{lemma}\label{rgb:exchange}
+The exchange preserves the cycle choices on the old graph and gives
+a unique extension.  In particular the continuing passive end \(W_3\)
+has the old value of \(u\).
+\end{lemma}
+\begin{proof}
+The new parallel pair has exactly one chosen member because its
+entrance and exit are on a required strand.  Deleting that pair and
+restoring the required strand preserves a single cycle.  The conditions
+\(W_k=1-E_k\) and~\eqref{rgb:five} force all four \(E_k=1-u\) and
+all four \(W_k=u\), and then \(v=1-u\).  Conversely these values
+satisfy every pair.  Lemma~\ref{rgb:xor} realizes each constraint
+once its two ends have been determined.
+\end{proof}
+
+\paragraph{A finite installation order.}
+The upper list of occurrences groups them by variable, keeping row
+order inside each group.  The lower list reads the rows and positions
+in order \emph{from right to left}.  At each phase take the next
+unplaced lower occurrence.  In the upper list of unfixed ribbons
+move that occurrence right across all those after it by adjacent
+exchanges, then fix it at the right end of the unfixed part.  Record
+each exchange by its left column.  The unfixed ribbons retain their
+relative order.  Thus each pair is exchanged exactly when the two
+lists, read in their specified directions, put the pair in the same
+order.  No pair is exchanged twice.
+
+Here is a way of carrying out these instructions using only the
+preceding local replacements.  Keep a list of pending port marks
+on each optional arc, ordered from tail to head.  During a ribbon
+installation split each of its two lists at the relevant mark.
+Earlier marks stay on the entering piece and later ones move to
+the leaving piece.  Start a phase by installing the active ribbon.
+While it moves right, extend its four strands at successive exchanges,
+making the five pending pairs in~\eqref{rgb:five} each time.
+Use the first and the three middle pairs within the phase, and
+carry the last pair as the new passive ribbon.  The first four pairs
+can be installed in reverse exchange order after the last extension.
+When a strand points up, its next extension is made on the upstream
+piece, and when it points down, on the downstream piece.  These are
+precisely the pieces still facing the lower list.  This rule also
+handles an active ribbon whose first end lies in a previous exchange.
+
+Initially each pair has one end on a variable and one on a main
+row segment.  At each exchange the new ends belong to fresh branches,
+and a carried pair has two different ends on different arcs.
+Splitting a list leaves every other mark on exactly one exposed
+piece.  This proves inductively that all these operations are defined,
+even for many occurrences on one variable.  No assignment has been
+consulted.  Each phase fixes one ribbon, and each exchange accounts
+for four additional ribbon installations and four additional matched
+pairs from the parallel branches.  Thus the total number of pairs is
+\[
+ V+6r+4(m+4c)+4c=52+8a+98b+4m+20c .
+\]
+The local inverses in reverse order now prove, for the resulting
+unconstrained matched digraph, the bijection of Lemma~\ref{rgb:base}.
+Original outer arcs remain intact and the first pieces of inner arcs
+retain their original selections.
+
+\subsection{Integer coordinates}
+\label{rgb:coordinates}
+
+Use columns \(j=0,\ldots,m-1\) with centres \(X_j=200+100j\) and
+lane offsets
+\[
+ \mathcal D=(-18,-6,6,18).
+\]
+Set \(Y=300+400c\) and \(R=130+100m\).  All line segments below
+include their endpoints.  Consecutive segments on the same path are
+joined without repeating the common point.  The bend descriptions
+give geometric order, with reversal as needed for the directed arc.
+
+\paragraph{The frame.}
+On \(y=100\) each variable spans the interval from \(X_j-30\)
+in its first column to \(X_k+30\) in its last.  These endpoints are
+its main \(A,B\).  The inner arc uses this interval, with the four
+port vertices at offsets \(\mathcal D\) in each column.  The outer
+arc goes up to \(y=70\), across, and down.  Consecutive variables
+are joined across the gaps on \(y=100\).  The root path is
+\[
+ (0,0),\quad(60,0),\quad(60,100),\quad(170,100).
+\]
+The last variable ends at \((R,100)\).  Its required exit goes by
+\((R+100,100)\) and \((R+100,Y)\) to \((R,Y)\).
+
+A lower segment in column \(j\) runs from \(X_j+30\) to \(X_j-30\)
+on \(y=Y\), with the four port vertices at the same offsets, now
+read right to left.  Join consecutive segments across the gaps.
+Its auxiliary entrance \(A'_k\) is 30 below the left endpoint,
+and its auxiliary exit \(B'_k\) is 30 below the right.  The two
+vertical sides and the bottom side of this rectangle give the other
+three optional arcs.  The required connections \(B'_k\to A'_{k-1}\)
+for \(k=2,3\) use the adjacent gaps at \(Y+30\).  From \(B'_1\)
+go down to \(Y+60\), across the row's full span of 260, and back
+up to \(A'_3\).  Different rows have disjoint horizontal spans.
+The last main exit is \(B_o\).  Its missing connection is precisely
+the change of start of the root path.
+
+\paragraph{The exchange square.}
+The exchange in layer \(h=0,\ldots,c-1\) at column \(j\) has centre
+\((X_j+50,400+400h)\).  Use coordinates relative to this centre.
+Inside \([-30,30]^2\), put two vertices at \((d,-24),(d,24)\)
+for each \(d\in\mathcal D\), and extend each outwards to the north
+or south boundary by a straight strand of length 6.  These vertices
+are the two ends of a branch pair.  Its two sides have four port
+vertices apiece at
+\[
+                   (d\pm3,t),\qquad t\in\mathcal D .
+\]
+Join an end to the nearest point of each side, first horizontally
+and then vertically.  Join consecutive vertices on each side.
+All edges in these two paths point from \(A\) to \(B\).
+The following table is read from top to bottom within a column.
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Offset \(d\) & Strand number & Upper end & Each side & Lower end\\
+\midrule
+\(-18\) & 3 & \(A\) & \(B,A,B,A\) & \(B\)\\
+\(-6\)  & 2 & \(B\) & \(A,B,A,B\) & \(A\)\\
+\(6\)   & 1 & \(A\) & \(B,A,B,A\) & \(B\)\\
+\(18\)  & 0 & \(B\) & \(A,B,A,B\) & \(A\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At each of the four heights connect the facing sides of neighbouring
+columns by horizontal required strands.  Extend the two outer sides
+to the east and west boundaries.  This gives exactly the three
+middle ribbons of~\eqref{rgb:five} and the two external ports.
+To check the order, the upper frame port is \(B,A,B,A\) left
+to right and the lower is \(A,B,A,B\) left to right.  Thus the
+vertical strands point down, up, down, up.  On the east side of
+the easternmost column the order from top to bottom is \(A,B,A,B\),
+while on the west side of the westernmost column it is \(B,A,B,A\).
+The four external horizontal strands therefore point left, right,
+left, right.  The facing internal sides also have opposite types at
+each height.  Along the optional arc of each branch its own port
+is always read \(B,A,B,A\).  This verifies both the pairing and the
+slot order of the five ribbons, including the turns at the boundary.
+
+\paragraph{Between squares.}
+The layer runs between the seams at relative heights \(-200,200\).
+Columns other than the two under exchange continue vertically.
+For every \(d\in\mathcal D\) use the following waypoint lists,
+still relative to the centre.
+\begin{equation}\label{rgb:waypoints}
+\begin{aligned}
+ \text{Active in}\quad
+ &(-50+d,-200),\ (-50+d,-100-d),\\
+ &(d,-100-d),\ (d,-30),\\
+ \text{Active out}\quad
+ &(d,30),\ (d,100-d),\ (50+d,100-d),\ (50+d,200),\\
+ \text{Passive in}\quad
+ &(50+d,-200),\ (50+d,d),\ (30,d),\\
+ \text{Passive out}\quad
+ &(-30,d),\ (-50+d,d),\ (-50+d,200).
+\end{aligned}
+\end{equation}
+The first and last seams are joined vertically to the frame by
+100 units at each end.  Concatenate across idle layers, stopping
+at the next square or frame.  With no exchange, the two length-100
+segments alone join each lane.  At a seam each column has exactly
+one continuation per lane.  Induction on the layers shows that a
+ribbon next meets the first exchange incident with its current
+column, or its final port.  This is also the rule for the continuing
+piece in the installation order.
+
+\begin{lemma}\label{rgb:geometry}
+The paths meet the geometric conditions of Theorem~\ref{rgb:projection}.
+All their points satisfy
+\[
+ 0\leq x<231+100m,\qquad 0\leq y<361+400c.
+\]
+\end{lemma}
+\begin{proof}
+Inside a square the sides of one column lie within three units of
+its centre line.  Consecutive centre lines are twelve units apart.
+Horizontal links occupy just the intervening gaps at their specified
+heights.  The end turns use the two strips \(18\leq |y|\leq24\)
+and the outward strands have \(24\leq |y|\leq30\).  Hence these
+pieces meet only at their listed ends.
+
+In~\eqref{rgb:waypoints}, for two offsets \(d<d'\), the first
+active lane turns farther down than the second and finishes its
+horizontal run farther left.  Thus neither horizontal segment meets
+the other's vertical parts.  The same inequalities apply to the
+lower active lanes.  For the passive inlets the farther right lane
+turns lower, so its horizontal run passes below the end of the left
+lane.  For the outlets the farther left lane turns higher, keeping
+its run above the vertical part of the right lane.  The inlets lie
+in \(x\geq30,\ y\leq18\), the outlets in \(x\leq-30,\ y\geq-18\).
+The active portions lie in \(x\leq18,\ y\leq-30\) and
+\(x\geq-18,\ y\geq30\), respectively.  There is no unintended
+intersection with each other or with the square.  These paths have
+\(|x|\leq68\), whereas idle lanes have \(|x|\geq132\).  Neighbouring
+layers meet only at the seams, with the same lane names.  Each
+joined path is simple since its pieces are simple and use disjoint
+layer interiors, meeting adjacent pieces only at their common ends.
+
+On the frame the roofs and lower return paths occupy disjoint
+intervals at their respective heights.  All gaps used by required
+edges are empty of other edges.  The right connection lies strictly
+beyond the last column except at its ends, and the initial path
+is to the left of all lanes.  The two frame lines meet the interior
+routing only at their designated ports.  Each port is used exactly
+once by the installation order.  This accounts for every original
+vertex, eight additional vertices per occurrence and forty per
+exchange.  Local ends have distinct incident directions.  These
+observations prove the meeting and unit-edge conditions, even when
+the corresponding logical arcs are parallel.  The largest coordinates
+are \(R+100\) and \(Y+60\), and the root neighbours follow directly
+from the frame coordinates.
+\end{proof}
+
+\subsection{From a cycle to a tree with a prescribed initial edge}
+\label{rgb:tree}
+
+Use the matched digraph, retaining both its incoming and outgoing
+slot names.  In this subsection a pipe with two ends is an undirected
+edge.  A junction may be broken by replacing it with a separate leaf
+on each incident edge.  Parallel edges count individually.  For the
+moment work with an unsplit network in which every pipe has two ends.
+
+Put a junction \(H_f\) on each optional arc \(f\).  At each \(A_v\)
+join the two corresponding junctions by an outgoing conflict pipe.
+Do the same at each \(B_v\) for the incoming pair.  For \(v\ne o\)
+introduce \(q_v^0,q_v^1,p_v^0,p_v^1\).  Here superscript 0 denotes
+the incoming side and 1 the outgoing side.  Attach the two junctions
+on side \(s\) to \(q_v^s\) by separate pipes.  Add
+\[
+ q_v^0q_v^1,\qquad q_v^0p_v^0,\qquad q_v^1p_v^1,\qquad
+ \text{three parallel pipes between }p_v^0\text{ and }p_v^1.
+\]
+At the root omit the four-vertex replacement and double the conflict
+pipe on each side.  Call the two outgoing copies \(P,E\).
+All junctions have four distinct incident pipe numbers.  Every pipe
+has distinct ends, since the two incident slots on a side represent
+distinct arcs and all additional junction names are fresh.
+
+This incidence pattern respects the drawing.  Two strands run from
+\(H_f\) towards each end of its optional arc.  At a pair of adjacent
+optional ends, the two strands facing the gap join to form the
+conflict pipe.  The other two go to the \(q\) on that side.  Along
+the required arc the \(q^0q^1\) pipe runs beside the
+\(q^0,p^0,p^1,q^1\) path with its three central copies.  This can be
+done in disjoint narrow strips along the simple paths and small
+disks about their ends.  At the split root the two incoming pipes
+turn back locally.  The outgoing side has the exposed cyclic order
+\(Q_0,P_0,P_1,Q_1\), where \(P_s\) denotes the end of \(P\) at
+slot \(s\).  Indeed, the required direction at \(A_o\) is west and
+the optional directions are north and east, in that clockwise order
+starting at west.  The remaining strands can be brought to the
+root strip in this order.  The drawing provided here is the input
+to an integer strip expansion.  Its paths and their bends still refer
+to the matched graph.
+
+\begin{lemma}\label{rgb:unsplit}
+In the unsplit network, breaking the complement of a retained set
+leaves a tree exactly under the following conditions.  The retained
+\(H_f\)'s specify a Hamiltonian cycle, and at each nonroot pair one
+retains both \(q\)'s and exactly one \(p\).
+\end{lemma}
+\begin{proof}
+Two adjacent broken junctions would isolate a single edge.  Retaining
+both \(p\)'s creates a parallel-edge cycle, so exactly one survives.
+The \(q\) next to the broken \(p\) must survive.  If the other \(q\)
+were broken, the surviving \(p\) and its incident leaves would be
+disconnected from the rest.  Thus both \(q\)'s survive.  The four
+external attachments are now joined by a tree for either choice of
+the surviving \(p\).
+
+On either side of a nonroot pair the two arc junctions cannot both
+survive, because they would form a triangle with their \(q\).
+At the root the parallel pipes give the same prohibition.  Hence
+exactly one arc survives on every side.  The surviving arcs form a
+permutation of the contracted pairs.  Delete all leaf edges contributed
+by broken junctions, contract the local trees at nonroot pairs and
+suppress subdivisions.  This leaves precisely the permutation cycles
+with the root opened into a path.  In particular, any cycle missing
+the root is still a cycle.  There is a tree exactly when the
+permutation has one orbit.  Conversely, starting from that orbit and
+either local \(p\)-choice at every nonroot pair reverses these steps
+by subdivisions, expansions into trees and attachment of leaves.
+\end{proof}
+
+Now split \(E\) into two one-ended pipes \(Q_0,Q_1\), each incident
+with the outgoing arc junction in its own slot at \(A_o\).  Use the
+initial edge \(P Q_i\) in the incidence graph of
+Section~\ref{rgb:output}.  The initial edge is separate from the
+numbered pipes.
+
+\begin{lemma}\label{rgb:split}
+The property \(\mathcal T_i(U)\) holds exactly when the unsplit
+network has a tree with retained set \(U\) and its surviving outgoing
+slot at the root is \(1-i\).
+\end{lemma}
+\begin{proof}
+A retained junction at slot \(i\) would meet both \(P\) and \(Q_i\)
+and close a triangle with the initial edge.  The other slot must be
+retained because it is the only junction incident with \(Q_{1-i}\).
+Thus \(Q_i\) is a leaf in the pipe incidence tree.  Delete it and
+the initial edge and rename \(Q_{1-i}\) as \(E\).  We have exactly
+the incidence graph of the unsplit network with the same retained
+junctions.  To see why the latter represents ordinary breaking,
+subdivide each original pipe once and then delete the leaves created
+by breaking.  The subdivision vertices are the pipe vertices.
+This operation preserves and reflects the tree property since an
+isolated pipe vertex represents an isolated edge.  Reversing the leaf
+operation proves the converse.
+\end{proof}
+
+\paragraph{Proof of the projection theorem.}
+For an original input \(j\) use the outgoing conflict pipe at the
+variable \(j^+\).  Its slot-0 junction lies on the intact outer arc,
+and its slot-1 junction lies on the first piece of the inner arc.
+These locations differ across inputs because optional arcs have
+unique tails.  None is a root slot since the root is \(z^-\).
+For a retained set the unique surviving slot at \(j^+\) is \(x_j\).
+The corresponding slot at \(z^-\) is \(1-x_z\), so
+Lemma~\ref{rgb:split} says exactly \(x_z=i\).  By
+Lemmas~\ref{rgb:lift}--\ref{rgb:exchange} and
+Lemma~\ref{rgb:unsplit}, any such tree recovers an accepting
+assignment with every requested bit.  Conversely, compute the wire
+values, take the first true position in each disjunction, and expand
+the resulting cycle.  Keep \(p_v^1\) at every nonroot pair, both
+\(q\)'s, and precisely the selected \(H_f\)'s.  This construction
+also works for input bits constant on the accepting set.  Repeated
+specifications refer to the same two junctions.
+
+There are \(2N+4(N-1)=6N-4\) junctions, hence \(12N-8\) pipes before
+splitting and \(12N-7\) after it.  A tree retains \(N+3(N-1)=4N-3\)
+junctions.  Equivalently the initial edge reaches two pipes and each
+junction adds three.  This proves~\eqref{rgb:iff} and the stated
+incidence counts.  The remaining numerical bounds in
+Theorem~\ref{rgb:projection} follow below.
+
+\begin{corollary}[Multiplicity over a fixed input]\label{rgb:fibre}
+For an accepting input \(x\) the number of \emph{sets} \(U\) that
+decode to \(x\) in branch \(x_z\) is
+\[
+              2^{N-1}\,3\cdot 8^{u_0(x)}6^{u_1(x)} .
+\]
+For a rejecting input the number is zero.
+\end{corollary}
+\begin{proof}
+Each extension in Lemma~\ref{rgb:lift} determines a unique selected
+arc set, and the variable segments recover that extension.  The
+\(N-1\) independent choices of a surviving \(p\) give different
+junction sets.  Lemma~\ref{rgb:split} changes none of the junctions.
+The count excludes different orders for a fixed set and makes no
+assertion about the number of shortest puzzle paths.
+\end{proof}
+
+\subsection{Exact sizes and the cost of construction}
+\label{rgb:cost}
+
+Let \(\Lambda\) count the unit grid edges on all drawn paths,
+including the path from the origin.  Let \(D\) count changes of
+direction strictly inside paths.  The side \(M\) is a bound for
+the drawing before any expansion into puzzle cells.
+
+\begin{proposition}[Size of this layout]\label{rgb:length}
+For the specified circuit compiler,
+\begin{equation}\label{rgb:exact}
+\begin{aligned}
+ D&=4+2V+2r+40c,\\
+ \Lambda&=590+1220m+20V+400r+(1600m+1344)c.
+\end{aligned}
+\end{equation}
+In particular \(c,N,M,D\) have order \(m^2\) and \(\Lambda\) has
+order \(m^3\), uniformly over the circuits in this construction.
+\end{proposition}
+\begin{proof}
+The upper bound \(2c+m\leq m^2\) follows from exchanging each pair
+at most once.  For a lower bound consider a common subsequence of
+the upper list read left to right and the lower list read right to
+left.  Use the three positions of the first constant row and the
+last position of the second.  They belong to \(e,o_1,o_2,o_3\)
+in that order.  Then take the positive position in every wire row,
+and finally all three positions of every selector-only row.  Their
+owners occur in precisely that order in the variable list.  Moving
+\(z^-\) to the front changes none of them.  The subsequence length is
+\[
+          k=4+(a+b)+3(1+3b)=7+a+10b .
+\]
+Every one of its pairs exchanges.  Since \(4(k-1)\geq m\), this
+gives \(c\geq k(k-1)/2\geq m^2/32\).
+The formula for \(M\) and its upper bound follow from the coordinate
+ranges and the upper bound on \(c\).
+
+For the length calculation the two main horizontal spans, including
+gaps, have length \(100m-40\) each.  Each roof adds its variable span
+and 60, for a total of \(100m+20V\).  The initial path has length
+270 and the right connection \(400+400c\).  At the bottom the three
+extra optional sides give \(120m\), and the three auxiliary required
+arcs for one row have lengths \(40,40,320\).  Thus the frame contributes
+\(590+420m+20V+400r+400c\).  The two extensions to the first and
+last seams add \(800m\).
+
+Each layer contributes \(1600(m-2)\) from idle columns.  In
+\eqref{rgb:waypoints} the active legs have lengths \(220,220\) per
+offset, and the passive legs \(220+2d,220-2d\), giving 3520.
+Inside each square the eight vertical stubs, sixteen turns, twenty-four
+vertical links, twelve internal horizontal links and eight exits
+have total length
+\[
+            8\cdot6+16\cdot9+24\cdot12+12\cdot6+8\cdot9=624.
+\]
+This gives the second identity.  The initial path and right connection
+give four bends, the roofs and lower returns give \(2V+2r\),
+and each exchange gives sixteen interior bends and twenty-four
+exterior bends.  All joins at seams and square boundaries are straight.
+This proves the first identity and completes the numerical part of
+Theorem~\ref{rgb:projection}.
+\end{proof}
+
+A useful independent upper bound counts occupied grid points.
+Each path of length \(l\) has \(l-1\) internal points.  There are
+\(3N\) paths, \(2N\) graph vertices and one origin.  By
+Lemma~\ref{rgb:geometry} the occupied points number exactly
+\(\Lambda-N+1\).  Hence
+\begin{equation}\label{rgb:packing}
+ \Lambda\leq(361+400c)(231+100m)+N-1.
+\end{equation}
+For a hand check, take just one positive row with three different
+variables in row order, omitting the circuit translation.  All three
+pairs exchange.  With \(V=m=3,\ r=1,\ c=3\), the construction has
+\(N=81,\ T=321,\ D=132,\ \Lambda=23142\).  The universal lower
+bound above uses the circuit translation, whereas the length
+identities also apply to this smaller example.
+
+\paragraph{Cost model.}
+Use a word RAM with direct access to arrays and \(O(\log(m+2))\)-bit
+words.  The constant in the word size permits indices, coordinates,
+and the polynomial counters below to fit in one word.  Charge one
+operation for a word read, write, comparison, Boolean operation, or
+addition, subtraction or multiplication with a word-sized result.
+Record types have a constant number of words.  Initializing an array,
+copying a list and writing the output are charged per word.  Circuit
+wires have dense names.  The following construction does not compute
+the exponentially large number in Corollary~\ref{rgb:fibre}.
+
+\begin{theorem}[Construction and witness costs]\label{rgb:ram}
+In this model the indexed graph, all pipe incidences and all paths
+as lists of bends and ends can be written in \(\Theta(m^2)\) time
+and space.  Explicit unit-step lists take \(\Theta(m^3)\) time and
+output space.  Given an input, acceptance can be tested and, on
+acceptance, a tree order produced in \(O(m^2)\) total time from the
+circuit, without the unit-step lists.  To reproduce the particular
+first-eligible order defined below, \(O(m^2\log(m+2))\) time and
+\(O(m^2)\) space suffice.  Decoding and checking a supplied list
+of the required length take \(O(m^2)\) time.
+\end{theorem}
+\begin{proof}
+We give implementation details since counting just the local
+replacements does not bound the time for finding their arguments.
+All the procedures below use arrays of records and integer links.
+For growable output one may count the exchanges first and run the
+schedule a second time to allocate exact sizes.
+
+\emph{Formula and schedule.}
+Build the gate fan-out lists and the numbers of pending gate arguments
+in \(O(a+b)\) operations.  Processing gates with zero pending
+arguments evaluates every gate once, with a separate update for each
+argument even if both name the same wire.  Generating the rows and
+appending each occurrence to its owner's list takes \(O(m)\) time.
+Concatenating the lists in variable order gives the upper order.
+Maintain it as a doubly linked list of the unfixed occurrences and
+a direct pointer for each name.  With \(p\) names left, walk the
+suffix after the next target, of length \(s\).  The successive left
+columns are \(p-1-s,\ldots,p-2\).  A second walk emits the exchanges
+with their two names.  Remove just the target.  The remaining order
+is correct since the exchanges shift the crossed names left by one
+without permuting them.  The suffix lengths sum to \(c\).  These
+steps cost \(O(m+c)\), including all list initialization.
+
+\emph{Graph, slots and numbering.}
+Allocate the frame ports by occurrence name and a constant-size
+record for each square.  Store both ends and the two slot numbers
+of each optional arc, together with the reverse lookup from each
+slot to its arc.  The neighbourhoods in the frame and inside a
+square have explicit constant-size tables.  At the top of each
+column store the four open required ends.  An exchange closes the
+eight incoming ends at the square, and replaces them by the eight
+outgoing ends in their new columns.  After all exchanges close the
+remaining ends on the lower frame.  This constructs each required
+pair once, leaving the root convention to the drawing.
+
+One can also keep the numbering of the successive replacements.
+Give each new group of four matched pairs a creation number and an
+index within its group.  Prepending new groups in the formal
+enumeration amounts to listing the groups in reverse creation order
+and then the original pairs.  On extending a ribbon, the exchange
+of the old and new names on strands 0 and 2 changes two pairs of
+entries in the current four-strand table.  The names of earlier
+finished pieces remain in their records.  Maintain the pending
+pairs by handles and a stack for the reverse order within a phase.
+The only initial optional arcs with multiple marks are variable
+arcs.  Even scanning all remaining marks on such an arc at each
+split costs at most \(O(m^2)\) in total, since there are at most
+\(m\) original marks of this kind.  Every new branch has just one
+mark, and a carried end is accessible by its handle.  No step copies
+a pending list for unrelated arcs.  Each insertion or extension
+therefore costs a constant number of further operations, including
+updating changed incoming slots.  A final pass assigns dense ranks
+to the finished records and translates the endpoints of each arc
+by a table lookup.  The cost is \(O(m^2+c)=O(m+c)\) by the lower
+bound on \(c\).  This also avoids repeated recursive evaluation of
+the same predecessor under earlier graph transformations.
+
+\emph{Paths.}
+Use the open-end table above to store the last coordinate of each
+unclosed strand.  At the next exchange on its column, all intervening
+idle layers form one vertical interval.  Append it and the constant
+number of segments in~\eqref{rgb:waypoints}, merging collinear
+neighbours.  The final flush at the frame works identically.
+A path can be stored backwards during this construction, then
+reversed once.  There are \(3N+D\) maximal straight segments, so
+all records including the frame and bends cost \(O(m+c)\).
+Expanding a segment writes its unit steps in time proportional to
+its length.  Conversely the indexed output requires a record per
+vertex, and the explicit unit-step output requires a record per
+step.  Proposition~\ref{rgb:length} gives the two matching lower
+bounds.  Streaming the latter output needs only \(O(m^2)\) working
+words in addition to the output stream.
+
+\emph{Incidences and selections.}
+First reserve the two root arc junctions and the five root pipe
+numbers, in order \(P,Q_0,Q_1\) and the two incoming copies.  For each nonroot pair reserve six junctions and twelve
+pipes.  The six junctions in order are its two outgoing \(H\)'s,
+\(q^0,q^1,p^0,p^1\).  The twelve pipes are the two conflicts, the
+four attachments, the central \(q\)-edge, the two \(q,p\) edges and
+the three parallel edges.  Incoming slot lookups identify the
+\(H\)'s on the incoming side even for parallel arcs.  Fill both
+directions of the incidence table once.  There are four entries per
+junction and at most two per pipe.  This costs \(O(N)\).
+
+For an accepting input, store the extended variable values and
+select the original arcs as in Lemma~\ref{rgb:base}.  At a port
+the original bit determines all five pieces.  At a square the bit
+at \(u\) determines all eight branches by~\eqref{rgb:five}, and
+the continuation keeps that bit.  Thus each exchange and each
+port takes constant further work.  Equivalently each new optional
+slot may store the index of an original bit and a complement flag,
+copied from its parent with at most one flip.  Retain \(p^1\) in
+every replacement.  A pass over the table marks the chosen
+junctions.  No search for a Hamiltonian cycle is needed.
+
+\emph{Ordering and verification.}
+Mark \(P,Q_i\) reached and notify the retained junctions incident
+with them.  When a retained junction first receives a notification,
+enqueue it once.  Removing one from the queue adds its three new
+pipes and triggers the same notifications.  Connectedness gives an
+eligible junction until all are processed, and a second reached
+pipe at an unprocessed junction would close a cycle.  Every pipe and
+every incidence is processed a bounded number of times.  This costs
+\(O(N)\), including clearing the flags.  A supplied order can be
+checked by testing each four-entry row and marking the newly reached
+pipes.  Reject an invalid index, a repetition, an incorrect number
+of new pipes or an incomplete final set.  A membership array gives
+all decoded bits in another \(O(a)\) operations.
+
+For a specified tie-breaking rule, order the candidates with the
+chosen outgoing root junction first.  Then take each nonroot pair
+in enumeration order, with its chosen outgoing junction followed by
+\(q^0,q^1,p^1\).  The reference procedure repeatedly removes the
+first eligible member of the remaining list.  A binary min-heap
+keyed by initial list position gives exactly this order since the
+relative order of all remaining entries is unchanged.  There are
+at most \(T\) insertions and removals.  The heap bound follows.
+Alternatively, scanning the candidate list and copying the remaining
+part once per round costs \(O(T^2)\) using a Boolean array for the
+pipe set.  Even copying the entire Boolean array at each of the
+four updates per round preserves this bound.
+\end{proof}
+
+\paragraph{Scope of the verified counts.}
+The Lean construction \texttt{AIG.Frame.blueprint} supplies the
+actual paths, the unit-edge exclusion and the root order.
+\texttt{AIG.Frame.circuit\_tree} proves the simultaneous projection,
+and the witness and recovery lemmas provide the two maps.
+The exact pair count, the exchange upper bound and the occupied-point
+bound~\eqref{rgb:packing} are verified.  Array and flag implementations
+are proved to return the very same first-eligible list as the reference
+procedure.
+
+For clarity, the separate bound \texttt{AIG.Frame.Work.counted}
+concerns the sum of the seven quantities below.  They refer to the
+verified evaluation and list procedures, which need not use the
+faster schedule and heap of Theorem~\ref{rgb:ram}.  Put \(F=m+5c\).
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Upper bound\\
+\midrule
+Pending records scanned at insertions and extensions & \(F(m+4c)\)\\
+Gate-name comparisons in synchronous evaluation & \(2b^3\)\\
+Levels visited in four slot queries per pair & \(4N(F+1)\)\\
+Four-entry rows built & \(6N-4\)\\
+Unit grid edges & Equation~\eqref{rgb:packing}\\
+Junction-row reads in ordering & \(T(T+3)/2\)\\
+Pipe-flag tests and clears in ordering & \(2T(T+3)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are \(m+4c\) insertions and \(c\) extensions.  An extension
+adds four pending pairs, and an insertion removes one.  A slot
+query at an extension or insertion needs at most one recursive
+answer from the preceding graph, stored before testing for
+redirection.  Synchronous gate evaluation settles in \(b\) rounds
+because every path visits distinct gates.  Each round makes at most
+\(2b\) searches of a list of length \(b\).  At most \(l+1\) rows
+are read with \(l\) candidates remaining, including the successful
+row's update.  Each read accounts for at most four flag operations.
+These estimates, \(N\leq10m^2\), \(m\geq21\) and the packing bound
+give a sum at most \(5400m^4\).  This sum does not charge address
+translation, allocation, queue maintenance or arbitrary machine
+instructions.  The word-RAM proof charges these separately.
+The exact bend and length formulas, the lower bound for the fixed
+enumeration, the fibre count and the faster implementation are
+mathematical arguments here.  No running-time claim uses a
+benchmark.  In particular, a cost for writing the expanded puzzle
+board or its move sequence would require a further argument.
+
+% assemble-en.tex
+\section{An integer realization of the incidence table}\label{asm:section}
+
+A four-way junction in the incidence table must become a single specified grid point. This section assigns each of its arms a direction, keeps unrelated pipes apart, and leaves room for the two different initial moves of the blank. The grid here is the coarse grid. The physical board will use a larger scale.
+
+\begin{theorem}\label{asm:construct}
+Given the drawing and table of Theorem~\ref{rgb:projection}, one can construct their realization in $[0,130M)^2$ with integer coordinates. Ordinary edges are horizontal or vertical unit segments, each with one pipe name. The sole extra edge joins $(0,0)$ to $(1,1)$ and has name $P$. The origin has an east edge of $Q_0$ and a south edge of $Q_1$. At $(1,1)$ the east and south edges belong to $P$. These are all incidences at these two points.
+
+Elsewhere distinct pipes meet only at the specified junctions. Each junction has four arms with precisely the four pipe names of its row, and both coordinates are positive. Joining segments at common points other than junctions and the two special points makes every ordinary pipe nonempty and connected. Each $Q_i$ is reached from its initial edge. The ordinary segments of $P$ are reached from its two continuations at $(1,1)$. All marked ordinary pipes retain their designated endpoints and the readings of~\eqref{rgb:iff}.
+\end{theorem}
+
+\subsection{Squares and seams}
+
+Double each coordinate of the given drawing and subdivide each doubled unit edge at its midpoint. The resulting paths have at least two edges each. Original vertices have two even coordinates. A new midpoint has one odd coordinate, which determines the axis and hence the original edge. Thus no extra intersection is introduced.
+
+Every occupied site $b$ of this doubled drawing gets a square with local coordinates $0,\ldots,64$ on both axes, translated by $65b$. All other squares are empty. Draw a polyline by filling in every intervening unit segment. Slots on a side are at offsets $20,28,36,44$, numbered $0,1,2,3$ in clockwise order along that side. For example the north side uses increasing $x$ and the west side uses decreasing $y$. A seam connects two facing slots by one unit edge, pairing $i$ with $3-i$. Use a seam only for a step of the doubled drawing.
+
+Along a required arc carry four strands. At an internal site join the incoming side to the outgoing side by pairing $i$ with $3-i$. Opposite sides use straight lines. For adjacent sides go perpendicularly inward from both slots until the two lines meet. These four paths are nested and disjoint. The same rule on just the middle two slots carries the two strands of an optional arc, except at its first internal site. The paired reversals at a seam and at a relay preserve strand order. At $B_o$ use this two-strand rule between the two incident sides to form the parallel incoming conflict pipes.
+
+\subsection{Junctions}
+
+In each list below, a chain of coordinates denotes the successive corners of a polyline. Use a square symmetry to obtain other orientations. An axis reflection reverses the clockwise slot order, and the labels move with the paths.
+
+\paragraph{An optional arc.}
+Put $H_f$ at $J=(32,32)$ in its first internal square. Orient the side toward its destination to the north. By a reflection the other side is south or east. Join the two north slots to $J$ by
+\[
+ \begin{aligned}
+ &(28,0),(28,8),(12,8),(12,32),J,\\
+ &(36,0),(36,16),(32,16),J .
+ \end{aligned}
+\]
+For a south side add the half-turns of these paths. For an east side add
+\[
+ (64,28),(48,28),(48,32),J
+ \quad\text{and}\quad
+ (64,36),(56,36),(56,52),(32,52),J .
+\]
+These four curves meet only at $J$, with four different terminal directions. Label each by continuing its strand from the corresponding endpoint of the optional arc.
+
+\paragraph{A nonroot endpoint.}
+Normalize the required side to north. Reflect horizontally on the outgoing side of a pair, so the four required strands are in reverse clockwise order there. In the normalized square put $q=q_v^s=(20,24)$ and $p=p_v^s=(36,16)$. Here $s=0$ at $B_v$ and $s=1$ at $A_v$. From the north, draw the $q^0q^1$ pipe followed by the three $p^0p^1$ pipes using
+\[
+ \begin{array}{ll}
+ (20,0),q & (28,0),(28,16),p\\
+ (36,0),p & (44,0),(44,16),p .
+ \end{array}
+\]
+Join $q$ to $p$ through $(36,24)$. Two of east, south and west are used. Their conflict pipe connects the two slots facing the intervening gap away from north. For east--west, east--south and south--west, respectively, use
+\[
+ \begin{aligned}
+ &(64,36),(0,36),\\
+ &(64,36),(36,36),(36,64),\\
+ &(28,64),(28,36),(0,36).
+ \end{aligned}
+\]
+The two remaining slots go to $q$. For the first path use the east side if present, otherwise the south side. For the second path use the west side if present, otherwise the south side. The alternatives are
+\[
+\begin{array}{cl}
+ 1 & (64,28),(20,28),q\\
+   & (36,64),(36,28),(20,28),q\\[2pt]
+ 2 & (0,28),(12,28),(12,24),q\\
+   & (28,64),(28,48),(12,48),(12,24),q .
+\end{array}
+\]
+Each of these strands joins $q$ to the appropriate $H_f$. The order of the two optional sides is their order clockwise from the required side in the actual drawing. This specifies the assignment even if the input slot names list them in the opposite order.
+
+For the local intersection check, the three parallel pipes approach $p$ from the west, north and east and stay in $y\le16$. The $qp$ pipe supplies the south arm. The two additional arms of $q$ approach from below and from the left. In the east--west case they remain above the conflict pipe. In the east--south case the lower continuation uses $x=28$, to the left of the downward conflict run at $x=36$. In the south--west case the lower continuation uses $x=36$, to the right of the downward conflict run at $x=28$. Consequently the listed polylines intersect only as specified.
+
+\subsection{The two ends of the root path}
+
+At the origin square take the following four polylines, listed by their east slots in increasing height coordinate.
+\[
+\begin{array}{cl}
+ Q_0 & (0,0),(24,0),(24,20),(64,20)\\
+ P   & (1,1),(20,1),(20,28),(64,28)\\
+ P   & (1,1),(1,36),(64,36)\\
+ Q_1 & (0,0),(0,44),(64,44)
+\end{array}
+\]
+Add the special diagonal at this square. At $A_o$ the required side is west, and optional slots $0,1$ head north and east. From its west side, in increasing $y$ order, draw
+\[
+\begin{array}{cl}
+ Q_0 & (0,20),(28,20),(28,0)\\
+ P   & (0,28),(36,28),(36,0)\\
+ P   & (0,36),(48,36),(48,28),(64,28)\\
+ Q_1 & (0,44),(56,44),(56,36),(64,36).
+\end{array}
+\]
+The four paths in this last square are disjoint. Thus each $Q_i$ ends at exactly the junction on the outgoing arc in slot $i$, which is also an end of $P$.
+
+\subsection{Global check}
+
+\noindent\textbf{Proof of Theorem~\ref{asm:construct}.}
+Each point has at most one expression $65b+p$ with $p\in\{0,\ldots,64\}^2$ by coordinatewise division. The doubled drawing is in $[0,2M)^2$, giving the asserted bound. Every seam endpoint belongs to its unique local strand. Junctions are strictly inside their squares. Hence no seam can introduce an extra meeting of pipe names or an extra arm. In the origin square, ordinary edges intersect only at their specified endpoints and the diagonal has no interior lattice point.
+
+Tracing backward along a required strand reaches its assigned end because the path is finite and each relay preserves its index. Tracing from either side of an optional junction reaches the corresponding strand at a graph vertex by the same rule. At a nonroot vertex the two inner strands make a conflict pipe and each outer one has the stated $q$ endpoint. The root lists give the other cases. This accounts for every segment and recovers one connected realization per ordinary pipe, including the three separately named parallel pipes. The $P$ continuations and the $Q_i$ heads have exactly the required reachability. The four incident names at each junction are those in its table row. Since the table contains four distinct names there, all four directions are distinct in ownership as well. In particular each marked pipe retains the two ends of the table, so the tree-order test and all visible bits are unchanged.
+
+Each doubled site uses a constant amount of geometric data. One can scan the paths once, place these data in an array indexed by $b$, and then install seams. Initializing the array and writing every coarse unit segment takes $O(M^2)$ time and space with word-size indices. The formal construction is \texttt{Tiles.Job.compile}. The passage from localized lines to globally connected segments and the incidence and marking checks are implemented in \texttt{Tiles.Map.assemble} and \texttt{TileNet.Marking.build}.
+\hfill\BlackBox
+
+% print-en.tex
+\section{From an embedded network to a board and a solution}\label{print:section}
+
+The drawing fixes a three-cycle in each of several disjoint $2\times2$ blocks. The tree specifies how the blank visits these blocks. Every blank swap with a neighbor remains legal.
+
+\subsection{Input and lengths}\label{print:input}
+
+Use integer coordinates increasing east and south from the blank corner $\beta=(0,0)$, with neighbors $H=(1,0)$ and $V=(0,1)$. Name each tile by its goal site. Rotate both sites and names by a half turn to recover the usual goal with the blank at the bottom right. The following are the features of the coarse drawing used here.
+
+\begin{itemize}
+\item There are $3T+2$ pipe names, including $P,Q_0,Q_1$. Edges are unit grid segments except for a special diagonal from $(0,0)$ to $(1,1)$ carrying $P$. Its two continuations leave $(1,1)$ east and south. The other two edges at $(0,0)$ head east and south and carry $Q_0,Q_1$, respectively. These are all the incidences at the two special points.
+\item Each segment has one owner. Distinct pipes meet only at the origin or at junctions, each with four different pipe names. Any junction on a $Q_i$ is also on $P$. Join successive segments internally at shared endpoints other than junctions and the two special points. Every ordinary pipe (other than $P,Q_0,Q_1$) is nonempty and connected. The segments of $P$ after the diagonal are reached from its two continuations. Each $Q_i$ is connected to its initial segment.
+\item A root choice $z\in\{0,1\}$ starts with $P,Q_z$ reached. An admissible list of selected junctions reaches all pipes, adding three new ones to one old one at every step. In particular, the list has $T$ entries. Each of $h$ distinct marked ordinary pipes has two designated junctions, its only junctions, numbered $0,1$. Junction $0$ of each marked pipe has both coordinates positive. In every admissible list exactly one of the two is selected. Reading these indices gives $y$. The prescribed bits are $y_0$.
+\end{itemize}
+
+For $\delta\in\{0,1\}$ put
+\begin{equation}\label{print:scale}
+\begin{aligned}
+ \sigma&=h+1,& D&=160\sigma,& d&=1000\sigma,& t_i&=1900\sigma+i\delta,\\
+ f&=(16D-9)T,& A&=f+2901\sigma,& R&=A+100,& J&=20R .
+\end{aligned}
+\end{equation}
+Here $J$ is the number of physical grid steps per coarse unit. With the frame side $M$ and $T=4N-3$ of the formula construction, the coarse coordinates run from $0$ to at most $130M$. We take $n=130JM+17$. In particular $J$ is divisible by four and there is room past the last scaled grid point.
+
+\begin{lemma}[Board and solution]\label{print:emit}
+The construction below prints $B$ disjoint blocks. All other sites, including $\beta$, have their goal labels. Flipping a prescribed bit changes exactly three labels in its own block. For every admissible list with root $z$ and reading $y$ it produces a solution of length
+\begin{equation}\label{print:length}
+ K+2\delta z+2d_{\mathrm H}(y,y_0),\qquad K=6B+2(f+2900\sigma).
+\end{equation}
+The first and last edges both use $H$ for $z=0$ and $V$ for $z=1$. The blank never visits the other neighbor. The length is at most $6B+2A$ and at most $2n^2-2B-2$. The board and the word for a supplied list can be written in time polynomial in the drawing size and $n$.
+\end{lemma}
+
+\subsection{Where to print the blocks}\label{print:sites}
+
+\par\smallskip\noindent\textbf{Printing one block.}\quad
+Choose a gate cell $g$ and a cyclic direction. If the cells in this order are $g,u,v,w$, print the goal labels $(g,v,w,u)$ there. A blank arriving at $g$ from an outside neighbor can tour $g,u,v,w,g$ and go back. Starting from the goal, this prints the stated labels and restores the outside neighbor. The three displaced labels have distances $1,1,2$ in some order. The gate remains correct. A pipe consists of the cells of its printed blocks. Cells belonging to no pipe are exterior, including cells that will connect blocks on one particular walk.
+
+\par\smallskip\noindent\textbf{Joining blocks inside one pipe.}\quad
+A large square of origin $p$ covers $p+\{0,1,2,3\}^2$. Give its four blocks a clockwise directed cycle in the order northwest, northeast, southeast, southwest. An arc means that the destination gate is adjacent to a cell of the source block. On the north, east, south and west sides, respectively, the gates of the destination blocks have offsets
+\begin{equation}\label{print:doors}
+ (2,0),\quad(3,2),\quad(1,3),\quad(0,1).
+\end{equation}
+Each block tour is clockwise in this local frame unless specified otherwise. When a whole pipe uses transposed coordinates, transpose its cells, gates and tour directions together.
+
+Suppose two large squares abut on a side, allowing a tangential shift of at most one cell. Remove the two facing arcs and exchange their destinations. The corresponding pairs of blocks share at least one edge even at a shift of one. For a new arc from a block of origin $p$ to one of origin $q$, take the gate
+\[
+ q+\bigl({\bf 1}_{q_x<p_x},{\bf 1}_{q_y<p_y}\bigr).
+\]
+It is adjacent to the cell obtained by interchanging $p,q$ in this formula. Joining two cycles in this way gives one directed cycle, and every unused side still has its original arc. Use a spanning tree of the large squares, joining one new square at a time. No side is used twice. A face left exposed at an end of the pipe therefore has a gate from~\eqref{print:doors} from which all blocks can be reached in cycle order. This argument also works starting from a preassembled set of squares with its own cycle.
+
+\par\smallskip\noindent\textbf{Ordinary runs.}\quad
+Scale every coarse point $p$ to $Jp$. Along an ordinary segment take every fourth site from one scaled endpoint to the other, inclusive, as a large-square origin. At a junction omit origins at distance strictly less than $4D$ from the scaled junction. Identify repeated origins at bends or other shared points of the same pipe. Adjacent squares on a unit segment and the shared endpoint squares realize the required connectivity. Relative to a junction the west and east end faces are at $x=3-4D$ and $x=4D$, with $0\le y\le3$. The north and south faces are their transposes. The following rules replace the runs only at the specified places.
+
+\par\smallskip\noindent\textbf{The diagonal.}\quad
+Start with the square at $(d,d)$. For the east arm take four large-square steps east. Repeat a south step and an east step $(J-d-16)/4$ times, reaching $(J,J-16)$. Take one more east step and four south steps to $(J+4,J)$. A step here has length four. Transpose the arm for the south exit. The two arms share only the starting square and preserve its north and west gates. Continue with ordinary runs starting at $(J+8,J)$ and $(J,J+8)$. Each diagonal site satisfies $x,y\ge d$ and $|x-y|\le23$. The two arms are joined before any ordinary squares are added, so additional connections in the ordinary part cannot split the cycle.
+
+\par\smallskip\noindent\textbf{The two heads.}\quad
+Describe $Q_i$ in the frame transposed when $i=1$. Place the first large square at $(t_i+2,0)$. With $\epsilon=i\delta$, proceed east by steps of four to $(12R+2+\epsilon,0)$. Add the following origins, writing $r=12R$ locally.
+\[
+\begin{aligned}
+ &(r+3+\epsilon,4),\ (r+4,8),\ (r+8,8),\ (r+12,8),\\
+ &(r+16,8),\ (r+16,4),\ (r+16,0).
+\end{aligned}
+\]
+The first two south steps each shift sideways by at most one. Resume the ordinary run at $(r+20,0)$. This brings both choices of the bias back to the same grid.
+
+Relative to $(t_i,0)$ the northwest block of the first square is $N_i$. It keeps the west gate from~\eqref{print:doors}. Add $U_i$ and four more blocks, with the following origins and gates in this frame.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $U_i$ & $N_i$ & $L_{i1}$ & $L_{i2}$ & $L_{i3}$ & $L_{i4}$\\
+\midrule
+Origin & $(0,0)$ & $(2,0)$ & $(2,4)$ & $(0,4)$ & $(-2,4)$ & $(-2,2)$\\
+Gate & $(0,0)$ & $(2,1)$ & $(2,4)$ & $(1,4)$ & $(-1,4)$ & $(-1,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two exterior cells $(-1,1),(-1,0)$ are the stars of this head. In particular neither cell on the extreme left edge of either $L_{i3}$ or $L_{i4}$ is a gate.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=19pt,y=-19pt,font=\small]
+  \definecolor{printpipe}{HTML}{185F67}
+  \definecolor{printdoor}{HTML}{A1461E}
+  \definecolor{printedge}{HTML}{1B354A}
+  \begin{scope}
+   \fill[printpipe!10] (0,0) rectangle (2,4);
+   \fill[printpipe!10] (4,2) rectangle (8,6);
+   \fill[printpipe!24] (1,4) rectangle (3,6) (2,2) rectangle (4,4) (3,0) rectangle (5,2);
+   \foreach \x in {0,...,8} \draw[printedge!26,line width=.3pt] (\x,0)--(\x,6);
+   \foreach \y in {0,...,6} \draw[printedge!26,line width=.3pt] (0,\y)--(8,\y);
+   \foreach \x/\y in {0/0,0/2,4/2,4/4,6/2,6/4,1/4,2/2,3/0}
+     \draw[printedge,line width=.65pt] (\x,\y) rectangle (\x+2,\y+2);
+   \foreach \x/\y/\lab in {2/2/a,3/2/b,3/3/c,2/3/{d'},2/1/{*},3/4/{*}}
+     \node at (\x+.5,\y+.5) {$\lab$};
+   \foreach \x/\y in {1/2,4/3,1/4,4/1}
+     \fill[printdoor] (\x+.5,\y+.5) circle(2.2pt);
+   \foreach \x in {-2,...,5} \node[above,font=\scriptsize] at (\x+2.5,-.02) {$\x$};
+   \foreach \y in {-2,...,3} \node[left,font=\scriptsize] at (0,\y+2.5) {$\y$};
+  \end{scope}
+  \begin{scope}[shift={(10.5,0)}]
+   \fill[printpipe!10] (4,0) rectangle (8,4);
+   \fill[printpipe!24] (2,0) rectangle (4,2) (0,2) rectangle (2,4) (0,4) rectangle (6,6);
+   \foreach \x in {0,...,8} \draw[printedge!26,line width=.3pt] (\x,0)--(\x,6);
+   \foreach \y in {0,...,6} \draw[printedge!26,line width=.3pt] (0,\y)--(8,\y);
+   \foreach \x/\y in {2/0,4/0,6/0,4/2,6/2,4/4,2/4,0/4,0/2}
+     \draw[printedge,line width=.65pt] (\x,\y) rectangle (\x+2,\y+2);
+   \foreach \x/\y/\lab in {3/1/U,5/1/N,5/5/L_1,3/5/L_2,1/5/L_3,1/3/L_4}
+     \node[font=\footnotesize,fill=white,inner sep=.55pt] at (\x,\y) {$\lab$};
+   \foreach \x/\y in {2/0,4/1,4/4,3/4,1/4,1/3}
+     \fill[printdoor] (\x+.5,\y+.5) circle(2.2pt);
+   \foreach \y in {0,1} \node at (1.5,\y+.5) {$*$};
+   \foreach \x in {-2,...,5} \node[above,font=\scriptsize] at (\x+2.5,-.02) {$\x$};
+   \foreach \y in {0,...,5} \node[left,font=\scriptsize] at (0,\y+.5) {$\y$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The switch on the left and a head on the right, in their local frames. Shaded cells belong to the pipe. Thick squares are blocks, dots show the relevant fixed gates, and stars are exterior cells. The bridge gate is either $a$ or $c$. The head labels omit the pipe index.}
+\label{print:fig}
+\end{figure}
+
+\par\smallskip\noindent\textbf{One switch per marked pipe.}\quad
+Take the unique unit segment of this pipe incident to its junction $0$. Work in the frame in which the segment runs east, transposing the entire pipe for a vertical segment. If $p$ is its western endpoint, use $Jp+(12R+2,1)$ as the local origin. Cutting this segment separates the end at junction $0$ from the rest, since the four pipe names there are distinct. Each half has its own cycle. The last ordinary origins to the left and right of the cut are $(-6,-1)$ and $(6,-1)$. Replace the intervening part by the following pieces, shown in Figure~\ref{print:fig}.
+
+\begin{itemize}
+\item On the left attach a $2\times4$ rectangle at $(-2,-2)$. Its two blocks form a two-arc cycle, downward on the east and upward on the west. On the right attach a full square at $(2,0)$. Both joins shift by one. The exposed gates are $(-1,0)$ and $(2,1)$.
+\item Add leaf blocks at $(-1,2)$ and $(1,-2)$ with gates $(-1,2)$ and $(2,-1)$. They attach to $(-1,1)$ and $(2,0)$, respectively.
+\item The bridge has cells $a,b,c,d'$ in clockwise order from $(0,0)$. If the endpoint requested by $y_0$ is on the left, take gate $a$ and a clockwise tour. Otherwise take gate $c$ and a counterclockwise tour. Thus the printed labels in fixed order $a,b,c,d'$ are $(a,c,d',b)$ and $(d',a,c,b)$. Determine the requested side from the endpoint numbers even when the segment runs towards junction $0$.
+\end{itemize}
+
+In $[-2,5]\times[-2,3]$ only this pipe's leaves and bridge occupy the two bridge columns. In particular $(1,2),(0,-1)$ are exterior. Flipping a bit changes exactly three labels. The positions of all blocks stay fixed and different switches have disjoint supports.
+
+\par\smallskip\noindent\textbf{Fit and disjointness.}\quad
+Aligned squares at distinct origins are disjoint. Runs stop short of each junction as specified. Nonincident grid segments are at least $J$ steps apart. Outside the caps and diagonal, local deviations are within $12$ of the axis at offsets $10R$ to $J-5R$ along a segment, away from all other segments. The switch has positive transverse coarse coordinate, so the outward shift fits. The heads on perpendicular axes start at longitudinal coordinates at least $t_i-2$. The diagonal clears both and meets only its own continuations. The local coordinate intervals separate all pieces, leaving the stars, switch gaps and junction interiors free. The margin of $16$ beyond the last scaled point suffices. Printing therefore defines a board permutation.
+
+\subsection{Turning a selected tree into slides}\label{print:route}
+
+Call a block reached once its gate can be entered from a reached cell. Then all four cells become available. Treat each chosen exterior cell as a single site reachable from any reached neighbor. Start with the exterior cell $\beta$.
+
+\par\smallskip\noindent\textbf{Corner and heads.}\quad
+Use the frame for $Q_z$. Run the blank's connecting line along $y=0$ from the origin up to, but excluding, $(t_z,0)$. At $x=d+2-z$ add the cells with $0<y<d$. This gives the gate of $U_z$ and one of the two preserved gates of $P$. In actual coordinates that gate is $(d+2,d)$ for $z=0$ and $(d,d+1)$ for $z=1$. The union of the two lines contains $t_z+d-1$ exterior sites including $\beta$.
+
+In head coordinates, $U_z$ reaches $N_z$ from $(1,1)$, opening the whole square chain. The site $(2,3)$ leads to $L_{z1}$, and the remaining leaves follow in order. The other pipe $Q_{1-z}$ is reached through a junction. Its square chain gives the same leaf order. From $(-1,2)$ in its fourth leaf use the two stars in turn to enter its $U_{1-z}$. This adds exactly two exterior cells.
+
+\par\smallskip\noindent\textbf{Junctions and switches.}\quad
+At each selected junction, use the already reached arm as parent. Suppose it is horizontal. Run a horizontal line at the height of the opposite gate, excluding the two end faces. Connect each vertical gate to this line at its own column, excluding both endpoints of each added vertical segment. The parent has a cell at the required height and the other three gates are now accessible. The two columns need not coincide. Transpose for a vertical parent. Each junction uses
+\[
+ (8D-3)+(8D-3)-3=16D-9
+\]
+exterior sites. Different junctions use disjoint sites.
+
+A marked pipe is first reached at its selected end. If this is the requested side, its exposed gate is adjacent to the bridge gate. Otherwise, coming from the left, reach the bridge gate $c$ from the left leaf at $(0,2)$ through $(1,2)$. Coming from the right, reach $a$ from $(1,-1)$ through $(0,-1)$. From the bridge either half can be reached at its exposed gate. Both leaves are reached from their own halves. This uses one exterior cell exactly on each mismatch.
+
+\par\smallskip\noindent\textbf{A real walk.}\quad
+The preceding reachability argument visits all required pieces. Give each piece other than $\beta$ one parent that first made it reachable, recording the particular parent cell. This is a tree even if other contacts are available. Give each single cell an empty walk and each block its four-step tour. Insert each child's walk at a visit to its parent cell, entering the child gate, performing its walk and stepping back. For a single cell the cell itself is its gate. Inductively the child returns the blank to its gate, acts on the three non-gate cells of each of its blocks and has no effect elsewhere. The return step restores the gate label displaced on entry. This proves the claim for the parent as well. The reversed walk solves exactly the printed board.
+
+Let $E$ count the exterior sites used, including $\beta$. There are $B+E-1$ parent edges. Hence
+\[
+\begin{aligned}
+ E&=(t_z+d-1)+2+f+d_{\mathrm H}(y,y_0),\\
+ L&=4B+2(B+E-1)=6B+2(t_z+d+f+d_{\mathrm H}(y,y_0)).
+\end{aligned}
+\]
+This is~\eqref{print:length}. Since $\delta z+d_{\mathrm H}(y,y_0)\le h+1$, the budget holds. Also $4B+E\le n^2$ gives $L\le2n^2-2B-2$. The only piece adjacent to $\beta$ is the first site on the selected axis. The walk uses it on both end edges and avoids the opposite one.
+
+Enumerate the runs, discard duplicate origins and join squares in a fixed order independent of the prescribed bits. To produce the word, scan the remaining pieces for an available gate and then traverse the parent tree. Even list scans and direct insertion take polynomial time by disjointness and the length bound. This proves Lemma~\ref{print:emit}.
+
+% payment-en.tex
+\section{Reading a tree from an arbitrary solution}
+\label{pay:section}
+
+The upper construction follows a chosen tree.  To prove a converse
+we must allow the blank to leave a pipe, return through a different
+opening, enter a block many times, and move tiles across all the
+boundaries used in the drawing.  We assign each slide to the
+\emph{label} of its moving tile.  We use visited sites only to
+certify lower bounds on the resulting disjoint sums.
+
+We use the coordinates and blocks of Section~\ref{print:sites}.
+The corner is \(\beta=(0,0)\), and the two neighbors are
+\(H=(1,0)\) and \(V=(0,1)\).  Directions \(0,1\) refer to these
+neighbors, respectively.  A half turn of both sites and labels
+puts the blank in the lower right corner.  Let \(B\) be the
+total number of \(2\times2\) blocks, including \(U_i,N_i\) for
+\(i=0,1\).  There are \(3T+2\) pipes and \(h\) visible bits.
+For root bias \(\delta\in\{0,1\}\) recall the parameters
+\begin{equation}\label{pay:constants}
+\begin{aligned}
+ \sigma&=h+1, & D&=160\sigma, & d&=1000\sigma,\\
+ t_i&=1900\sigma+i\delta, & f&=(16D-9)T, & A&=f+2901\sigma,\\
+ K&=6B+2(f+2900\sigma), &&& L_{\max}&=6B+2A .
+\end{aligned}
+\end{equation}
+In particular \(K+2(h+\delta)\leq L_{\max}\).
+The horizontal side pipe \(Q_0\) uses the first coordinate as
+its longitudinal coordinate.  Exchange the coordinates for \(Q_1\).
+
+\begin{theorem}[Cost and first direction]\label{pay:read}
+Fix the printed input \(y_0\in\{0,1\}^h\).
+Every solution of length \(\ell\leq L_{\max}\) determines a
+branch \(z\), a tree order with initial edge \(P Q_z\), and a
+readable input \(y\) of this tree, satisfying
+\begin{equation}\label{pay:cost}
+                 \ell\ \geq\ K+2\delta z+2d_{\mathrm H}(y,y_0).
+\end{equation}
+At equality the blank never visits the corner neighbor of
+direction \(1-z\).  It therefore leaves and reenters the corner
+through the neighbor of direction \(z\).
+\end{theorem}
+
+\subsection{A charge for the first entry}
+\label{pay:gate}
+
+Read the solution backwards from the sorted board, naming each
+tile by its site on that board.  This reverses the list of moving
+labels and preserves their charges.  In this section all first
+visits refer to that order.  The blank starts and ends at \(\beta\),
+outside every block.  For a block \(C\), let \(b_C\) count all
+moves of its four original labels, wherever they travel.
+
+\begin{lemma}\label{pay:six}
+Every \(b_C\) is even and at least six.
+If the first entry of the blank into \(C\) is away from the gate,
+then \(b_C\geq8\).  If \(b_C=6\), its three nongate labels stay
+inside \(C\) throughout the walk.
+\end{lemma}
+
+\begin{proof}
+The gate label is to stay fixed, and the other three labels must
+cycle.  Write the latter sites in path order as \(a,b,c\), so
+the prescribed tile destinations are \(a\to b\), \(b\to c\),
+\(c\to a\).  Reverse the path order if necessary.
+The initial sum of Manhattan distances to these destinations is
+four.  Each slide of a label in this group changes the sum by one.
+On first entry into \(C\) the blank pushes a previously untouched
+label out of its rectangle, increasing the sum.  Thus the charge
+is four plus twice a positive integer.
+
+At cost six there is just one increasing step.  If the first
+entry is at the gate, the other three labels always move toward
+their destinations and cannot leave the rectangle.  Otherwise
+the gate label never moves.  If \(a\) or \(b\) leaves first, the
+two other nongate labels must reverse their order on the three-site
+path while staying on it.  Sliding into an empty site cannot reverse
+this order.  If \(c\) leaves first, consider its first return.
+All four sites are then filled by block labels.  Reentering the
+block would require another increasing step, so the returning
+label must land at \(a\).  Every exterior neighbor of \(c\) is at
+Manhattan distance at least four from every exterior neighbor
+of \(a\).  The trip would take at least six slides of that
+label alone, in addition to the two unit displacements.
+This excludes all nongate entries at cost six.
+\end{proof}
+
+A site outside the pipes will be called exterior.  Each visited
+exterior site except \(\beta\) started with a correct tile and
+ends with the same tile.  This label costs at least two slides.
+Let \(\mathcal E\) be the set of exterior sites visited by the
+blank, including \(\beta\), and form its edge-connected components.
+The label sets just used are disjoint, so
+\begin{equation}\label{pay:budget}
+ \ell\ \geq\ \sum_C b_C+2(|\mathcal E|-1),
+ \qquad |\mathcal E|\leq A+1.
+\end{equation}
+A component touches a pipe if some site of the component shares
+an edge with a site of that pipe.  We count even contacts at
+which the blank never crossed the edge.
+
+\subsection{Which pipes can one component touch?}
+\label{pay:geometric}
+
+The following argument uses the scale \(J\) of a unit grid edge
+and the reserve \(R\), with \(J\geq20R\) and \(R\geq A+100\).
+A coarse vertex \(v\) is drawn at \(Jv\).  Distances in this
+subsection are Manhattan distances unless a square neighborhood
+is specified.  We give the separation argument explicitly because
+placing a switch near a junction, or counting a contact only on
+the terminal face of an arm, could change the conclusion.
+
+\begin{lemma}\label{pay:near}
+Distinct pipes do not share an edge.  An exterior component
+touching at least two pipes has all its pipe contacts either
+at the corner or at one ordinary junction.  At an ordinary
+junction, a component of \(s\) sites touching \(r\) distinct
+pipes satisfies
+\begin{equation}\label{pay:rates}
+ s\ \geq\
+ \begin{cases}
+   8D-7 & r=2,\\
+   12D-8 & r=3,\\
+   16D-9 & r=4 .
+ \end{cases}
+\end{equation}
+There are no other possibilities for \(r\) there.
+\end{lemma}
+
+\begin{proof}
+Each printed pipe site belongs to a scaled unit edge, allowing
+overlap between consecutive pieces of the same pipe.  For an
+axial edge use the following outer rectangle.  Extend the
+longitudinal interval by \(12\) sites at each end and allow
+transverse displacement at most \(12\) from the grid line.
+For the special diagonal from the origin to \((J,J)\), use
+\([-12,J+12]^2\) intersected with \(|x-y|\leq23\).
+These bounds follow from the four-site strips, cap positions,
+interior splices and staircase of Section~\ref{print:sites}.
+In particular a splice lies longitudinally between \(10R\)
+and \(J-5R\) from the low end.
+
+Suppose two such sites are within \(R\) of one another and the
+supporting coarse edges differ.  If the first site lies outside
+both squares of radius \(3R\) in the maximum norm about its edge
+endpoints, an axial strip puts its longitudinal coordinate
+strictly more than \(2R\) from the adjacent grid lines.
+Thus a second axial edge must be parallel, on the same line
+and in the same unit interval.  A diagonal site within \(R\)
+would put that longitudinal coordinate within \(R+12+23\)
+of a grid line, also impossible.  For a first site on the
+diagonal, both coordinates are more than \(2R\) from the
+grid lines, excluding every axial strip.
+Consequently both sites lie within a square of radius \(4R\)
+about one endpoint of the first edge.  This must be an endpoint
+of the second edge as well.  Indeed any site of an axial strip
+within \(9R\) of a grid vertex has that vertex as an endpoint
+of its supporting edge, by \(J\geq20R\) and the margin \(12\).
+For the diagonal the two off-diagonal vertices of its unit
+square are excluded by \(|x-y|\leq23\).
+
+For two different pipes the common endpoint must be the origin
+or an ordinary junction.  The origin square of radius \(4R\)
+lies in the corner region \(x+y\leq8R\), disjoint from all
+ordinary junction squares.  Within the corner region only
+the edges incident to the origin can occur, by the \(9R\)
+test.  The possible sites are
+\begin{equation}\label{pay:corner}
+\begin{aligned}
+ P &: \quad x,y\geq d,\quad |x-y|\leq30,\\
+ Q_0 &: \quad x\geq t_0-2,\quad 0\leq y\leq5,\\
+ Q_1 &: \quad y\geq t_1-2,\quad 0\leq x\leq5 .
+\end{aligned}
+\end{equation}
+At an ordinary junction, measure coordinates from its scaled
+grid vertex.  A west contact satisfies
+\(x\leq3-4D,\ 0\leq y\leq3\), and an east contact satisfies
+\(x\geq4D,\ 0\leq y\leq3\).
+Interchange the coordinates for north and south.
+Only the terminal strips meet this square since all splices
+stay farther away.  These four arms have distinct pipe labels.
+Both the corner bounds and these arm bounds rule out
+edge adjacency between different pipes.
+
+For a connected exterior component of \(s\leq A+1\) sites,
+any two pipe sites adjacent to it are at distance at most
+\(s+1\leq R\).  Pick two on different pipes.
+Each further contact has a pipe label different from at least
+one of these two.  Applying the preceding argument to that pair
+gives the same grid vertex because the \(4R\) squares are
+disjoint.  This also identifies the physical junction if two
+junctions have the same set of four pipe labels.
+
+At an ordinary junction choose one actual pipe site per touched
+arm and adjoin these \(r\) sites to the component.
+The horizontal and vertical spans of a connected set add up to
+at most its cardinality minus one.  A spanning tree must cross
+each intervening horizontal and vertical cut.
+Two perpendicular arms have combined span at least \(8D-6\),
+and two opposite arms at least \(8D-3\).
+Three arms have combined span at least \(12D-6\) and four at
+least \(16D-6\).  Comparing with \(s+r-1\) proves
+\eqref{pay:rates}.  No ordering of the four contact sites along
+the faces is required.
+\end{proof}
+
+\subsection{Forcing the initial edge and the tree}
+\label{pay:recover}
+
+Every pipe contains a moved label and must be visited.
+Contract all sites of each pipe to one vertex.  The incidence
+graph between the pipes and the exterior components is connected,
+since the blank walk crosses only these incidences when changing
+parts.  This contraction only adds possibilities for connectivity.
+In particular, each component touches a pipe.
+Write \(S\) for the component containing \(\beta\).
+Every pipe contact of \(S\) lies in the corner, since it is at
+distance at most \(|S|\leq A+1\) from \(\beta\).
+
+Put \(\alpha=4D-1\) and \(\gamma=4D-6\).  By
+\eqref{pay:rates}, an ordinary component joining \(r\geq2\)
+pipes costs at least \(\alpha(r-1)+\gamma\) sites.
+Such a component reduces the number of connected classes by at
+most \(r-1\leq3\).  In reducing that number by \(a\), the total
+ordinary cost is therefore at least
+\begin{equation}\label{pay:rank}
+        \alpha a+\gamma\lceil a/3\rceil,
+        \qquad 3\alpha+\gamma=16D-9 .
+\end{equation}
+All ordinary components in this argument exclude \(\beta\).
+
+First merge \(P,Q_0,Q_1\) for free.  The remaining \(3T-1\)
+pipes must still be connected to that class using ordinary
+components.  Their total cost is at least \(f-\alpha\).
+This leaves at most \(2901\sigma+\alpha<3541\sigma\)
+paid sites for the corner.  But \(|S|-1\geq1800\sigma\),
+by the distance to the first pipe in \eqref{pay:corner}.
+Any other corner component touching two pipes costs at least
+\(1800\sigma\) sites as well.  Indeed \(x-y\) changes by one
+per step and takes values in \([-30,30]\) on \(P\),
+at least \(1900\sigma-7\) on \(Q_0\), and at most
+\(7-1900\sigma\) on \(Q_1\).  Two contacts on distinct pipes
+are thus at distance at least \(1800\sigma+1\).
+Also \(S\) cannot touch both \(Q_0,Q_1\), as its spans would
+then give \(|S|-1\geq t_0+t_1-6\geq3600\sigma\).
+This excludes both a second corner connection and a connection
+between the two side pipes.
+
+If \(S\) touched just one pipe, all \(3T+1\) required merges
+would be ordinary.  The resulting cost
+\(f+\alpha+\gamma+1800\sigma\) exceeds \(A\).
+Hence \(S\) touches exactly \(P,Q_z\) for a unique \(z\).
+Measure coordinates now with \(Q_z\) horizontal and set \(t=t_z\).
+Let \(X,Y\) be the largest coordinates in \(S\).  It contains
+a neighbor of \(P\) with both coordinates at least \(d-1\), and
+a neighbor of \(Q_z\) with first coordinate at least \(t-3\).
+Thus
+\begin{equation}\label{pay:floor}
+    |S|-1\ \geq\ X+Y\ \geq\ t+d-4 .
+\end{equation}
+
+The ordinary components must achieve \(3T\) merges, costing
+at least \(f\).  By \eqref{pay:budget} and \eqref{pay:floor}
+only \(\sigma+4\) further sites can be available.
+An extra component touching two or more pipes would add at least
+\(\gamma>\sigma+4\) in \eqref{pay:rank}.
+Consequently there are exactly \(T\) ordinary components touching
+multiple pipes and each touches four.  Starting with \(P,Q_z\)
+reached, repeatedly take a component crossing from reached to
+unreached pipes.  Connectivity ensures its existence until
+all pipes are reached.  Each component must add three new pipes,
+since \(T\) additions must cover \(3T\) pipes.
+This is the required tree order.  Its junctions are distinct
+because a repeated junction could add no new pipe.
+No selected junction meets \(Q_z\).  Any ordinary junction
+incident to it also meets \(P\), so it would have two already
+reached pipes when selected.  All these steps use finite connectivity tests
+on the footprint of the walk.
+
+\subsection{Charging mismatches and the two heads}
+\label{pay:heads}
+
+Set aside \(S\) and the \(T\) ordinary components just selected.
+Each remaining component touches one pipe.  Assign all such
+components touching \(Q_i\) to head \(i\), and all others to
+the body.  Define \(C_i\) to be \(b_{U_i}+b_{N_i}\) plus twice
+the number of sites assigned to head \(i\).
+Let \(C_{\rm body}\) be the sum of the other \(B-4\) block
+charges plus twice the number of remaining sites assigned to
+the body.  In particular \(L_{i1},\ldots,L_{i4}\) count as
+body blocks.  By \eqref{pay:budget},
+\begin{equation}\label{pay:sum}
+       \ell+2\ \geq\ C_{\rm body}+C_0+C_1+2(|S|+f).
+\end{equation}
+
+\begin{lemma}\label{pay:mismatch}
+For the input \(y\) read from the tree,
+\[
+       C_{\rm body}\ \geq\ 6(B-4)+2d_{\mathrm H}(y,y_0).
+\]
+If \(X\leq t-3\) in the coordinates of \eqref{pay:floor},
+the right side increases by two.
+\end{lemma}
+
+\begin{proof}
+A mismatching switch has a gate pointing to the unselected
+endpoint of its ordinary pipe.  Call the half toward that endpoint,
+including its leaf and the entire central bridge, the far side.
+The half designation on coarse vertices is constant along every
+edge except the cut edge containing the bridge.
+Near either endpoint of the cut edge the physical designation
+agrees with that endpoint.  Indeed the bridge is more than
+\(4R\) from each end.  If two adjacent sites on the same pipe
+have distinct supporting edges, the common endpoint test in
+Lemma~\ref{pay:near} puts them within \(4R\) of the same
+endpoint, so their designations agree.  This excludes a second
+crossing caused by a bend or a splice.
+
+On the cut edge transpose axes and rotate by a half turn as
+needed, putting the bridge in \(\{0,1\}^2\) with gate \((1,1)\)
+on the right.  Outside the bridge the near side lies in
+\[
+ \{x\leq-1\}\ \cup\ \{x=0,\ y\geq2\}
+\]
+and the far side lies in
+\[
+ \{x\geq2\}\ \cup\ \{x=1,\ y\leq-1\}.
+\]
+The second set in each union includes the protruding leaf.
+Thus an edge crossing from the near side to the far side must
+enter the bridge away from the gate.
+Moreover any ordinary junction square meeting the far side is
+at the unselected endpoint, by the same endpoint test and the
+two coarse side labels.
+
+The blank must visit this bridge.  At its first entry into the
+far side, arrival from within the pipe costs two extra slides
+at this bridge by Lemma~\ref{pay:six}.  Arrival from outside
+the pipe uses a visited exterior site.  Its component cannot
+be \(S\) since marked pipes are ordinary.  It cannot be one
+of the selected ordinary components since that would select
+the far endpoint.  Thus it is a single-pipe component assigned
+to the body.  Distinct switches lie on distinct pipes, so no
+such component pays twice.  This proves the first bound without
+any restriction on the order in which the blank visits switches.
+
+For the additional charge, consider the first entry into \(Q_z\).
+Before this entry no component touching only \(Q_z\) can have
+been reached, since the walk starts in \(S\).  No selected
+ordinary component touches \(Q_z\).  The entry must therefore
+come from \(S\).  When \(X\leq t-3\) it must hit the column
+\(x=t-2\) of \(L_{z3}\) or \(L_{z4}\).  Neither block has a gate
+in that column and neither is a switch.  Lemma~\ref{pay:six}
+gives an additional two slides on a separate set of labels.
+\end{proof}
+
+Call \(S\) attached to head \(i\) if it touches the particular
+block \(U_i\).  Touching the pipe elsewhere does not suffice.
+
+\begin{lemma}\label{pay:cap}
+Each \(C_i\) is at least \(12\).
+Equality requires the star \((t_i-1,0)\), in the local axial
+coordinates of \(Q_i\), to belong to \(S\).
+If \(S\) is unattached to head \(i\), then \(C_i\geq16\).
+In particular \(C_{1-z}\geq16\).
+\end{lemma}
+
+\begin{proof}
+Write \(U=U_i\), \(N=N_i\), and use \(Q_i\) horizontally.
+Both blocks cost at least six.  The gate of \(U\) is
+\((t_i,0)\).  Its only neighbor outside \(U\) on the board
+is the star.  Apart from \(N\), every neighbor outside \(U\)
+is exterior.  Every on-board neighbor of the star outside \(U\)
+is exterior as well.  These are direct checks on the two cap
+rows and the two columns before them.  No ordinary multi-pipe
+component can touch \(U\), by the corner separation.
+
+If \(b_U=6\), the star must be visited before the first entry
+into \(U\).  As the star is not \(\beta\), it has a distinct
+predecessor on the blank walk, also exterior and in the same
+component.  Unless the star is in \(S\), both sites are assigned
+to the head, proving the bound \(16\) in this case.
+In particular \(C_i=12\) requires the star to lie in \(S\).
+
+Now suppose \(S\) is unattached and \(b_U>6\).
+Evenness gives \(b_U\geq8\).
+Any exterior site assigned to this head, or any excess at \(N\),
+then suffices.  In the remaining case \(b_N=6\) and no exterior
+neighbor of \(U\) was visited.  We claim \(b_U\geq12\).
+
+Pair each entry into \(U\) with the next exit.  By induction
+\(U\) contains its four original labels before each entry.
+The blank enters from \(w\in N\) at \(p\in U\), pushing a label
+of \(U\) to \(w\).  The other three sites of \(N\) are occupied
+by its three nongate labels, which stay in \(N\) throughout by
+Lemma~\ref{pay:six}.  No label of \(N\) moves during the
+interior part of the visit.  The exit must return the displaced
+label, and \(w\) has just one neighbor \(p\) in \(U\).
+This proves the induction, with the label of \(p\) restored.
+Between the crossing steps is a closed blank walk inside \(U\)
+based at \(p\).  A walk shorter than four has no effect, by
+bipartiteness and immediate cancellation.  Each visit with a
+net effect therefore costs at least six moves of \(U\)-labels.
+Just one such visit would fix its entry site \(p\), whereas
+both possible entry sites on the right edge of \(U\) must move
+in its three-cycle.  At least two visits have a net effect.
+This proves the claim and finishes the head bound.
+\end{proof}
+
+\subsection{The equality case}
+
+\begin{proof}
+To finish Theorem~\ref{pay:read}, write
+\(C_{\rm body}=6(B-4)+2d_{\mathrm H}(y,y_0)+e\).
+Here \(e\geq0\) by Lemma~\ref{pay:mismatch}.
+The desired right side of \eqref{pay:cost} is
+\[
+         6(B-4)+2d_{\mathrm H}(y,y_0)+24+2(f+d+t).
+\]
+The contributions in \eqref{pay:sum} depend on three cases.
+The following lower bounds include the corner itself in \(|S|\).
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Condition & \(|S|\) & \(C_z\) & \(C_{1-z}\) & \(e\)\\
+\midrule
+Attached to \(U_z\) & \(d+t-1\) & \(12\) & \(16\) & \(0\)\\
+Unattached, \(X\geq t-2\) & \(d+t-2\) & \(16\) & \(16\) & \(0\)\\
+Unattached, \(X\leq t-3\) & \(d+t-3\) & \(16\) & \(16\) & \(2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first line use \(X\geq t-1\), and in every line use
+\(Y\geq d-1\).  The two charge lemmas give all remaining entries.
+Substitution in \eqref{pay:sum} proves \eqref{pay:cost}.
+The last two lines even give a surplus of at least two moves.
+
+Equality thus forces \(|S|=d+t-1\) and \(C_z=12\).
+The set \(S\) contains \((0,0)\), the star \((t-1,0)\),
+and a site \((a,b)\) with \(a,b\geq d-1\).
+If the blank visited \((0,1)\), this exterior site adjacent
+to the origin would be in \(S\) as well.
+Take a spanning tree of \(S\) and classify sites by the two
+indicators \([x>0]\) and \([y>0]\).  All four classes would be
+present.  Contracting the classes leaves a connected graph,
+requiring at least three edges crossing the first two coordinate
+cuts \(x=0\) to \(1\) or \(y=0\) to \(1\).
+The further cuts require another \(t-2\) horizontal edges and
+\(d-2\) vertical edges.  Hence \(|S|\geq d+t\), a contradiction.
+The same proof with coordinates exchanged covers the other
+branch.  Avoidance throughout the reversed walk is avoidance
+throughout the solution, as claimed.
+\end{proof}
+
+The proof accounts for the extra cost of a remotely
+entered head separately from every mismatch.  In particular,
+the extra body charge for \(X\leq t-3\) remains available even
+when the unselected head already costs \(16\).  This distinction
+will matter for replacements on a supplied solution.
+
+% plateau-en.tex
+\section{Improving and reconfiguring solutions}\label{plt:section}
+
+Suppose we have a solution of length $L$ and an improvement would save exactly two slides.
+How much of the solution must change to reach an improvement?
+For the guarded formula construction the answer is all $L$ slides in one step, or $L-1$ at a time if equal-length steps are allowed.
+The distinction persists when the number of intermediate solutions is unbounded.
+A second question concerns the set of \emph{shortest} solutions.
+Its reconfiguration graph has at most two components in our model.
+Deciding whether it has two is complete for $\Theta_2^{\mathrm P}$.
+
+Throughout this section the initial blank and the goal blank occupy the same corner $\beta$ of an $n\times n$ board.
+Use coordinates based at that corner, with its two neighbors denoted by $H=(1,0)$ and $V=(0,1)$.
+A half turn of sites and labels recovers the standard row-major convention.
+Write $A(p)$ for the goal site of the tile initially at $p$, with $A(\beta)=\beta$.
+The word of a solution records successive destinations of the blank.
+A state specifies the entire board.
+Let $\rho$ denote Manhattan distance between sites, and let $\operatorname{dist}$ count slides between states.
+
+A \emph{replacement of size at most $k$} keeps a prefix and a suffix of the word, possibly empty, and substitutes a walk between the two intervening states.
+Both the removed and the inserted portions have at most $k$ edges.
+A kept prefix determines its endpoint by forward play.
+The same holds in reverse for a kept suffix.
+Thus for legal solutions with common endpoints it suffices to compare the blank positions in the retained portions.
+Solutions may be walks with repetitions.
+A proper replacement on a solution of length $L$ has size at most $L-1$.
+
+The usual shortest path reconfiguration problem on an explicit graph changes one internal vertex at a time \citep{plt:bonsma}.
+Variants allow a consecutive block of vertices \citep{plt:gajjar,plt:domon}.
+On shortest paths of length $\ell\ge 2$, our proper replacement permits a window of $\ell-2$ internal positions.
+Positions inside the window may stay fixed.
+If every position in a changed block must differ, splitting at unchanged positions gives the same reachability relation on shortest paths, possibly with different step counts.
+Here the input describes a sliding puzzle, and the state graph can be exponentially larger than this description.
+
+\subsection{An improving solution is far from the supplied one}\label{plt:far}
+
+We recall the interface of the construction to specify exactly which costs are used.
+For an accepting assignment, write $z$ for its root bit, $y$ for its $h$ visible bits, $y_0$ for their prescribed values and $\delta\in\{0,1\}$ for the root bias.
+There is a solution of length
+\begin{equation}\label{plt:price}
+ K+2\delta z+2d_{\mathrm H}(y,y_0),
+\end{equation}
+where $K$ is fixed on the board.
+Every solution within the construction's budget yields an accepting assignment whose cost is at most its length.
+All costs in \eqref{plt:price} fit the budget.
+At equality the blank avoids the neighbor opposite the selected one throughout the solution.
+The selected neighbor is $V$ for $z=1$ and $H$ for $z=0$.
+These statements apply to the physical board and to arbitrary solutions within the budget, including solutions that depart from the prescribed routing procedure.
+
+Take a binary formula $F$ with $s$ nodes.
+Use $z\lor F$, no visible bits and $\delta=1$.
+The assignment $z=1$ with all other bits zero supplies a solution $w$ of length $L=K+2\le 2n^2$.
+An improvement exists precisely when $F$ is satisfiable.
+Every improvement has length $L-2$ and is optimal.
+The blank avoids $H$ on $w$ and avoids $V$ on every shorter solution.
+In particular, a single proper replacement cannot shorten $w$, since it keeps at least one end edge.
+Equivalently, every proper subwalk of $w$ is a shortest walk between its endpoints.
+
+\begin{theorem}[Separation in the slide metric]\label{plt:isolation}
+There is an initially misplaced site $p_*$ at distance $D=\rho(p_*,\beta)$ satisfying
+\[
+ 100D\ge 99n,\qquad
+ (710+390s)\max\{n-D,0\}\le 7n .
+\]
+For every shorter solution $u$, every state $B$ of $w$ and every state $C$ of $u$, with blank sites $p$ and $q$, every walk from $B$ to $C$ takes the blank through $\beta$.
+In particular,
+\begin{equation}\label{plt:cross}
+ \operatorname{dist}(B,C)\ \ge\ \rho(p,\beta)+\rho(q,\beta).
+\end{equation}
+One state of $w$, fixed independently of $u$, has distance at least $D$ from every state of every shorter solution.
+Each shorter solution also has such a state relative to $w$.
+Any alignment covering every time on each walk, with pauses allowed, has total paired distance at least $2D^2\ge(9801/5000)n^2$.
+\end{theorem}
+
+\begin{proof}
+On a solution using only neighbor $R$ at the corner, read the label at $\beta$ when the blank is away from the corner, and at $R$ when it is at $\beta$.
+Each slide preserves this reading.
+Hence for $p,q\ne\beta$ the corner labels at $B$ and $C$ are respectively $A(V)$ and $A(H)$, which differ by injectivity.
+Changing the label requires a visit to $\beta$.
+If either blank is already there, the visit is immediate.
+This gives \eqref{plt:cross}.
+
+We locate a distant misplaced tile in the actual layout.
+Let $m$ be the number of ports, $c$ the number of exchange columns, $M=500+100m+400c$ the frame side, and $N$ the number of matched pairs including the root.
+For this instance put
+\[
+ T=4N-3,\qquad B_0=2551T+2901,\qquad
+ J=20(B_0+100),\qquad n=130JM+17.
+\]
+The rightmost lower port has a main-cycle entrance at
+$(130+100m,300+400c)$, whose coordinate sum is $M-70$.
+The layout doubles the coordinates and uses tiles of width $65$.
+Both local coordinates of the junction are positive, so its coordinate sum is at least $130(M-70)+2$.
+Its four distinct arms include an ordinary pipe, since only three pipe names are exceptional.
+The smaller coordinate sum on the first unit edge of this arm is at least $130(M-70)+1$.
+With no visible bits, an ordinary pipe covers the scaled edge without a switch gap.
+At its first covered site the printed block contains a misplaced tile whose coordinate sum loses at most two.
+Taking its site as $p_*$ gives
+\[
+ D+2\ \ge\ J\bigl(130(M-70)+1\bigr),\qquad n-D\le 9100J .
+\]
+The formula compiler uses at least $s$ gates before the guard, so $M\ge7100+3900s$.
+Substitution yields both stated bounds.
+
+Every solution must visit $p_*$ or its tile would stay misplaced.
+Taking one such visit on each side gives the two pointwise claims, and the two selected states have distance at least $2D$.
+For the sum, let $a_0,\ldots,a_j$ be the successive distances of one blank from $\beta$.
+The endpoints are zero and $|a_{i+1}^2-a_i^2|\le a_i+a_{i+1}$.
+Summing separately before and after the visit to $p_*$ gives $\sum_i a_i\ge D^2$.
+Apply \eqref{plt:cross} to all aligned pairs.
+Each term on either walk occurs at least once.
+\end{proof}
+
+The family $F_0=\top$, $F_{i+1}=F_i\land x_i$ has improvements at unbounded sizes.
+The quantitative statement concerns a very large construction.
+The same counts give the following lower bounds for this implementation.
+\[
+ B_0+100\ge999992s,\qquad n\ge10\,139\,918\,880\,000\,s^2.
+\]
+This bound describes the cost of this particular layout.
+It places no lower bound on the size of the smallest puzzle with a separated solution.
+
+\subsection{An exact threshold even with equal-length changes}\label{plt:plateau}
+
+Let $\mathcal B_L$ consist of all solutions of length at most $L$ on this same board.
+To control walks of length exactly $L$, we need to know what an extra two slides can buy at the corner.
+Divide $\mathcal B_L$ into $\mathcal V$ (avoids $H$) and $\mathcal H$ (visits $H$).
+The supplied walk lies in $\mathcal V$.
+Every member of $\mathcal V$ has length $L$.
+
+\begin{lemma}[The second corner neighbor is a leaf]\label{plt:leaf}
+If the blank visits both $H$ and $V$ on a walk in $\mathcal B_L$, it visits neither $(1,1)$ nor $(0,2)$.
+Consequently every visit to $V$ on a walk in $\mathcal H$ occurs in a two-slide excursion $\beta,V,\beta$.
+\end{lemma}
+
+\begin{proof}
+We first establish a lattice bound.
+Let $S$ be a connected set of sites in the nonnegative quadrant containing $0,H,V$, at least one of $(1,1),(0,2)$, and a site $(a,b)$ with $a,b\ge2$.
+Then
+\begin{equation}\label{plt:toll}
+\begin{aligned}
+ |S|&\ge x+b+2 &&\text{for every } (x,y)\in S,\\
+ |S|&\ge X+b+3 &&\text{if }(X,0)\in S,\ X\ge2 .
+\end{aligned}
+\end{equation}
+A connected set has at least one plus the sum of its two coordinate spans in sites.
+Indeed a spanning tree must cross each intervening grid cut.
+When the set meets all four regions determined by the cuts $x=1/2$ and $y=1/2$, the two cuts together require at least three tree edges, improving the bound by one.
+
+If $(1,1)\in S$, identify columns zero and one by $x\mapsto\max\{0,x-1\}$.
+The image is connected and loses at least two sites, one in each of rows zero and one.
+The span bound in the image proves the first inequality.
+For the second, the images of $0,V,(X,0),(a,b)$ meet all four regions.
+If instead $(0,2)\in S$ and some positive column contains sites in both rows zero and one, identify those rows.
+The same argument works with the images of $0,(0,2),(X,0),(a,b)$.
+Otherwise row zero attaches to row one only at column zero.
+Reflect row zero across the vertical axis.
+The image stays connected and spans at least $b$ vertically.
+A site $(x,y)$ with $y>0$ has horizontal separation $x+1$ from the image of $H$.
+A site $(x,0)$ has separation $x+a$ from the image of $(a,b)$.
+These estimates prove \eqref{plt:toll}.
+
+We detail how the root accounting applies.
+The selected side cannot be $V$, since its lower bound is $L$ and equality excludes $H$.
+For side $H$, let $S$ be the component containing the origin among the visited sites outside the pipes.
+All sites of corner distance at most two lie outside the pipes.
+Thus the visits forbidden by the lemma would put $0,H,V$ and at least one of $(1,1),(0,2)$ in $S$.
+The trunk supplies $(a,b)\in S$ with $a,b\ge d-1$, where $d=1000$ is the trunk depth and $t=1900$ the horizontal tip coordinate in the zero-probe case.
+
+For clarity let $R$ be the required body payment, $e\ge0$ the excess actually charged to the body, $P$ the payment at the selected head and $f$ the fixed contribution from other components.
+The unselected head costs at least $16$.
+The root bill and the horizontal cost formula give
+\[
+  R+e+P+16+2(|S|+f)\ \le\ L+2,\qquad
+  L=R+24+2(f+d+t)+2.
+\]
+In particular
+\begin{equation}\label{plt:funds}
+ e+P+2|S|\le12+2(d+t).
+\end{equation}
+Here we use the head and body bounds from the physical cost proof in their following forms.
+If $S$ attaches to the horizontal head, it reaches some $x\ge t-1$, $P\ge12$, and equality $P=12$ requires $(t-1,0)\in S$.
+The first inequality of \eqref{plt:toll} gives $|S|\ge d+t$.
+Thus \eqref{plt:funds} forces equality at the head, and the second inequality gives $|S|\ge d+t+1$, a contradiction.
+Without attachment, $P\ge16$ and the side still forces some $x\ge t-3$.
+Equations \eqref{plt:toll} and \eqref{plt:funds} imply $|S|\ge d+t-2$ and every $x\le t-3$.
+In this last case the body bound for a component confined to $x\le t-3$ gives $e\ge2$, contradicting \eqref{plt:funds}.
+This excludes both continuations from $V$ other than the return to $\beta$.
+\end{proof}
+
+\begin{theorem}[Equal-length changes]\label{plt:threshold}
+Among finite sequences starting at $w$ and staying in $\mathcal B_L$, a shorter walk is reachable by replacements of size at most $k$ if and only if $F$ is satisfiable and $k\ge L-1$.
+Even with unrestricted replacements, no such sequence shortens $w$ if each state of each new walk must be at distance strictly less than $D$ from some state of its predecessor.
+\end{theorem}
+
+\begin{proof}
+Consider the first transition from $\mathcal V$ to $\mathcal H$.
+It cannot keep the first two edges.
+By Lemma~\ref{plt:leaf} these would be $\beta,V,\beta$, and removing them from the old walk would give a shorter walk still avoiding $H$.
+The reverse argument rules out keeping the last two edges.
+Keeping both the first and last edges is also impossible.
+The new walk would start and end through $V$.
+Deleting its first two slides would leave a shorter solution still visiting $V$, contrary to the avoidance property.
+Here every solution has length at least $2D\ge4$.
+At most one end edge survives in total, forcing the removal of at least $L-1$ edges.
+
+Conversely let $u$ be shorter.
+Keep the first slide of $w$, replace the rest by its immediate undo followed by $u$, then remove the initial two-slide excursion.
+The intermediate length is $L$ and the two replacements have sizes $L-1$ and $2$.
+
+For the metric condition, consider a walk in $\mathcal H$.
+Whenever the blank is away from $\beta$ and $V$, the corner label is $A(H)$.
+To see this, read the label at $H$ when the blank is at $\beta$ or $V$, and at $\beta$ otherwise.
+The leaf property makes this reading invariant even through an excursion to $V$.
+At a visit to $p_*$ the resulting state has distance at least $D$ from every state of every walk in $\mathcal V$ by the argument of \eqref{plt:cross}.
+The required first transition is therefore impossible.
+\end{proof}
+
+This is an obstruction for the stated solution edits under a length cap.
+It allows no inference about searches that exceed the cap or reason about the board globally.
+There is also a decision consequence for arbitrary supplied legal walks of length $L\ge4$ with the same initial and final blank.
+A shorter solution always saves at least two slides by grid parity.
+The preceding two replacements work with any such saving.
+Thus improvement by edits of size $L-1$ under the cap is NP-complete.
+A shorter solution is a certificate, and the guarded construction gives hardness even when every proper subwalk of the supplied walk is shortest.
+
+\subsection{The graph of optimal solutions}\label{plt:graph}
+
+For any board with the prescribed corner blank, let $\mathcal G(A)$ have one vertex for each shortest solution.
+Distinct vertices are adjacent when a single proper replacement suffices.
+Call the graph disconnected if two vertices lie in different components, so an unsolvable board fails this test.
+For a nonempty solution $u$, its \emph{end pair} lists the first neighbor of $\beta$ and the final neighbor before returning to $\beta$.
+Two pairs are opposite if both coordinates differ, and mixed relative to one another if exactly one differs.
+
+\begin{proposition}\label{plt:pairs}
+Two distinct optimal solutions are adjacent exactly when their end pairs agree in at least one coordinate.
+Every component has diameter at most two.
+The graph is disconnected precisely when exactly two opposite pairs occur, in which case it consists of two cliques.
+\end{proposition}
+
+\begin{proof}
+A proper replacement keeps at least one end edge.
+Conversely a common end edge lets us replace the entire remainder, by determinism or reverse determinism.
+Place the occupied pairs in a $2\times2$ array.
+Each occupied cell is a clique, and a shared row or column gives all cross edges.
+Any third occupied cell joins two opposite cells in two steps.
+The empty graph and the singleton at length zero satisfy the statement directly.
+\end{proof}
+
+A small example illustrates the size distinction.
+Number a $3\times3$ grid from zero in row-major order, with the corner at zero.
+Take the board $(0,1,2,3,4,8,6,5,7)$, where each entry gives the tile's goal site.
+For $i=1$ or $3$ the blank word
+\[
+ i,\ 4,\ 7,\ 8,\ 5,\ 4,\ i,\ 0
+\]
+solves it.
+Site $8$ is misplaced and lies four steps away, proving optimality.
+An eight-step solution has no intermediate visit to zero.
+The tile carried to zero by the first slide is initially at its goal, and the final slide must put it back there.
+Thus only the two diagonal pairs occur.
+
+\subsection{Complexity of detecting a second component}\label{plt:complexity}
+
+All reductions below use explicit boards, ordinary unit slides and polynomial-time many-one maps.
+The displacement of every tile on every board produced is at most two.
+The boards are solvable.
+An attached legal walk always has length at most $2n^2$.
+For the two questions with a supplied solution, every proper subwalk of the supplied solution is shortest on the hard instances.
+Use $\mathrm{DP}=\{L_1\setminus L_2\mid L_1,L_2\in\mathrm{NP}\}$ and $\Theta_2^{\mathrm P}=\mathrm P^{\mathrm{NP}[O(\log r)]}$, where $r$ is the input length \citep{plt:py,plt:wagner}.
+
+\begin{theorem}\label{plt:classes}
+The following problems have the indicated completeness classifications.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Question & Complete for\\
+\midrule
+Is $w$ optimal and is another optimum outside its component? & $\mathrm{DP}$\\
+Is $\mathcal G(A)$ disconnected, given only the board? & $\Theta_2^{\mathrm P}$\\
+Is it disconnected, given an optimum $w$ and the promise below? & $\mathrm{NP}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row, no optimum has a mixed pair relative to $w$.
+Completeness there is for a promise problem with reductions respecting both promises.
+\end{theorem}
+
+\begin{proof}
+For the first question require a valid $w$ and an equally long valid solution with the opposite pair.
+Exclude the existence of a shorter solution or an equally long one with a mixed pair.
+These are two NP tests with the second negated.
+Proposition~\ref{plt:pairs} proves their equivalence to the question.
+For length zero reject directly.
+Under the last row's promises only the positive test is needed.
+For the board alone we can find the shortest length by binary search with an NP oracle using Lemma~\ref{grid:short}.
+Reject unreachable boards.
+At the optimum length ask if an opposite pair of solutions exists and if a mixed pair exists.
+Accept exactly when the first answer is positive and the second negative.
+Each test requests at most two solutions.
+
+For the promise lower bound, use $z\lor F$ with $\delta=0$ and no visible bits.
+The supplied walk through $V$ is always optimal.
+Every optimum attains equality in \eqref{plt:price}, hence uses only one side.
+The $H$ side is occupied precisely when $F$ is satisfiable.
+This proves NP-hardness, with no mixed pairs.
+
+For the first row take formulas $F,G$ and a fresh visible bit $y$ prescribed to be zero.
+Use $\delta=1$ and
+\[
+ z\ \lor\ \bigl((y\land F)\lor(\neg y\land G)\bigr).
+\]
+The supplied assignment has $z=1,y=0$ and costs $L=K+2$.
+A cheaper solution exists exactly when $G$ is satisfiable.
+Such a solution has length $K$ and both end edges horizontal.
+The supplied solution has both end edges vertical, so the argument
+of Corollary~\ref{grid:single} again excludes every proper shortening.
+If $G$ is unsatisfiable, all optima attain equality in \eqref{plt:price}.
+The only other side at cost $L$ requires $z=0,y=1$, which is possible exactly when $F$ is satisfiable.
+The first row therefore tests satisfiability of $F$ and unsatisfiability of $G$.
+This pair problem is DP-complete by applying the SAT reduction to the two NP languages in the definition of DP.
+
+\paragraph{Parallel SAT queries.}\label{plt:parallel}
+For the board-only lower bound let $F_1,\ldots,F_h$ be independent SAT queries and $G$ a Boolean formula in their answer bits.
+Evaluating $G$ on the true answers is $\Theta_2^{\mathrm P}$-hard.
+Indeed unfold an $O(\log r)$-query polynomial-time computation on a length-$r$ input into its polynomial-size binary answer tree.
+Convert each oracle query to SAT and take the disjunction of the answer conditions along all accepting branches.
+This yields a formula of polynomial size even with no shared subexpressions.
+
+Give each $F_i$ a separate witness block $x_i$, make the claimed answers $y_i$ visible, prescribe all of them to be one, and take $\delta=0$.
+Use the formula
+\begin{equation}\label{plt:parallel-formula}
+ (z\lor G(y))\ \land\
+ \bigwedge_{i=1}^{h}\bigl(\neg y_i\lor F_i(x_i)\bigr).
+\end{equation}
+An assignment with $z=1$ and all claims zero gives a legal solution without knowing any answer.
+Write $y^*$ for the true SAT vector.
+For every accepting assignment the set of positive claims is a subset of the positive entries of $y^*$.
+The whole set is achievable at $z=1$ using independent witnesses.
+It uniquely minimizes the Hamming penalty among feasible claim vectors.
+Consequently every optimal solution decodes to $y^*$ and attains equality in \eqref{plt:price}.
+There is always an optimal $V$ side.
+The $H$ side occurs exactly when $G(y^*)$ is true.
+Proposition~\ref{plt:pairs} gives the required board-only equivalence.
+Discard the supplied walk.
+
+For size accounting one may pad each query to a common variable count $a_0$ after dense renaming.
+If each query has at most $s_0$ nodes, \eqref{plt:parallel-formula} uses $1+h+ha_0$ input slots and at most $h(s_0+3)+|G|+4$ formula nodes, with binary truth tables.
+There are at most four gates per node.
+The layout bound $n=O((h+1)m^4)$ for $m$ ports and the polynomial-time board and walk construction therefore apply to these explicit instances.
+The two smaller reductions use the same construction with zero or one visible bit.
+\end{proof}
+
+The promise in the last row is important for its upper bound.
+The proof leaves open that classification when a supplied optimum is the only promise.
+The board-only hardness already holds on outputs where the graph is a clique or a disjoint union of two cliques.
+Large component diameters play no role.
+
+\paragraph{Verification scope.}
+The Lean development proves the physical separation and alignment bounds in \texttt{TileGap}, the exact threshold and neighborhood obstruction in \texttt{TilePlateau}, and the general two-change argument in \texttt{TileEscape}.
+The end-pair criteria and bounded oracle algorithm are in \texttt{TileDP}, \texttt{TileCorner} and \texttt{TileAllGraph}.
+The executable formula, two-formula and parallel-query reductions have correctness statements in \texttt{TileCliques}, \texttt{TileDouble} and \texttt{TileParallel}.
+The complexity-class conclusions use the ordinary encoding and time analysis and the standard SAT completeness theorem in addition to the checked statements.
+
+% quantifiers-en.tex
+\section{Quantifying over initial positions}\label{qnt:section}
+
+Let \(P,Q\) be two explicit \(n\times n\) tables, each a permutation
+of the labels, including the blank.  At site \(p\) allow either
+\(P(p)\) or \(Q(p)\).  A \emph{completion} is a permutation \(A\)
+satisfying all these conditions.  Equal choices at a site give just
+one label.  We count distinct completed boards, even if a board
+has many shortest solutions.  Write \(D(A)\) for its distance in
+single slides to the row-major goal, taking \(+\infty\) for an
+unreachable board, and put
+\[
+ W(P,Q)=\max\bigl(\{0\}\cup
+ \{D(A): A\text{ is a completion},\ D(A)<+\infty\}\bigr).
+\]
+Thus an empty set of reachable boards has value zero.
+The tables are part of the input.  This leaves open the complexity
+of testing the corresponding worst distance over the entire
+reachable component given only the side length and a threshold.
+
+\subsection{A family of boards for one formula}
+
+For a Boolean formula \(F(y,x)\) on \(h\) visible and \(r\) auxiliary
+bits, let \(S_F=\{y:\exists x\ F(y,x)\}\).  When we distinguish a
+root bit \(z\), include it among the auxiliary bits.  We use
+\(d_{\mathrm H}\) for Hamming distance.
+
+\begin{theorem}[Distances to projected assignments]\label{qnt:projection}
+Given \(F\) of size \(s\), one can construct in polynomial time
+a common template and an integer \(K\).  Printing a prescribed
+word \(w\in\{0,1\}^h\) gives a board \(A(w)\) with
+\[
+ n=O\bigl((h+1)(h+r+s+1)^4\bigr),\qquad K+2h\le 2n^2.
+\]
+Every board is solvable, the blank starts at its goal corner, and
+the initial Manhattan distance of each tile is at most two.
+For \(0\le j\le h\) we have
+\begin{equation}\label{qnt:radius}
+ D(A(w))\le K+2j
+ \quad\Longleftrightarrow\quad
+ \exists y,x\ \bigl(F(y,x)\land d_{\mathrm H}(w,y)\le j\bigr).
+\end{equation}
+If \(S_F\ne\varnothing\), then
+\begin{equation}\label{qnt:distance}
+ D(A(w))=K+2\min_{y\in S_F}d_{\mathrm H}(w,y).
+\end{equation}
+The possible optimal first directions are precisely the values of
+\(z\) in the minimizing assignments when a root bit is specified.
+Each such solution returns by its first edge and avoids the other
+corner neighbor.
+
+Boards \(A(w),A(w')\) differ at exactly
+\(3d_{\mathrm H}(w,w')\) sites.  As \(w\) varies on any \(k\)
+coordinates, fixing the others, the resulting \(2^k\) boards are
+exactly the completions of the two boards with these \(k\)
+coordinates set to all zeros and all ones.
+\end{theorem}
+
+\begin{proof}
+Use a fresh unused root input if necessary, and apply
+Theorem~\ref{grid:realization} with \(\delta=0\), prescribing
+\(y_0=w\).  Testing prices at most \(K+2j\) gives
+\eqref{qnt:radius} even when \(S_F\) is empty.  Taking the
+minimum in \eqref{grid:price} proves \eqref{qnt:distance} and
+the direction assertion whenever \(S_F\) is nonempty.
+
+The size bounds of the drawing and \eqref{print:scale} give the
+stated order.  For instance, the ordinary construction with a
+fresh root has the explicit upper bound
+\[
+ \begin{aligned}
+ t&=21+3(h+r+1)+156s,\qquad X=500+100t+200t^2,\\
+ n&\le 4\,000\,000(h+1)\cdot40t^2(2X+1).
+ \end{aligned}
+\]
+Here \(t\) bounds the occurrence count in \eqref{rgb:sizes}, \(X\) bounds the frame
+parameter and \(40t^2\) bounds the number \(T\) of selected
+junctions.
+
+Finally, in the local order \(a,b,c,d'\) of a bridge the printed
+tuples are \((a,c,d',b)\) and \((d',a,c,b)\).  Choosing one entry
+among the first three forces the other two by distinctness.
+The triples are disjoint and each exchanges the same three labels
+between its two settings.  This proves the assertions on differences
+and completions.
+\end{proof}
+
+\subsection{Thresholds and counts}
+
+For a decision class \(\mathcal C\) we use
+\(\#\!\cdot\!\mathcal C\) to count words of a specified polynomial
+length satisfying a predicate in \(\mathcal C\)
+\citep{qnt:count}.  A parsimonious reduction preserves the integer
+count exactly.  For upper bounds use a canonical encoding of
+each board, with trailing padding fixed if needed.  We use the
+standard quantified Boolean characterizations of the polynomial
+hierarchy and of polynomial space \citep{qnt:stock}.
+In these characterizations a polynomial-time test can be replaced
+by a polynomial-size circuit by writing down all stages of its
+computation.  An existential block can store gate values, checked by
+a conjunction of local truth tables.  In an innermost universal
+block, use implication from consistency of the gate values.
+Neither convention adds choices to the counted coordinates.
+
+\begin{theorem}\label{qnt:worst}
+Testing \(W(P,Q)\le k\) is \(\Pi_2^{\mathrm P}\)-complete and
+testing \(W(P,Q)>k\) is \(\Sigma_2^{\mathrm P}\)-complete.
+Counting reachable completions with \(D(A)\le k\) is complete for
+\(\#\!\cdot\!\mathrm{NP}\), and counting reachable completions with
+\(D(A)>k\) is complete for \(\#\!\cdot\!\mathrm{coNP}\), both
+under parsimonious reductions.  All four lower bounds hold when
+every completion is solvable with distance in \(\{k,k+2\}\)
+and satisfies the displacement and blank restrictions of
+Theorem~\ref{qnt:projection}.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{grid:short} a reachable board has a solution
+of length \(O(n^3)\), and we can test reachability in polynomial
+time.  Even for a binary threshold, testing \(D(A)\le k\) therefore has
+polynomial certificates.  For \(W\le k\) universally supply a
+candidate board and existentially supply a short solution, accepting
+vacuously for malformed, disallowed or unreachable candidates.
+This proves the decision upper bounds.  The board predicate for the
+first count lies in NP.  The conjunction of reachability and the
+failure of the short-solution test lies in coNP.
+
+For hardness start with any \(F(y,x)\), introduce a visible bit
+\(u\), and print the formula
+\[
+             (u=1)\lor F(y,x)
+\]
+with \(u\) held at zero and the \(y\) coordinates free.  Every
+\(y\) gives a single completion.  By \eqref{qnt:distance} its
+distance is \(K\) if \(\exists x\ F(y,x)\) and \(K+2\) otherwise.
+Taking \(k=K\) yields both reductions from quantified formulas and
+both exact counts, including the case of many witnesses for one
+\(y\).
+\end{proof}
+
+\begin{proposition}[Number of choices]\label{qnt:space}
+Suppose \(P,Q\) differ at \(d\) sites and \(P^{-1}Q\) has \(c\)
+nontrivial cycles.  There are \(2^c\) completions.  If the blank
+stays at the goal corner and all completions are solvable, then
+\(3c\le d\), with equality attainable for every \(c\).
+When \(2^c\) is at most the input length, testing \(W(P,Q)\le k\)
+is NP-complete.  Hardness already holds for two completions
+differing at three sites and having the same distance.
+\end{proposition}
+\begin{proof}
+If \(P(j)=Q(i)\) with \(i\ne j\), the choices at \(i,j\)
+must agree.  Otherwise that label appears twice or not at all.
+Conversely, choosing one table per cycle gives a permutation.
+This proves the count.  Changing just an even-length cycle
+reverses permutation parity and hence cannot preserve solvability
+when the blank is fixed.  Every nontrivial cycle therefore has
+length at least three under the stated conditions.  The triples
+in Theorem~\ref{qnt:projection} attain equality.
+
+Compute the cycles in polynomial time.  Under the bound on
+\(2^c\), list all completions, discard unreachable ones and
+guess a short solution for each remaining board using
+Lemma~\ref{grid:short}.  For hardness in the proof of
+Theorem~\ref{qnt:worst} take \(F\) to be a SAT instance with
+one additional free bit that does not occur in the formula.
+The two completions have distance \(K\) in the satisfiable
+case and \(K+2\) otherwise.
+\end{proof}
+
+\subsection{Exact values and bounded costs}
+
+Let \(H(a,b)\) be a polynomial-size feasibility test, with at
+least one feasible \(b\) for every \(a\), and let the integer cost
+\(c(a,b)\) lie in \([0,M]\) on feasible pairs.  Here \(M\) is
+polynomially bounded.  We allow circuits for the cost and test.
+Write \(1^j0^{M-j}\) for the unary code of \(j\).
+
+\begin{lemma}\label{qnt:maxmin}
+Polynomial-time constructions realize, respectively,
+\[
+ D(A)=K+2\min_{b:H(b)}c(b),\qquad
+ W(P,Q)=K+2\max_a\min_{b:H(a,b)} c(a,b)
+\]
+with the corresponding construction's base \(K\).
+In the first case one can recover a minimizing \(b\) from any
+shortest solution.
+\end{lemma}
+\begin{proof}
+For the first assertion use a visible word of length \(M\)
+prescribed to be zero.  Require \(H(b)\) and make the word equal
+the unary code of \(c(b)\).  Apply \eqref{qnt:distance}.  The
+converse for a shortest solution extracts an accepting assignment
+of that cost.  This extraction is polynomial.  One may simulate
+the slides, record the visited exterior sites, compute their
+connected components, read the selected junctions and invert the
+assignment construction.
+
+For the second assertion repeat each bit of \(a\) exactly \(2M+1\)
+times, writing \(E(a)\) for the result.  Let \(\mu(v)\) take the
+majority of each group.  Use visible words \((v,u)\) and require
+\(H(\mu(v),b)\) and \(u\) equal to the code of \(c(\mu(v),b)\).
+Make the prefix free and prescribe the suffix \(0^M\).
+At a printed prefix \(w\), the penalty in units of two slides is
+\begin{equation}\label{qnt:penalty}
+ \min_{v,b:H(\mu(v),b)}
+ \bigl(d_{\mathrm H}(w,v)+c(\mu(v),b)\bigr).
+\end{equation}
+Keeping \(v=w\) bounds this by the desired maximum.  At
+\(w=E(a)\) no minimizer changes more than \(M\) prefix bits.
+Within that radius every majority still equals its original bit.
+Thus \eqref{qnt:penalty} there equals the minimum cost for \(a\).
+This also explains why mixed prefixes cannot inflate the maximum.
+Group counts, comparisons and unary coding have polynomial-size
+circuits, and their auxiliary bits are existential.
+\end{proof}
+
+Write
+\(\mathrm{D}_2^{\mathrm P}=
+\{L_1\setminus L_2:L_1,L_2\in\Pi_2^{\mathrm P}\}\).
+For function completeness we use polynomial-time metric reductions.
+One computes an instance, obtains one value, then uses that value
+and the original input in polynomial time \citep{qnt:krentel}.
+Write \(l\) for input length.
+
+\begin{theorem}\label{qnt:exact}
+Deciding \(W(P,Q)=k\) is \(\mathrm{D}_2^{\mathrm P}\)-complete.
+Computing the distance of one board, with a special value for
+unreachable boards, is complete for
+\(\mathrm{FP}^{\mathrm{NP}[O(\log l)]}\).
+Computing \(W\) is complete for
+\(\mathrm{FP}^{\Sigma_2^{\mathrm P}[O(\log l)]}\).
+\end{theorem}
+\begin{proof}
+For equality take the difference of the two tests at \(k\)
+and \(k-1\), taking the latter as false at \(k=0\).
+For hardness put \(U_F=\forall a\,\exists x\,F(a,x)\) and
+define \(U_G\) similarly.  All pairs are feasible.  Use the cost
+\[
+ [\neg F(a,x)]+[\neg(F(a',x')\land G(b,y))],
+\]
+with \(a,a',b\) chosen by the maximizer and \(x,x',y\) by the
+minimizer.  Brackets denote indicators.  The two terms have
+independent variables.  The maximum of the minima is
+\([\neg U_F]+[\neg(U_F\land U_G)]\), which equals one exactly
+when \(U_F\) holds and \(U_G\) fails.
+Lemma~\ref{qnt:maxmin} therefore gives the test at \(K+2\).
+
+The function upper bounds follow by binary search over the cubic
+distance bound using the respective threshold oracles.
+For the reverse reductions, unfold a polynomial-time computation
+with \(q=O(\log l)\) adaptive queries into its polynomial-size
+answer tree.  Pad short branches with false queries.  An answer
+string has rank \(r\) in binary, with the first answer most
+significant and yes encoded by one.  Set \(M=2^q-1\).
+Among strings whose claimed yes answers are all true along their
+own branch, the honest string has largest rank.  A larger string
+would first disagree by claiming yes at a false query.
+
+For an NP oracle let the minimizer supply the answers and a witness
+for each claimed yes.  Require all these witnesses to pass and
+charge \(M-r\).  The all-no string is feasible.  The first
+construction of Lemma~\ref{qnt:maxmin} yields the honest rank.
+For a \(\Sigma_2^{\mathrm P}\) oracle write a query as
+\(\exists u\,\forall v\,R(u,v)\).  The maximizer supplies the
+answers and the \(u\)'s.  The minimizer supplies independent
+challenges \(v\) for the claimed yes answers.  Charge \(r\) if
+every claimed yes passes and zero otherwise.  There is no
+feasibility restriction.  The second construction yields the
+honest rank, including when it is zero.  In both cases the binary
+rank with its leading zeros specifies the branch and hence the
+output.  Both the complete answer tree and the unary cost range
+are polynomial here.  Binary costs of arbitrary magnitude lie
+outside this argument.
+\end{proof}
+
+\subsection{A common first move and two direction counts}
+
+For the direction tests require the blank at its goal corner,
+whether on a single board or in both tables.
+On a reachable completion write \(\mathrm{Via}_i\) if some shortest
+solution starts in direction \(i\), and \(\mathrm{Must}_i\) if
+every shortest solution does.  Both predicates are false on
+unreachable boards and on the solved board, whose shortest solution
+has no first move.  A direction is \emph{common} if it satisfies
+\(\mathrm{Via}_i\) on every reachable completion.
+
+Write \emph{forced throughout} when \(\mathrm{Must}_i\) holds on
+every reachable completion.  In a promise problem we require
+correctness only on inputs meeting the promise, and every instance
+produced for hardness meets it.
+
+\begin{corollary}[Exact length and a first move]\label{qnt:single}
+On a single board, deciding \(D(A)=k\) is \(\mathrm{DP}\)-complete.
+For a specified \(i\), deciding \(\mathrm{Via}_i\) and deciding
+\(\mathrm{Must}_i\) are both \(\Theta_2^{\mathrm P}\)-complete.
+The latter two lower bounds hold simultaneously on boards where
+all optimal solutions agree on their first edge.  One can also
+supply two equally long solutions starting in opposite directions.
+All three lower bounds allow the restrictions of
+Theorem~\ref{grid:realization}.
+\end{corollary}
+\begin{proof}
+For equality take the difference of the threshold tests at \(k\)
+and \(k-1\), with the latter false at zero.  Given formulas \(F,G\)
+on disjoint variables, take visible bits \(a,b\) prescribed to be
+zero, \(\delta=0\), and the condition
+\[
+                    (a\lor F)\land(b\lor(F\land G)).
+\]
+The minimum \(a+b\) is two if \(F\) is unsatisfiable and zero
+if both are satisfiable.  Hence \(D(A)=K+2\) exactly when \(F\)
+is satisfiable and \(G\) is unsatisfiable.  This is the pair
+problem in the proof of Theorem~\ref{plt:classes}.
+
+For the direction tests first obtain the distance using logarithmically
+many NP queries.  Reject the solved and unreachable cases.  One
+more NP query tests existence of an optimum starting in a specified
+direction.  Its use with the opposite direction and negation gives
+the universal test.
+
+For hardness use the NP answer tree of
+Theorem~\ref{qnt:exact}, with \(M=2^q-1\) and leaf output
+\(b(r)\in\{0,1\}\) at answer rank \(r\).  Take \(M+1\) visible
+bits printed as zeros and \(\delta=0\).  One branch of the formula
+requires the witnesses to the claimed yes answers, the unary
+encoding of \(M-r\) followed by one zero, and \(z=b(r)\).
+The other branch requires just the all-one visible word.
+It gives explicit solutions of length \(K+2(M+1)\) for either
+root value.  The first branch always costs less.  Its minimum
+uses precisely the honest answer string, so the common optimal
+first direction is the output of the computation.  Complement
+that output to exchange the two specified directions.
+\end{proof}
+
+\begin{theorem}[Common and forced directions]\label{qnt:common}
+Each assertion below applies both to a specified direction and to
+the question whether some direction works.
+\begin{enumerate}
+\item Testing commonality is \(\Pi_2^{\mathrm P}\)-complete even
+when all completions have the same known finite distance \(K\).
+\item Testing commonality and testing whether a direction is
+forced throughout are both \(\Pi_2^{\mathrm P}\)-complete even
+when every completion has distance \(K\) or \(K+2\) and all
+shortest solutions on each board agree on their first direction.
+\item With a single known distance \(K\) for every reachable
+completion, testing whether a direction is forced throughout is
+\(\mathrm{coNP}\)-complete as a promise problem.  If the first
+direction is also unique on each reachable completion, both tests
+are \(\mathrm{coNP}\)-complete under the promise.
+\item When all reachable completions have one common distance
+but its value is not supplied, testing whether a direction is forced
+throughout is \(\Theta_2^{\mathrm P}\)-complete.  If the first
+direction is also unique on each reachable completion, both tests
+are \(\Theta_2^{\mathrm P}\)-complete.  Hardness holds with just
+two completions differing on three labels.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Universally choose a completion and a solution within the universal
+cubic bound.  For commonality require a solution starting in the
+specified direction and no longer than the supplied one.  For a
+forced direction accept if the supplied solution starts that way,
+and otherwise require a strictly shorter one.  Invalid challenges
+pass automatically.  A shortest solution is an admissible
+challenge on any reachable completion, so these tests are exact.
+For the disjunction over two directions universally choose two
+independent challenges and allow a response to either one.
+If neither direction works, the two failing challenges refute
+the disjunction.
+
+For part 1 take a free bit \(b\) in addition to \(y\), and set
+\[
+             (z\lor b)\land(\neg z\lor\neg b\lor F(y,x)).
+\]
+At \(b=0\) exactly direction one is optimal.  At \(b=1\) direction
+zero always works and direction one works exactly when
+\(\exists x\, F(y,x)\).  All costs are \(K\) by
+Theorem~\ref{qnt:projection}.  This reduction allows ties between
+directions on one board.
+
+For part 2 write \(E(y)=(y,y,0)\) and call its images centers.
+Let \(T(v)\) test whether \(v\) is a center and \(a(v)\) read its
+first copy.  Both tests are immediate from the coordinates.
+Use a free prefix \(v\), a suffix \(u\) prescribed to be zero
+and the formula
+\begin{equation}\label{qnt:duo}
+\begin{aligned}
+ &(u=0\land T(v)\land F(a(v),x)\land z=0)\\
+ &\qquad{}\lor (u=1\land (z\leftrightarrow T(v))).
+\end{aligned}
+\end{equation}
+The second branch accepts every prefix, independently of all the
+witness bits.  At a printed prefix \(w\) it can cost one unit by
+taking \(v=w\), where one unit is two slides above the base.
+Every other choice in that branch costs at least two units.
+At a center \(w=E(y)\) the first branch costs zero exactly when
+\(F(y,x)\) has a witness.  Without a witness any first-branch
+candidate is at least two units away, since distinct centers differ
+in at least two positions.  At a noncenter, the second branch with
+\(v=w\) uses direction zero.  A first-branch candidate may tie it
+but also uses direction zero.  We conclude that
+\[
+ \text{the unique optimal direction is one}
+ \quad\Longleftrightarrow\quad
+ w=E(y)\ \text{for some }y\text{ with }\neg\exists x\,F(y,x).
+\]
+A prefix ending in one always forces direction zero, even with
+no \(y\) bits.  Thus direction zero is common, equivalently forced throughout,
+exactly when \(\forall y\,\exists x\,F(y,x)\).  The number of completions forcing direction one is exactly
+the number of counterexamples \(y\).
+
+For part 3 a counterexample to a forced direction consists of one
+completion and a length-\(K\) solution that fails to start in that
+direction.  Two such challenges handle the disjunction.
+Under the promise, any valid challenge of this kind is shortest
+and obeys the cubic bound.  When each first direction is unique,
+commonality and being forced throughout coincide.  For hardness
+take an extra free bit \(b\) and the sole condition
+\(z=(b\land F(y))\).  Each prefix has cost \(K\) and a unique
+direction.  Direction zero works throughout exactly when \(F\)
+is unsatisfiable.  At \(b=0\) direction one is excluded.
+
+For part 4 ask whether \emph{some} completion admits a solution
+of length at most \(k\).  This is an NP question.  If there is
+no solution within the cubic bound, both universal tests hold
+vacuously.  Otherwise binary search gives the common distance,
+and a final NP query checks for the counterexample in part 3.
+For hardness take \(q\) parallel NP questions with a Boolean
+output circuit \(C\), as in \eqref{plt:parallel-formula}.
+Allow an answer to claim yes only with a witness, and charge one
+unit for every claimed no by printing the fee bits as zeros.
+Use an auxiliary bit \(j\) for the output of \(C\) on the
+claimed answers.  Add one free bit \(b\) and require
+\[
+                             z=b\land\neg j.
+\]
+For either printed bit \(w\) the total surcharge in units is
+the number of claimed no answers plus \([b\ne w]\).
+Every minimum uses the truthful answers and \(b=w\), since these
+choices are independently feasible and attain both lower bounds.
+The distance therefore agrees on the two boards.  The unique
+first directions agree exactly when \(C\) accepts the truth.
+All gates of \(C\) can be recorded with auxiliary variables.
+Swapping root values gives the other specified direction in
+each reduction.
+\end{proof}
+
+\begin{theorem}[Counting optimal directions]\label{qnt:census}
+Counting completions satisfying \(\mathrm{Via}_1\) and counting
+those satisfying \(\mathrm{Must}_1\) are both complete for
+\(\#\!\cdot\!\Theta_2^{\mathrm P}\) under parsimonious reductions.
+Hardness holds when every completion is reachable and, on each
+completion, all shortest solutions have the same first direction.
+\end{theorem}
+\begin{proof}
+On a given board compute the optimal distance by logarithmically
+many NP queries, then ask for a solution of this length starting
+in the specified direction or violating that requirement.  This
+gives the two upper bounds.
+
+Let the words being counted be \(x\in\{0,1\}^m\).  For each \(x\)
+the predicate uses \(q\) parallel NP questions
+\(\exists y_i\,F_i(x,y_i)\) and a polynomial-size Boolean circuit
+\(C\) for the output.  As in the argument for
+\eqref{plt:parallel-formula}, this suffices for every
+\(\Theta_2^{\mathrm P}\) predicate.  Unfold the logarithmic answer
+tree symbolically, keeping \(x\) as input to the circuit for each
+node.  Conversely one can find the maximum number of simultaneously
+certifiable yes answers by binary search and ask one more NP
+question about the output at this maximum.
+
+Let \(u_i=0\) claim yes, and require
+\[
+ \bigwedge_{i=1}^{q}(u_i\lor F_i(x,y_i)),\qquad b=C(x,u),
+\]
+where the circuit uses the indicated coding.
+For fixed \(x\), minimizing the number of ones in \(u\) determines
+the honest vector uniquely.  Independent witnesses certify every
+true yes answer simultaneously.
+
+There is a complication for counting.  Repeating bits to separate
+different \(x\)'s also creates mixed completions.  We force all
+of them to use direction zero.  Repeat each bit \(2q+3\) times
+to obtain \(E(x)\).  Use visible bits \((v,u)\), with a free
+prefix of length \((2q+3)m\) and a fixed printed suffix \(0^q\).
+In addition to the preceding requirements impose
+\begin{equation}\label{qnt:ring}
+ (v=E(x)\land z=b)\quad\lor\quad
+ (d_{\mathrm H}(v,E(x))=1\land z=0).
+\end{equation}
+All other bits, including \(x\), are auxiliary.  Testing that at least one coordinate differs and no pair of
+coordinates both differ takes polynomial size.
+
+At printed prefix \(E(x)\) a matching assignment costs at most
+\(q\) units above the base, one unit being two slides.  Any
+assignment belonging to a different word costs at least \(2q+2\)
+units in the prefix alone.  The distance-one choice for \(x\)
+loses one unit to its center with identical suffix.  Thus every
+minimizer uses the honest vector and outputs the desired bit.
+At a printed prefix \(w\) which is no center, every candidate in
+the first alternative of \eqref{qnt:ring} is strictly dominated.
+Change just one differing coordinate of \(E(x)\) towards \(w\)
+and use the second alternative with the same suffix.  It follows
+that all minimizing assignments have \(z=0\) there.
+By Theorem~\ref{qnt:projection} this is a statement about every
+shortest solution of each board.  Precisely one completion
+contributes for each accepting \(x\), proving both assertions.
+\end{proof}
+
+\begin{corollary}[Counting connected reconfiguration graphs]\label{qnt:clusters}
+Count reachable completions for which the graph of shortest
+solutions under proper replacements is connected.  This problem
+and the corresponding count for disconnected graphs are both
+\(\#\!\cdot\!\Theta_2^{\mathrm P}\)-complete under parsimonious
+reductions.  The lower bounds hold when every completion is
+reachable and its graph is a clique or the disjoint union of
+two nonempty cliques.
+\end{corollary}
+
+\begin{proof}
+For membership use the board test from
+Section~\ref{plt:section}, with the polynomial reachability test.
+For hardness, in the formula of Theorem~\ref{qnt:census} move
+the old root bit to an ordinary auxiliary bit \(j\).
+For a fixed \(c\in\{0,1\}\) give the new root \(z\) the condition
+\[
+                         (z=c)\lor(z=j).
+\]
+All feasible visible words are preserved.  For each printed prefix
+\(w\), the old minimizing assignments share a single value \(j(w)\).
+The possible directions of an optimal solution now form
+the set \(\{c,j(w)\}\), which may be a singleton.
+Only diagonal end pairs occur by Theorem~\ref{qnt:projection}.
+By Proposition~\ref{plt:pairs}, each occupied direction gives
+one clique and the cliques are disjoint components.
+With \(c=0\) the graph is disconnected exactly when \(j(w)=1\).
+With \(c=1\) it is connected exactly when \(j(w)=1\).
+Both counts therefore equal the original number of accepting
+words, with no contribution from mixed prefixes.
+\end{proof}
+
+\subsection{Specifying the choices in sequence}
+
+Partition the sites at which \(P,Q\) differ into triples.  A bit
+chooses the three entries of a triple together, zero from \(P\)
+and one from \(Q\).  Order the triples in pairs.  In round \(i\)
+the player seeking a short solution picks the first bit \(a_i\),
+then the opponent sees it and picks the second bit \(b_i\).
+Both know the full history.  The first player wins if the final
+table is a permutation with a solution of length at most \(k\).
+
+For counting, designate an ordered prefix of \(m\) triples before
+the paired rounds.  Count the strings \(x\in\{0,1\}^m\) for which
+the first player can win after observing \(x\).  Each such prefix
+contributes one, regardless of the number of winning strategies or
+solution words.  The decision question has \(m=0\).
+
+\begin{theorem}\label{qnt:game}
+Deciding whether the first player has a winning strategy is
+\(\mathrm{PSPACE}\)-complete.  Counting winning prefixes is
+\(\#\!\cdot\!\mathrm{PSPACE}\)-complete under parsimonious reductions.
+Both lower bounds hold when every play gives a reachable
+completion with distance \(k\) or \(k+2\).
+\end{theorem}
+\begin{proof}
+For a fixed prefix, depth-first traversal uses polynomial space.
+There are at most \(n^2\) choices.  At a leaf check the permutation
+and enumerate candidate solution words one at a time, stopping at
+the smaller of the threshold and the cubic bound of
+Lemma~\ref{grid:short}.  This proves both upper bounds.
+
+Consider a quantified Boolean formula with free bits \(x\).
+For every quantified bit use one pair of triples, retaining
+\(a_i\) for an existential bit and \(b_i\) for a universal bit.
+Ignore the other bit in the matrix.  For any continuation value
+\(g\), the pair \(\exists a_i\,\forall b_i\) applied to \(g(a_i)\)
+gives \(\exists a_i\,g(a_i)\), and applied to \(g(b_i)\) gives
+\(\forall b_i\,g(b_i)\).  Backward induction thus removes all dummy
+moves, even when later choices can observe them.
+
+Use the matrix in the construction of Theorem~\ref{qnt:worst}.
+Make the \(m\) prefix bits and \emph{both} bits of every round free,
+including ignored inputs.  The extra fee bit is prescribed to be
+zero.  All these plays are distinct completions.  At \(k=K\) the
+distance is \(k\) for a true matrix and \(k+2\) otherwise.  This
+proves the strategy equivalence separately for each \(x\).
+
+For completeness, the polynomial-space characterization by
+quantified formulas can retain free bits without changing their
+count.  Encode a configuration by \(b\) bits and arrange one
+accepting configuration.  Let \(R_0(u,v)\) test equality or a
+single transition.  To test reachability in at most \(2^{i+1}\)
+steps use
+\[
+ \exists p\ \forall u',v'\quad
+ \bigl((u',v')=(u,p)\lor(u',v')=(p,v)\bigr)
+                 \ \Longrightarrow\ R_i(u',v').
+\]
+A midpoint proves the forward implication, and the two required
+halves concatenate for the converse.  There is just one copy of
+the preceding test.  After \(b\) levels every reachable accepting
+configuration is covered.  The initial configuration encodes the
+fixed instance and the free bits \(x\).  Fresh bound variables
+can be moved to the front, with polynomial size throughout.
+Thus the number of winning prefixes is exactly the count for any
+polynomial-space predicate.  With no free bits this also gives
+decision hardness.
+\end{proof}
+
+\paragraph{Verification scope.}
+The Lean module \texttt{GridEmit} constructs boards.
+For arbitrary \(\delta\in\{0,1\}\) and \(h\), \texttt{GridRealization}
+proves the assignment and cost implications of
+Theorem~\ref{grid:realization}, and \texttt{GridRealOpt} proves
+the corresponding optimum and direction statements.
+The size bound is in \texttt{GridQuant}, and \texttt{GridOffer}
+checks the two tables and their common directions.
+
+\begingroup
+\emergencystretch=2em
+The two distance levels and the unique direction are checked in
+\texttt{GridDuoRead} and \texttt{GridDuoUpper}.  The cases of a
+common distance use \texttt{GridKnown}, \texttt{GridPair} and
+\texttt{GridUnknown}.  The proofs for values, counts, strategies
+and answer trees appear in \texttt{GridTransfer}.  Winning prefixes
+are treated in \texttt{GridRound}.  The single-board direction
+test uses \texttt{CompassGrid}.  For the cost reduction and witness
+readout of Proposition~\ref{grid:optimize}, \texttt{GridTransfer}
+and \texttt{GridTime} start from the formula and its unary cost bits.
+\par\endgroup
+
+For the two direction counts, \texttt{GridVerdict} allows any
+list of questions and any output circuit with shared gates.
+The two graph counts are proved in \texttt{GridPartition}.
+The sharp bound on changing sites in Proposition~\ref{qnt:space}
+is checked in \texttt{GridSharp}.
+The reductions from machine descriptions and the complexity
+class conclusions use the arguments above.
+
+% landscape-en.tex
+\section{Local minima among completions}
+\label{land:section}
+
+There are two graphs in this section.  A vertex of the first graph
+is a sliding-tile position, and an edge is a legal slide.  Write
+\(D(A)\) for distance from \(A\) to the row-major goal in this graph.
+Every solvable position other than the goal has a neighbor of
+smaller distance, by taking the first step of a shortest solution.
+The second graph describes a search for a good \emph{initial}
+position.  Its vertices are the permutation completions of two
+tables of allowed labels, as in Section~\ref{qnt:section}.  Two
+completions are adjacent when they differ in exactly three cells.
+In the examples below this is the smallest possible nonzero change.
+Our objective on the second graph is the true distance \(D\)
+measured in the first graph.
+
+\begin{theorem}[Minima and escape cost]\label{land:minima}
+For every integer \(p\geq 1\) there is a family of pairs of tables,
+indexed by \(t\in\{0,1\}^p\), with a common side length
+\(n=O(p^9)\) and a common integer \(K\) satisfying
+\(K+42p\leq 2n^2\).
+The two tables of each pair differ in \(54p\) cells.
+All completions are solvable.  The blank starts at its goal in the
+lower right corner and each tile starts within Manhattan distance
+two of its goal.  The completion graph is the \(18p\)-dimensional
+binary cube.
+\begin{enumerate}
+\item One vertex has cost \(K\).  There are exactly \(2^p-1\)
+other strict local minima, all of cost \(K+2\).
+At graph distance \(j\leq 2p\) from any such minimum, every vertex
+has cost \(K+2\min\{2p,j+1\}\).
+\item The graph induced by \(D\leq L\) has exactly \(2^p\)
+connected components whenever \(K+2\leq L<K+4p\).
+At \(L=K+4p\) it is the entire cube.  Thus the least possible peak
+cost along a path from a nonglobal strict local minimum to the
+global minimum exceeds its starting cost by \(4p-2\).
+\end{enumerate}
+\end{theorem}
+
+\subsection{A separated set of centers}
+\label{land:code}
+
+Put \(d=18p\) and \(R=2p\).  We need a binary linear map
+\(E\) from \(p\) bits to \(d\) bits with
+\begin{equation}\label{land:gap}
+ d_{\mathrm H}(E(x),E(x'))>6p\qquad(x\ne x').
+\end{equation}
+Here \(d_{\mathrm H}\) denotes Hamming distance.  We give a finite construction
+to specify both the formula size and the role of preprocessing.
+
+After choosing \(j\) rows of the matrix let \(E_j\) be their map.
+Give each ordered pair of distinct inputs \(x,x'\) the weight
+\(2^{j-d_{\mathrm H}(E_j(x),E_j(x'))}\).  A new row leaves this weight unchanged
+if it distinguishes the inputs and doubles it otherwise.  Exactly
+half the rows distinguish them.  Toggling one coefficient on which
+the inputs differ pairs the two cases.  Choose the first row in a
+fixed order that increases the sum of weights by a factor of at most
+\(3/2\).  The averaging argument ensures that such a row exists.
+The final sum is at most
+\[
+  2^{2p}(3/2)^{18p}<2^{13p},
+  \qquad 4\cdot3^{18}<2^{31}.
+\]
+If a pair violated \eqref{land:gap}, translating both inputs by
+each of the \(2^p\) binary words would give \(2^p\) distinct
+ordered pairs at the same output distance, by linearity.
+Each contributes at least \(2^{12p}\), a contradiction.
+
+The greedy search can take exponential time.  Only \(18p^2\)
+coefficients are retained, once per dimension.  Alternatively,
+with independent fair coefficients, the same calculation bounds
+the expected sum.  The probability of violating \eqref{land:gap}
+is at most
+\[
+    \left(\frac{4\cdot3^{18}}{2^{31}}\right)^p
+       < (3/4)^p .
+\]
+This last estimate concerns the choice of coefficients alone.
+The deterministic construction will suffice for the theorem.
+
+\subsection{Realizing the objective}
+
+\begin{proof}
+We now prove Theorem~\ref{land:minima}.
+Use \(h=d+p+R=21p\) visible inputs in the projection construction
+of Theorem~\ref{qnt:projection}.  Denote their three blocks by
+\((v,y,u)\), with lengths \(d,p,R\).  Let \(x\) be a further
+\(p\)-bit witness and \(e\) a fixed unit vector of length \(R\).
+Use the single formula
+\begin{equation}\label{land:form}
+ (u=1^R)\ \lor\
+ \bigl(v=E(x)\ \land\
+       (u=e\ \lor\ (y=x\ \land\ u=0^R))\bigr).
+\end{equation}
+The hidden index \(t\) does not occur in this formula.
+With binary Boolean connectives, a row parity costs at most
+\(2p+1\) nodes, using an exclusive-or with a literal or a constant
+at each step.  Including the equality tests and conjunctions gives
+a bound of \(18p(2p+4)+4p+12R+9=36p^2+100p+9\) nodes.
+The side and budget bounds follow from Theorem~\ref{qnt:projection}.
+
+Fix the suffix of the visible input to \((t,0^R)\).
+Take the two boards with prefixes \(0^d\) and \(1^d\) as the tables.
+By the independent triples in the construction, the completions
+are precisely the boards \(A_t(w)\) with input \((w,t,0^R)\).
+The number of differing cells between two such boards is
+\(3d_{\mathrm H}(w,w')\).  This proves the assertions on the graph and the
+number of active cells.
+
+The first disjunct in \eqref{land:form} costs \(R\) changes.
+The branch \(u=e\) costs one plus the distance to the nearest
+center \(E(x)\).  The remaining branch costs
+\(d_{\mathrm H}(w,E(x))+d_{\mathrm H}(t,x)\).  For \(x\ne t\) it cannot improve on the
+unit-vector branch.  As the first disjunct is always attainable,
+the distance identity gives
+\begin{equation}\label{land:objective}
+ F_t(w):=D(A_t(w))
+ =K+2\min\left\{R,\ d_{\mathrm H}(w,E(t)),\
+                   1+\min_x d_{\mathrm H}(w,E(x))\right\}.
+\end{equation}
+
+Subtract \(K\) and divide by two.  The closed balls of radius
+\(R\) around the centers are disjoint by \eqref{land:gap}.
+At distance \(j\le R\) from \(E(x)\) the value is
+\mbox{\(\min\{R,j+[x\ne t]\}\)}, where brackets denote an indicator.
+Outside all the balls the value is \(R\).
+All centers are strict local minima since \(R\geq2\).
+Every noncenter below level \(R\) admits a step toward its center
+that decreases the value.  A vertex of value \(R\) has neighbors
+and none can have a larger value.  This accounts for every
+strict local minimum.  At a wrong center, layers \(R-1\) and
+\(R\) both have value \(R\).
+
+Below level \(R\), any vertex can reach its center by successive
+corrections without leaving its sublevel set.
+An edge between distinct balls at such a level would put
+two centers at distance at most \(2(R-1)+1\).
+Every center is present from level one onward.
+This proves the component count.  The full cube is connected,
+which gives a matching upper bound on the peak needed to escape.
+\end{proof}
+
+\subsection{How informative is a table of nearby costs?}
+\label{land:queries}
+
+Consider a numerical oracle.  The algorithm knows the construction,
+\(p,n,K,E\), and the public numbering of the cube.
+It may precompute every candidate cost function.  It does not
+know \(t\).  A query chooses any \(w\in\{0,1\}^d\) and returns the
+table of \(F_t(u)\), indexed by all \(u\) with
+\(d_{\mathrm H}(w,u)\leq p+1\).  This is precisely the set of completions
+differing from \(A_t(w)\) in at most \(3(p+1)\) cells.
+The answer contains at least \(2^{p+1}\) costs, by varying the
+first \(p+1\) bits alone.  Subsequent queries may depend on every
+previous answer.  The output is one cube vertex and need never
+have been queried.  Computation is free.  A finite randomized
+strategy uses a finite distribution with rational weights over
+deterministic strategies.
+
+\begin{theorem}[Exact query cost]\label{land:lower}
+For the family in Theorem~\ref{land:minima}, the worst-case
+deterministic query cost of finding an optimal completion is
+\(2^p-1\).  With at most \(q\) queries the best worst-case success
+probability of a finite randomized strategy is
+\[
+                    \min\{1,(q+1)/2^p\}.
+\]
+Both statements also hold for an oracle that gives just the cost
+of the queried vertex.
+\end{theorem}
+
+\begin{proof}
+Define a public cost function by
+\[
+ B(w)=K+2\min\{R,1+\min_x d_{\mathrm H}(w,E(x))\}.
+\]
+By \eqref{land:objective}, \(F_t(w)=B(w)-2\) if
+\(d_{\mathrm H}(w,E(t))<R\), and \(F_t(w)=B(w)\) otherwise.
+For any entry in a query at \(w\) to differ from its public value,
+one needs \(d_{\mathrm H}(w,E(t))\leq p+1+R-1=3p\).
+By \eqref{land:gap} at most one index \(t\) meets this condition.
+
+Run a deterministic strategy against the public function.
+At most \(q\) indices can cause a first difference from this
+transcript.  Every remaining index gives the same final output,
+which is correct for at most one index.  Thus each deterministic
+strategy succeeds on at most \(q+1\) of the \(2^p\) indices.
+Averaging over the random seed gives the upper bound on worst-case
+success.
+
+For \(q+1\leq 2^p\), choose \(q+1\) distinct indices and translate
+all of them by the same uniformly random binary word using
+bitwise exclusive-or.  Query the first \(q\) centers in order.
+Return a center of cost \(K\) as soon as one appears.
+If none appears, return the last center.  Each index appears in
+the translated list with probability \((q+1)/2^p\).
+For \(q=2^p-1\) the translation may be omitted and further
+queries are unnecessary.  Only one cost per query is used.
+\end{proof}
+
+\begin{corollary}[One move of error]\label{land:noise}
+Suppose each cost is returned as a nonnegative rational \(z/b\)
+with fixed positive integer denominator \(b\) and absolute error
+at most \(a/b\), for an integer \(a\geq0\).  We take the worst case
+over allowed readings.  If \(a<b\), Theorem~\ref{land:lower}
+still holds.  If \(a\geq b\), even a table of readings on the
+entire cube permits a worst-case guarantee of only \(2^{-p}\).
+\end{corollary}
+
+\begin{proof}
+With error less than one move, compare the reading at \(w\)
+with \(B(w)-1\) to distinguish the two possible values exactly.
+Exact readings remain admissible, so the lower bound also survives.
+With error at least one move allowed, \(B(w)-1\) is an admissible
+reading at every vertex for every index.  A fixed output in
+response to this one table can be correct for only one index.
+A uniform guess among the centers attains the bound.
+\end{proof}
+
+These results apply when only numerical costs are returned.
+Direct access to the two input boards reveals the fixed suffix
+that encodes \(t\).  The query counts therefore give no general
+time lower bound for algorithms reading the explicit boards.
+The minima and component counts in Theorem~\ref{land:minima} hold
+independently of the query model.
+
+% closing-en.tex
+% Original text, CC BY 4.0
+\section{What the reductions leave open}\label{grid:close}
+
+In the optimality problem the solver is given a legal walk. Even if every proper segment is shortest, any improvement on the constructed boards must change both ends. In the completion problem the solver is given information about which initial positions are allowed. In both cases the proof needs control of every possible short walk on the physical board. Exhibiting one intended route for each assignment would give only the upper bound.
+
+Several limits are worth recording. The reconfiguration results use the stated replacement rule. A bound on the cost of changing one internal vertex at a time would be a different assertion. The query lower bound counts information obtained from the stated oracle. It does not charge an algorithm that reads the drawing directly. The two-slide difference between optimal lengths gives no constant relative gap as the length grows. Finally, deciding the worst distance from the side alone, or giving a polynomial-time algorithm for it, remains open here. The freedom to specify a family of initial boards is essential to the quantified reduction in this paper.
+
+\bibliography{references}
+\end{document}

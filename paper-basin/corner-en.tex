@@ -1,0 +1,47 @@
+\section{Only three misplaced tiles}\label{sec:corner}
+
+A three-cycle gives an elementary example independent of the permutation construction. For $n\ge3$ let $Z$ agree with $T$ except in the upper left square, where we make the change
+\[
+ \begin{pmatrix}1&2\\ n+1&n+2\end{pmatrix}
+ \ \longrightarrow\
+ \begin{pmatrix}2&n+1\\1&n+2\end{pmatrix}.
+\]
+The blank stays at $(n,n)$. The score is four. In this section put $\rho=2n-4$.
+
+\begin{theorem}\label{th:tiny}
+For every $n\ge3$,
+\[
+ e(Z)=s(Z)=\rho,\qquad \ell(Z)=4n-7,\qquad d(Z,T)=4n-4.
+\]
+For $n\ge5$, enforced hill-climbing always returns a shortest solution, using exactly four phases and between $2^{n-1}$ and $4^{4n-6}+48$ expansions. Both test conventions are allowed. For $n\ge16$, greedy best-first graph search with $M$ uses more than $p^p$ and at most
+\[
+ (2n+1)\,16^{2n+1}(n^2+1)^n
+\]
+expansions, whether stopping at the first improvement or at the goal. The bounds hold under every tie rule.
+\end{theorem}
+
+\heading{Exact costs}
+Move the blank along a shortest path to $(2,2)$, then up, left, down, right, then retrace the approach. The first $\rho$ moves raise the score by one each. The remaining $\rho+4$ each lower it by one. This proves solvability and all three upper bounds.
+
+Any improvement must move one of the three misplaced tiles. Just before this first happens the blank has coordinate sum four. It has traveled a Manhattan distance $\rho$ from its start. All tiles moved so far were initially correct. By conservation of the sum of position vectors, their total displacement is at least the blank's. The score is therefore at least $4+\rho$. Reaching any improvement from this peak takes at least $\rho+1$ further moves and reaching $T$ takes at least $\rho+4$. These lower bounds give the equalities, and complete the lower bounds of Theorems~\ref{th:height} and~\ref{th:distance}.
+
+\heading{Every shortest improvement has a short continuation}
+Equality in the length bound forces the first $\rho$ blank moves to go only up or left. Each initially correct tile moved in this prefix moved once. Starting with the first move of a misplaced tile, every remaining move lowers $M$. At that first move the blank is still outside all three home cells. Neither tile one unit from home can reduce its contribution by entering the blank. Thus the tile two units from home moves first, reducing its contribution to one. From then on every tile stays within one step of home.
+
+At the first improved board the score is three. Whenever the score is at most three and every tile is within one step of home, the following argument applies. A solvable board with the blank home has even score by checkerboard parity. Score two would mean exactly two tiles were exchanged, an impossibility with the blank home. Thus at a non-goal board the blank is away from home, and the tile belonging there is adjacent. Any improving slide fixes a tile and preserves the one-step condition. The remaining phases each take one slide, giving a shortest solution in every run.
+
+The lower expansion bound follows by the $2^{n-1}$ monotone blank walks toward the top left, as in Section~\ref{sec:ehc}. The first breadth-first search costs at most $4^{\ell(Z)+1}$ expansions, and each of the last three costs at most $4^2$.
+
+\heading{Counting greedy expansions}
+Reflect the square-marking construction through the board center, starting in the bottom right corner. Each local cycle still adds at most four by the triangle inequality. The same length estimates put $p^p$ distinct boards in $\calC_\rho(Z)$ since $12p\le\rho$. This component contains no better board. As in Section~\ref{sec:front}, the search must exhaust it and expand at least one more board to find an improvement.
+
+Conversely, until a goal is generated there is always a pending board on the explicit solution above. Hence every expansion has score at most $4+\rho=2n$. Apply Lemma~\ref{lem:count} relative to $T$ with blank-distance lower bound zero, summing over scores $0,\ldots,2n$. This gives the asserted upper bound. In particular, the two searches on this family have expansion counts $2^{\Theta(n)}$ and $2^{\Theta(n\log n)}$ respectively.\hfill\BlackBox
+
+\heading{One 24-puzzle check}
+The asymptotic ordering can reverse at small sizes. The independent replay in \file{check\_tiny.py} uses $n=5$ and generates blank moves in the order up, left, down, right. The path
+\[
+ \texttt{UUULLLULDRRRRDDD}
+\]
+has length 16 and peak 10. The first improvement is at depth 13. Of $53186$ distinct boards at that exact depth, eight improve the score. The strict component below 10 has size 115.
+
+With ties broken by earliest or latest generation, greedy search expanded 130 or 131 boards respectively and returned a 16-move solution. With first-in, first-out breadth-first queues, enforced hill-climbing expanded $18973$ boards counted across phases when testing on generation, and $44036$ when testing on removal. These are measurements on one board with the specified orders.

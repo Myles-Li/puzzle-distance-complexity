@@ -1,0 +1,556 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{lake}{HTML}{11676C}
+\definecolor{amber}{HTML}{A1461E}
+\definecolor{ink}{HTML}{1B354A}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\entry}[1]{{\small\texttt{#1}}}
+\newcommand{\pos}[1]{[#1]_+}
+\newif\ifZH
+\ZHfalse
+\hypersetup{pdftitle={Manhattan Distance and Shared Lines in the Sliding-Tile Puzzle},pdfauthor={}}
+\ShortHeadings{Manhattan Distance and Shared Lines in the Sliding-Tile Puzzle}{}
+\firstpageno{1}
+
+\begin{document}
+\title{Manhattan Distance and Shared Lines\\ in the Sliding-Tile Puzzle}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+How close is the sum $M$ of the numbered tiles' Manhattan distances to the number of slides needed to solve a square puzzle? We give a deterministic polynomial-time construction using at most $M+O(n^{5/2})$ slides on every solvable $n\times n$ board. On a uniform solvable board the expected excess over $M$ is $O(n^{12/5}\log^5 n)$. A sufficient test for this finer bound fails with probability at most $\exp(-\Omega(n^{1/10}))$. The optimum obeys the same bounds. Different destinations share a line, with earlier unloading cells available for exchanges. A cut count bounds the total error by the square of the line length, independently of traffic volume. We plan the first leg backwards and the second forwards so that a single blank can execute both plans. Moving the lines in phases reduces access costs, and a priority schedule limits unfinished traffic. By counting completions we construct a nearby solvable board that passes the test, giving a stronger tail for the solver. We verify the slide bounds and finite counting estimates in Lean.
+\end{abstract}
+\begin{keywords}
+sliding-tile puzzle, Manhattan distance, additive approximation, routing, average-case analysis
+\end{keywords}
+
+\section{Introduction}
+One slide changes the Manhattan sum $M$ by exactly one. If a solution has length $L$, then $(L-M)/2$ of its slides increase that sum. A useful upper bound on $L-M$ must account for all the work of steering the blank and arranging the tiles at their destinations. Such a bound is sensitive to the initial board. An efficient route through a common center can cost much more than $M$ when many tiles start near home.
+
+We construct routes whose long straight parts charge one slide per unit of travel. Many tiles with distinct destinations can use the same row at different times. We separate directions but allow different destinations to share a line. Every completed transfer leaves a cell that can hold a tile for later use. The key is to recover a tile from such a cell precisely when an outgoing step would otherwise carry a tile that has already reached its destination. A cut count limits the remaining error, even for adversarially ordered transfers.
+
+
+\subsection{Model and results}
+
+The cells of the board are indexed from $0$ to $n-1$ on each axis. The target lists the numbered tiles in row-major order and has the blank in the bottom right corner. A slide exchanges the blank and one orthogonally adjacent tile. We work in the connected component of the target. For board $A$, write $\OPT(A)$ for its distance to the target and
+\[
+ M(A)=\sum_{t=1}^{n^2-1}\|\text{position of }t\text{ in } A-\text{home of }t\|_1 .
+\]
+We count individual slides throughout. The algorithm may first compute a plan from the entire board. No extra empty cells or external tile storage are available.
+
+\begin{theorem}\label{th:main}
+There is a deterministic polynomial-time algorithm returning a solution of length $L(A)$ with
+\[
+ M(A)\le \OPT(A)\le L(A)\le M(A)+O(n^{5/2})
+\]
+on every solvable board. If $A$ is uniform over solvable boards, then for $g(n)=n^{42/17}(\log n)^2$ and an absolute constant $C_0$,
+\begin{align*}
+ \E[L-M]&=O(g(n)),&
+ \Pr\{L-M>C_0 g(n)\}&\le \exp(-\Omega(n^{1/17})),\\
+ \E M&=\tfrac23(n^3-n)-(n-1),&
+ \E\OPT&=\tfrac23 n^3+O(g(n)).
+\end{align*}
+The probability is over the input alone.
+\end{theorem}
+
+The algorithm can compute both plans when the finer plan applies and return the shorter. This preserves the unconditional bound on every input. Our proof gives a test on the initial permutation sufficient for the finer bound. Its explicit constants are large. The bounds address asymptotic growth and give no prediction of a speedup on small puzzles.
+
+Theorem~\ref{thm:fold} sharpens the mean excess to $O(n^{12/5}\log^5 n)$ by allowing two orders of travel and carrying priorities across phase boundaries. Appendix~\ref{app:spread} bounds the variances of $M$, $\OPT$ and $\OPT-M$ by $O(n^4)$. Theorem~\ref{th:spread-repair} uses conditional counts to find a solvable board that passes the test and then pays for reaching it in slides. For both the optimum and this polynomial-time solver, the probability of exceeding the finer error bound with a suitable constant is at most $\exp(-\Omega(n^{4/5}(\log n)^{10}))$.
+
+\subsection{Related work}
+
+\citet{parberry1995} gave a real-time solver with a worst-case bound of $5n^3$ up to lower-order terms and established the leading average lower bound $2n^3/3$. The bounded-length problem with two specified configurations is NP-complete \citep{ratner1990,demaine2017}. \citet{ratner1990} also sketched a constant-factor approximation. Our construction allows an additive error and does not decide optimality.
+
+The conference abstract of \citet{zhong2023} reports a polynomial-time additive $O(n^{11/4})$ guarantee relative to the optimum, an average optimum of $2n^3/3+O(n^{11/4})$, and a worst-case bound with leading term $n^3$. We compare with the stated guarantees and make no assumption about intermediate estimates in the proof. For the maximum over connected pairs, the nested star construction of \citet{star2026} gives the sharper bound $n^3+O(n^2\log n)$. It routes through the center and uses lines of tiles moving in succession. Our leading term is the Manhattan sum of the given instance. Controlling the maximum distance alone leaves open the excess over this sum. The improvements below $5/2$ apply to the mean and to a class of typical instances. We have no improvement of this size for every board.
+
+
+\section{Local exchanges and exact rearrangement}\label{sec:local}
+
+A linear slide bound for a three-cycle on a square also appears in the Lean sources of \citet{star2026}. We include a direct construction to specify the effects of long blank swaps. We use a long jump of the blank only as a specification of the net permutation. The following lemmas explain how to pay for it in slides. Cells in a set of Manhattan diameter $a$ lie in a rectangle of side lengths $O(a+1)$, enlarged inside the board to have both sides at least five when $n\ge5$.
+
+\begin{lemma}\label{lem:local}
+In such a rectangle, with the blank included in the set, a prescribed three-cycle of numbered tiles costs $O(a+1)$ slides and returns the blank. A prescribed swap of the blank with another cell costs $O(a+1)$ if the two cells have opposite checkerboard colors. For equal colors one can perform the swap together with a prescribed transposition of two other tiles at the same order of cost, including their cells in the set.
+\end{lemma}
+\begin{proof}
+For the three-cycle, bring the three tiles successively to the top left, the next cell on the top row, and the cell below the top left. Keep the occupied prefix of the top row fixed. A tile can travel on a shortest rectilinear path avoiding that prefix, choosing the order of the two straight segments appropriately. To move the tile one step, bring the blank to the next cell without passing through the tile. The first such approach costs $O(a+1)$, and subsequent approaches cost a constant. Here are details of the detour. In a grid with the first zero, one or two cells of the top row removed, the neighbors of a free cell are connected after deleting that cell by paths of bounded length. Horizontally opposite neighbors use the row below, or the row above at the bottom boundary. Vertically opposite neighbors use the column to the right, or to the left at the right boundary. Two perpendicular neighbors use the other corner of their unit square. If that corner was removed, the current cell is just below the first free cell of the top row, and one can go around the other side of the surrounding three by three square. Thus one can detour past the tile on the first approach, and between two neighbors thereafter. Finally move the blank to the fourth corner of the top left square via the remaining cells, which are connected. A circuit of that square performs either three-cycle, according to orientation. Undo the approach moves. Conjugation leaves exactly the requested cycle.
+
+For a blank swap, first go along a shortest path $p_0,\ldots,p_r$ with at most one turn. The tile initially at $p_r$ is now at $p_{r-1}$. Rotate successive triples
+$(p_{i-2},p_{i-1},p_i)$, starting with $i=r-1$ and decreasing $i$ by two. Each rotation carries the last tile two places towards $p_0$ and moves the other two tiles one place towards home. For odd $r$ this finishes the swap. For even $r$ the remaining discrepancy is a transposition at $p_0,p_1$.
+
+The rotations together cost $O(r)$, since the blank can visit their centers on an adjacent path disjoint from the original path. Use a parallel row beside a horizontal segment and a parallel column beside a vertical one, both on the inside of a turn. At the turn use the diagonally opposite corner, suppressing repeated cells. With no turn either available side works. For a straight triple depicted as the top row of a $2\times3$ rectangle, start the blank in the bottom middle cell. Direct tracing of
+\[
+ \mathrm{LURRDLULDRRULLDR}
+\]
+sends $(a,b,c)$ to $(c,a,b)$ and fixes the bottom row. Rotate or reflect the rectangle as needed. A bent triple needs just the circuit of its unit square. Reverse the blank's auxiliary path after all rotations. Its effect cancels because each rotation fixes that path. In the even case compose the outstanding transposition with the prescribed extra one. This product is a product of at most two three-cycles, even if the transpositions overlap.
+\end{proof}
+
+A slide changes both permutation parity and blank color. Conversely, to implement any prescribed permutation on a constant number of cells satisfying this parity condition, first do the appropriate blank swap. The remaining permutation fixes the blank and is even. Decompose it into pairs of transpositions and apply Lemma~\ref{lem:local}. The same local cost applies. Auxiliary cells can be chosen inside the enlarged rectangle.
+
+
+\begin{lemma}\label{lem:sort}
+Suppose the blank is fixed at a prescribed cell in an $n\times n$ board, $n\ge5$. An even permutation of the numbered tiles of total Manhattan displacement $D$ can be executed in $O(D+n^2)$ slides. For prescribed transfers between $N$ distinct nonblank sources and $N$ distinct nonblank destinations, the cost is
+\[
+ O\bigl(D+n(n^2-N)+n^2\bigr)
+\]
+if $N\le n^2-3$, with $D$ now counting just the prescribed transfers.
+\end{lemma}
+\begin{proof}
+First allow abstract blank swaps of arbitrary distance. Visit the nonblank cells in snake order, skipping the blank. For each nontrivial cycle of the permutation, let its anchor be the predecessor of its first cell in that order, or the original blank if there is no predecessor. Process cycles in order of their first cells. Move the blank between successive anchors. At each anchor visit the cells of its cycle, starting with its first cell and following the inverse cycle, then return to the anchor. Reverse just the moves between anchors at the very end. All anchors used so far precede every cell of the cycle now being handled. Consequently the preceding inter-anchor moves commute with this cycle. Cancellation from the last cycle backwards proves correctness, including when an anchor belongs to a completed cycle.
+
+The distance between successive anchors sums to $O(n^2)$ by the order of the tour. The extra distance per cycle beyond its perimeter is at most twice its first cell's distance to the anchor, bounded by four except possibly for the first cycle. The number of abstract swaps is $O(n^2)$.
+
+To realize them, maintain a discrepancy of at most one transposition of two numbered tiles both adjacent to the current blank. For a swap of distance $r$, specify the composition that undoes the previous discrepancy, performs the swap and, if required by parity, introduces a new transposition near the new blank. This constant-support permutation costs $O(r+1)$ by Lemma~\ref{lem:local}. The initial and final blank coincide and the prescribed permutation is even, so there is no final discrepancy. For the partial version, match the unused sources to unused destinations arbitrarily and interchange two of them if required to make the result even. The added displacement is at most $2n(n^2-N)$.
+\end{proof}
+
+A blank can be placed at or returned to the corner in $O(n)$ slides. Walking along a shortest path changes the summed positions of the numbered tiles by total distance $O(n)$. Lemma~\ref{lem:sort} also characterizes solvability once the blank is at the corner. Every even permutation is realizable and odd permutations are excluded by parity.
+
+\section{Traffic on one line}\label{sec:line}
+
+Consider positions $1,\ldots,m$ ordered in one direction. An event with interval $[s,e]$, $s\le e$, inserts one new tile at $s$, advances the old contents of $s,\ldots,e-1$ by one position each, and unloads the old contents of $e$ into a fresh slot. This slot is a cell of the puzzle assigned coordinate $e$ in the line model. It is available in all later events. The newly inserted tile's destination is $e$. The initial contents of the line have no destination.
+
+At position $x$, a tile is \emph{in transit} if it has a destination strictly greater than $x$. For each $s\le x<e$, if any tile in transit is present at $x$, either on the line or in a slot with that coordinate, send one of them across the outgoing edge. Selecting a slot swaps its contents with the line tile immediately before the shift. If there is no tile in transit, send the line tile. All selections use the pre-event contents. A one-cell interval inserts and unloads without any selections.
+
+
+\begin{lemma}\label{lem:cut}
+At every time, at most $x$ inserted tiles with destination beyond $x$ are still at or before $x$. At termination let $z_j$ be the line coordinate of inserted tile $j$ and let $e_j$ be its destination. Then
+\[
+ \sum_j |z_j-e_j|\le m(m-1).
+\]
+With ties resolved in favor of an in-transit line tile, each old slot is selected at most once.
+\end{lemma}
+\begin{proof}
+For the cut after $x$, let $h_x$ count the times a tile without a destination beyond $x$ has crossed it. Set $h_0=0$. The number of crossing opportunities is exactly the number of insertions whose intervals contain that edge. Each such tile can cross only once. Every crossing of a tile in transit is one of these, and swaps at a coordinate do not move tiles across cuts. Hence $h_x$ also counts the still pending tiles described in the lemma.
+
+If $h_x$ increases in an event, there was no tile in transit at $x$ before the event. At most one such tile can arrive there. All other pending tiles at this cut are now counted by $h_{x-1}$. Induction on the cut, for all time prefixes, gives $h_x\le x$. At termination $\sum_j\pos{e_j-z_j}=\sum_{x<m}h_x$, where $\pos{y}=\max(y,0)$. Each unit of overshoot is also charged to a crossing counted in that sum. This proves the distance bound. Under the stated tie rule the displaced line tile placed into a selected slot is no longer in transit, and can never be selected.
+\end{proof}
+
+\input{line}
+
+For example, alternate $[1,1]$ and $[1,2]$, inserting $A,B,C,D,\ldots$ in order. Without retrieval every odd tile overshoots by one, and every even tile falls short by one. With retrieval, at the fourth event the slot opened by the third holds $B$. It replaces $C$ on the line (Figure~\ref{fig:line}). At every even stopping time the total error is two, independent of the number of events.
+
+\section{Two plans executed by one blank}\label{sec:plans}
+
+We next give an implementation used for both bounds. Divide a $kb$ by $kb$ part of the board into $k$ row bands and $k$ column bands of width $b$, with $kb<n$. Call each intersection a box. A horizontal line is an entire row of this part, and a vertical line uses a column with all horizontal-line cells deleted. Adjacent vertical positions are at physical distance one or two. There are a constant number of well-separated lines per band. Their directions are fixed. Deleted cells belong exclusively to the horizontal system.
+
+Use $N$ distinct ordinary cells $a_1,\ldots,a_N$ outside all lines and a distinguished cell $a_0$ at the corner, initially blank. We allow a layout to change later, retaining the same names for all abstract positions. Within one layout, event $j$ starts with the blank at $a_{j-1}$ and ends with it at $a_j$. Its designated tile is $T_j$. Each event uses two directed intervals.
+\begin{itemize}
+\item The horizontal interval runs from the turn to the departure point. Its destination slot is $a_j$. Simulate these intervals in \emph{decreasing} event order.
+\item The vertical interval runs from the turn to the arrival point. Its destination slot is $a_{j-1}$. Simulate these intervals in \emph{increasing} event order.
+\end{itemize}
+Both simulations insert the symbol $T_j$ at the turn, possibly at two nearby but distinct physical cells. The symbols initially on each line are distinct and carry no destinations.
+
+
+\begin{lemma}\label{lem:two}
+Let $U_j$ be the final position of $T_j$ in the horizontal simulation and $V_j$ its final position in the vertical one. Both lists are injective. If we place the designated tiles at the $U_j$ and start the blank at $a_0$, the events can transfer them to the $V_j$ with the blank ending at $a_N$.
+\end{lemma}
+\begin{proof}
+In tile order we want the inverse horizontal event followed by the forward vertical event. To see the elementary operation, start the blank at the new slot, swap it with the last line cell, then walk back along the interval. Just before entering a cell that requested retrieval, swap its tile with the requested slot. The blank ends at the first cell of the interval, ready to receive an input tile. All cells read during this walk still contain their pre-event symbols until processed. In the inverse operation the blank starts at the first line cell and finishes at the slot. In particular, it undoes a retrieval just after leaving the corresponding cell.
+
+In physical time the blank follows the vertical walk first, starting at $a_{j-1}$. Move it from the first vertical cell to the first horizontal cell by a blank swap. The blank obtains $T_j$ for the vertical input by taking precisely the tile exposed by undoing the horizontal insertion. Execute the inverse horizontal walk, ending at $a_j$. The horizontal and vertical simulations define permutations of their occupied positions, proving injectivity. Their transfer of $T_j$ agrees at the turn. This description reads the two symbolic events in tile order and the blank operations in the opposite order.
+
+In event $j$ the vertical simulation accesses only earlier slots $a_{q-1}$ with $q<j$ and its fresh slot $a_{j-1}$. The horizontal simulation accesses only $a_q$ with $q>j$ and its current slot $a_j$. These sets are disjoint. Each ordinary slot used for horizontal storage has already been released by the time it receives vertical output. Unspecified contents may therefore be arbitrary. Induction on $j$ proves that the intended symbols are present at every turn.
+\end{proof}
+
+\heading{Physical cost.}
+A long blank swap or a retrieval is made by Lemma~\ref{lem:local}. Use a nearby reserved pair, disjoint from the lines and ordinary slots, for parity compensation. During a retrieval the blank is within two steps of the line cell. Crossing a deleted cell therefore costs $O(1)$ if the reserved pair is at bounded distance. Other straight line steps are single slides. A line passes at most $O(k)$ crossings in an event. Only the net permutation of each local operation matters. In particular the skipped horizontal cell must be restored. We specify the reserved cells in each layout below.
+
+When an event changes the layout, move the contents of the abstract lines and slots to the new physical cells, preserving their identities. This includes the current position of the blank. For a full layout permutation of total displacement $D$, first move the blank to its new cell, then apply Lemma~\ref{lem:sort} to the residual permutation. If necessary, change the assignment of a reserved pair to make this residual even. The cost is $O(D+n^2)$ since the blank walk and parity repair add $O(n)$ displacement. During all events only reserve contents may acquire these additional transpositions.
+
+\heading{Initial and final placement.}
+Move the blank to $a_0$, and realize the $N$ prescribed transfers from the designated tiles' current positions to $U_j$ by Lemma~\ref{lem:sort}. After the events move the blank back to the corner. Charge the distances from $V_j$ to the actual targets, at most $2n$ for each unspecified label, and $O(n)$ for blank normalization. The remaining permutation is even by solvability. Thus if $D_0$ sums the two prescribed displacement lists using the original input and the actual target, the total placement cost is
+\begin{equation}\label{eq:place}
+ O\bigl(D_0+n(n^2-N)+n^2\bigr).
+\end{equation}
+We always leave at least two numbered tiles unspecified. Layout changes preserve the logical positions used when calculating $U_j$ and $V_j$.
+
+\subsection{Ordering by balanced counts}\label{sec:order}
+
+The next device controls the distance from $a_{j-1}$ to the intended destination of event $j$. Give every event a source vertex and a destination vertex, with equal incoming and outgoing degrees at each vertex. Put a nonnegative integer rank on each vertex. Suppose that the representative points of any two vertices are at distance at most $\rho$ times the absolute difference of ranks.
+
+Start at a minimum-rank vertex incident to unused edges. Choose an incoming edge, list it, and continue from its source. Stop when no such edge is available. Degree balance forces the endpoint to be the starting vertex. The remaining edges are again balanced, so repeat until all edges have been listed. Within a tour the preceding source coincides with the next destination. At restarts the ranks advance monotonically. If ranks are in $[0,K_0]$, distances between the preceding source representatives and the current destination representatives sum to at most $\rho K_0$, plus $2n$ for the first event. This works for disconnected graphs, loops and parallel edges.
+
+
+\section{A bound for every board}\label{sec:all}
+
+Take $k=\lfloor\sqrt n\rfloor$ and $b=\lfloor(n-1)/k\rfloor$. For now suppose $b\ge 13$. Use the upper left $kb$ by $kb$ square. In every band put two lines at offsets 4 and 8, one in each direction. At every crossing $(x,y)$ reserve $(x+1,y+1)$ and $(x+1,y+2)$. The offsets keep these cells off both systems. In each box choose as slots the $(b-11)^2$ cells with both offsets at least 11. Write $N=k^2(b-11)^2$. The unused part consists of a boundary strip of width at most $k$ and a constant number of rows and columns per box. Thus $n^2-N=O(nk)$.
+
+\heading{Designated transfers.}
+There are $(b-11)^2$ departures and as many arrivals per box. Use every tile whose initial cell and home are both slots, with their original boxes. The initially blank cell, if a slot, fails the home test since the target blank is outside the square. At least $2N-n^2$ labels survive. Complete the remaining source and destination lists arbitrarily with distinct unused numbered tiles, pairing the vacancies in the two lists. At most $n^2-N$ transfers were added. For representative points use the upper left corners of the boxes. With $F$ denoting the sum of initial-to-source and home-to-destination distances, we have
+\[
+ F=O\bigl(Nb+n(n^2-N)\bigr).
+\]
+Order the events by Section~\ref{sec:order}, using box rank $2ki+j$ for row $i$, column $j$. Rank difference controls distance with $\rho=2b$ even across a change of row. Assign distinct source slots $a_j$ in each box. The sum of distances from $a_{j-1}$ to the current destination representative is $O(Nb+n+bk^2)$.
+
+\heading{Intervals.}
+For an event from box $(i,j)$ to $(i',j')$, the horizontal simulation uses the row band $i$ and runs from column $bj'$ to $bj$. The vertical simulation uses column band $j'$ and runs from row $bi$ to $bi'$ in the physical layout, skipping horizontal cells. Select the appropriate direction in each band, using a fixed choice for equality. Length-zero travel means a one-cell interval. The two starts are at distance at most 16. The sum of the two interval lengths, measured in edges, is at most the representative distance. Summing the triangle inequality bounds the straight travel by $M+F$. The $O(k)$ crossing cost per event and the costs at turns total $O(Nk)$.
+
+Use the one-retrieval rule of Lemma~\ref{lem:cut}. Each slot pays for unloading and at most one retrieval. A horizontal slot has distance $O(b)$ from its station. Vertical slot distances sum to $O(Nb+n+bk^2)$ by the ordering bound. Nearby parity pairs are available inside each station's box. Hence loading, unloading and retrieval together cost $O(Nb+n+bk^2)$.
+
+\heading{Displacement.}
+In each simulation, measure a final tile's position first on the line, assigning a slot its unloading coordinate. The summed coordinate errors are $O(kn^2)$ by Lemma~\ref{lem:cut} on $2k$ lines of length at most $n$. Conversion to physical displacement costs at most twice the error plus the distance from the station of an occupied slot to that slot. Each occupied slot contributes at most once. Allow $O(b)$ to reach the representative at either end of each transfer. Consequently the two placement lists in~\eqref{eq:place} cost
+\[
+ D_0\le F+O(kn^2+Nb+n+bk^2).
+\]
+This proves $L\le M+O(n^2(k+b))=M+O(n^{5/2})$. The finitely many smaller sizes can use exact rearrangement for $n\ge5$ and finite search below five. The same asymptotic guarantee holds for arbitrary reachable pairs with $M$ measured between them. Move both blanks to the corner, relabel by the new target, and reverse the target adjustment at the end. This adds $O(n)$ to both the travel and the comparison allowance.
+
+\section{Moving the lines}\label{sec:mesh}
+
+The preceding construction pays for $k$ crossings and $O(b)$ access per tile, with $kb$ close to $n$. To improve the exponent, we reduce the typical access distance by moving each line within its band. We keep its logical contents when moving it. A new cost arises when a slot created earlier is now far from its line. We first describe the geometric arrangement and the event lists, then bound how many such slots need attention.
+
+
+\subsection{Parameters and positions}
+
+All estimates in the rest of the construction are for sufficiently large $n$. Use
+\begin{equation}\label{eq:size}
+\begin{aligned}
+ u&=\lfloor n^{1/17}\rfloor,& k&=u^8,& b&=\lfloor(n-1)/k\rfloor,& R&=u,\\
+ d&=b-4,& s&=\lfloor d/R\rfloor,& P&=R^4,& J&=u^5.
+\end{aligned}
+\end{equation}
+The boxes still have side $b$. Within each box we distinguish $R^2$ smaller squares by index $\alpha=(r,v)$ with $0\le r,v<R$. Their reference points are at offsets $(rs,vs)$ from the upper left corner. We call $\alpha$ the residue. A residue is reused across all boxes. In particular, $b=\Theta(u^9)$ and $s=\Theta(u^8)$.
+
+Each of the $P$ ordered pairs $(\alpha,\beta)$ of residues gets one phase. During that phase, role 0 uses source residue $\alpha$ and destination residue $\beta$, and role 1 uses $\beta$ and $\alpha$ respectively. Keep both roles even when $\alpha=\beta$. Each phase consists of $J$ consecutive batches. A group is a batch together with one role. Define
+\begin{equation}\label{eq:slots}
+ w=\left\lfloor\frac{d^2-[24(R+1)]^2}{2R^4J}\right\rfloor,\qquad
+ Q=2R^2Jw,\qquad N=k^2R^2Q.
+\end{equation}
+Every box has exactly $w$ source places and $w$ destination places for each group. Thus $Q$ places originate at any particular box and residue, since in each role there are $R^2$ choices for the opposite residue. The same count holds for arrivals. We will have exactly $N$ transfers. Useful estimates are
+\begin{equation}\label{eq:counts}
+ w=\Theta(u^9),\qquad Q=\Theta(u^{16}),\qquad n^2-N=O(u^{25}).
+\end{equation}
+Indeed $n-kd\le5k$, and the loss from $d^2$ in each box is at most $[24(R+1)]^2+2R^4J$.
+
+Use four directed lines per band, indexed by $t=2\rho+\sigma$, where $\rho$ is the role and $\sigma$ the direction bit. In the active phase, a horizontal line is at row offset $rs+8+4t$ for the \emph{source} row residue $r$. A vertical line is at column offset $v's+8+4t$ for the \emph{destination} column residue $v'$. For source box $(i,j)$ and destination box $(i',j')$, with the two residues $(r,v)$ and $(r',v')$, take
+\begin{align*}
+ \text{horizontal columns} &\colon bj'+v's\ \longrightarrow\ bj+vs,\\
+ \text{vertical compressed rows} &\colon di+rs\ \longrightarrow\ di'+r's .
+\end{align*}
+The arrows indicate simulation order (Figure~\ref{fig:plan}). Select the line with the indicated direction, resolving equality by a fixed convention. Vertical row indices skip the four horizontal rows in each band. Within a box the lift to physical indices adds at most four. The two initial cells of the intervals are within constant distance at the turn, and the total interval length in edges is at most the distance between the two reference points. For the latter assertion, compression only reduces a nonzero change of row band and never reverses it, since $(R-1)s<d$.
+
+On a fixed directed line within a phase, each box has just one possible insertion coordinate and one possible destination coordinate. The insertion and destination may differ. Both are independent of which of the two perpendicular directions was chosen. This last property is used when clearing the first box.
+
+
+\input{plan}
+
+\subsection{Ordinary slots and parity cells}
+
+At every possible crossing $(x,y)$, including combinations coming from different phases, reserve $(x+1,y+1)$ and $(x+1,y+2)$. Lines use offsets $8,12,16,20$ within a residue interval, so all reserves avoid all lines. There is a pair within constant distance of each crossing and within $O(s)$ of each loading, turning or retrieval site. For example, take the pair from the same two residue coordinates. The possible last incomplete interval has length less than $R\le s$.
+
+In each box delete the four rows and four columns of the current layout. A cell of the resulting $d\times d$ array lifts to a physical cell by inserting back the missing rows and columns, moving each coordinate by at most four. In this compressed array exclude cells in which \emph{both} coordinates have remainder less than 24 modulo $s$. This excludes all possible reserve cells after lifting. Since $d\le(R+1)s$, it excludes at most $[24(R+1)]^2$ cells. For residue $(r,v)$, first assign $\min(Q,s(s-24))$ slots within its own $s\times s$ square, avoiding the first 24 rows there. Complete all assignments with any remaining allowed cells of the box. Equation~\eqref{eq:slots} guarantees enough room.
+
+This assignment of compressed coordinates is permanent. A slot of the first kind stays within $2s+8$ of its reference point in every layout. Charge the others an extra $2b$ each, a total at most
+\begin{equation}\label{eq:spill}
+ E_0=2bk^2R^2\bigl(Q-\min(Q,s(s-24))\bigr)=O(u^{35}).
+\end{equation}
+Indeed $Q\le (d/R)^2<(s+1)^2$, so the extra count per residue is at most $26s+1$. Each layout change costs $O(n^2)$ slides. The lifted ordinary slots shift by at most eight in total coordinate distance per slot. The $O(nk)$ line cells move by $O(b)$ each. All remaining unassigned cells can be matched within their boxes, either by lifting the unused compressed cells or by using the $O(b)$ changes in line occupancy per box. Reserves are kept within the reserve set. The corner and the unused outer border stay fixed.
+
+\subsection{Ordering the batches}
+
+For the moment assume that all group counts have been realized, with each transfer assigned one source place and one destination place of the same group. Denote the reference points for transfer $j$ by $S_j,T'_j$, retaining $T_j$ for the tile. A source vertex is specified by a batch number $z$ from $0$ to $PJ-1$, box $(i,j')$ and role $\rho$. Use the opposite role for the destination vertex at its assigned box, in the same batch. This makes every vertex balanced. A vertex represents its role's source residue. Thus following an edge backwards joins the previous source to a destination at exactly the same reference point. Give this vertex rank
+\[
+  8k^2z+4ki+2j'+\rho .
+\]
+Two vertices with the same rank have identical representatives. Within one box row of one batch, a positive rank difference pays for the column difference and the residue offsets at rate $3b$ per rank unit. Across a row or batch boundary the rank gap is at least $2k$, enough for the whole active square. Section~\ref{sec:order} now orders the batches consecutively, giving
+\begin{equation}\label{eq:jump}
+ Y_0=2n+\sum_{j=2}^N\|S_{j-1}-T'_j\|_1
+ \le 2n+24bk^2PJ=O(u^{34}).
+\end{equation}
+Match each source place bijectively to a slot of its own box and residue. It provides $a_j$ at its turn. The vertical slot $a_{j-1}$ may differ from the intended receiver. Equation~\eqref{eq:jump} pays for every restart, including the initial corner.
+
+
+\section{Balancing the two ends}\label{sec:offers}
+
+We give a test on the input permutation and a deterministic way of producing all $N$ events when it passes. Throughout this section $m=n^2$ includes the blank. Identify a label by its target cell. The permutation sends its current cell to its target.
+
+\subsection{Initial offers}
+
+Use one fixed layout to index the $N$ ordinary slots. Within a box and residue, index its $Q$ slots by a role, an opposite residue, a batch within a phase and a serial number in $\{0,\ldots,w-1\}$. Call these indices tickets. Neither the layout nor the indexing depends on the input.
+
+For each label, if its current cell and its target both have tickets, take their respective residues as the source and destination residues. Take the role, batch within the phase and serial number from the current ticket. The two residues and the role determine an ordered phase uniquely. In particular, we \emph{ignore} the opposite residue field of the current ticket. It provides $R^2$ copies of each set of the other fields. The label offers its current box and target box to the resulting group. Protect this offer if its serial number is less than $\lfloor w/2\rfloor$.
+
+If either ticket is missing, make an offer to a dummy group with $m-N$ places at each end and no box constraint. There are at most $B=2(m-N)$ such offers. In this group protect just the blank, which necessarily belongs to it. Protection means that the group and the two boxes may not be changed. The choice of numbered tiles to carry can otherwise change when we balance the offers.
+
+\subsection{The test}
+
+Let $c=\lfloor u/4096\rfloor$. For each real group require the following two conditions.
+\begin{enumerate}
+\item For each specified source box and destination column of boxes, at least $c$ protected offers go from that box to that column. For each specified source row of boxes and destination box, at least $c$ go from that row to that box. Include pairs with equal column or row indices.
+\item In every box there are at most $w$ protected offers at each end separately.
+\end{enumerate}
+For the third condition subdivide the $k\times k$ grid of boxes eight times, each time into $u$ parts per axis. At level $i=0,\ldots,8$ the regions have side $d_i=u^{8-i}$ boxes. A region in a given real group has $wd_i^2$ places at each end. Write $Z_i^-$ for the sum over these regions and real groups of the positive part of the source count minus this capacity, and $Z_i^+$ for the corresponding sum at the destination. Put
+\begin{align}
+ \lambda_0&=2n,\qquad
+ \lambda_i=2b d_{i-1}\quad(1\le i\le8),\qquad S=\sum_{i=0}^8\lambda_i,\notag\\
+ A&=\sum_{i=0}^8\lambda_i(Z_i^-+Z_i^+)+2S Z_0^- .
+ \label{eq:test}
+\end{align}
+The third condition is $A\le576u^{42}$. It uses the original offers at both ends.
+
+\begin{lemma}\label{lem:balance}
+If the test passes, then $N$ numbered tiles can be assigned to pairs of places of the same group, using every real place exactly once at each end and honoring all protections. For their assigned reference points, the sum $F$ of distances from current cells to source points and targets to destination points is $O(u^{42})$.
+\end{lemma}
+\begin{proof}
+At one end, first fix the protected offers in their leaves. At each leaf match as many remaining offers to places as possible. At a parent match the remaining offers in its children with the remaining places there, again maximally. The number of offers left after processing any region equals exactly its positive excess, since fixed offers and fixed places cancel in pairs. After the roots, match across different groups including the dummy. The total counts agree. Each offer that leaves its level-$i$ region can be charged $\lambda_i$, the diameter bound for the parent. At a root this pays for any change of group. A dummy offer can cost $2n$ outright if it becomes real.
+
+First match the sources. At most $Z_0^-+B$ labels change groups. Give them these same new groups at the destination end, retaining their original target boxes whenever defined. For a label with no old real group assign any box if needed. At any level this change increases the sum of positive excesses by at most one per changed label. Charge another $2n$ per change for relocating its proposed representative, bounded together with the excess increase by $2S$ per change. Protected offers remain fixed. Now match destinations within groups. Root counts agree, so no further group changes are needed.
+
+Before balancing, the initial charge at either end is at most
+\[
+ F_0=N(2s+8)+E_0+2nB .
+\]
+This follows from the ticket layout and \eqref{eq:spill}, charging missing tickets at full diameter. Including dummy excess at each level, bounded before changes by $B$, the preceding argument gives
+\[
+ F\le 2F_0+4BS+A=O(u^{42}),
+\]
+using $S=O(n)$ and \eqref{eq:counts}. The blank remains in the dummy group.
+\end{proof}
+
+Apply Section~\ref{sec:mesh} to this assignment. On each directed line, in each batch, every box receives at most $w$ terminations. On a horizontal line these are source places, and on a vertical line they are destination places. In the order of the line, for every strictly earlier and later box there are at least $c$ events starting in the earlier box and ending in the later one. These are supplied by the first condition, since strict separation of boxes determines the direction. Reversing the batch order in the horizontal simulation preserves both assertions.
+
+
+\section{Clearing unfinished traffic}\label{sec:clear}
+
+Orient a line so that its coordinates increase. Number its consecutive boxes $1,\ldots,k$ in this order. A box contains $b$ or $b-4$ coordinates. Here and below time refers to simulation order, separately for the two systems. The cost of using an old slot can grow from $O(s)$ to $O(b)$ at a change of phase. We control that cost by giving priority to selected tiles before each phase ends.
+
+\begin{lemma}\label{lem:interval}
+Mark some tiles already inserted, keeping the marks fixed for an interval of time. Consider the segment from $a$ to $z$ with $a<z$. Suppose that all marked tiles with destination at least $z$ have reached $a$. At every edge from $x$ to $x+1$ for $a\le x<z$, give priority to such tiles. After $2z$ events covering the entire segment, all of them have reached $z$, even if other events intervene.
+\end{lemma}
+\begin{proof}
+Let $N_x$ count the marked tiles with destination at least $z$ still at or before $x$. Initially $N_x\le z-1$ for $x<z$ by Lemma~\ref{lem:cut}, and $N_{a-1}=0$. The counts never increase. During a complete cover,
+\[
+ N'_x\le\max(N_x-1,N_{x-1})\qquad(a\le x<z).
+\]
+Indeed if such a tile is at $x$, one crosses the edge. Otherwise $N_x=N_{x-1}$ before the event. After $j$ complete covers, induction gives $N_x\le\max(0,z-1+x-a-j)$. Taking $x=z-1$ proves the claim.
+\end{proof}
+
+\subsection{A common priority rule}
+
+Partition the boxes into $\{1\},[2,3],[4,7],[8,15],\ldots$, ignoring boxes beyond $k$. Include also the blocks obtained by repeated bisection of each full interval before truncating. For each possible terminal box $2\le i\le k-1$, cover boxes $1,\ldots,i-1$ in order by $O(\log k)$ full blocks of this family. Take all preceding intervals and the binary decomposition of the remaining prefix. Each block runs from its first coordinate to the first coordinate of the following box. For box 1 start instead at its fixed injection coordinate. Add a final segment inside box $i$ from its first coordinate to its fixed destination, omitting empty segments.
+
+At each edge collect the distinct right endpoints $z$ of the segments using it. There are $O(\log k)$ such endpoints, at most one per depth within an interval, plus the final segment in the box. Give a marked tile in transit with destination $e$ grade
+\[
+ 2+\#\{z:z\le e\}
+\]
+at that edge. Give other tiles in transit grade 1, and all remaining tiles grade 0. Whenever the edge is used select a tile of maximum grade there, preferring the line on ties. This implements every priority of Lemma~\ref{lem:interval} simultaneously. Choosing a slot strictly decreases its grade, measured at its own outgoing edge. During one fixed marking each slot is therefore selected $O(\log k)$ times at most.
+
+
+\subsection{Time allowed for clearing}
+
+Fix a power of two $D\ge2$. Consider terminals $i$ with $2\le i\le k-1$ and $D\le k-i+1<2D$. Mark all tiles inserted earlier \emph{in the current phase}, with no new marks during this clearing period. Every marked tile has reached the first injection coordinate, since injections in box 1 use only that coordinate. Apply Lemma~\ref{lem:interval} successively to the segments for each terminal, from left to right. Completing one segment gives the initial condition for the next, since its right endpoint is at least the preceding one.
+
+For a full block of boxes $[l,r]$ with $2\le l\le r<2l$, each batch contains at least
+\[
+ (l-1)(k-r)c
+\]
+complete covers. Use events starting in earlier boxes and ending in later ones. This also works with $l=r=i$ for the final segment. We have $k-r\ge D-1$, the terminal coordinate of the segment is at most $2rb+1$, and $b/c=O(k)$. Thus $O(k/D)$ batches suffice. For box 1 at least $(k-1)c$ events cover its segment in each batch, again sufficient. The same consecutive windows of batches serve all terminals in this class. In the first window handle their first segments, in the next their second segments, and so on. Every segment receives the required priority throughout. The whole class therefore takes at most $C_1(k/D)\log(2k)$ batches for an absolute constant $C_1$, allowing for rounding.
+
+Choose $D_\star$ as the smallest power of two at least $\max(2,4C_1 k\log(2k)/J)$. At the end of each phase schedule the classes $D_\star,2D_\star,\ldots$ up to $k$ in this order. Their total duration is at most $J$ by a geometric sum. Renew marks at the start of each class. Before these windows give all tiles in transit grade 1.
+
+\begin{lemma}\label{lem:stock}
+On a given line, at phase end at most $O(n\log^2 n)$ tiles inserted during this phase are still in transit. Each slot is selected $O(\log^2 n)$ times during its creation phase. In all $P$ phases together, the number of selections on that line from slots created in earlier phases is $O(P^2 n\log^2 n)$.
+\end{lemma}
+\begin{proof}
+For the class starting at $D$, every tile inserted in this phase before its marking and destined for the class has reached its destination by the end of the windows. Only $O((k/D)\log(2k))$ batches remain from the marking onwards. There are at most $D$ terminal boxes in the class, each with at most $w$ terminations per batch. The number still in transit is at most $O(kw\log(2k))$ per class. Box 1 and the uncovered end boxes contribute at most $(D_\star+1)wJ=O(kw\log(2k))$, as $J\le k$. Sum over classes and use $kw=O(n)$. The slot bound during its creation phase follows from $O(\log k)$ fixed markings.
+
+When a slot first persists into a later phase its occupant predates that phase and cannot be marked. Until selected, its grade is at most 1. If selected, the line had grade 0 since ties favor the line. The replacement stays at grade 0 forever. Thus each such slot is selected at most once after its creation phase. Charge it at the end of its creation phase to a tile still in transit there. At any phase boundary the total number in transit from all phases so far is $O(Pn\log^2 n)$, since reaching a destination is irreversible. Summing over phase boundaries proves the bound. A tile may be charged again in a different slot.
+\end{proof}
+
+
+\section{Slide count on boards passing the test}\label{sec:sum}
+
+\begin{proposition}\label{prop:pass}
+For all sufficiently large $n$, a solvable board passing the test in Section~\ref{sec:offers} can be solved in
+\[
+ M+O(u^{42}\log^2 n)
+\]
+slides.
+\end{proposition}
+\begin{proof}
+The straight travel is at most $M+F$ by the triangle inequality and the interval lengths in Section~\ref{sec:mesh}. Crossing costs total $O(Nk)$, and turns take $O(Ns)$ including parity compensation. The layout changes cost $O(Pn^2)$.
+
+\heading{Access to slots.}
+At its creation, a slot is within $O(s)$ of its line station plus an individual surcharge. All surcharges in both simulations sum to at most
+\[
+ E=2E_0+Y_0=O(u^{35})
+\]
+by \eqref{eq:spill} and \eqref{eq:jump}. Indeed each ordinary slot occurs at most once in each system, and the vertical system pays also for the preceding source point's mismatch. At a later phase the same logical station can have moved by $O(b)$, and the slot by at most eight. In retrieving, the blank is next to the station or at distance two. Lemmas~\ref{lem:local} and~\ref{lem:stock} therefore bound the total cost of unloading and retrieval by
+\begin{equation}\label{eq:access}
+ O\bigl((Ns+E+P^2nkb)\log^2 n\bigr).
+\end{equation}
+Here the last term counts earlier slots on all $8k$ lines, and each such slot pays its surcharge at most once outside its creation phase.
+
+\heading{Terminal positions.}
+A tile can finish in a slot of a different phase, or on the line itself. Bound these exceptions on one line. At any phase boundary after $t$ insertions, write $H_t$ for the number still in transit. At least $t-n-H_t$ of the $t$ slots contain inserted tiles no longer in transit. These are permanent, since retrieval requires a tile in transit. Hence at most $n+H_t$ of the first $t$ tiles can finish in later slots or on the line, and at most $n+H_t$ later tiles can finish in the first $t$ slots. Sum over the $P$ boundaries including the end. By Lemma~\ref{lem:stock}, $H_t=O(Pn\log^2 n)$, so this counts $O(P^2 n\log^2 n)$ exceptions per line.
+
+For a tile finishing at logical coordinate $z$ with destination $e$, compare first the two stations in its insertion layout. They are at distance at most $2|z-e|$. The latter station is within $O(s)$ of the tile's assigned reference point. For an occupied slot, compare its station at $z$ in the insertion and slot creation layouts, then add $O(s)$ and its surcharge to reach the slot in the final layout. The comparison costs $O(b)$ only for exceptions. A tile remaining on the line also costs at most $O(b)$ extra. Lemma~\ref{lem:cut} sums the coordinate errors over both systems to $O(kn^2)$. Thus the two placement lists from Section~\ref{sec:plans} satisfy
+\[
+ D_0\le F+O\bigl(kn^2+Ns+E+P^2nkb\log^2 n\bigr).
+\]
+The two simulations use opposite time orders, with the terminal horizontal layout giving the physical starting positions.
+
+Combine this estimate with \eqref{eq:place}, \eqref{eq:access} and Lemma~\ref{lem:balance}. To exhibit the balance of scales, the following are upper bounds in powers of $u$, suppressing constant factors.
+\[
+\begin{array}{ccccccc}
+ \toprule
+ \text{term} & n^2k & Ns & P^2nkb & Pn^2 & n(n^2-N) & F\\
+ \midrule
+ \text{power} &42 &42 &42 &38 &42 &42\\
+ \bottomrule
+\end{array}
+\]
+In particular the number of phases is small enough that $P^2 n k b$ has the same order as the access and crossing allowances. This proves the proposition.
+\end{proof}
+
+
+\section{How often does the test pass?}\label{sec:prob}
+
+First put the uniform distribution on all permutations of $m=n^2$ labels. For fixed sets of cells of sizes $a$ and $b'$, let $X$ count the cells of the first set mapped into the second. Write $\mu=ab'/m$ for its mean. No independence between different choices of the sets will be needed.
+
+\begin{lemma}\label{lem:tail}
+For positive integers $c,q,z$ with $\mu\le q$ and $\mu\le z^2$,
+\[
+ \Pr\{X\ge q+(c+1)z\}\le 2^{-c}.
+\]
+If $\mu\ge6c$ then $\Pr\{X<c\}\le2^{-c}$. If $\mu\le w/2$ and $w\ge12c$ then $\Pr\{X>w\}\le2^{-c}$.
+\end{lemma}
+\begin{proof}
+At a permutation with $X=x$, the numbers of transpositions increasing or decreasing the count by one are respectively
+\[
+ U(x)=(a-x)(b'-x),\qquad V(x)=x(m-a-b'+x).
+\]
+To increase it, exchange one miss in the first set with a hit from outside. To decrease it, exchange a hit with an outside miss. Put $T(j)=\#\{X\ge j\}$. Reversibility gives
+\[
+ \sum_{X\ge j+1} V(X)=\sum_{X\ge j} U(X).
+\]
+Since $V(x)-U(x)=mx-ab'$ and $U(x)\le ab'$, cancellation yields
+\begin{equation}\label{eq:flux}
+ m(j+1)T(j+1)\le ab'T(j).
+\end{equation}
+For $j\ge q+z$ subtract $ab'T(j+1)$ on both sides and sum over $z$ successive indices. By monotonicity,
+\[
+ ab'\bigl(T(j)-T(j+z)\bigr)\ge mz^2 T(j+z).
+\]
+This halves the tail at every such step of length $z$, proving the first assertion. The zero-mean case is immediate.
+
+For the lower tail put $H(j)=\#\{X\le j\}$. When $3m(j+1)\le ab'$, for every attainable $x\le j$ the inequality $V(x)\ge0$ gives $U(x)\ge ab'-mx\ge2ab'/3$. Also $V(x)\le mx\le ab'/3$ for $x\le j+1$. Reversing the same exchanges yields $2H(j)\le H(j+1)$. Use $c$ successive steps starting at $c-1$. Finally when $\mu\le w/2$, each step of \eqref{eq:flux} starting at $j\ge\lfloor3w/4\rfloor$ reduces the tail by a factor at most $3/4$. There are at least $3c$ such steps up to $w+1$, and $(3/4)^3<1/2$.
+\end{proof}
+
+\subsection{Counting fixed sets}
+
+Fix a group, a set of source boxes $C_1$, a set of destination boxes $C_2$ and a serial cutoff $L_0\le w$. Counting the corresponding offers with serial below $L_0$ is exactly a count $X$ with
+\[
+ a=R^2 L_0 |C_1|,\qquad b'=Q |C_2|.
+\]
+The first set has fixed source residue, role and batch within the phase. The unused opposite residue field supplies the factor $R^2$. The second set has fixed destination residue. Their intersection count after applying the original permutation requires no additional random choices.
+
+For protected offers put $h=\lfloor w/2\rfloor$. The exact means of all counts used in the test are as follows.
+\[
+\begin{array}{lc}
+\toprule
+\text{count in one group} & \text{mean}\\
+\midrule
+\text{protected, one box to a column or one row to a box} & hN/(km)\\
+\text{protected, one box at one end} & hN/m\\
+\text{all offers, one level-}i\text{ region at one end} & w d_i^2 N/m\\
+\bottomrule
+\end{array}
+\]
+For sufficiently large $u$ the first mean is at least $u/512\ge6c$, since $N/m\to1$ and $w/u^9\to1/2$. The second is at most $w/2$, with $w\ge12c$. Each protected-count test fails with probability at most $2^{-c}$ by Lemma~\ref{lem:tail}.
+
+For a region put $q=wd_i^2$ and $z_i=2u^5 d_i$. Its mean is at most $q$, and $z_i^2\ge q$. Except with probability $2^{-c}$ its positive excess is at most $(c+1)z_i$. If this holds for every real group and region at both ends then
+\[
+ Z_i^\pm\le(c+1)R_i,\qquad
+ R_i=2PJu^{2i}z_i=4u^{22+i}.
+\]
+For $n\le2u^{17}$ we have $\lambda_i R_i\le16u^{40}$ at every level and $S\le36u^{17}$. Inserting into \eqref{eq:test} gives $A\le576(c+1)u^{40}\le576u^{42}$.
+
+There are at most $64u^{33}$ tests and regional bounds in all, since there are $2PJ$ groups and at most $2k^3+2k^2+2\sum_{i=0}^8u^{2i}$ checks per group. Thus
+\[
+ \Pr\{\text{test fails}\}\le64u^{33}2^{-c}
+ \le 2^{-\lfloor u/65536\rfloor}.
+\]
+For the last inequality when $u\ge2^{22}$ put $v=\lfloor c/64\rfloor\ge16$. Then $64(v+1)\le2^v$, so $u\le2^{12+v}$ and $\lfloor u/65536\rfloor\le4v+3$. The required exponent comparison follows from $405+37v\le64v\le c$.
+
+
+\subsection{Conditioning on solvability}
+
+Fix any blank position. By Section~\ref{sec:local}, after moving the blank to the corner the parity of the numbered tiles decides solvability. Exchanging two numbered labels changes that parity and preserves the blank position. Hence exactly half the permutations are solvable. The same pairing works with any one label held at a specified cell, by choosing the exchanged labels among the remaining numbered labels. Thus on uniform solvable boards every individual label has uniform position.
+
+The sum of the absolute differences over ordered pairs of coordinates on one axis is
+\[
+ 2\sum_{r=1}^{n-1} r(n-r)=\tfrac13(n^3-n).
+\]
+Consequently summing the mean Manhattan distances to all target cells gives $2(n^3-n)/3$. The blank has its target at the corner and contributes $n-1$. Removing it gives the claimed exact value of $\E M$.
+
+Conditioning costs at most a factor two in the failure probability. Apply Proposition~\ref{prop:pass} on passing boards and the bound in Section~\ref{sec:all} otherwise. The failure contribution to the expected excess is
+\[
+ O\bigl(n^{5/2}2^{1-\lfloor u/65536\rfloor}\bigr)=o(1).
+\]
+On passing boards the excess is $O(n^{42/17}\log^2 n)$, which also yields the claimed probability bound. This proves the estimates in Theorem~\ref{th:main}.
+
+\input{fold}
+
+\section{Computation and verification}\label{sec:verify}
+
+\subsection{Constructing a solution}
+
+For sufficiently large $n$, the two routes of Theorem~\ref{th:main} are obtained by the following finite procedure. For smaller $n$ one may always use the route of Section~\ref{sec:all}.
+\begin{enumerate}
+\item Compute the fixed-line plan. For a second plan, tabulate the offers and test the counts in Section~\ref{sec:offers}. If the test fails, keep just the first plan.
+\item For the second plan balance the offers from the leaves upwards, first at the source and then at the destination. List the transfers by the reverse tours of Section~\ref{sec:order}. Use fixed index order for all choices left open.
+\item For each plan simulate the horizontal events backwards and the vertical events forwards. Record slot selections and the two lists of terminal positions. For the second plan use the markings in Section~\ref{sec:clear} in each simulation's own time order.
+\item Compute the two placement permutations for each plan, completing the first with the required parity. Generate the slides of the initial placement, events, layout changes and final placement in physical order. Return the shorter solution if both were generated.
+\end{enumerate}
+All indices and counts are polynomially bounded in $n$. The region lists have constant depth, and the tours remove at least one event at a time. Each simulation processes at most $n^2$ events on intervals of length at most $n$. Even scanning every slot to make a single selection is polynomial. Choose integer window lengths from the cover counts in Section~\ref{sec:clear}, taking the largest requirement among terminals in each class. Try powers of two for the cutoff in increasing order and stop at the first schedule fitting in $J$ batches. Its cutoff is at most $D_\star$, so the same bounds hold. Cycle decomposition and the local constructions output individual slides in polynomial time. This finishes the algorithmic assertion of Theorem~\ref{th:main}.
+
+For Theorem~\ref{thm:fold} use the group counts and schedule of Section~\ref{sec:fold} for the second plan. Simulate the source legs backwards and the destination legs forwards, using the role to select the axis. The schedule needs only the phase and batch indices, the elapsed service for each class and the insertion times. Its windows have explicit integer endpoints, and there are $O(\log n)$ of them per phase. The same polynomial time argument applies.
+
+\subsection{Scope of the formal proofs}
+
+The accompanying proofs use Lean 4.8 with its core library. The relation \entry{SlideCore.Run} allows termination with unused budget. Each nonterminal step is a swap of the blank and one adjacent tile. The following are the main entry points.
+\begin{itemize}
+\item \entry{Freight.square\_bound} in \entry{models/FreightFinal.lean} gives, for every $n\ge5$ and solvable board, a run of length at most $M+K n^2\lfloor\sqrt n\rfloor$ with $K=10001802528062$.
+\item \entry{Ticket.Scale.complete} in \entry{sparse/MeanComplete.lean} constructs the fixed offer scheme for $u\ge2^{22}$ and bounds the failure probability of its deterministic test. It provides runs of length at most $M+2\cdot10^{20}u^{42}(\lfloor\log_2 n\rfloor+2)^2$ on passing solvable boards.
+\item \entry{Ticket.Scale.main} in \entry{sparse/MeanMain.lean} gives, for every $n\ge5$, an integer $\delta$ and a single budget function $B_*$ admitting runs on every solvable board, with
+\begin{align*}
+ \delta^{17}&\le (10^{21})^{17} n^{42}(\lfloor\log_2 n\rfloor+2)^{34},\\
+ \E M&\le\E\OPT\le\E B_*\le\E M+\delta,\\
+ \Pr\{\OPT>M+\delta\}&\le\Pr\{B_*>M+\delta\}\le 2^{1-\lfloor u/65536\rfloor}.
+\end{align*}
+It also gives the exact mean of $M$. Below the threshold for the second construction, $n^{1/34}<2^{11}$ absorbs the exponent difference in the first bound.
+\item \entry{Ticket.Fold.Unit.complete} in \entry{sparse/CrossComplete.lean} uses $u=\lfloor n^{1/20}\rfloor\ge2^{22}$. The folded test fails with probability at most $2^{1-\lfloor u^2/2\rfloor}$ on uniform solvable inputs. Passing boards have runs with excess at most $2\cdot10^{22}u^{48}(h+1)^5$, with $h$ as in Section~\ref{sec:fold}.
+\item \entry{Ticket.Fold.Unit.main} in \entry{sparse/CrossMain.lean} takes the same $u$ for every $n\ge5$. For an integer $\delta$ and a budget $B_*$ admitting runs it gives
+\begin{align*}
+ \delta^5&\le(10^{27})^5 n^{12}(\lfloor\log_2 n\rfloor+2)^{25},\\
+ \E M&\le\E\OPT\le\E B_*\le\E M+\delta,\\
+ \Pr\{\OPT>M+\delta\}&\le\Pr\{B_*>M+\delta\}\le 2^{1-\lfloor u^2/2\rfloor}.
+\end{align*}
+\end{itemize}
+Expectations and probabilities are stated as finite counts with denominators cleared. The constants are conservative. The proofs verify slide budgets and counting statements. They do not certify a running time for an extracted program. In the prose we used convenient choices of local paths and placement orders. Only the verified constructions are intended to carry the displayed numerical constants.
+
+\heading{Reproduction.}
+With Lean 4.8 on the path, run the following commands from the accompanying \entry{sparse} directory.
+{\small
+\begin{verbatim}
+python -B -X utf8 verify_delivery.py lean sparse.MeanMain
+python -B -X utf8 verify_delivery.py lean sparse.CrossMain
+\end{verbatim}
+}
+Each invocation builds dependencies in an empty output directory and checks the reported axioms. The appendix lists the entries for the concentration estimates.
+
+\appendix
+\input{spread}
+
+\bibliography{references}
+\end{document}
+

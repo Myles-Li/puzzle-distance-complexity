@@ -1,0 +1,52 @@
+\section{Distance to the first improvement}\label{sec:exit}
+
+The paired exchanges in Section~\ref{sec:upper} need not improve the score immediately. Executing each pair at a cost proportional to $n$ would leave open the possibility of many costly pairs before the first decrease. We choose the exchanges so that all pairs preceding a decrease can be implemented for one linear budget.
+
+\subsection{When the blank is away from home}
+
+Let $z$ be the blank, $g=(n,n)$ its home and $z\ne g$. We use the following consequence of Appendix~\ref{app:transport}. To exchange the blank at $z$ with a tile at $t$, specify any two distinct cells $a,b$ avoiding $t$. In at most $5984n$ slides we can perform the exchange alone or the exchange followed by $(a,b)$. The choice between these two outcomes depends on parity. For opposite colors the net exchange costs at most $176n$. For equal colors choose a cell $u$ of the opposite color and perform net exchanges from $z$ to $u$ and from $u$ to $t$. Then apply Lemma~\ref{lem:transport} to $(z,u)$ followed by $(a,b)$. This restores $u$ before the specified extra exchange. The cost is at most $(352+5632)n$.
+
+Take $t$ to be the position of the tile whose home is $z$. The abstract exchange $(z,t)$ strictly decreases $M$. In the resulting arrangement, if any misplaced tile has a home occupied by another tile, use that repair exchange as $(a,b)$. Both possible outcomes strictly improve the score.
+
+Otherwise exchanging the new blank at $t$ with $g$ finishes the puzzle, allowing $t=g$. If $t=g$, apply the operation directly from $z$ to $g$ with any extra pair avoiding $g$. The extra pair cannot be used, since that would leave one transposition with the blank home. If $t\ne g$, the same solution permutation is obtained by first exchanging $z$ with $g$ and then $z$ with $t$. Use the operation from $z$ to $g$ with extra pair $(z,t)$. Now omitting the pair would leave an impossible single transposition. In either case we solve the puzzle within the budget.
+
+\subsection{When the blank is home}
+
+Choose a signed coordinate $L$, one of the row, column or their negatives, in which some tile needs to increase its coordinate. Among all such tiles select one with minimal current $L$. Write $a$ for its present cell and $t$ for its home. Let $b$ be the position of the tile whose home is $a$. Then $L(b)\ge L(a)$, since otherwise that tile would have been a better choice. Repair it by exchanging $a$ and $b$, thereby sending the selected tile to $b$.
+
+The score cannot rise. Equality holds precisely when
+\[
+ \|b-t\|_1=\|a-t\|_1+\|a-b\|_1.
+\]
+Then $a$ lies coordinatewise between $b$ and $t$. As $L(t)>L(a)$, this forces $L(b)=L(a)$. The selected tile is still eligible and still minimizes $L$ among eligible tiles. Only one other tile changed position, and that tile is now home. Repeat with the same tile. Until a strict improvement occurs, the selected tile stays on one line, and its distance to $t$ increases by the full length of each exchange. The total length of these equal-score exchanges is at most $2n$, so some exchange must strictly improve the score.
+
+Group exchanges in pairs. If the first in a pair improves the score, add any repair as the second. One exists by the parity argument in Section~\ref{sec:upper}, since all preceding pairs compose to a legal permutation with the blank home. The last pair will cost at most $5632n$. It remains to realize the preceding pairs together.
+
+\input{rail}
+
+\heading{Local execution}
+Work on a line parallel and adjacent to the line of the selected tile, choosing the side toward the blank's home when possible. For one pair taking the tile through $a,b,c$, let $a',c'$ be the neighboring cells on the parallel line and set $D=\|a-b\|_1+\|b-c\|_1\ge2$. Figure~\ref{fig:rail} shows the arrangement. With the blank at $a'$, all four cells $a',a,b,c$ fit in a square of side at most $2(D+1)+5$ and at least five. To see this, take the rows and columns within $D+1$ of $a'$, clip them to the board and extend each interval to length $\min(n,2(D+1)+5)$. Lemma~\ref{lem:transport} realizes the pair and returns the blank to $a'$ in at most
+\[
+ 2816(4D+14)\le30976D
+\]
+slides. Move to $c'$ along the parallel line, execute the remaining pairs recursively, then undo this approach. The forward and return walks together add at most $2D$ moves. They cancel because the remaining net permutation fixes every cell on the parallel line.
+
+Initially approach the first $a'$ from $g$, moving perpendicular to the lines and then along the parallel line. The approach avoids the line of the selected tile except possibly at $g$, which every pair fixes. Undo the approach after the equal-score pairs. Allowing $8n$ for these outer trips, the total cost including the last pair is bounded by
+\[
+ 30978\cdot 2n+8n+5632n=67596n.
+\]
+This proves the universal upper bound for $\ell$. The $X_i$ have their blank away from home, and their lower bounds follow from Theorem~\ref{th:main}.
+
+\section{Comparing the two searches}\label{sec:ehc}
+
+In each breadth-first phase, assign depth zero to the start and generate all neighbors of an expanded board at one greater depth. Expand a board of minimum pending depth, omitting boards already expanded in this phase. If a board has several pending entries, only the minimum depth matters. Stop either immediately on generating a better score or on selecting such an entry for removal, before expanding it.
+
+For any path to a board still unexpanded, the first unexpanded vertex is pending at depth at most its index on the path. This follows inductively because earlier expanded vertices were reached at minimum depth. Conversely every pending entry records a real path. Thus an expansion has its true distance as depth. If the nearest improvement is at distance $r$, the search returns one at depth $r$ under either convention. It expands only depths at most $r$, or at most $r-1$ with immediate testing. Each board is expanded at most once, so every ordering terminates.
+
+Each move has at most four choices. The number of expansions in a phase is at most $\sum_{j=0}^r4^j<4^{r+1}$. A shortest improvement lowers the integer score by exactly one. The search therefore reaches $T$ after $M(x)$ phases and at most $67596nM(x)$ slides. Since $M(x)\le 2n(n^2-1)$ and $n<2^n$, the expansion bound in Theorem~\ref{th:distance} follows.
+
+From $X_i$, the first improving board has distance at least $2R+1$. By the time one is generated the search has expanded its parent and all boards at depths strictly below the parent's depth. In particular it has expanded every board within $n-1$ moves. Consider the $2^{n-1}$ walks taking the blank only right or down for $n-1$ moves. They have different endpoints. In the final board the tile at the original blank identifies the first move, since the blank never revisits a cell. Having recovered that move, apply the same argument to the remaining walk. This gives the claimed lower bound on different boards in one phase.
+
+Finally the proof of Theorem~\ref{th:gbfs} applies with the first strictly better score as the stopping condition from $X_i$. The component $\calC_R(X_i)$ contains no better board. Generating one requires at least one further expansion at or above the threshold, giving more than $p^p$ expansions. This proves the search bounds of Theorem~\ref{th:distance}.\hfill\BlackBox
+
+For an explicit asymptotic comparison let $2^L\le n$ and $L\ge 2^{23}$. Since $p\ge n/17$ and $p\ge2^{L-4}$, we have $(L-4)p\ge Ln/32+135196n$. Even counting repeats in different phases, multiplying the total enforced hill-climbing expansions by $2^{\lfloor Ln/32\rfloor}$ gives at most $p^p$. This threshold on $L$ is only a sufficient condition for the stated factor.

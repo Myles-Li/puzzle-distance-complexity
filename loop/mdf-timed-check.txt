@@ -1,0 +1,127 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+loop/MDFRoute.lean  SHA256=7c539f8c48be0967a418e03f6ef6396b621f641fab0d2062bd68413f5f453dc4
+proof/Contact.lean  SHA256=d4736071436725047afa7e1402fcab8ac2e35a2360bf08fd14123665eba1bd01
+'Junction.linked_after' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Junction.local_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.rate_step' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Junction.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+diameter/ContactTree.lean  SHA256=4af69122c4aa3a99d5aca0126360fb2fd07b3afa3ae750c43eedfe3d693e7fe3
+diameter/Marked.lean  SHA256=f31651434950ba14359f5699c6c0e408e04ad6975cc08e28db11aece9a9f3c03
+'Marked.zeros' does not depend on any axioms
+'Marked.dual_rail' does not depend on any axioms
+'Marked.binary_clause' does not depend on any axioms
+'Marked.clause' does not depend on any axioms
+'Marked.crossing' does not depend on any axioms
+'Marked.exclusive_wire' does not depend on any axioms
+'Marked.clause_visit' does not depend on any axioms
+'Marked.internal_choice' does not depend on any axioms
+'Marked.subdivision_choice' does not depend on any axioms
+'Marked.matched_contraction' does not depend on any axioms
+'Marked.pair_exclusion' does not depend on any axioms
+'Marked.connected_to_directed' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Marked.matched_to_tree' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Marked.next_injective' depends on axioms: [propext]
+'Marked.next_surjective' depends on axioms: [propext]
+'Marked.pins_disjoint' depends on axioms: [propext]
+'Marked.terminal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marked.guard_iff' does not depend on any axioms
+diameter/DirectedTRVB.lean  SHA256=3ef29ee39f42a42869de8cbdca22e08706e83c67e5eb413d706da76eb88790d9
+diameter/TRVBEnum.lean  SHA256=2ffcf4a4473da2342f88b32a557d73340354ad010c6ac1f7b5192c59632e80d3
+loop/MDFNet.lean  SHA256=54b919c301bc998a94d3d9b478b2a10646c3633aa7d8ad5f3cd64c2cc7463a61
+'MDFlow.Valid.unique' does not depend on any axioms
+shared/MDScene.lean  SHA256=9fc104e64eaa14b0429223cd28c73d43878ad57dc7071eda277470413a4ee5a1
+loop/MDFWide.lean  SHA256=7109ee8beae3d1a1a1ca31aeabf837312a92ee0b659e860582d5d9cf28c061c8
+loop/MDFChrono.lean  SHA256=3cfb15fbab61adfe0f76a98809d8e0514cd5801555779f7c4da5d5b6baa6581e
+loop/MDFTable.lean  SHA256=f49b7ccc385d206414dc2953d3016b11c1bb9f8f72e76d6a7c67822a7949fb03
+'MDFlow.Partition.left' depends on axioms: [propext, Quot.sound]
+'MDFlow.Partition.right' depends on axioms: [propext, Quot.sound]
+loop/MDFExpand.lean  SHA256=f2958f61b584e97fa49ef2b53fc5f52667f3404e3ee6b0369481dfd7a11c7976
+'MDFlow.Expansion.route' depends on axioms: [propext, Quot.sound]
+'MDFlow.Depth.run' depends on axioms: [propext]
+loop/MDFOpened.lean  SHA256=14355c4fb99bbc7126d828e25c55ec3daa598199c0ef36ba6b6fda9abf59fb5c
+'MDFlow.Expansion.opened' depends on axioms: [propext]
+'MDFlow.Route.clean' depends on axioms: [propext]
+loop/MDFEnums.lean  SHA256=20e963efd04236369b39985b9537584ffe6d3759bab039ea6ba0d773878d6c65
+'MDFlow.finite_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFSchema.lean  SHA256=0808d774536b12ae293363d6ee7e6e97fceaec9e02e868df046a9251d3f87e8e
+'MDFlow.Schema.pool_clean' depends on axioms: [propext, Quot.sound]
+loop/MDFInstall.lean  SHA256=770d56d500219ee34bfa186c7a3b2aca132940eb3e7d80f0b4d07d73187f36c7
+'MDFlow.Schema.partition' depends on axioms: [propext, Quot.sound]
+loop/MDFDepth.lean  SHA256=9549cf3595216bc0fe7cb48b0430150ca717c36e26b4b9593f0be341afa4eb79
+'MDFlow.Schema.route' depends on axioms: [propext, Quot.sound]
+loop/MDFTime.lean  SHA256=f14e9a0f83a1e5e457e6fb67441cded137a02b00b3f96775bfbc0d2878fc5315
+'MDFlow.Schema.on_time' depends on axioms: [propext, Quot.sound]
+'MDFlow.Schema.all_ports' depends on axioms: [propext, Quot.sound]
+loop/MDFLogic.lean  SHA256=f3d67f0ef26bf370c465c7745fa8db515dfe0dc2dd53cb1dff2e95c31010a720
+'MDFlow.Schema.possible' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFMonotone.lean  SHA256=9897af61dbfa62227f7c979d08924e31dc5ccdae11e7a068babdca2704a50d0e
+'MDFlow.Triple.equivalent' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Triple.backup' depends on axioms: [propext, Quot.sound]
+loop/MDFInput.lean  SHA256=c4344aa7ee5993436e0f0bd17de6064eca8cb7ff00af371469ca101fa24177c8
+'MDFlow.Input.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFSubroute.lean  SHA256=aea8a5c51fe8da722403ace0e7b8cf2c17838e3dec03cbca6f628d507ac5df87
+'MDFlow.WideRun.unsplit' depends on axioms: [propext]
+'MDFlow.Route.subdivide' depends on axioms: [propext]
+loop/MDFSubdivision.lean  SHA256=debd4de2636a7acace911d099fd5f03a9b5b45134aeb966747a5919e5d4d8162
+'MDFlow.Valid.widen' depends on axioms: [propext, Quot.sound]
+'MDFlow.WideValid.erase' depends on axioms: [propext]
+'MDFlow.WideValid.rebuild' depends on axioms: [propext, Quot.sound]
+'MDFlow.subdivision' depends on axioms: [propext, Quot.sound]
+loop/MDFCompile.lean  SHA256=9a76885bb0afdc1d0008be67f7eb9982f1d6ef09069b8722ff10d947ba8f276f
+'MDFlow.Input.equivalent' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.backup' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.linear' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFCount.lean  SHA256=16ca484bc6fe50edc414be3277eb08b4c2b1aeae17234a8321c0c3a5bc1b4c7c
+'MDFlow.valid_length' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.wide_length' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFBridge.lean  SHA256=7665a66bb8186755f983a34e0c659046a14a7d271b63f73bc3f66862b4e0ab90
+'MDFlow.Input.wide_equivalent' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.wide_backup' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.wide_trace_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.compile' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFWitness.lean  SHA256=dd18f4798cddaa0f42e2288420f75f0d585410ca80c3c2eb5f2f920559a0b354
+'MDFlow.Input.solution' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFRecover.lean  SHA256=c54b1b1c6a6f147a987c94a514be9a535a2a45efa7fec35059db723a1605a67b
+'MDFlow.Input.recover' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.accepted' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFExamples.lean  SHA256=ecd15b379fd7b9881c122b21f69cceda023a59ea12df9d132e62ce864f97d252
+(true, false, true, false)
+(189, 189, 33, 41)
+'MDFlow.Input.Examples.sizes' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.Examples.empty_formula' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.Examples.empty_clause' depends on axioms: [propext, Quot.sound, Classical.choice]
+shared/MDBudget.lean  SHA256=c9466963187af6368e28945bab38b769128bbc739fcfebab1800816a4c1e23af
+loop/MDFScan.lean  SHA256=185497d2ceb0424c7902a174a782b7b90efc3ba5b946c261ab5dea17e342c0ee
+'MDBudget.Input.collect_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDBudget.Input.get_ok' depends on axioms: [propext]
+loop/MDFNames.lean  SHA256=c093ea262146501a51190ac1039053965ac043368ba72daca6586b9799573d13
+'MDBudget.Input.literal_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFHomeBill.lean  SHA256=642dff8b0dc06c999f4bc8d74a2c0f451d4e0c3f03ebab14c2ea55c39b9623a1
+'MDBudget.Input.belongs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFLists.lean  SHA256=36a89256d8abf0f7cd4dab129e79ba859a3bb029ac2cf8ac5265967b9ef6fecc
+'MDBudget.Input.finiteWith_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.Input.union_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFEnumerate.lean  SHA256=0273debc713ba16e5801c89cb8346c28784097776408ad20eac4196685d9b337
+'MDBudget.Input.taps_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFCodeBill.lean  SHA256=bccc610ed21bb3c36f787281fcbb03925cafc1163b95728acd7885d9ea162d88
+'MDBudget.Input.code_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFFlatten.lean  SHA256=3528a1f0cbdb280d14e838b2bff403d294711df1c013dd3913406935cbd29bf6
+'MDBudget.Input.flat_lookup' depends on axioms: [propext, Quot.sound]
+'MDBudget.Input.flat_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFWireBill.lean  SHA256=38fe07a15d263f1c199cf9d2d8cfbcce6161b523c9acac2eb0c24ebb14907421
+'MDBudget.Input.wire_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDBudget.Input.wiresLen' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFTraceBill.lean  SHA256=9da92a6616d45a6e3874d55826388bf39d174f038103d5ca8c6c2b5d145e6fcd
+'MDBudget.Input.walk_val' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.Input.trace_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFBudget.lean  SHA256=89d705ba8f97c6f3fd550445877f86acbd06362c77288d49e8b7c20bd4ccf129
+'MDBudget.Input.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDBudget.Input.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFPrice.lean  SHA256=fcddff2a317ce39243923d0c0abb8371674d1ae4272f0a8c7a62c666a914bf64
+(9, 3, 34, 33, 2201, 4522)
+(11, 4, 42, 41, 3644, 65837)
+(25, 9, 94, 93, 17534, 255566)
+(51, 18, 190, 189, 74309, 644149)
+'MDBudget.Input.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  modules=41  axiom_reports=65

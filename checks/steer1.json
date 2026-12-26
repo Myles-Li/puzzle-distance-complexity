@@ -1,0 +1,2713 @@
+{
+  "axioms": {
+    "BoardSpread.Steer.apply_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.argmax_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.arrange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.at_end": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.badCount_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.consult_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.curve": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.dimensions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.every_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.execute_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.expected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.failures_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.fetch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.few_changes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.flow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.global": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.group": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.half_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.lookup_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.lose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.minroute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.miss_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.nearby": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.planned": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.power_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.quarter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.ready_start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.reject_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.room_for_moves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.route": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.scarce": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.score_fast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.step_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.strong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.table_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BoardSpread.Steer.watch_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ticket.Fold.Guide.screenAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ticket.Fold.Guide.screenFee": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ticket.Fold.Guide.screenSecure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ticket.Screen.clear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ticket.Screen.expense": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "modules": {
+    "AvgAmplify": {
+      "imports": [
+        "AvgRadius"
+      ],
+      "path": "audit/AvgAmplify.lean",
+      "sha256": "0fab109566e9c6807686f9cb5416dbf95281e024d9d123829a091442ee277401",
+      "warnings": []
+    },
+    "AvgCouple": {
+      "imports": [
+        "AvgUniform"
+      ],
+      "path": "audit/AvgCouple.lean",
+      "sha256": "2fc6a6789d6f01e8f96159d54148e9ccb308ba255f06af62ec38e941fe1a0a25",
+      "warnings": []
+    },
+    "AvgDistance": {
+      "imports": [
+        "AvgShort"
+      ],
+      "path": "audit/AvgDistance.lean",
+      "sha256": "330344ab957567ce4ebba7e75b2b8da29da6dc42cb394cac9b00f58e19d947f5",
+      "warnings": []
+    },
+    "AvgLimit": {
+      "imports": [
+        "AvgTwelve"
+      ],
+      "path": "audit/AvgLimit.lean",
+      "sha256": "152e79107c51e7119a7951cf4c1a8d1411762f67e1cecc221b207a2d1d5cb0e3",
+      "warnings": []
+    },
+    "AvgMoment": {
+      "imports": [
+        "AvgCouple",
+        "AvgPair"
+      ],
+      "path": "audit/AvgMoment.lean",
+      "sha256": "ecd1875761cbed8c11f73964b885d8c58234d1c46b2c5f6d8abc60479297d405",
+      "warnings": []
+    },
+    "AvgPair": {
+      "imports": [
+        "AvgUniform"
+      ],
+      "path": "audit/AvgPair.lean",
+      "sha256": "45b28452bb90fcb073ba9da9d418169456c53c6a90bb480ab9b43df4bf9f2255",
+      "warnings": []
+    },
+    "AvgPowerTail": {
+      "imports": [
+        "AvgAmplify"
+      ],
+      "path": "audit/AvgPowerTail.lean",
+      "sha256": "4cce2e38cbd3bc012de2bfd4473b0d039abed9f0a95c9dfbdd02c12b208ba99e",
+      "warnings": []
+    },
+    "AvgPowers": {
+      "imports": [
+        "AvgUniform"
+      ],
+      "path": "audit/AvgPowers.lean",
+      "sha256": "ee5e081cb41a25499bba939508a3a18c456c3b3c95231f5ddbffb2ceab69ab4f",
+      "warnings": []
+    },
+    "AvgRadius": {
+      "imports": [
+        "AvgDistance",
+        "AvgSpread"
+      ],
+      "path": "audit/AvgRadius.lean",
+      "sha256": "da1882abe5e5935b6f7642fdb446b69ca09d0fdf6cc69dee4449ac1fb56712c3",
+      "warnings": []
+    },
+    "AvgSharp": {
+      "imports": [
+        "AvgPowerTail"
+      ],
+      "path": "audit/AvgSharp.lean",
+      "sha256": "664543ec7efb5c09b404a94ae9907544072db39a84c30c7f90036e42a97ac596",
+      "warnings": []
+    },
+    "AvgShort": {
+      "imports": [
+        "SlideFinish",
+        "sparse.BoardMean"
+      ],
+      "path": "audit/AvgShort.lean",
+      "sha256": "fb4df6f56f0afc17f00803df4a1f1ba88633e20c3059aba1e248aa564fc20d30",
+      "warnings": []
+    },
+    "AvgShuffle": {
+      "imports": [
+        "sparse.BoardRoster"
+      ],
+      "path": "audit/AvgShuffle.lean",
+      "sha256": "aef163cdf48a15d91251d20bbb53b4bc9478b240b727f153f0d4200a24f3798e",
+      "warnings": []
+    },
+    "AvgSpread": {
+      "imports": [
+        "AvgPowers",
+        "AvgWeights"
+      ],
+      "path": "audit/AvgSpread.lean",
+      "sha256": "5a0cd52e84ddeebad0c6289e484c4d3f9c0e3bc0d17c7b0b88168c7d66dd0332",
+      "warnings": []
+    },
+    "AvgTwelve": {
+      "imports": [
+        "AvgSharp",
+        "sparse.CrossMain"
+      ],
+      "path": "audit/AvgTwelve.lean",
+      "sha256": "0193d507114789c69150afc9a3d1910a1c6c73e1f853458db87c3ab483d116b3",
+      "warnings": []
+    },
+    "AvgUniform": {
+      "imports": [
+        "AvgShuffle"
+      ],
+      "path": "audit/AvgUniform.lean",
+      "sha256": "1ee27bb61d355f13d1f044bb145256017c42e3c679c37023f074e7a7d0139cf2",
+      "warnings": []
+    },
+    "AvgWeights": {
+      "imports": [
+        "AvgMoment"
+      ],
+      "path": "audit/AvgWeights.lean",
+      "sha256": "4980b207519b76691036a06d69a7a1c24f29939d4014a96a0be558d3d3a59731",
+      "warnings": []
+    },
+    "LaneAcross": {
+      "imports": [
+        "LaneColor",
+        "LanePlane"
+      ],
+      "path": "formal/LaneAcross.lean",
+      "sha256": "f524b97bdc1787ba539d0e2cbc6b6d46ea6f40cf94cea0c137c398ca23d3a311",
+      "warnings": []
+    },
+    "LaneBase": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "formal/LaneBase.lean",
+      "sha256": "b7fcaef1854ad4321d887fd521b8e28ebbbe33856207088710e9a4ca8119ef95",
+      "warnings": []
+    },
+    "LaneColor": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "formal/LaneColor.lean",
+      "sha256": "782f69b20cc48b149985e5658354d68a53eeb2d0511cbab9ba62a6c9246e7a56",
+      "warnings": []
+    },
+    "LaneGroup": {
+      "imports": [
+        "LaneAcross"
+      ],
+      "path": "formal/LaneGroup.lean",
+      "sha256": "b2ce25cd32c737cec2b3d88145e9b8b93da7646f10664bdcee3a115b38241881",
+      "warnings": []
+    },
+    "LaneOdd": {
+      "imports": [
+        "LaneBase"
+      ],
+      "path": "formal/LaneOdd.lean",
+      "sha256": "be4f076a473f61c2bb075f6646e77c156adb7aea67c90db65b9663d7c0362422",
+      "warnings": []
+    },
+    "LanePlane": {
+      "imports": [
+        "LaneOdd"
+      ],
+      "path": "formal/LanePlane.lean",
+      "sha256": "c403054c3e93bfc456df8ade38eef8ba11b94ade3996b9d7529cb8703187ab39",
+      "warnings": []
+    },
+    "LocalTransport": {
+      "imports": [
+        "LaneGroup"
+      ],
+      "path": "formal/LocalTransport.lean",
+      "sha256": "fd136ec12975a988bd7aac6a52c67c5103649ef32cea6254287952678cbba71b",
+      "warnings": []
+    },
+    "RectCore": {
+      "imports": [],
+      "path": "audit/RectCore.lean",
+      "sha256": "dc5f28eb7081990484e8ccdd5a2f0a0286f33fabe781dde016039341cd39134a",
+      "warnings": []
+    },
+    "RectHall": {
+      "imports": [
+        "RectCore"
+      ],
+      "path": "audit/RectHall.lean",
+      "sha256": "f9718c60f586f02343a9c6bb8005a35fc86d756d1e783d19298a8789fae46a6e",
+      "warnings": []
+    },
+    "RectLayer": {
+      "imports": [
+        "RectHall"
+      ],
+      "path": "audit/RectLayer.lean",
+      "sha256": "4ac1204d4a0d0e66574282468d68968e30416d8710568d9220255d2d10498601",
+      "warnings": []
+    },
+    "SlideCore": {
+      "imports": [],
+      "path": "SlideCore.lean",
+      "sha256": "2f1fbc20210874716225bb3ed7902c68a6ee939e664ab0e419020b1da0124801",
+      "warnings": []
+    },
+    "SlideDiameter": {
+      "imports": [
+        "SlideFinite"
+      ],
+      "path": "audit/SlideDiameter.lean",
+      "sha256": "89f6cda825db5e0c9fb98307a7d6bd155099579ce850fe189e0ea6c4f49802c4",
+      "warnings": []
+    },
+    "SlideEnergy": {
+      "imports": [
+        "RectLayer",
+        "SlideFinish"
+      ],
+      "path": "audit/SlideEnergy.lean",
+      "sha256": "0460b9d279d3cdfa78f58164c046f05f78090f0fbc610a8cd2aa7144f9a264a6",
+      "warnings": []
+    },
+    "SlideFinish": {
+      "imports": [
+        "SlideParity"
+      ],
+      "path": "audit/SlideFinish.lean",
+      "sha256": "d7cc023c9aa6ff0fc889dc60792843e3694b732db2b877b1a770605e22467174",
+      "warnings": []
+    },
+    "SlideFinite": {
+      "imports": [
+        "SlideLower"
+      ],
+      "path": "audit/SlideFinite.lean",
+      "sha256": "5ae4e6fbb28c781159ac4215a3c0035d24c20c6a67a05de1b91cd6c4e2259cd1",
+      "warnings": []
+    },
+    "SlideLower": {
+      "imports": [
+        "SlideEnergy"
+      ],
+      "path": "audit/SlideLower.lean",
+      "sha256": "52194909cd5c83d96a69cb1ca3b4b4520df3091e782175b933e0f75076c50a83",
+      "warnings": []
+    },
+    "SlideParity": {
+      "imports": [
+        "SlideSign"
+      ],
+      "path": "audit/SlideParity.lean",
+      "sha256": "ce0bf973775ce92e7672a93cccb778d07135f6b395550feb85f9b0216dc2ef83",
+      "warnings": []
+    },
+    "SlideSign": {
+      "imports": [
+        "LocalTransport"
+      ],
+      "path": "audit/SlideSign.lean",
+      "sha256": "0e345915f332c79ee6567ca3fd8a8003b7284beecdb12846fc63894bba233d5f",
+      "warnings": []
+    },
+    "SteerBoard": {
+      "imports": [
+        "AvgDistance",
+        "SteerRule",
+        "sparse.ExactLocal"
+      ],
+      "path": "formal/SteerBoard.lean",
+      "sha256": "74cc5a73ce692347d79125a9246acd98844bd05c9510a130b6eae6d666d2bb45",
+      "warnings": []
+    },
+    "SteerBridge": {
+      "imports": [
+        "SteerScreen"
+      ],
+      "path": "formal/SteerBridge.lean",
+      "sha256": "ff4085785b49ab835eccbf5fda1c4d7afd5c3ad75de57b1ec6cd940c5673e95d",
+      "warnings": []
+    },
+    "SteerCount": {
+      "imports": [
+        "SteerTable"
+      ],
+      "path": "formal/SteerCount.lean",
+      "sha256": "1515c6e32d56913fba15d4dcfc9b3c0658163a71dc2fe9dd2ebd213f06454468",
+      "warnings": []
+    },
+    "SteerExec": {
+      "imports": [
+        "SteerCount"
+      ],
+      "path": "formal/SteerExec.lean",
+      "sha256": "dd0fccf92b0bdcea71f5052c8a901a20cfe314176f84ec3a201499073b6e2a9d",
+      "warnings": []
+    },
+    "SteerGuard": {
+      "imports": [
+        "AvgLimit",
+        "SteerBridge"
+      ],
+      "path": "formal/SteerGuard.lean",
+      "sha256": "b397bfbb72f37d9e315d5b02c764d60fa46856cef1f1da7f7e1c6d1727f11cfb",
+      "warnings": []
+    },
+    "SteerHits": {
+      "imports": [
+        "SteerParity"
+      ],
+      "path": "formal/SteerHits.lean",
+      "sha256": "c9d33163c09e6a1ec74d5f15009828769411cdfe06889ed0c4e78d52e97dc8ae",
+      "warnings": []
+    },
+    "SteerMass": {
+      "imports": [
+        "SteerBoard"
+      ],
+      "path": "formal/SteerMass.lean",
+      "sha256": "d33e9cdf88166edfacfa3e8c94cc62191638364a2113c7d182e2f21bdaa2541d",
+      "warnings": []
+    },
+    "SteerParity": {
+      "imports": [
+        "SteerResult"
+      ],
+      "path": "formal/SteerParity.lean",
+      "sha256": "02ebdbd1c7cfbd6e57662984aa01c7d4e6dee6b33fef32474f4b9718db0baf05",
+      "warnings": []
+    },
+    "SteerRate": {
+      "imports": [
+        "AvgPowers"
+      ],
+      "path": "formal/SteerRate.lean",
+      "sha256": "4f0f383149613cd98ab06c189d909aa0a068b61bcc79f1446e979825390158da",
+      "warnings": []
+    },
+    "SteerRect": {
+      "imports": [
+        "SteerHits"
+      ],
+      "path": "formal/SteerRect.lean",
+      "sha256": "0e386c00b3e1a23b2636831ace0e6ace7dbdd0a1ca1b4b735f5461a888d948a7",
+      "warnings": []
+    },
+    "SteerResult": {
+      "imports": [
+        "SteerScale"
+      ],
+      "path": "formal/SteerResult.lean",
+      "sha256": "c08d664f0e23f9cb689faaad6fd1ba10837c01ccf4ed6e9c21bdb1deee20dc7f",
+      "warnings": []
+    },
+    "SteerRoute": {
+      "imports": [
+        "SteerGuard"
+      ],
+      "path": "formal/SteerRoute.lean",
+      "sha256": "c6895dbf02c037ec14200963084b6a8b4b32fa1c5adfd21dfa4f64c1cd39b72c",
+      "warnings": []
+    },
+    "SteerRule": {
+      "imports": [
+        "SteerRate"
+      ],
+      "path": "formal/SteerRule.lean",
+      "sha256": "811bb51947a6fd0ee391717918e612d37cba8b18d92ca6190bd8fbc827c11d11",
+      "warnings": []
+    },
+    "SteerScale": {
+      "imports": [
+        "SteerRoute"
+      ],
+      "path": "formal/SteerScale.lean",
+      "sha256": "e1a406bb9e4d8c223bb9b32869fbd9e0423d2476a63252bda9c292d58d97f3e0",
+      "warnings": []
+    },
+    "SteerScreen": {
+      "imports": [
+        "SteerTail",
+        "sparse.CrossFinal"
+      ],
+      "path": "formal/SteerScreen.lean",
+      "sha256": "054ca95db2e35cc4cd67ada43e59eedfc0fe31136b51ab87be2a8aa5099a81a0",
+      "warnings": []
+    },
+    "SteerTable": {
+      "imports": [
+        "SteerRect"
+      ],
+      "path": "formal/SteerTable.lean",
+      "sha256": "30cc6d42de6501de7a20bf4319a8438b72c86382c04cd5f04605bf5452e7e8ab",
+      "warnings": []
+    },
+    "SteerTail": {
+      "imports": [
+        "SteerMass"
+      ],
+      "path": "formal/SteerTail.lean",
+      "sha256": "1e75439fdc6c88f29e73991c280a29becc15f3fc3e3a4cd7166f670aaf83b90f",
+      "warnings": []
+    },
+    "models.BlankNormal": {
+      "imports": [
+        "models.CoreOrder"
+      ],
+      "path": "models/BlankNormal.lean",
+      "sha256": "db896a89012513b5246f7810f3c4c5e4dd2ad8e5df407eb7ac61738b9ea5c25a",
+      "warnings": []
+    },
+    "models.CarrySort": {
+      "imports": [
+        "models.BlankNormal",
+        "models.GoodCargo",
+        "sparse.Delivery"
+      ],
+      "path": "models/CarrySort.lean",
+      "sha256": "bab667799686aa16473f97d066d9b3287d359193a83ccb5f32edcd4bdbe52723",
+      "warnings": []
+    },
+    "models.CoreOrder": {
+      "imports": [
+        "models.Tour"
+      ],
+      "path": "models/CoreOrder.lean",
+      "sha256": "b33e7ff7f4e000f00ee3cc83fc39c0ce52567ce4425d3468c332b34ffc4cee48",
+      "warnings": []
+    },
+    "models.FreightFinal": {
+      "imports": [
+        "models.HalfBound",
+        "sparse.PlacementRun"
+      ],
+      "path": "models/FreightFinal.lean",
+      "sha256": "8f7a553fef69cd7568bdee725b2f333acb71f68f67beeafa72a344f7e5756a7f",
+      "warnings": []
+    },
+    "models.GoodCargo": {
+      "imports": [
+        "models.CoreOrder"
+      ],
+      "path": "models/GoodCargo.lean",
+      "sha256": "dd885e5d999e80262341fbd872cfca02dfd207d3cb81c5498340d8d6177d5f3f",
+      "warnings": []
+    },
+    "models.GridPrefix": {
+      "imports": [
+        "models.GridTotal"
+      ],
+      "path": "models/GridPrefix.lean",
+      "sha256": "8c54ff98d552ba826a4ba9526b309a0cb17ae6b79c351336c386536532a0717e",
+      "warnings": []
+    },
+    "models.GridTotal": {
+      "imports": [
+        "models.Placement"
+      ],
+      "path": "models/GridTotal.lean",
+      "sha256": "78915022ebf77658b4d6f142c2a2ff0ab93c8c08bed31112fb866ffdf8981886",
+      "warnings": []
+    },
+    "models.HalfBound": {
+      "imports": [
+        "models.HalfTurn"
+      ],
+      "path": "models/HalfBound.lean",
+      "sha256": "70e37e907eae22ccada7337702d3b1a500f5b747c058897ec6af5c059957e7f7",
+      "warnings": []
+    },
+    "models.HalfTurn": {
+      "imports": [
+        "models.MedianCost"
+      ],
+      "path": "models/HalfTurn.lean",
+      "sha256": "217558edf01a392a059e88d54f5ffb57464fbb485fbc52ac7a87f857e5268c96",
+      "warnings": []
+    },
+    "models.MedianCost": {
+      "imports": [
+        "models.UnitCost"
+      ],
+      "path": "models/MedianCost.lean",
+      "sha256": "70df4bf3b001052aa1d9bbe7774a7c9c5c524061b0a01fb49a2f10c7da82c9eb",
+      "warnings": []
+    },
+    "models.Placement": {
+      "imports": [
+        "sparse.SharedGrid"
+      ],
+      "path": "models/Placement.lean",
+      "sha256": "8acd47e050ab85dff3d89b24038101c73ed4b0d8a82d3da5a752314f9d03c40e",
+      "warnings": []
+    },
+    "models.SharedBound": {
+      "imports": [
+        "SlideFinish",
+        "models.CarrySort"
+      ],
+      "path": "models/SharedBound.lean",
+      "sha256": "23a522cfe2f0799f854f3e50066b22820b96d1c5d6b97219769c28153f95800a",
+      "warnings": []
+    },
+    "models.Tour": {
+      "imports": [
+        "models.TourStep"
+      ],
+      "path": "models/Tour.lean",
+      "sha256": "859d02985fb2321fed1163559d5d4a6f79916b845404900d326a13fc6afdbcb7",
+      "warnings": []
+    },
+    "models.TourStep": {
+      "imports": [
+        "models.GridPrefix"
+      ],
+      "path": "models/TourStep.lean",
+      "sha256": "56d95dbafa043dd0bd2d5ada2628b30a05cda13f3e4c6d2e318c4a6f77c1e883",
+      "warnings": []
+    },
+    "models.UnitCost": {
+      "imports": [
+        "SlideDiameter",
+        "models.SharedBound"
+      ],
+      "path": "models/UnitCost.lean",
+      "sha256": "d46274028998ac03fb89f1cf6615c5dd1163808df7b8f69d8d1d54956e65d1a1",
+      "warnings": []
+    },
+    "sparse.AverageCost": {
+      "imports": [
+        "sparse.RegionAverage"
+      ],
+      "path": "sparse/AverageCost.lean",
+      "sha256": "0d77098d05e7df84023824e06dac550a5603727cb28422464270488a1ed2c804",
+      "warnings": []
+    },
+    "sparse.AverageCover": {
+      "imports": [
+        "sparse.AverageCost"
+      ],
+      "path": "sparse/AverageCover.lean",
+      "sha256": "c7af29cb74130b7b5660443c789cdde587f79c4c2dd76bf2cb86a4b09d14fcbb",
+      "warnings": []
+    },
+    "sparse.AverageDirect": {
+      "imports": [
+        "sparse.AverageSafe"
+      ],
+      "path": "sparse/AverageDirect.lean",
+      "sha256": "1afcb196778790c6b2bf4f2cfc699fd3932d02c7d7431001f313062872cef5bf",
+      "warnings": []
+    },
+    "sparse.AverageResult": {
+      "imports": [
+        "sparse.AverageDirect"
+      ],
+      "path": "sparse/AverageResult.lean",
+      "sha256": "9579c6cb8dded138024b3f8861038ecaadeeafc9f042333ffa8a02d349cb4e79",
+      "warnings": []
+    },
+    "sparse.AverageSafe": {
+      "imports": [
+        "sparse.AverageCover"
+      ],
+      "path": "sparse/AverageSafe.lean",
+      "sha256": "f17f179ef1932c1fbb4e8eb1bf078e386d548c86f6ec1d7a9a8013773aecb019",
+      "warnings": []
+    },
+    "sparse.Bank": {
+      "imports": [
+        "sparse.Sweep"
+      ],
+      "path": "sparse/Bank.lean",
+      "sha256": "d19f2f98162625fc1917aedc9da788671857b43223ae060de91f38de553d0200",
+      "warnings": []
+    },
+    "sparse.BatchClock": {
+      "imports": [
+        "sparse.RatedChain"
+      ],
+      "path": "sparse/BatchClock.lean",
+      "sha256": "46c6e363522293abcf2bdedb55f6399a593f37f277f48e614185c9b3b9b9168c",
+      "warnings": []
+    },
+    "sparse.BatchDemand": {
+      "imports": [
+        "sparse.BatchSheet"
+      ],
+      "path": "sparse/BatchDemand.lean",
+      "sha256": "2c5e8b562bead89eed60611967930b8b741729c114a094eb1fa9214fa49c5e49",
+      "warnings": []
+    },
+    "sparse.BatchFinal": {
+      "imports": [
+        "sparse.BatchSchedule",
+        "sparse.BoardCertified"
+      ],
+      "path": "sparse/BatchFinal.lean",
+      "sha256": "6e85e483ebf0d87df66685913d4b251b4773daf5f7aa7737d6f0ebb34fe8d195",
+      "warnings": []
+    },
+    "sparse.BatchPeriod": {
+      "imports": [
+        "models.MedianCost",
+        "sparse.BatchDemand"
+      ],
+      "path": "sparse/BatchPeriod.lean",
+      "sha256": "cb7b1bebe5df8837736017af5abcc77658a488cb0895aaa542baa1d1767cc619",
+      "warnings": []
+    },
+    "sparse.BatchSchedule": {
+      "imports": [
+        "sparse.BatchPeriod",
+        "sparse.RatedStatic"
+      ],
+      "path": "sparse/BatchSchedule.lean",
+      "sha256": "05221c19315c7a7a78dd5522185e3842b43da4f4531d5bc1779d9aa217d15374",
+      "warnings": []
+    },
+    "sparse.BatchSheet": {
+      "imports": [
+        "sparse.BatchClock"
+      ],
+      "path": "sparse/BatchSheet.lean",
+      "sha256": "74f9f1f15dda107780edd0e05a71ac0c9c98fd54696ce9f7432a39bd2707f04c",
+      "warnings": []
+    },
+    "sparse.BinaryPrefix": {
+      "imports": [],
+      "path": "sparse/BinaryPrefix.lean",
+      "sha256": "25635d0fc9a8d4e849c32250d1794032b74b7703681f93398fe8e02efd13ba44",
+      "warnings": []
+    },
+    "sparse.BoardCertified": {
+      "imports": [
+        "sparse.BoardTrials",
+        "sparse.RatedStatic"
+      ],
+      "path": "sparse/BoardCertified.lean",
+      "sha256": "0bc7bbf195df8ce84ddd3b7883da2180fe537c024ad6e4476179eaadca5d44dc",
+      "warnings": []
+    },
+    "sparse.BoardDistances": {
+      "imports": [
+        "models.MedianCost",
+        "sparse.BoardMarginal"
+      ],
+      "path": "sparse/BoardDistances.lean",
+      "sha256": "87c0f66c84be3e38f16dcf3b79b814098819bfa59a326c6e7c12cf5c5205f9d7",
+      "warnings": []
+    },
+    "sparse.BoardMarginal": {
+      "imports": [
+        "sparse.BoardParity"
+      ],
+      "path": "sparse/BoardMarginal.lean",
+      "sha256": "8b3fe71b97ef010b0031a0c7ad4c3cb78b2d7e6c0dfdced99fe873662d4cf53a",
+      "warnings": []
+    },
+    "sparse.BoardMean": {
+      "imports": [
+        "models.FreightFinal",
+        "sparse.BoardDistances"
+      ],
+      "path": "sparse/BoardMean.lean",
+      "sha256": "c00362dd935cd91d24e553da6057f1965dd63caf7345f9f92806abdf15a09e77",
+      "warnings": []
+    },
+    "sparse.BoardParity": {
+      "imports": [
+        "SlideLower",
+        "sparse.BoardRoster",
+        "sparse.ExactSort"
+      ],
+      "path": "sparse/BoardParity.lean",
+      "sha256": "4f3492a539f7d6d8e93e5cc4f6582cd3fdb58c2dcf71fd47732178d932fec47a",
+      "warnings": []
+    },
+    "sparse.BoardRoster": {
+      "imports": [
+        "sparse.ExactOrbit",
+        "sparse.SampleTail"
+      ],
+      "path": "sparse/BoardRoster.lean",
+      "sha256": "c6a95e344b3ace6025d01f554906eda366864077b1ee71b2f80fff2ca3efe480",
+      "warnings": []
+    },
+    "sparse.BoardTrials": {
+      "imports": [
+        "sparse.BoardMean"
+      ],
+      "path": "sparse/BoardTrials.lean",
+      "sha256": "1b0c4f31ed945b7c29c2b4838646ca174e9ff952a4f5c2e983786ca704f1bf14",
+      "warnings": []
+    },
+    "sparse.BoundedLines": {
+      "imports": [
+        "sparse.LineAction"
+      ],
+      "path": "sparse/BoundedLines.lean",
+      "sha256": "46ef8ef91b4ca7c8faac1e546e443e2a682052d13b255d4509f5b216fcd95436",
+      "warnings": []
+    },
+    "sparse.BoxAux": {
+      "imports": [
+        "sparse.GridMap"
+      ],
+      "path": "sparse/BoxAux.lean",
+      "sha256": "6d847cce55eb9b510a1864cd72ba10ce6b07237e7ec17fdd20817036a0bf4a1e",
+      "warnings": []
+    },
+    "sparse.CrossAlign": {
+      "imports": [
+        "sparse.CrossSlot"
+      ],
+      "path": "sparse/CrossAlign.lean",
+      "sha256": "ba4f15f2ba1441e464f8c5aee2dcbc3dc7dd503fa1bf321851d96e0624c86a5f",
+      "warnings": []
+    },
+    "sparse.CrossAssign": {
+      "imports": [
+        "sparse.CrossEdge"
+      ],
+      "path": "sparse/CrossAssign.lean",
+      "sha256": "11de659a641a45b4b47ff394729e5f0350c97e91e024629b4f366728bb987d6b",
+      "warnings": []
+    },
+    "sparse.CrossAtlas": {
+      "imports": [
+        "sparse.CrossExecute",
+        "sparse.RegionLedger"
+      ],
+      "path": "sparse/CrossAtlas.lean",
+      "sha256": "2436612a56669876bc2e2c7459221b05d65044c6d18bfd73a5c20ca91c6952cf",
+      "warnings": []
+    },
+    "sparse.CrossAux": {
+      "imports": [
+        "sparse.BoxAux"
+      ],
+      "path": "sparse/CrossAux.lean",
+      "sha256": "efe32d494788202163fdf4840711d8d3758ee52cf0fb6860bd7af19bbf7b346d",
+      "warnings": []
+    },
+    "sparse.CrossBooked": {
+      "imports": [
+        "sparse.CrossPosting"
+      ],
+      "path": "sparse/CrossBooked.lean",
+      "sha256": "430b33b9f93d6860b8cb80ab9808a9067c7cf275801ac6e04db4dfe9e23ac0ee",
+      "warnings": []
+    },
+    "sparse.CrossBounds": {
+      "imports": [
+        "sparse.CrossStock"
+      ],
+      "path": "sparse/CrossBounds.lean",
+      "sha256": "b753007ab434336db75734626190ea5e41d6a64f039606d0c1c0c2ea579d50b8",
+      "warnings": []
+    },
+    "sparse.CrossCalc": {
+      "imports": [
+        "sparse.CrossGuard",
+        "sparse.ScaleCalc"
+      ],
+      "path": "sparse/CrossCalc.lean",
+      "sha256": "fabbd662acf02798d0680e141f59cc588d93844be9a7e06dd1a45d3a6bb9bde4",
+      "warnings": []
+    },
+    "sparse.CrossCapacity": {
+      "imports": [
+        "sparse.CrossPlan",
+        "sparse.TicketCoverage"
+      ],
+      "path": "sparse/CrossCapacity.lean",
+      "sha256": "9af2abd10ef75632dbefde9943783b4b260bc43232bd123b45e1811b4809822e",
+      "warnings": []
+    },
+    "sparse.CrossCaps": {
+      "imports": [
+        "sparse.CrossRequest"
+      ],
+      "path": "sparse/CrossCaps.lean",
+      "sha256": "e1839c9ff975dfac4645f8de75ca848d8bbd91be070c1572f2860864f32a89b6",
+      "warnings": []
+    },
+    "sparse.CrossCertified": {
+      "imports": [
+        "sparse.CrossTransport"
+      ],
+      "path": "sparse/CrossCertified.lean",
+      "sha256": "3e4e7db850bbe0e7c4a86b734f3daaf4ceebab9a0b4a8bf526de12da6627b678",
+      "warnings": []
+    },
+    "sparse.CrossClock": {
+      "imports": [
+        "sparse.CrossPass"
+      ],
+      "path": "sparse/CrossClock.lean",
+      "sha256": "552984a35f16a09485811379e0082b5f1ab36e49f1e08ae3699e9314585077f5",
+      "warnings": []
+    },
+    "sparse.CrossComplete": {
+      "imports": [
+        "sparse.CrossFinal"
+      ],
+      "path": "sparse/CrossComplete.lean",
+      "sha256": "9d7587a31eb44152a6bd045a740f321e4fdb4294b565db0734da8dc73e6c8232",
+      "warnings": []
+    },
+    "sparse.CrossCoverage": {
+      "imports": [
+        "sparse.CrossCapacity"
+      ],
+      "path": "sparse/CrossCoverage.lean",
+      "sha256": "8070c25419c0d73dc32421b86fc0aa12ce1ce9c9ba9784bc166b182b404ac1df",
+      "warnings": [
+        "sparse\\CrossCoverage.lean:73:59: warning: unused variable `nj`"
+      ]
+    },
+    "sparse.CrossCut": {
+      "imports": [
+        "sparse.CrossTransport",
+        "sparse.TicketPlan"
+      ],
+      "path": "sparse/CrossCut.lean",
+      "sha256": "afcac0709171d19509063e61473dd7ea8a099b428f408c6dc4a07f8e1926fc39",
+      "warnings": []
+    },
+    "sparse.CrossDelay": {
+      "imports": [
+        "sparse.CrossMetric"
+      ],
+      "path": "sparse/CrossDelay.lean",
+      "sha256": "11c3d60e48efd9f63d50785cd62c7617cd1991fa0f2d2fa4cdb461fe74c77a50",
+      "warnings": []
+    },
+    "sparse.CrossDocks": {
+      "imports": [
+        "sparse.CrossTrip"
+      ],
+      "path": "sparse/CrossDocks.lean",
+      "sha256": "9ea2c5f221834e0c2ef8ee54608cc9a1ae8d483da441f08554dc63bac0e76eb1",
+      "warnings": []
+    },
+    "sparse.CrossDrain": {
+      "imports": [
+        "sparse.CrossLedger",
+        "sparse.RatedSupply"
+      ],
+      "path": "sparse/CrossDrain.lean",
+      "sha256": "83fa9072af66a75500238f847de657bba4dd32eadf8eb2348484f8170bc0ec0b",
+      "warnings": []
+    },
+    "sparse.CrossDrift": {
+      "imports": [
+        "sparse.CrossSecure"
+      ],
+      "path": "sparse/CrossDrift.lean",
+      "sha256": "8970c53b3b450ec9149fc18c4a36a7263d60fb4cf83b65a0ced3ef5bc0cec641",
+      "warnings": []
+    },
+    "sparse.CrossEdge": {
+      "imports": [
+        "sparse.CrossOrders",
+        "sparse.FilterCount"
+      ],
+      "path": "sparse/CrossEdge.lean",
+      "sha256": "120abc24e676d0a60bb2577dd002218b8490a51365d39ed2bf14f6422d108914",
+      "warnings": []
+    },
+    "sparse.CrossEvery": {
+      "imports": [
+        "sparse.CrossComplete"
+      ],
+      "path": "sparse/CrossEvery.lean",
+      "sha256": "ee1c189c109efc9c427fa2b7a1aa0fc0df63f049e7a38e54711f80cda19918da",
+      "warnings": []
+    },
+    "sparse.CrossExecute": {
+      "imports": [
+        "sparse.CrossAlign",
+        "sparse.CrossCertified"
+      ],
+      "path": "sparse/CrossExecute.lean",
+      "sha256": "ecd9e5d02422d94f9cd2730308b2a434b896332814f9bd3af8f87df7be239928",
+      "warnings": []
+    },
+    "sparse.CrossField": {
+      "imports": [
+        "sparse.CrossPlane"
+      ],
+      "path": "sparse/CrossField.lean",
+      "sha256": "879b529ec3ce7f38c0d0cac48e3a3d0bf0f7a65e14c53fc54ad0d3e2f34fa7a7",
+      "warnings": []
+    },
+    "sparse.CrossFilter": {
+      "imports": [
+        "sparse.CrossJoin",
+        "sparse.FilterCut"
+      ],
+      "path": "sparse/CrossFilter.lean",
+      "sha256": "d0894f0862af8d9820d6efe2f5622e9191b251ce3b1a28a7733a505cdc0bec66",
+      "warnings": []
+    },
+    "sparse.CrossFinal": {
+      "imports": [
+        "sparse.CrossLevels",
+        "sparse.CrossRoute",
+        "sparse.CrossSample"
+      ],
+      "path": "sparse/CrossFinal.lean",
+      "sha256": "155e20c4ab3777decd07dd1a4d367c8aafb3a0326981bfd5ee0c9de318e69cb2",
+      "warnings": []
+    },
+    "sparse.CrossGap": {
+      "imports": [
+        "sparse.CrossSeats",
+        "sparse.ScaleGap"
+      ],
+      "path": "sparse/CrossGap.lean",
+      "sha256": "5b93599c4bdc5bb8fcb7c6d81c51b7191cc52c2a11a9357cc900e80e116d5cba",
+      "warnings": []
+    },
+    "sparse.CrossGuard": {
+      "imports": [
+        "sparse.CrossGap",
+        "sparse.ScaleGuard"
+      ],
+      "path": "sparse/CrossGuard.lean",
+      "sha256": "db7e3474437f42680c9bda301391445d52eca3e61680569f9fae419f45c9d313",
+      "warnings": []
+    },
+    "sparse.CrossGuide": {
+      "imports": [
+        "sparse.CrossAssign",
+        "sparse.CrossHits",
+        "sparse.OfferWeights"
+      ],
+      "path": "sparse/CrossGuide.lean",
+      "sha256": "4b1ff311f8ef36b86ca4c4c89c1e3ccc29dab9d0deba0d4b33b2446ca828736a",
+      "warnings": []
+    },
+    "sparse.CrossHits": {
+      "imports": [
+        "sparse.CrossStock",
+        "sparse.FoldLedger"
+      ],
+      "path": "sparse/CrossHits.lean",
+      "sha256": "660dee769a25f7625fbff5c694a348b43ddb28049a0f48cfa4dee091b5dcf153",
+      "warnings": []
+    },
+    "sparse.CrossJoin": {
+      "imports": [
+        "sparse.CrossMask"
+      ],
+      "path": "sparse/CrossJoin.lean",
+      "sha256": "fe0140b9d63e5413486394e1a0862b795bc8cf869e78de02f7026676f6788b7a",
+      "warnings": []
+    },
+    "sparse.CrossJump": {
+      "imports": [
+        "sparse.CrossRank"
+      ],
+      "path": "sparse/CrossJump.lean",
+      "sha256": "ff0d3745e93308ec987d90ce0695e8228fd271befa660e579d5f9c68df0ca1c4",
+      "warnings": []
+    },
+    "sparse.CrossLedger": {
+      "imports": [
+        "sparse.RatedLedger"
+      ],
+      "path": "sparse/CrossLedger.lean",
+      "sha256": "ac7a9deced9e1bba738b29f5c07b1217e91e05c698bb1c60b609d40d4da8c2c3",
+      "warnings": []
+    },
+    "sparse.CrossLeg": {
+      "imports": [
+        "sparse.CrossPin"
+      ],
+      "path": "sparse/CrossLeg.lean",
+      "sha256": "a82ce8df7c2c46a15421109187a3f98a6f1845032b0b10305d621c5dd8c8776b",
+      "warnings": []
+    },
+    "sparse.CrossLevels": {
+      "imports": [
+        "sparse.CrossGuard",
+        "sparse.CrossStock",
+        "sparse.ScaleTail"
+      ],
+      "path": "sparse/CrossLevels.lean",
+      "sha256": "4bc28aaa71da76592663aaa3afec24a29d790ebc8c8efa797647941c5d5dee02",
+      "warnings": []
+    },
+    "sparse.CrossLoads": {
+      "imports": [
+        "sparse.CrossStops"
+      ],
+      "path": "sparse/CrossLoads.lean",
+      "sha256": "fac65bf276d82fb2ad6b46cdfb720f3a94079824111a4b5cf483fd4f4d7f2bd1",
+      "warnings": []
+    },
+    "sparse.CrossMain": {
+      "imports": [
+        "sparse.CrossEvery"
+      ],
+      "path": "sparse/CrossMain.lean",
+      "sha256": "478de570dfa8577294c1e38491085a155c7e7505e128efdca05718c9a18a1b22",
+      "warnings": []
+    },
+    "sparse.CrossMask": {
+      "imports": [
+        "sparse.CrossWindow"
+      ],
+      "path": "sparse/CrossMask.lean",
+      "sha256": "e5a6361b6dcd6c1c171a92100ba81427021d0f744c0f0148671f17364891ec00",
+      "warnings": []
+    },
+    "sparse.CrossMeeting": {
+      "imports": [
+        "sparse.CrossCoverage"
+      ],
+      "path": "sparse/CrossMeeting.lean",
+      "sha256": "d6bf7af5da9c423b7e1627f49668187ef35097d1bf3ef97cfa0baa5b8e9ecbf3",
+      "warnings": []
+    },
+    "sparse.CrossMetric": {
+      "imports": [
+        "sparse.CrossField"
+      ],
+      "path": "sparse/CrossMetric.lean",
+      "sha256": "3e81980cb57030d040aaa1d23270ee2932726853f0e58d16e6c2afe4cc901271",
+      "warnings": []
+    },
+    "sparse.CrossNear": {
+      "imports": [
+        "sparse.CrossLeg"
+      ],
+      "path": "sparse/CrossNear.lean",
+      "sha256": "dd8a9118695afcb72053bb46521e847578d58e774870603efc003406ff318e31",
+      "warnings": []
+    },
+    "sparse.CrossOffer": {
+      "imports": [
+        "sparse.CrossSlip"
+      ],
+      "path": "sparse/CrossOffer.lean",
+      "sha256": "04682512ccaf203b647514b0db9e08e6499394cde470ec29ecaf1c66798fdff9",
+      "warnings": []
+    },
+    "sparse.CrossOrders": {
+      "imports": [
+        "sparse.CrossLoads"
+      ],
+      "path": "sparse/CrossOrders.lean",
+      "sha256": "50b9ea9d7a5f3ce5a34f92f4bc7feabe319c2d6569596fb3eec9062987eef72a",
+      "warnings": []
+    },
+    "sparse.CrossPanels": {
+      "imports": [
+        "sparse.CrossCalc",
+        "sparse.ScalePanels"
+      ],
+      "path": "sparse/CrossPanels.lean",
+      "sha256": "3d93f4fe5e44a677029ec2f646ff58eaadc9549142fe7539807a55460cf5027f",
+      "warnings": []
+    },
+    "sparse.CrossPartition": {
+      "imports": [
+        "sparse.CrossMeeting",
+        "sparse.TicketSlots"
+      ],
+      "path": "sparse/CrossPartition.lean",
+      "sha256": "ed3e52cd14efa4c5b4be7c6d47b3849ab556fe8b057d23e1059f47df8abd3603",
+      "warnings": []
+    },
+    "sparse.CrossPass": {
+      "imports": [
+        "sparse.CrossTags"
+      ],
+      "path": "sparse/CrossPass.lean",
+      "sha256": "d00de061848a405ec5619085206e601a893fed029256dbb3813d956bfa3dd331",
+      "warnings": []
+    },
+    "sparse.CrossPin": {
+      "imports": [
+        "sparse.CrossDelay",
+        "sparse.MeshTrip"
+      ],
+      "path": "sparse/CrossPin.lean",
+      "sha256": "134e02fd5c9bdb293c6e06a19a83448ae861829fa930e74f25fea01afd86b432",
+      "warnings": []
+    },
+    "sparse.CrossPlan": {
+      "imports": [
+        "sparse.CrossView"
+      ],
+      "path": "sparse/CrossPlan.lean",
+      "sha256": "60835212774b007f07ddea96e0e4583f1d2880923c027c02aefdee4104488477",
+      "warnings": []
+    },
+    "sparse.CrossPlane": {
+      "imports": [
+        "sparse.CrossReal",
+        "sparse.MeshFlight"
+      ],
+      "path": "sparse/CrossPlane.lean",
+      "sha256": "2f8b8296e4282e262ba69888da6fea3dca28e81862b7489cdd1c0910dfce15f1",
+      "warnings": []
+    },
+    "sparse.CrossPosting": {
+      "imports": [
+        "sparse.CrossSwitch"
+      ],
+      "path": "sparse/CrossPosting.lean",
+      "sha256": "0e6b68cc09310a4ef1615e17717d7bb09945219fea4e532f91a54bef4d1e1acb",
+      "warnings": []
+    },
+    "sparse.CrossPrice": {
+      "imports": [
+        "sparse.FoldMetric"
+      ],
+      "path": "sparse/CrossPrice.lean",
+      "sha256": "abe70cfcb17a82e5955622f04f50bc8a376bdd055c467beed7efaab0d2d03eb7",
+      "warnings": []
+    },
+    "sparse.CrossProgram": {
+      "imports": [
+        "sparse.CrossBounds"
+      ],
+      "path": "sparse/CrossProgram.lean",
+      "sha256": "ddceaee082eea5d864cd661e875403dcb620b9fcab67c9e563e43608826c2e4c",
+      "warnings": []
+    },
+    "sparse.CrossProtected": {
+      "imports": [
+        "sparse.CrossFilter"
+      ],
+      "path": "sparse/CrossProtected.lean",
+      "sha256": "c60b27273a4ec8abf600dbedf7920e30ee683f451fff15eef60b039f41b2f806",
+      "warnings": []
+    },
+    "sparse.CrossQuote": {
+      "imports": [
+        "sparse.CrossCaps",
+        "sparse.CrossStock"
+      ],
+      "path": "sparse/CrossQuote.lean",
+      "sha256": "528f8d28514284eefa9ae6f165e3223395949d232ceb2d1453774d277e302721",
+      "warnings": []
+    },
+    "sparse.CrossRank": {
+      "imports": [
+        "sparse.CrossCut"
+      ],
+      "path": "sparse/CrossRank.lean",
+      "sha256": "4d674f6c8a01dec4d839ffbe456003f8e6840040dbb0bef8baf7a3a6d38cae80",
+      "warnings": []
+    },
+    "sparse.CrossRaw": {
+      "imports": [
+        "sparse.BatchFinal",
+        "sparse.CrossRows"
+      ],
+      "path": "sparse/CrossRaw.lean",
+      "sha256": "a05406eb881874ec09adde22fe5b7bf474d7c79394ae2f0e7717be865bf3f20f",
+      "warnings": []
+    },
+    "sparse.CrossReal": {
+      "imports": [
+        "sparse.CrossRaw"
+      ],
+      "path": "sparse/CrossReal.lean",
+      "sha256": "53688b2d435881d3d9f6f3dad5b37fa2de2b8b84d964a67c1578fb071aee7158",
+      "warnings": []
+    },
+    "sparse.CrossRequest": {
+      "imports": [
+        "sparse.CrossProtected"
+      ],
+      "path": "sparse/CrossRequest.lean",
+      "sha256": "ef94ae52de9821fe9b969d8fdc676d56f3bd852b36520fa7a34e878e1b863700",
+      "warnings": []
+    },
+    "sparse.CrossRobust": {
+      "imports": [
+        "sparse.CrossDrift"
+      ],
+      "path": "sparse/CrossRobust.lean",
+      "sha256": "63d4870fdeb64e329541fcfef15045f6cd61db6eefa094aeaa1f908ea15c9ab1",
+      "warnings": []
+    },
+    "sparse.CrossRoute": {
+      "imports": [
+        "sparse.CrossBooked",
+        "sparse.CrossBounds",
+        "sparse.CrossCalc",
+        "sparse.CrossSegments",
+        "sparse.CrossSystem"
+      ],
+      "path": "sparse/CrossRoute.lean",
+      "sha256": "26a0d7e2d4588686ae7585fa26e279f01376a50bedb635b8c54eccae349f1e7f",
+      "warnings": []
+    },
+    "sparse.CrossRows": {
+      "imports": [
+        "sparse.CrossSystem"
+      ],
+      "path": "sparse/CrossRows.lean",
+      "sha256": "1401d604e33ca77737b68c187128f52b2c017841745a21064c09f591b3735779",
+      "warnings": []
+    },
+    "sparse.CrossRun": {
+      "imports": [
+        "sparse.CrossBooked"
+      ],
+      "path": "sparse/CrossRun.lean",
+      "sha256": "09dade9cea5ec31e36c33a7d4e53392264a370ec81cb85649b3c4b5bfbafd574",
+      "warnings": []
+    },
+    "sparse.CrossSample": {
+      "imports": [
+        "sparse.AverageDirect",
+        "sparse.CrossLevels",
+        "sparse.CrossPanels"
+      ],
+      "path": "sparse/CrossSample.lean",
+      "sha256": "e586910db0129354cc17a18855b6eba2296eb142d788a866f9f460ddbea9dea5",
+      "warnings": []
+    },
+    "sparse.CrossSeats": {
+      "imports": [
+        "sparse.CrossStart"
+      ],
+      "path": "sparse/CrossSeats.lean",
+      "sha256": "e319079b0354674f580f2ddc9bd599c8d5e8073dca5073af53ec594896c7a725",
+      "warnings": []
+    },
+    "sparse.CrossSecure": {
+      "imports": [
+        "sparse.AverageCover",
+        "sparse.CrossQuote",
+        "sparse.CrossTail"
+      ],
+      "path": "sparse/CrossSecure.lean",
+      "sha256": "df9ba29e0bf12d9a3985c4866b0819b8b853942ec876807dbc5a144e868a8740",
+      "warnings": []
+    },
+    "sparse.CrossSegments": {
+      "imports": [
+        "sparse.CrossLedger",
+        "sparse.CrossProgram"
+      ],
+      "path": "sparse/CrossSegments.lean",
+      "sha256": "505f447c35ff8f8595c000b58fcf895cca02d026ff749ca37ef8f4c0261d0e17",
+      "warnings": []
+    },
+    "sparse.CrossSlip": {
+      "imports": [
+        "sparse.CrossGuide"
+      ],
+      "path": "sparse/CrossSlip.lean",
+      "sha256": "a27c0e179e61beff65ef98739785f135af901fed15de50e8c0f91bd3d24e14a5",
+      "warnings": []
+    },
+    "sparse.CrossSlot": {
+      "imports": [
+        "sparse.CrossPartition"
+      ],
+      "path": "sparse/CrossSlot.lean",
+      "sha256": "19860137483ccb23ae2b486ad11b7ff1fbd82eb78fc0434c152eddef6981b3ff",
+      "warnings": []
+    },
+    "sparse.CrossStart": {
+      "imports": [
+        "sparse.CrossRobust",
+        "sparse.ScaleCalc"
+      ],
+      "path": "sparse/CrossStart.lean",
+      "sha256": "a74fd2012c24e35c214597329917e55fece1221d4c7128e8e84daff32a9db99c",
+      "warnings": []
+    },
+    "sparse.CrossStock": {
+      "imports": [
+        "sparse.BatchClock",
+        "sparse.CrossTime"
+      ],
+      "path": "sparse/CrossStock.lean",
+      "sha256": "5217d822fa9ae561f32b96aab24357ed8d6f322e709e705934430a6bee76c82d",
+      "warnings": []
+    },
+    "sparse.CrossStops": {
+      "imports": [
+        "sparse.CrossRun",
+        "sparse.MeshPost"
+      ],
+      "path": "sparse/CrossStops.lean",
+      "sha256": "3ea689e9cbb89a0e69b49dafad8130398f0ee4ef055d2ef467d5212c63a524b8",
+      "warnings": []
+    },
+    "sparse.CrossSum": {
+      "imports": [
+        "sparse.CrossOffer",
+        "sparse.FilterShape"
+      ],
+      "path": "sparse/CrossSum.lean",
+      "sha256": "f3764a400cdbe7fbbc29ee840bd7d71e55ec300c9637545fe3798788d315f820",
+      "warnings": []
+    },
+    "sparse.CrossSwitch": {
+      "imports": [
+        "sparse.CrossDocks"
+      ],
+      "path": "sparse/CrossSwitch.lean",
+      "sha256": "7869c3c348b9f9e92f66725ac06886ca7862d42e5dfcfe78be2e44194ad5375e",
+      "warnings": []
+    },
+    "sparse.CrossSystem": {
+      "imports": [
+        "sparse.BatchSchedule",
+        "sparse.CrossSegments"
+      ],
+      "path": "sparse/CrossSystem.lean",
+      "sha256": "7bfd1a19a9e63f8f814872184562f5a7f897f4be710a39fefc16b737a27a7f92",
+      "warnings": []
+    },
+    "sparse.CrossTags": {
+      "imports": [
+        "sparse.CrossDrain",
+        "sparse.RatedChain"
+      ],
+      "path": "sparse/CrossTags.lean",
+      "sha256": "ab4f9a45b6cc40a063f3073690ad075294f3fa95f0cb1d1a0b7ae5aef58b7e14",
+      "warnings": []
+    },
+    "sparse.CrossTail": {
+      "imports": [
+        "sparse.TailStep"
+      ],
+      "path": "sparse/CrossTail.lean",
+      "sha256": "2cd475245698a4da0ba87c8ffd2d85efc021055eb9ff7426b5146d831ce01638",
+      "warnings": []
+    },
+    "sparse.CrossTime": {
+      "imports": [
+        "sparse.CrossClock"
+      ],
+      "path": "sparse/CrossTime.lean",
+      "sha256": "b8ad205bde20c77e291827840a74f9c804027370420b9ba53320d09616256858",
+      "warnings": []
+    },
+    "sparse.CrossTransport": {
+      "imports": [
+        "sparse.CrossAssign"
+      ],
+      "path": "sparse/CrossTransport.lean",
+      "sha256": "7f0797336f2bd62ddbe771406333dbc8b220e279f02db5af9202255fd0103520",
+      "warnings": []
+    },
+    "sparse.CrossTrip": {
+      "imports": [
+        "sparse.CrossNear"
+      ],
+      "path": "sparse/CrossTrip.lean",
+      "sha256": "5f2ead5b8c6fc168ae0db9cb270f3367b7f6bcb014e421235c2e500d76db8f43",
+      "warnings": []
+    },
+    "sparse.CrossView": {
+      "imports": [
+        "sparse.CrossJump"
+      ],
+      "path": "sparse/CrossView.lean",
+      "sha256": "b14b9b159562a72c2ba4840fc61c49a77da29ddbcc2181df41e17c9af62a0fa2",
+      "warnings": []
+    },
+    "sparse.CrossWindow": {
+      "imports": [
+        "sparse.CrossSum",
+        "sparse.RegionMass"
+      ],
+      "path": "sparse/CrossWindow.lean",
+      "sha256": "289f8ea761a39146a3980e2109ee6d68878fa23b852eedd2a873b4cbd4598bc9",
+      "warnings": []
+    },
+    "sparse.Delivery": {
+      "imports": [
+        "sparse.Displacement"
+      ],
+      "path": "sparse/Delivery.lean",
+      "sha256": "81fc5bdcd0bb2edf0699824135930d1e882648b1c89af5314d5512fa2d0eee58",
+      "warnings": []
+    },
+    "sparse.Displacement": {
+      "imports": [
+        "sparse.GridBank"
+      ],
+      "path": "sparse/Displacement.lean",
+      "sha256": "83fc7d1fcb0dbb55adf02f2b2b6fddb2e94f350582cd145926327ff4c1c7a6a4",
+      "warnings": []
+    },
+    "sparse.Dual": {
+      "imports": [
+        "sparse.Bank"
+      ],
+      "path": "sparse/Dual.lean",
+      "sha256": "427c02dab51d9b9ecd1914d3458694998861429817000e9fd5846019a222b7bc",
+      "warnings": []
+    },
+    "sparse.EulerBlocks": {
+      "imports": [
+        "sparse.EulerPath"
+      ],
+      "path": "sparse/EulerBlocks.lean",
+      "sha256": "cb60b72174750640bc417286cece2919a9154c7b7b80cbb0e82d4a91b755c22a",
+      "warnings": []
+    },
+    "sparse.EulerPath": {
+      "imports": [
+        "sparse.MatchTree"
+      ],
+      "path": "sparse/EulerPath.lean",
+      "sha256": "080e1e66b561c76ccb285bf514e3cfb50199401d8eb296df58018af6c5c1cb14",
+      "warnings": []
+    },
+    "sparse.ExactJump": {
+      "imports": [
+        "SlideParity",
+        "sparse.BoxAux",
+        "sparse.ExactOrbit"
+      ],
+      "path": "sparse/ExactJump.lean",
+      "sha256": "c7b03d50b40f19c40ce67a212bc1082e90a4be448bb728d7d3036e2501d6f35e",
+      "warnings": []
+    },
+    "sparse.ExactLocal": {
+      "imports": [
+        "sparse.ExactSort"
+      ],
+      "path": "sparse/ExactLocal.lean",
+      "sha256": "01ad3e7b3c8eb1e24049354c61b0377b53221c0e04c9b479480231a385422602",
+      "warnings": []
+    },
+    "sparse.ExactMatch": {
+      "imports": [
+        "sparse.ExactJump"
+      ],
+      "path": "sparse/ExactMatch.lean",
+      "sha256": "88369748f383dc39f8394c4a8acb276f32a726832eaf29fd4be0c59adc7a7e41",
+      "warnings": []
+    },
+    "sparse.ExactMove": {
+      "imports": [
+        "sparse.ExactSort"
+      ],
+      "path": "sparse/ExactMove.lean",
+      "sha256": "67bab6065977f15026d757b0adb1acb3df87447a6c53b33d6e0b10f9e84dd570",
+      "warnings": []
+    },
+    "sparse.ExactOrbit": {
+      "imports": [
+        "SlideSign",
+        "models.BlankNormal",
+        "models.TourStep"
+      ],
+      "path": "sparse/ExactOrbit.lean",
+      "sha256": "a606f26a7d85df2fcd05c1ae515173741222db758693a5436b7423f5c387a232",
+      "warnings": []
+    },
+    "sparse.ExactSort": {
+      "imports": [
+        "sparse.ExactMatch"
+      ],
+      "path": "sparse/ExactSort.lean",
+      "sha256": "a9f97a01b6092c3d73a5ce7107e052c1ced653219ecb17b26855f001fcebdb92",
+      "warnings": []
+    },
+    "sparse.FilterCount": {
+      "imports": [
+        "sparse.OfferSource"
+      ],
+      "path": "sparse/FilterCount.lean",
+      "sha256": "f08b3faacea3ab8b2dca42494bbb9e0bafbd1995132325b0895eea014456078c",
+      "warnings": []
+    },
+    "sparse.FilterCut": {
+      "imports": [
+        "sparse.FilterSide"
+      ],
+      "path": "sparse/FilterCut.lean",
+      "sha256": "c4f2bfd8771d5dec59487b9ab7d86b08d0e9a94586d766f45bdf77cba9ab9ed7",
+      "warnings": []
+    },
+    "sparse.FilterProtect": {
+      "imports": [
+        "sparse.FilterCut"
+      ],
+      "path": "sparse/FilterProtect.lean",
+      "sha256": "5646c1a06eb4255db7e3e7f23a372f38a808c0541e1215b670a092d5b5637cec",
+      "warnings": []
+    },
+    "sparse.FilterShape": {
+      "imports": [
+        "sparse.FilterCount"
+      ],
+      "path": "sparse/FilterShape.lean",
+      "sha256": "04b0cf3b18db9857d777d5baaa600e3f2aa9e3d9ac3eb70a76727fb33e300982",
+      "warnings": []
+    },
+    "sparse.FilterSide": {
+      "imports": [
+        "sparse.FilterShape"
+      ],
+      "path": "sparse/FilterSide.lean",
+      "sha256": "10907fc4c3909e50b45dada00a3d3528b0ecd96e699c7300e417d928aba483cc",
+      "warnings": []
+    },
+    "sparse.FoldLedger": {
+      "imports": [
+        "sparse.CrossPrice"
+      ],
+      "path": "sparse/FoldLedger.lean",
+      "sha256": "74d1025b16f3c7733fe960d519f5b0ec04db89c5d79a2607c87902464d5ba295",
+      "warnings": []
+    },
+    "sparse.FoldMetric": {
+      "imports": [
+        "sparse.CrossAtlas"
+      ],
+      "path": "sparse/FoldMetric.lean",
+      "sha256": "39023af979852915b2d642b51a7cfb5aac546be29c624d601574b2a3e234e5f2",
+      "warnings": []
+    },
+    "sparse.FrameArray": {
+      "imports": [
+        "sparse.FramePlane"
+      ],
+      "path": "sparse/FrameArray.lean",
+      "sha256": "5b0645f3d770c1caf29df8f14030fe66d00f98bf00fce2739688705629b10c14",
+      "warnings": []
+    },
+    "sparse.FrameAux": {
+      "imports": [
+        "sparse.FrameNear"
+      ],
+      "path": "sparse/FrameAux.lean",
+      "sha256": "e643ff4b7b02bf957203aadefaf3a8d152236724e76a5a3864ca38fdfd49a814",
+      "warnings": []
+    },
+    "sparse.FrameAxis": {
+      "imports": [
+        "sparse.FrameInsert"
+      ],
+      "path": "sparse/FrameAxis.lean",
+      "sha256": "23faee8e40f00dff35b4705bb47d97b7f1366e470497422d321963ed9949734d",
+      "warnings": []
+    },
+    "sparse.FrameCorner": {
+      "imports": [
+        "sparse.FrameArray"
+      ],
+      "path": "sparse/FrameCorner.lean",
+      "sha256": "6b0995b1b6f8bac078a0b9aa596be047c5112376e64e4c44a93898499a1991ef",
+      "warnings": []
+    },
+    "sparse.FrameCross": {
+      "imports": [
+        "sparse.FramePath"
+      ],
+      "path": "sparse/FrameCross.lean",
+      "sha256": "79c8cbacf9f4f1e296180c43f6190daa5119a81c1e95e7691bc2e1e3d5b4e382",
+      "warnings": []
+    },
+    "sparse.FrameDock": {
+      "imports": [
+        "sparse.FrameLane"
+      ],
+      "path": "sparse/FrameDock.lean",
+      "sha256": "984b90eab774722d585eff8afcbb17e06d59bdb5b4700fd5fafe0d69cd1f9e1b",
+      "warnings": []
+    },
+    "sparse.FrameFinish": {
+      "imports": [
+        "sparse.FrameDock"
+      ],
+      "path": "sparse/FrameFinish.lean",
+      "sha256": "1f998bea2e43ec6688b1f028dddc0b65c44b61dad23f0c1428c75a787705fbf4",
+      "warnings": []
+    },
+    "sparse.FrameGuard": {
+      "imports": [
+        "sparse.FrameCorner"
+      ],
+      "path": "sparse/FrameGuard.lean",
+      "sha256": "0dd152acc0ba2101f2604cd5c2f15701d8005904e33095e942cc8245a2e84d6e",
+      "warnings": []
+    },
+    "sparse.FrameInsert": {
+      "imports": [
+        "sparse.FrameSlots"
+      ],
+      "path": "sparse/FrameInsert.lean",
+      "sha256": "b58bbe030e36916fde1745624dfd4b30e6678a383c524798acad6e9be7f7a0fc",
+      "warnings": []
+    },
+    "sparse.FrameLane": {
+      "imports": [
+        "sparse.FrameAux",
+        "sparse.GridCost"
+      ],
+      "path": "sparse/FrameLane.lean",
+      "sha256": "2b17eeeed1a2e2a51bd2ccdb2f1fb4b7f3ab4ee8b206058652160c6e8abc78a5",
+      "warnings": []
+    },
+    "sparse.FrameNear": {
+      "imports": [
+        "sparse.FrameSeats"
+      ],
+      "path": "sparse/FrameNear.lean",
+      "sha256": "5068101c6cba4b10786967d87ae2bbd519f5531f9f7b7ff4670d0aaadeb96aa8",
+      "warnings": []
+    },
+    "sparse.FramePath": {
+      "imports": [
+        "sparse.CrossAux",
+        "sparse.FrameFinish"
+      ],
+      "path": "sparse/FramePath.lean",
+      "sha256": "837d6e2a7f9e3f07d5b25d9b5b5479f85c0c980af0a49a311414ff0343f6a656",
+      "warnings": []
+    },
+    "sparse.FramePlane": {
+      "imports": [
+        "sparse.FrameAxis"
+      ],
+      "path": "sparse/FramePlane.lean",
+      "sha256": "08eecb6d33fbcd7c9fdb13a2439323f72cb6a8f65674b0d1fd9a8d400d66728a",
+      "warnings": []
+    },
+    "sparse.FramePool": {
+      "imports": [
+        "sparse.FrameGuard"
+      ],
+      "path": "sparse/FramePool.lean",
+      "sha256": "9119806ec76cbb0a2c7ef0d0e11e36b9fb0cfa086f0d3c6ffe105a6d1ec41bd2",
+      "warnings": []
+    },
+    "sparse.FrameSeats": {
+      "imports": [
+        "sparse.FramePool"
+      ],
+      "path": "sparse/FrameSeats.lean",
+      "sha256": "0b6bb438a78ae3bfd488c00c5d40486fbc4292e04fb19a0b20ebdd2824609d39",
+      "warnings": []
+    },
+    "sparse.FrameSlots": {
+      "imports": [
+        "sparse.BatchFinal",
+        "sparse.ExactLocal"
+      ],
+      "path": "sparse/FrameSlots.lean",
+      "sha256": "9274107e2b58dea59f188577744448bdbfbf84582440645db00af6ab1a46b14c",
+      "warnings": []
+    },
+    "sparse.GridBank": {
+      "imports": [
+        "sparse.GridCost"
+      ],
+      "path": "sparse/GridBank.lean",
+      "sha256": "0e8938fd26e11ae29ed7d2a1dc629b0ebbf937e59ae15776446da3a83bb018cc",
+      "warnings": []
+    },
+    "sparse.GridCost": {
+      "imports": [
+        "sparse.GridEvent"
+      ],
+      "path": "sparse/GridCost.lean",
+      "sha256": "b2efa5c8a91a21216567e86b429aaab79c9a56a93f7d54e714b1cae6fa54f562",
+      "warnings": []
+    },
+    "sparse.GridEvent": {
+      "imports": [
+        "sparse.CrossAux"
+      ],
+      "path": "sparse/GridEvent.lean",
+      "sha256": "a9a9513c7813d0347e64476a8554ba033128e3700f3dad0a471bac636b9dc04a",
+      "warnings": []
+    },
+    "sparse.GridMap": {
+      "imports": [
+        "sparse.SharedGrid"
+      ],
+      "path": "sparse/GridMap.lean",
+      "sha256": "d3b57903ba82dc5edaa0d13a54bfbd540d7c52fffd4f3488df06eb7c7d570e2b",
+      "warnings": []
+    },
+    "sparse.LineAction": {
+      "imports": [
+        "sparse.SharedLine"
+      ],
+      "path": "sparse/LineAction.lean",
+      "sha256": "689e02a0fe7217e36f8024d7b6c13f7ffbeb022bdb3ed86c1697c1bc25b8fc63",
+      "warnings": []
+    },
+    "sparse.MatchBoard": {
+      "imports": [
+        "sparse.BatchFinal",
+        "sparse.MatchCount"
+      ],
+      "path": "sparse/MatchBoard.lean",
+      "sha256": "a9afbff77f852cdc7bea62691d2285032a6151691f7f0c1ed20c4521718065ef",
+      "warnings": []
+    },
+    "sparse.MatchCount": {
+      "imports": [
+        "sparse.BatchSchedule",
+        "sparse.MatchTour"
+      ],
+      "path": "sparse/MatchCount.lean",
+      "sha256": "82193985ef5dfedd1968bf95f413f6c41b59ac80415ad1a9b59ad5bfbe34307e",
+      "warnings": []
+    },
+    "sparse.MatchDeficit": {
+      "imports": [
+        "sparse.MatchImprove"
+      ],
+      "path": "sparse/MatchDeficit.lean",
+      "sha256": "193cd0178cf6102de5dad352407c42d55f6c2f7adbfe7ce151b0e41ea39be988",
+      "warnings": []
+    },
+    "sparse.MatchImprove": {
+      "imports": [
+        "sparse.MatchTree"
+      ],
+      "path": "sparse/MatchImprove.lean",
+      "sha256": "1c26870b8d5de54810211ef47db3f22a7e5bf76e1885f1a3f0c995fc4a8b3388",
+      "warnings": []
+    },
+    "sparse.MatchPair": {
+      "imports": [
+        "sparse.MatchDeficit"
+      ],
+      "path": "sparse/MatchPair.lean",
+      "sha256": "3006f8cf1ecb30603b50810fb65e058b3a4c7fc0776b607e0394d772819ec3da",
+      "warnings": []
+    },
+    "sparse.MatchPrice": {
+      "imports": [
+        "sparse.MatchPair"
+      ],
+      "path": "sparse/MatchPrice.lean",
+      "sha256": "d96e2fa79bb2827284cc5c83f5c08336fe81d5f4cdbba8ee2602e3a80534fc9b",
+      "warnings": []
+    },
+    "sparse.MatchTour": {
+      "imports": [
+        "sparse.EulerBlocks",
+        "sparse.MatchPrice"
+      ],
+      "path": "sparse/MatchTour.lean",
+      "sha256": "e9e55e7f269b890f1b599e269553e4aa4f12f06d82f38a2c94fd7dedc766d995",
+      "warnings": []
+    },
+    "sparse.MatchTree": {
+      "imports": [
+        "models.GridPrefix"
+      ],
+      "path": "sparse/MatchTree.lean",
+      "sha256": "777e42de1af75aec6e42fb5da122230fa7b6bbeacd9399fb244b5b57294997b1",
+      "warnings": []
+    },
+    "sparse.MeshAssign": {
+      "imports": [
+        "sparse.MeshRaw"
+      ],
+      "path": "sparse/MeshAssign.lean",
+      "sha256": "34d9ecfe6bad0dff9a7169bfdd5d5e43983f6ad111cdd273ffb29485111ddc50",
+      "warnings": []
+    },
+    "sparse.MeshCounts": {
+      "imports": [
+        "sparse.MeshStops"
+      ],
+      "path": "sparse/MeshCounts.lean",
+      "sha256": "93eb60dcc1cb163b28567a8492f83b2bf616bb4f0a8b66d81b7bd5ffc2f3b77e",
+      "warnings": []
+    },
+    "sparse.MeshDocks": {
+      "imports": [
+        "sparse.MeshTrip"
+      ],
+      "path": "sparse/MeshDocks.lean",
+      "sha256": "9aae7df747c2d5d95ba7cde15cd0d856345e9c4e6464eee1e9640e9c392b394b",
+      "warnings": []
+    },
+    "sparse.MeshFinal": {
+      "imports": [
+        "sparse.MeshPost"
+      ],
+      "path": "sparse/MeshFinal.lean",
+      "sha256": "ccd56f5a6dc76ee8725781e6db6c1d993441da7e534621e02d7eff901d83ae56",
+      "warnings": []
+    },
+    "sparse.MeshFlight": {
+      "imports": [
+        "sparse.FrameCross"
+      ],
+      "path": "sparse/MeshFlight.lean",
+      "sha256": "04c8df7132adc27016eb4ddec95f920f52cd8be18edac7d55cdf4be7a86a4424",
+      "warnings": []
+    },
+    "sparse.MeshLocation": {
+      "imports": [
+        "sparse.MeshSeason"
+      ],
+      "path": "sparse/MeshLocation.lean",
+      "sha256": "cf1e9be118b7059df8b386a22aa57bc19e323d2abda52adedb0a653d196a0e27",
+      "warnings": []
+    },
+    "sparse.MeshPost": {
+      "imports": [
+        "sparse.MeshCounts"
+      ],
+      "path": "sparse/MeshPost.lean",
+      "sha256": "db8dd952b1961c9d5856fed769c057fb6936eeae7acef51d3481569500e0c3ab",
+      "warnings": []
+    },
+    "sparse.MeshRaw": {
+      "imports": [
+        "sparse.MeshSwitch"
+      ],
+      "path": "sparse/MeshRaw.lean",
+      "sha256": "e4a545399f28c490c458260529b1230467d9f9e51af15340624be22356ed4fd4",
+      "warnings": []
+    },
+    "sparse.MeshRun": {
+      "imports": [
+        "sparse.MeshAssign"
+      ],
+      "path": "sparse/MeshRun.lean",
+      "sha256": "76cafd9b33f03f32ad0f17bf7b75db887b406731d603a77e1c77e06d94b79be8",
+      "warnings": []
+    },
+    "sparse.MeshSeason": {
+      "imports": [
+        "sparse.MeshFlight"
+      ],
+      "path": "sparse/MeshSeason.lean",
+      "sha256": "e0e13705bd7816d732dc988d8ca529a7fcbd4d9d57a04987a5421dfcbdf4cd7d",
+      "warnings": []
+    },
+    "sparse.MeshStops": {
+      "imports": [
+        "sparse.MeshStrip"
+      ],
+      "path": "sparse/MeshStops.lean",
+      "sha256": "34805a0f5839d2f7c2c3ed6869e143ad1c181bb506823bcb0d7248f90a3c6931",
+      "warnings": []
+    },
+    "sparse.MeshStrip": {
+      "imports": [
+        "sparse.MeshRun"
+      ],
+      "path": "sparse/MeshStrip.lean",
+      "sha256": "07973a265d21de986d7e737aa42bf61bef5f70ccb70d2973f1a7baf398802d75",
+      "warnings": []
+    },
+    "sparse.MeshSwitch": {
+      "imports": [
+        "sparse.MeshDocks"
+      ],
+      "path": "sparse/MeshSwitch.lean",
+      "sha256": "73c6ac41195c512243a6f1501d9df28b7d4f6a205022f3ef97b2fd2f36fa2886",
+      "warnings": []
+    },
+    "sparse.MeshTrip": {
+      "imports": [
+        "sparse.MeshLocation"
+      ],
+      "path": "sparse/MeshTrip.lean",
+      "sha256": "5685ab864be96ad651588813939d09c5ed9f150e0e3c7b66dad9256c2db5f85c",
+      "warnings": []
+    },
+    "sparse.OfferGroup": {
+      "imports": [
+        "sparse.OfferGuide"
+      ],
+      "path": "sparse/OfferGroup.lean",
+      "sha256": "e6b031896d2110b5c653cd800c35b31aa0f4546c62524453f794d8348d30603f",
+      "warnings": []
+    },
+    "sparse.OfferGuide": {
+      "imports": [
+        "sparse.OfferWeights"
+      ],
+      "path": "sparse/OfferGuide.lean",
+      "sha256": "95ed378b49cb079813d9d701bd980e90320475e6a87f77b14418a73f86aa9dd3",
+      "warnings": []
+    },
+    "sparse.OfferLookup": {
+      "imports": [
+        "sparse.RegionFinal"
+      ],
+      "path": "sparse/OfferLookup.lean",
+      "sha256": "5af8cc997a312142664b3cca83805b012ea92f33c1b032222a4ac8601e67bcaa",
+      "warnings": []
+    },
+    "sparse.OfferSource": {
+      "imports": [
+        "sparse.OfferGroup"
+      ],
+      "path": "sparse/OfferSource.lean",
+      "sha256": "bf03f1265723bab9d13b8af0bc78051ede1fa55f690752bb614ab7d4611c3779",
+      "warnings": []
+    },
+    "sparse.OfferWeights": {
+      "imports": [
+        "sparse.OfferLookup"
+      ],
+      "path": "sparse/OfferWeights.lean",
+      "sha256": "b399ea357a8c7ec027c8bc0dcb831dd2c50ded64a46c7dec2cb5551a4dd16476",
+      "warnings": []
+    },
+    "sparse.PipelineCost": {
+      "imports": [
+        "LocalTransport",
+        "sparse.Dual"
+      ],
+      "path": "sparse/PipelineCost.lean",
+      "sha256": "99c94d4e89c109ebdf6b403e210cefbf61370fed22b3b246e7f9be3d82632432",
+      "warnings": []
+    },
+    "sparse.PlaceBase": {
+      "imports": [
+        "models.TourStep",
+        "sparse.BoxAux"
+      ],
+      "path": "sparse/PlaceBase.lean",
+      "sha256": "03d4882da9a56c6d003506efaa32cc075cae8b694d906285d0b8741832c98ff2",
+      "warnings": []
+    },
+    "sparse.PlaceStart": {
+      "imports": [
+        "sparse.PlaceState"
+      ],
+      "path": "sparse/PlaceStart.lean",
+      "sha256": "c045bf4382777503930e6a4073e08da64f7283f75e4df7561c5f00ab3211b3db",
+      "warnings": []
+    },
+    "sparse.PlaceState": {
+      "imports": [
+        "sparse.PlaceBase"
+      ],
+      "path": "sparse/PlaceState.lean",
+      "sha256": "0a736b0ffd95255fca95385feffce31617c8be9b04e6078f46d679f7abce757d",
+      "warnings": []
+    },
+    "sparse.PlacementRun": {
+      "imports": [
+        "sparse.PlaceStart"
+      ],
+      "path": "sparse/PlacementRun.lean",
+      "sha256": "014e195cb28e475fa5f962cd9e0aec2fe4b35948a37f87f831c3a6dc230ba5cf",
+      "warnings": []
+    },
+    "sparse.RatedBands": {
+      "imports": [
+        "sparse.RatedCalendar"
+      ],
+      "path": "sparse/RatedBands.lean",
+      "sha256": "77b93ec8706f6081b48f21390086e353fd1ebbf4670f54bd976618fa97ec6f10",
+      "warnings": []
+    },
+    "sparse.RatedBank": {
+      "imports": [
+        "sparse.RatedEpoch",
+        "sparse.RatedSweep"
+      ],
+      "path": "sparse/RatedBank.lean",
+      "sha256": "825c0c6242c020829925c64c8f468b94aab7cdb71ecc8f6419327ac7e7b2f515",
+      "warnings": []
+    },
+    "sparse.RatedCalendar": {
+      "imports": [
+        "sparse.RatedLedger"
+      ],
+      "path": "sparse/RatedCalendar.lean",
+      "sha256": "6d3ce39e804a55fa4a974552a1b4b05679b030aebea908ac36427c48f4c587d5",
+      "warnings": []
+    },
+    "sparse.RatedChain": {
+      "imports": [
+        "sparse.RatedSupply"
+      ],
+      "path": "sparse/RatedChain.lean",
+      "sha256": "df0177cceac1add5e36e9b2ebdd75108acbc4c8029a03efab9cc8cce13c7dd99",
+      "warnings": []
+    },
+    "sparse.RatedCost": {
+      "imports": [
+        "sparse.RatedRoute"
+      ],
+      "path": "sparse/RatedCost.lean",
+      "sha256": "04b81e31d2381044ac50e56a34b9f3e8ac657272442c227b453014e7cbabb010",
+      "warnings": []
+    },
+    "sparse.RatedCuts": {
+      "imports": [
+        "sparse.RatedFlush"
+      ],
+      "path": "sparse/RatedCuts.lean",
+      "sha256": "c22f063e5b788b5d0dacc6ab3496a46ce6f0f162f66cd62a6badb9411e00e004",
+      "warnings": []
+    },
+    "sparse.RatedDual": {
+      "imports": [
+        "sparse.ExactMove",
+        "sparse.RatedBank"
+      ],
+      "path": "sparse/RatedDual.lean",
+      "sha256": "0f7f9f189be78a86b587902bb8b946c3382a516bae4716151e9de2ac4a9345c4",
+      "warnings": []
+    },
+    "sparse.RatedEpoch": {
+      "imports": [
+        "sparse.RatedSlot"
+      ],
+      "path": "sparse/RatedEpoch.lean",
+      "sha256": "ab08e23f1f61671fbe157529d976523b5e98341b1d96b82484edce65bd8ed922",
+      "warnings": []
+    },
+    "sparse.RatedFlush": {
+      "imports": [
+        "sparse.RatedBands"
+      ],
+      "path": "sparse/RatedFlush.lean",
+      "sha256": "34869100db310901771708f218c88f390db3abec08f25f8c38567253026ec797",
+      "warnings": []
+    },
+    "sparse.RatedLedger": {
+      "imports": [
+        "sparse.RatedCost"
+      ],
+      "path": "sparse/RatedLedger.lean",
+      "sha256": "ece84a8a6eca529404e7086ff961bbbecb76e393f7963b3e19aa6a1436cb2207",
+      "warnings": []
+    },
+    "sparse.RatedLine": {
+      "imports": [
+        "models.GridPrefix",
+        "sparse.LineAction",
+        "sparse.TimedGrade"
+      ],
+      "path": "sparse/RatedLine.lean",
+      "sha256": "5cf08469eb5e1b8c4d2c2c3f0ad518d45d825c1a4ab74badfabb490ac477f829",
+      "warnings": []
+    },
+    "sparse.RatedPipeline": {
+      "imports": [
+        "sparse.RatedDual"
+      ],
+      "path": "sparse/RatedPipeline.lean",
+      "sha256": "58adf441ac379871bc460b4b6532592fb850036a656c16b699ae0db64413fab5",
+      "warnings": []
+    },
+    "sparse.RatedReach": {
+      "imports": [
+        "sparse.RatedCuts"
+      ],
+      "path": "sparse/RatedReach.lean",
+      "sha256": "c6c80a9f61e94794bc08d98bdef8d97b80f4bfc29103ef639c25b936251b9f10",
+      "warnings": []
+    },
+    "sparse.RatedRoute": {
+      "imports": [
+        "sparse.RatedPipeline"
+      ],
+      "path": "sparse/RatedRoute.lean",
+      "sha256": "fea9258e270f7b29faa8c830c8b2e76e6ca02a7c9dbd5c8a81acfa91368df3ea",
+      "warnings": []
+    },
+    "sparse.RatedSlot": {
+      "imports": [
+        "sparse.RatedLine"
+      ],
+      "path": "sparse/RatedSlot.lean",
+      "sha256": "a61cffda52ac36759cf5847c54c7d590ad7a392cca083e99b54bdfd2024910bc",
+      "warnings": []
+    },
+    "sparse.RatedStatic": {
+      "imports": [
+        "sparse.RatedReach"
+      ],
+      "path": "sparse/RatedStatic.lean",
+      "sha256": "b6c9caf75a04f95f7a755b3e99ff071a05d515f3dece64838b0b73ea7d228566",
+      "warnings": []
+    },
+    "sparse.RatedSupply": {
+      "imports": [
+        "sparse.RatedTags"
+      ],
+      "path": "sparse/RatedSupply.lean",
+      "sha256": "9bd02a42f9a1f41b30578a482c1b90a900245c04ad56c69c1e436ad5b6ae65a9",
+      "warnings": []
+    },
+    "sparse.RatedSweep": {
+      "imports": [
+        "sparse.Sweep"
+      ],
+      "path": "sparse/RatedSweep.lean",
+      "sha256": "cefc985a2a6b7a576c497802908ee66ad0f9f529cfe8659ceb8d080c1845e4c2",
+      "warnings": []
+    },
+    "sparse.RatedTags": {
+      "imports": [
+        "sparse.BinaryPrefix",
+        "sparse.RatedFlush"
+      ],
+      "path": "sparse/RatedTags.lean",
+      "sha256": "0199e0c4d34c62bd9a8993abe256e71b4674dcefd0e4c71e0782a487075c8c8c",
+      "warnings": []
+    },
+    "sparse.RegionAverage": {
+      "imports": [
+        "sparse.RegionCaps"
+      ],
+      "path": "sparse/RegionAverage.lean",
+      "sha256": "d11cc400d9f5776f4f6b6e26cdcd7d00deb7d347d34c1330241d20a112cdbff0",
+      "warnings": []
+    },
+    "sparse.RegionCaps": {
+      "imports": [
+        "sparse.RegionRequest"
+      ],
+      "path": "sparse/RegionCaps.lean",
+      "sha256": "9d019d18ab6abecf7f45f2caa2139e06c4e183564f8b535ceca9731e57fe8b64",
+      "warnings": []
+    },
+    "sparse.RegionDistance": {
+      "imports": [
+        "sparse.RegionTree"
+      ],
+      "path": "sparse/RegionDistance.lean",
+      "sha256": "3fc45721287dcdc74b6e2ca49400d8d60fe7601df65e83ccfeba668d9186d10e",
+      "warnings": []
+    },
+    "sparse.RegionFinal": {
+      "imports": [
+        "sparse.RegionHits"
+      ],
+      "path": "sparse/RegionFinal.lean",
+      "sha256": "931e44677a144800706c1b3fe5ba883756cad35e94085e2c469723ed24fcf34e",
+      "warnings": []
+    },
+    "sparse.RegionHits": {
+      "imports": [
+        "sparse.RegionLedger"
+      ],
+      "path": "sparse/RegionHits.lean",
+      "sha256": "11e58c215eccac8e76bb17ad9749ec34d853475d093af9ef6be5a1d91f1a672e",
+      "warnings": []
+    },
+    "sparse.RegionKey": {
+      "imports": [
+        "sparse.TicketRun"
+      ],
+      "path": "sparse/RegionKey.lean",
+      "sha256": "d6e0c36f42b3114ee6f4403119c585e92078bf2117591690e6d11a137f1d3e62",
+      "warnings": []
+    },
+    "sparse.RegionLedger": {
+      "imports": [
+        "sparse.RegionPrice"
+      ],
+      "path": "sparse/RegionLedger.lean",
+      "sha256": "d9d723e11ee01574cf1ee018122b62ec3253488062a923c47b502367129ddce1",
+      "warnings": []
+    },
+    "sparse.RegionMass": {
+      "imports": [
+        "sparse.FilterProtect"
+      ],
+      "path": "sparse/RegionMass.lean",
+      "sha256": "fc307d72d879b99b98df5490edc1a4b45a2a3e10e69ec5678d6ba1b7b8e2f75f",
+      "warnings": []
+    },
+    "sparse.RegionPrice": {
+      "imports": [
+        "sparse.RegionDistance"
+      ],
+      "path": "sparse/RegionPrice.lean",
+      "sha256": "af940b414c7ea3d4cb53726862560867d394e05c9a2891afaaaa67940103791d",
+      "warnings": []
+    },
+    "sparse.RegionRequest": {
+      "imports": [
+        "sparse.RegionMass"
+      ],
+      "path": "sparse/RegionRequest.lean",
+      "sha256": "012f4fd4d4c6d539cc77e6a26a94b2353fde90ada8c4530ac0b85f68ab8186fa",
+      "warnings": []
+    },
+    "sparse.RegionTree": {
+      "imports": [
+        "sparse.RegionKey"
+      ],
+      "path": "sparse/RegionTree.lean",
+      "sha256": "60f7f180681b7af6236bcf3274c77b3a7c0cb61ac0b9ea7f61db38dab3f04857",
+      "warnings": []
+    },
+    "sparse.SampleFlux": {
+      "imports": [
+        "sparse.PipelineCost"
+      ],
+      "path": "sparse/SampleFlux.lean",
+      "sha256": "45f58bd5f2d92d0aac99a71d71416a946b2e77b021a587dff423684316f21d2b",
+      "warnings": []
+    },
+    "sparse.SampleSpread": {
+      "imports": [
+        "sparse.SampleFlux"
+      ],
+      "path": "sparse/SampleSpread.lean",
+      "sha256": "b5b23cfb74e473cb81f88c705d92da300717d78f40a658d8b35d7981914ae595",
+      "warnings": []
+    },
+    "sparse.SampleTail": {
+      "imports": [
+        "sparse.SampleSpread"
+      ],
+      "path": "sparse/SampleTail.lean",
+      "sha256": "29af3caa2fa383315457d0735b1a27e5c900c17d241e59a321c6de096ab493db",
+      "warnings": []
+    },
+    "sparse.ScaleCalc": {
+      "imports": [
+        "sparse.ScaleGap"
+      ],
+      "path": "sparse/ScaleCalc.lean",
+      "sha256": "6505de3191baf936d18dd25b4343431d205d2b8abb0cd78c4dd6078a1a2f5d4a",
+      "warnings": []
+    },
+    "sparse.ScaleGap": {
+      "imports": [
+        "sparse.ScaleTail"
+      ],
+      "path": "sparse/ScaleGap.lean",
+      "sha256": "68384a4114fefb86759081943ed7fd6100c02596fa6dafeb2f25761ef7ef010e",
+      "warnings": []
+    },
+    "sparse.ScaleGuard": {
+      "imports": [
+        "sparse.ScaleSlots"
+      ],
+      "path": "sparse/ScaleGuard.lean",
+      "sha256": "ea39fc506ca90fc0c6831cc4be7b7cc1149086e784a89b13aaaafe862b696a21",
+      "warnings": []
+    },
+    "sparse.ScalePanels": {
+      "imports": [
+        "sparse.ScaleRoute",
+        "sparse.TypicalResult"
+      ],
+      "path": "sparse/ScalePanels.lean",
+      "sha256": "e9530b3ac46da37d14b3a6a82ec74fae56b992768d45c6a148576ae8bf5d119b",
+      "warnings": []
+    },
+    "sparse.ScaleRoute": {
+      "imports": [
+        "sparse.ScaleCalc"
+      ],
+      "path": "sparse/ScaleRoute.lean",
+      "sha256": "e72abc50dea5c56ba7a1193131f26fa0e603b5340cda88f675973176cd949ab3",
+      "warnings": []
+    },
+    "sparse.ScaleSlots": {
+      "imports": [
+        "sparse.ScaleStart"
+      ],
+      "path": "sparse/ScaleSlots.lean",
+      "sha256": "360518b50a792ee56bdb71807d07366704110b74d82acb88bb7068f4de7cc6b8",
+      "warnings": []
+    },
+    "sparse.ScaleStart": {
+      "imports": [
+        "sparse.AverageResult"
+      ],
+      "path": "sparse/ScaleStart.lean",
+      "sha256": "878a6526353a9e2976fc85a45fbad89237e5e920bed7e102facc27a5921389d0",
+      "warnings": []
+    },
+    "sparse.ScaleTail": {
+      "imports": [
+        "sparse.ScaleGuard"
+      ],
+      "path": "sparse/ScaleTail.lean",
+      "sha256": "03450cbed77e7dab3a32d92fcddf91f15624e3e325d68c8341cdcd2c4855084f",
+      "warnings": []
+    },
+    "sparse.SharedGrid": {
+      "imports": [
+        "sparse.PipelineCost"
+      ],
+      "path": "sparse/SharedGrid.lean",
+      "sha256": "774daef3f12b12f0e27bfc6a613f4b812b2677a4878221a6bf3ac249d6236d2d",
+      "warnings": []
+    },
+    "sparse.SharedLine": {
+      "imports": [],
+      "path": "sparse/SharedLine.lean",
+      "sha256": "a88fc49d9db84ad0f172239322807cc5c37a409f67435cea0b037d3c924aa25d",
+      "warnings": []
+    },
+    "sparse.SlideNet": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "sparse/SlideNet.lean",
+      "sha256": "2b05af0c234cf7d5376756fef72f13bb8d29d99ea5e886ec0e0930c0bc350e7c",
+      "warnings": []
+    },
+    "sparse.Sweep": {
+      "imports": [
+        "sparse.BoundedLines",
+        "sparse.SlideNet"
+      ],
+      "path": "sparse/Sweep.lean",
+      "sha256": "30fded873b4ad8ec8a472d09d4c7d445d8c5cef4d200edd3403f11b0f8dcc5dc",
+      "warnings": []
+    },
+    "sparse.TailStep": {
+      "imports": [
+        "sparse.AverageCover"
+      ],
+      "path": "sparse/TailStep.lean",
+      "sha256": "7267ff9e75c35a65dc424a7c170e3ea2750a41757105d8e7114e31ee7f52fbce",
+      "warnings": []
+    },
+    "sparse.TicketBase": {
+      "imports": [
+        "sparse.MatchBoard",
+        "sparse.MeshFinal"
+      ],
+      "path": "sparse/TicketBase.lean",
+      "sha256": "c6c8be939c48e361167a8650363d1d33b1679ec40ec139b7da04ca1d11c84b49",
+      "warnings": []
+    },
+    "sparse.TicketCapacity": {
+      "imports": [
+        "sparse.TicketPlan"
+      ],
+      "path": "sparse/TicketCapacity.lean",
+      "sha256": "43455908db2d76534fdabac5b0ad82fc3af6c5c2575d8b9ef713d3f8e00f3169",
+      "warnings": []
+    },
+    "sparse.TicketCost": {
+      "imports": [
+        "sparse.TicketRank"
+      ],
+      "path": "sparse/TicketCost.lean",
+      "sha256": "1a996af2d143400e4b988492d7eadbc40b8dea0108461731e7577f12bbb69daa",
+      "warnings": []
+    },
+    "sparse.TicketCoverage": {
+      "imports": [
+        "sparse.TicketCapacity"
+      ],
+      "path": "sparse/TicketCoverage.lean",
+      "sha256": "4600b59768cec115d34b1be8cc9ed370fb82e6519d807f40528b0ff79edc8a44",
+      "warnings": []
+    },
+    "sparse.TicketPlan": {
+      "imports": [
+        "sparse.TicketView"
+      ],
+      "path": "sparse/TicketPlan.lean",
+      "sha256": "ed6cd98e52db4714d66bbd6f4ff9b6a0c65aebcff4ab3cabb5197a6c05272cf5",
+      "warnings": []
+    },
+    "sparse.TicketRank": {
+      "imports": [
+        "sparse.TicketBase"
+      ],
+      "path": "sparse/TicketRank.lean",
+      "sha256": "dd880829fd5c9ad0edf7ee6988d0e2679709ea232e1994cb7256de7d9db5397d",
+      "warnings": []
+    },
+    "sparse.TicketRun": {
+      "imports": [
+        "sparse.TicketSlots"
+      ],
+      "path": "sparse/TicketRun.lean",
+      "sha256": "c67cb1e3853c9c7550538683719b4a6896cfcd0a2946315a36c00fc41090b335",
+      "warnings": []
+    },
+    "sparse.TicketSeason": {
+      "imports": [
+        "sparse.TicketCoverage"
+      ],
+      "path": "sparse/TicketSeason.lean",
+      "sha256": "c23d2fe3c4c27b1e484f5a3e8ef333cf58abf1e58d82a41699423760c0f926df",
+      "warnings": []
+    },
+    "sparse.TicketSlots": {
+      "imports": [
+        "sparse.TicketSeason"
+      ],
+      "path": "sparse/TicketSlots.lean",
+      "sha256": "a079c5fde18d1ed7af33171e2e5243210c2f6e8ff3d49c7fa708ae6c9235c1ad",
+      "warnings": []
+    },
+    "sparse.TicketView": {
+      "imports": [
+        "sparse.TicketCost"
+      ],
+      "path": "sparse/TicketView.lean",
+      "sha256": "8503a94f04dae30aace221ecbd1431db997d12e43923684bd498f8dc00c17fa6",
+      "warnings": []
+    },
+    "sparse.TimedDrain": {
+      "imports": [
+        "sparse.SharedLine"
+      ],
+      "path": "sparse/TimedDrain.lean",
+      "sha256": "7c8ce6df381ac62f6c4e2a5df05b9310234e3747af0acf4a115ad5fa0e82b04a",
+      "warnings": []
+    },
+    "sparse.TimedGrade": {
+      "imports": [
+        "sparse.TimedDrain"
+      ],
+      "path": "sparse/TimedGrade.lean",
+      "sha256": "bbb4252030a5a8c1e6306a2fd7526405f7ccfa11dd5d378f85f352f89df21c05",
+      "warnings": []
+    },
+    "sparse.TypicalCost": {
+      "imports": [
+        "sparse.AverageResult"
+      ],
+      "path": "sparse/TypicalCost.lean",
+      "sha256": "2aa2d03267927525eeb83d5f4b73767353a57827ab1133e0329958d45e8321f3",
+      "warnings": []
+    },
+    "sparse.TypicalResult": {
+      "imports": [
+        "sparse.TypicalCost"
+      ],
+      "path": "sparse/TypicalResult.lean",
+      "sha256": "33041606814dd8dc74f1a621dff8ae9f3b6088c23b65a1eb65c15ffcdce52050",
+      "warnings": []
+    }
+  },
+  "targets": [
+    "steer"
+  ],
+  "threads_per_module": 1,
+  "trust": 0
+}

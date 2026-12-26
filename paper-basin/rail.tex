@@ -1,0 +1,41 @@
+% 上方两箭头表示抽象换位的合成效果，平行的虚线表示空格接近时的走法。
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.67cm,y=.57cm,>=Latex, font=\small]
+
+  \foreach \r in {0,...,5}
+    \draw[gray!42] (-.5,\r-.5) -- (10.5,\r-.5);
+  \foreach \c in {0,...,11}
+    \draw[gray!42] (\c-.5,-.5) -- (\c-.5,4.5);
+  \foreach \c/\t in {7/a,4/b,1/c} {
+    \fill[lake] (\c,3) circle (3.4pt);
+    \node[navy] at (\c,4) {$\t$};
+  }
+  \fill[rust] (8,1) circle (3.4pt);
+  \node[anchor=west,rust] at (8.35,1) {$t$};
+  \draw[->,lake,very thick] (6.75,3)--(4.25,3);
+  \draw[->,lake,very thick] (3.75,3)--(1.25,3);
+  \draw[->,rust,dashed,thick] (10,.22)--(10,2)--(7.2,2);
+  \draw[->,rust,dashed,thick] (6.8,2)--(1.2,2);
+  \foreach \c/\t in {7/a,1/c} {
+    \draw[rust,thick] (\c,2) circle (3pt);
+    \node[rust] at (\c,1.1) {$\t'$};
+  }
+  \draw[navy,very thick] (9.79,-.21) rectangle (10.21,.21);
+  \ifChinese
+    \node[anchor=west,lake] at (10.8,3) {指定数字块的位移};
+    \node[anchor=west,rust] at (10.8,2) {空格的移动路径};
+    \node[anchor=west,navy] at (10.8,0) {空格的初始位置};
+  \else
+    \node[anchor=west,lake] at (10.8,3) {Selected tile};
+    \node[anchor=west,rust] at (10.8,2) {Blank access};
+    \node[anchor=west,navy] at (10.8,0) {Initial blank};
+  \fi
+\end{tikzpicture}
+\ifChinese
+\caption{指定数字块的目标位置为 $t$。两次保持估计值不变的换位将它从 $a$ 经 $b$ 移至 $c$。空格从 $a'$ 出发，完成局部操作后回到 $a'$，再移到 $c'$，准备进行接下来的两次换位。图中略去局部操作及沿原路返回的步骤。}
+\else
+\caption{Two score-preserving exchanges move the selected tile from $a$ via $b$ to $c$, farther from its home $t$. The blank returns to $a'$ after the local operation, then reaches $c'$ for the next pair. Local slides and return trips are omitted.}
+\fi
+\label{fig:rail}
+\end{figure}

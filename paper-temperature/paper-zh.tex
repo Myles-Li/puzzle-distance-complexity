@@ -1,0 +1,515 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{lake}{HTML}{11676C}
+\definecolor{amber}{HTML}{A1461E}
+\definecolor{ink}{HTML}{1B354A}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\entry}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{1.1em}
+\usepackage{xeCJK}
+\xeCJKsetup{PunctStyle=plain}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei]{SimSun}
+\setCJKsansfont{SimHei}
+\setCJKmonofont{SimSun}
+\newtheorem{zthm}[theorem]{定理}
+\newtheorem{zlem}[theorem]{引理}
+\newtheorem{zpro}[theorem]{命题}
+\newtheorem{zcor}[theorem]{推论}
+\renewcommand\figurename{图}
+\renewcommand\tablename{表}
+\renewcommand\refname{参考文献}
+\renewenvironment{proof}{\par\noindent{\bfseries 证明\quad}}{\unskip\nobreak\hfill\penalty50\hskip0.6em\mbox{}\nobreak\hfill\BlackBox\par\smallskip}
+\renewenvironment{abstract}
+{\centerline{\large\bfseries 摘要}\vspace{0.7ex}%
+  \bgroup\leftskip 20pt\rightskip 20pt\small\noindent\ignorespaces}
+{\par\egroup\vskip 0.25ex}
+\renewenvironment{keywords}
+{\bgroup\leftskip 20pt\rightskip 20pt\small\noindent{\bfseries 关键词\quad}}
+{\par\egroup\vskip 0.25ex}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\cold}{\theta}
+\newcommand{\hit}{\tau}
+\newcommand{\pathhit}{\mathsf H}
+\newcommand{\bal}{\mathsf P}
+\hypersetup{pdftitle={数字华容道中近乎复原的局面与 Metropolis 搜索的时间下界},pdfauthor={}}
+\ShortHeadings{\textnormal{数字华容道中 Metropolis 搜索的时间下界}}{}
+\firstpageno{1}
+\begin{document}
+\title{数字华容道中近乎复原的局面与 Metropolis 搜索的时间下界}
+\author{}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+在数字华容道中，若每个数字块与目标位置相距至多一格，选好温度后，Metropolis 搜索能多快到达目标？我们以各数字块的曼哈顿距离之和为能量。对所有充分大的边长 $n$，我们构造出一族下半部分已经复原的可解局面。除去比例不足 $2^{-\Omega(n\log n)}$ 的例外，其余每个局面在 $2^{\Omega(n\log n)}$ 次尝试内到达目标的概率均不超过 $2^{-\Omega(n\log n)}$。该界对所有固定温度同时成立，允许先观察初始局面再选择温度。另一方面，对这族局面中的每一个，我们都能显式构造出长度为 $O(n^2\log n)$ 的解。证明在低温下估计空格首次穿越已复原区域时可能出现的局面数量，在高温下对反向转移到各个初始局面的概率求和，再用非负系数多项式处理温度选择对初始局面的依赖。若事先给定若干温度单调不减的方案，再根据初始局面从中任选一个，我们也证明了类似的概率上界。
+\end{abstract}
+\begin{keywords}
+数字华容道，Metropolis 算法，首次到达时间，能垒，随机搜索
+\end{keywords}
+
+
+\section{对所有固定温度同时成立的概率上界}
+
+从数字华容道的目标局面出发，在远离空格的区域选出几对互不相交的相邻数字块，逐对交换。此时每个数字块与目标位置至多相差一格。一个自然的求解方法是尽量减小曼哈顿距离和，偶尔也接受使距离和增加的移动，让空格有机会接近那些错位的数字块。如果可以根据初始局面选择温度，这种方法需要多长时间才能到达目标？
+
+困难来自两个方面。若很少接受使能量增加的移动，空格就很难穿过大片数字块已经归位的区域。若经常接受这样的移动，从目标出发反向考察随机游走，概率质量又会分散到许多不同的初始局面上。后一种论证直接给出的只是\emph{预先固定}温度时的平均上界。这里，先选温度还是先观察局面至关重要。即使每个固定温度都不适合大多数初始局面，仍有可能针对每个局面分别找到一个合适的温度。对于本文显式构造的局面族，我们在同一个例外集之外排除了这种可能。
+
+\heading{相关工作}
+本文采用 \citet{metro} 的接受规则。模拟退火通过随时间调节温度来优化目标函数 \citep{kirk}。在 $4\times4$ 数字华容道上，\citet{kong} 介绍了采用加权曼哈顿距离的 Metropolis--Hastings 算法实验。本文的能量函数不计空格，每次先从四个方向中等概率选择一个，再判断移动是否合法。\citet{chu} 研究了周期边界条件下随机移动的混合时间。本文不允许跨越边界，考察的是首次到达指定目标局面的时间。
+
+随机局部搜索的指数时间下界取决于所研究的问题以及允许的调温方式。例如，\citet{chen} 对独立集问题证明了时间下界，其中包括针对树和非自适应温度表的构造。本文研究采用普通曼哈顿距离和的标准数字华容道。后文的变温定理允许逐步升温。一般的降温过程仍有待研究。
+
+
+\subsection{移动规则与主要结论}
+
+在一个正方形网格中放置 $n^2-1$ 个编号各不相同的数字块，留出一个空格。目标局面 $T$ 按行依次排列数字块，空格位于右下角。一次合法移动把与空格共边的一个数字块移入空格。给定两个局面 $X,Y$，将每个数字块在两局面中所在位置之间的曼哈顿距离相加，记为 $D(X,Y)$，其中不计空格。定义能量 $M(Y)=D(T,Y)$。每次合法移动都使 $M$ 恰好增加或减少一。
+
+每次尝试独立地从上、下、左、右四个方向中等概率选择一个。若该方向越界，局面不变。若移动使 $M$ 减小，必定接受。若移动使 $M$ 增大，则以概率 $z$ 独立决定是否接受。本文以\emph{尝试次数}计时，越界和拒绝移动都各计一次。正温度 $\mathcal T$ 对应的接受率为 $z=\exp(-1/\mathcal T)$，我们也考虑接受率为 $0$ 和 $1$ 的两个端点。记 $\tau$ 为首次到达 $T$ 的时刻，起始时刻零也计在内。
+
+\begin{zthm}\label{thm:fixed}
+令 $L=\lfloor\log_2 n\rfloor\ge128$。取
+\begin{equation}\label{eq:tm-par}
+ r=2\left\lfloor\frac{nL}{2^{35}}\right\rfloor,\qquad
+ s=\left\lfloor\frac{2^{28}n}{L}\right\rfloor+1,\qquad t_*=2^{r/2}-1 .
+\end{equation}
+可以显式构造一个含 $(4s)^r$ 个不同可解局面的集合 $\W$。其中每个局面的最后 $\lfloor n/2\rfloor$ 行均已复原，$M=2r$，每个数字块与目标位置相距至多一格。任意合法的第一步都会使 $M$ 增大。对每个这样的局面，都能构造出长度不超过 $2816nr$ 的解。
+
+存在一个对所有固定温度通用的例外集 $\mathcal E\subseteq\W$，其大小严格小于 $s^r$，且
+\begin{equation}\label{eq:tm-fail}
+  \text{对每个 } X\in\W\setminus\mathcal E,\qquad
+  \sup_{0\le z\le 1}\Prb_{X,z}(\tau\le t_*)\le 2^{-r}.
+\end{equation}
+这里选定 $z$ 后，在整个运行过程中保持不变。例外局面所占比例严格小于 $4^{-r}$。
+\end{zthm}
+
+特别地，在上述例外集之外，$\Exp_{X,z}\tau\ge 2^{r/2}(1-2^{-r})$。若 $z=0$，期望首次到达时间可为无穷。因而，从 $\W$ 中均匀抽取一个初始局面，所得局面以很高的概率满足上述下界。这里没有估计这类局面在所有可解局面中的占比。时间下界的指数为 $n\log n$ 量级，其中 $n$ 是边长。逐格写出一个局面则需 $\Theta(n^2\log n)$ 比特。为简化常数，式~\eqref{eq:tm-par} 要求很大的边长，不能据此预测五阶数字华容道（24p）的实际求解时间。
+
+下面先给出初始局面的构造，再证明计数上界并分析根据局面选择温度的影响，最后讨论哪些变温规则也能得到类似结论。
+
+\section{每个数字块至多错开一格的局部极小点}\label{heat:tiles}
+
+沿用式~\eqref{eq:tm-par} 中的 $r,s$，记 $m=\lfloor n/2\rfloor$。注意 $r$ 是正偶数。由 $L\le n$ 以及 $x\ge1$ 时成立的不等式 $\lfloor x\rfloor\ge x/2$，可得
+\[
+ \frac{nL}{2^{36}}\le r\le\frac{nL}{2^{34}},
+ \qquad 2^{28}n\le sL\le 2^{29}n .
+\]
+再由 $5m\ge2n$，可知 $4rs\le n^2/8\le m^2$。
+
+从目标局面 $T$ 出发，按行依次列出所有水平相邻的格子对 $((i,2j-1),(i,2j))$，其中 $1\le i,j\le m$。
+把前 $4rs$ 对依次分成 $r$ 组，每组 $4s$ 对。每组选取一对，交换这两个格子中的数字块。
+记所得局面的集合为 $\mathcal W$。只要查看每对格子中左侧的数字块，就能确定这一对是否被选中，因此 $|\mathcal W|=(4s)^r$。
+对每个 $X\in\mathcal W$，都有 $M(X)=2r$，且每个数字块距其目标位置至多一格。
+最下方的 $m$ 行与 $T$ 一致，第一步的两种选择都使能量增加一。
+
+\begin{zlem}\label{heat:route}
+对任一 $X\in\mathcal W$，都存在通往目标的移动序列，且最短解的长度介于 $4r+2(m-1)$ 和 $2816nr$ 之间。
+\end{zlem}
+\begin{proof}
+考察任一解，记 $Y$ 为空格首次到达第 $n-m+1$ 行时的局面。
+到达该行这一步以及此前各步所移动的数字块，都来自最下方的 $m$ 行，起初均已归位，故 $M(Y)=2r+D(X,Y)$。
+所有数字块的位移向量之和与空格的位移向量相互抵消，因而 $D(X,Y)\ge m-1$。
+到此至少已经移动 $m-1$ 步。每对选中的数字块此时仍分别占据对方的目标位置。
+每一对中先移动的那个数字块都无法一步归位，它与目标位置的距离必从一增至二。
+这 $r$ 次能量增加都发生在到达 $Y$ 之后，且对应于不同的移动。
+由于每步都使 $M$ 增加或减少一，后续至少还需 $M(Y)+2r$ 步。两段相加即得下界。
+
+为证明上界，下面给出一组具体的移动序列，并说明步数估计中各常数的来源。
+若一段移动使空格与一个指定的数字块交换位置，其余各格均恢复原状，就称它实现了一次\emph{净交换}。
+在一条长度为奇数 $2k+1$ 的直线段上，依次将各格记为 $x_0,\ldots,x_{2k+1}$。取紧邻的平行线段，将其中各格记为 $y_0,\ldots,y_{2k+1}$。
+让空格从 $x_0$ 沿直线移到另一端。若 $k=0$，这一步已经完成净交换。
+否则，空格移至 $y_{2k+1}$，再沿相邻线段移到 $y_1$。
+依次经过 $y_{2k-1},y_{2k-3},\ldots,y_1$ 时，在每个位置 $y_i$ 将 $(x_{i-1},x_i,x_{i+1})$ 三格中的数字块向右循环移动一格。
+具体地，若局部两行的格子分别为 $(a,b,c)$ 和 $(u,v,w)$，让空格从 $v$ 出发，依次移至
+\[
+ u,\ a,\ b,\ c,\ w,\ v,\ b,\ a,\ u,\ v,\ w,\ c,\ b,\ a,\ u,\ v .
+\]
+由此，$a,b,c$ 三格中的数字块分别移到 $b,c,a$，下面一行则恢复原状。
+相邻两次循环共用一格。依次执行后，先前直线移动结束时位于 $x_{2k}$ 的数字块到达 $x_0$，中间各数字块都回到操作前的位置。
+空格再沿相邻线段原路返回，并回到 $x_{2k+1}$。总步数至多为 $2k+1+2+4k+16k\le11(2k+1)$。
+
+按行列号之和的奇偶性给格子染成两种颜色。任意两个异色格之间的净交换至多需要 $176n$ 步。
+设起点为 $x=(i,j)$，终点为 $t=(k,l)$。必要时交换行列的角色，使 $i,k$ 奇偶性不同。
+若 $j=l$，直接沿列作净交换。否则，$j,l$ 的奇偶性相同。
+取列号 $b$，使其与 $j$ 奇偶性相反，再取行号 $a\ne i$，使其与 $k$ 奇偶性相反。
+令 $y=(i,b)$、$z=(k,b)$、$v=(k,j)$。
+先沿 $x,y,z,t$ 逐段作直线净交换。
+再从 $t$ 出发，经 $(a,l),(a,b),(a,j)$ 到达 $v$，绕行 $v,z,y,x,v$，随后按相反的次序撤销先前从 $t$ 到 $v$ 的各次交换。
+从 $t$ 到 $v$ 的各段端点均避开 $x,y,z$，故绕行恰好调整这三格的内容，使 $t$ 处原有的数字块到达 $x$。
+全程至多包含十六个直线段，各段长度均为奇数。
+
+若三个格子中恰有两个与空格所在格异色，让空格从原处出发，交替经过两种颜色的格子再返回，四次净交换即可实现三循环。
+沿反方向移动就能反转循环方向。任意三循环都可以用至多四次这样的绕行实现。
+要实现 $(x,y,z)$，可另取一格 $v$，先做 $(v,y,z)$，再做 $(x,y,v)$。
+若只有一格与空格所在格异色，循环调整三格的记号，使异色格为 $y$，再另取一个异色格 $v$。
+若三格均与空格所在格异色，则取同色的新格 $v$。
+若三格均与空格所在格同色，先取一个异色格 $v$，再两次应用仅有一格异色时的构造。
+对于两个互不相交的换位 $(a,b),(c,d)$，在二者之间插入两次 $(b,c)$，即可将其分解为两个三循环。
+实现这两个三循环至多用 $2\cdot4\cdot4\cdot176n=5632n$ 步，且空格回到原位。
+将选中的 $r$ 次换位两两配对，就得到步数上界 $2816nr$。
+\end{proof}
+
+
+\section{低温下空格首次到达分界行的概率估计}
+\label{sec:heat-geometry}
+
+从上述初始局面到达目标之前，空格必须先经过一片数字块均已归位的区域。
+首次到达该区域上边界时，曼哈顿距离和相对于初值的增量恰好等于所有数字块相对于初始位置的总位移。
+空格自身的位移还能用于计数。在总位移给定时，空格移得越远，余下的位移所能形成的闭环就越少。
+
+\subsection{首次到达分界行时的位移等式}
+
+目标局面 $T$ 按行排列，空格位于右下角 $(n,n)$。对任意局面 $Y$，
+记 $b(Y)$ 为空格的位置，$p_i(Y)$ 为数字块 $i$ 的位置。
+行号从上到下、列号从左到右，均从 $1$ 排到 $n$。用这些记号可将总位移和能量写成
+\[
+ D(X,Y)=\sum_{i=1}^{n^2-1}\|p_i(X)-p_i(Y)\|_1,\qquad M(Y)=D(T,Y).
+\]
+两式都不计空格。由合法移动定义的状态图上的距离另记为 $\operatorname{dist}$。
+总位移 $D$ 只由两个端点决定，可能远小于实际移动的步数。
+对任意两个局面，均有
+\begin{equation}
+ \|b(X)-b(Y)\|_1\le D(X,Y)\le 2(n-1)(n^2-1)\le 2n^3 .
+ \label{eq:heat-displacement}
+\end{equation}
+把空格也计入后，所有位置向量之和恒定。比较两个局面的位置向量和，
+用三角不等式即得左侧的不等式。每个数字块的位移不超过网格直径，故右侧的不等式也成立。
+
+令 $m=\lfloor n/2\rfloor$、$\rho=n-m$、$d_0=m-1$。
+设初始局面 $X$ 满足 $b(X)=(n,n)$，第 $\rho+1,\ldots,n$ 行中的数字块全部归位，
+而在这几行上方至少有一个数字块尚未归位。记 $\mathcal C_X$ 为满足下列条件的局面 $Y$
+所组成的集合。
+\begin{equation}
+ \|b(X)-b(Y)\|_1\ge d_0,\qquad D(X,Y)\ge d_0,\qquad
+ M(Y)=M(X)+D(X,Y).
+ \label{eq:heat-boundary}
+\end{equation}
+
+\begin{zlem}\label{lem:heat-crossing}
+当 $n\ge 5$ 时，从 $X$ 到 $T$ 的每条路径都经过 $\mathcal C_X$。
+具体地，空格所在行的行号首次不超过 $\rho+1$ 时，相应局面就属于该集合。路径中允许出现原地停留。
+\end{zlem}
+\begin{proof}
+从初始时刻到空格首次到达分界行的时刻，第 $1,\ldots,\rho$ 行始终不变。
+事实上，空格位于第 $\rho+2$ 行或更靠下时，下一步仍然只涉及底部已经复原的区域。
+若移动被拒绝，局面保持不变。因此逐步归纳可知，每个数字块要么仍在原位，
+要么初始位置和当前位置都在最后 $m$ 行。对后一类数字块，初始位置就是目标位置。
+因而逐块计算可知，每个数字块对 $M(Y)-M(X)$ 和 $D(X,Y)$ 的贡献相等。
+
+若空格从未到达第 $\rho+1$ 行，该行上方错位的数字块就不可能归位。
+所以在任何解中，空格都必然到达这一行。首次到达第 $\rho+1$ 行时，空格仅在
+竖直方向上的位移就有 $n-(\rho+1)=d_0$。结合式~\eqref{eq:heat-displacement}
+即得其余不等式。
+\end{proof}
+
+\subsection{按总位移计算局面数量}
+
+对整数 $N,j\ge0$，定义
+\[
+ \mathcal B(N,j)=\sum_{i=0}^{\min(N,j)}\binom Ni .
+\]
+这是大小至多为 $j$ 的子集总数，所选元素来自 $N$ 个格子。按最后一格是否入选分类，
+可得等价的递推关系 $\mathcal B(0,j)=\mathcal B(N,0)=1$ 以及
+$\mathcal B(N+1,j+1)=\mathcal B(N,j+1)+\mathcal B(N,j)$。
+
+\begin{zlem}\label{lem:heat-slice}
+固定任意局面 $X$，并取 $0\le d\le h$。若要求局面 $Y$ 同时满足
+$D(X,Y)=h$ 和 $\|b(X)-b(Y)\|_1\ge d$，则这样的局面至多有
+\begin{equation}
+  16^h\,\mathcal B\bigl(n^2,\lfloor(h-d)/2\rfloor\bigr).
+  \label{eq:heat-ticket}
+\end{equation}
+计数时也包括无法从 $X$ 通过合法移动到达的局面。
+\end{zlem}
+
+\begin{proof}
+对于每个改变了位置的数字块，画一条有向边 $p_i(Y)\to p_i(X)$。
+给位置不变的数字块补上自环后，这些边给出一个双射，其定义域为去掉 $b(Y)$ 后的格子集合，值域为去掉
+$b(X)$ 后的格子集合。因此，所有非平凡分量由若干两两不交的有向环和
+一条从 $b(X)$ 到 $b(Y)$ 的开链组成。若两个局面中的空格位置相同，开链就为空。
+\citet[第 2 节]{betztaggi}
+在研究近邻空间随机置换时也采用了开链表示。本文中的一条边可以连接任意两格，
+其代价为两格之间的曼哈顿距离。
+
+所有边的总代价为 $h$，其中开链的代价至少为 $d$。每个有向环至少包含两条边，
+且每条边的代价都为正，故环的数量不超过 $j=\lfloor(h-d)/2\rfloor$。
+从零开始按行给所有格子编号。在每个环中，取编号最大的格子为根，
+记下这些根组成的集合。根的集合至多有 $\mathcal B(n^2,j)$ 种选法。
+先对开链编码，再按根的编号从大到小逐环编码，每个环从自己的根出发。
+
+对一条有向边编码时，在起点和终点之间选取一条最短格点路径，例如先沿竖直方向走。
+经过的中间格只用于描述这条边，不必避开已使用的格子。
+每走一格就记录一个方向和一种标志。方向有四种，标志有三种。
+第一种标志表示本边尚未结束。后两种标志表示本边在此结束，同时说明这条边
+是从当前格出发，还是从下一个尚未使用的根出发。
+只有每个环的第一条边采用从根出发的标志。
+四种方向与三种标志共有十二种组合，因此使用含十六个符号的字母表就已足够。
+
+解码时，将 $b(X)$ 作为初始的当前格。每读到一个结束标志，
+就根据该标志和根的次序确定这条边的起点，再按刚读到的一段方向确定终点。
+局面 $X$ 中位于该终点的数字块在 $Y$ 中位于这条边的起点。然后将终点作为新的当前格。
+读完 $h$ 个符号后，未记录的数字块均留在原位，余下的唯一格子就是空格。
+这也适用于编码为空的情形。因此，根的集合和符号串可以唯一确定 $Y$。
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=6.6mm,y=6.6mm,>=stealth,
+  cue/.style={->,very thick,teal!75!black,shorten <=1.1pt,shorten >=1.1pt},
+  arcstep/.style={->,very thick,brown!80!black,shorten <=1.3pt,shorten >=1.3pt}]
+  \foreach \dx in {0,9.6}{
+    \begin{scope}[shift={(\dx,0)}]
+      \fill[teal!7] (.5,3.5) rectangle (8.5,4.5);
+      \draw[step=1,shift={(.5,.5)},gray!50,thin] (0,0) grid (8,4);
+      \foreach \r/\h in {5/4,6/3,7/2,8/1}
+        \node[font=\scriptsize,black!70] at (.12,\h) {\r};
+      \foreach \c in {1,...,8}
+        \node[font=\scriptsize,black!70] at (\c,.14) {\c};
+    \end{scope}
+  }
+  \draw[cue] (7.85,1.09) -- (2.14,1.09);
+  \draw[cue,dashed] (2.14,.91) -- (7.85,.91);
+  \draw[arcstep] (2,1) -- (2,2);
+  \draw[arcstep] (2,2) -- (1,2);
+  \draw[arcstep] (1,2) -- (1,1);
+  \draw[arcstep] (1,1) -- (2,1);
+  \draw[thick] (7.88,.88) rectangle (8.12,1.12);
+  \node[font=\small] at (4.5,5.02) {空格移入、绕行并返回};
+  \begin{scope}[shift={(9.6,0)}]
+    \draw[arcstep] (2,2) -- (1,2);
+    \draw[arcstep] (1,2) -- (1,1);
+    \draw[arcstep] (1,1) -- (2,2);
+    \fill[brown!80!black] (1,1) circle (2pt);
+    \draw[cue] (8,1) -- (7,1);
+    \draw[cue] (7,1) -- (7,2);
+    \draw[cue] (7,2) -- (7,3);
+    \draw[cue] (7,3) -- (6,3);
+    \draw[cue] (6,3) -- (6,4);
+    \draw[thick] (5.88,3.88) rectangle (6.12,4.12);
+    \node[font=\small] at (4.5,5.02) {到达分界行时的位移};
+  \end{scope}
+\end{tikzpicture}
+\caption{$n=8$ 时的最后四行。左图表示空格在前十六步的移动路径，虚线表示返回。右图的箭头从各数字块的当前位置指向其初始位置，斜边的代价为二。实心点表示环的根，方框表示空格，浅色横条标出第五行。}
+\label{fig:heat-chain}
+\end{figure}
+
+例如，在八阶数字华容道的最后四行中，让空格按下列次序移动
+\[
+ \mathsf L^6\,\mathsf U\mathsf L\mathsf D\mathsf R\,
+ \mathsf R^6\,\mathsf L\mathsf U\mathsf U\mathsf L\mathsf U .
+\]
+前十六步使三个数字块发生三循环。最后五步让空格首次到达第五行。
+图~\ref{fig:heat-chain} 中各边的总代价为 $5+(1+1+2)=9$，
+而实际移动了 $21$ 步。空格位移为五，唯一的闭环只需记录一个根。
+
+\subsection{各位移层的加权上界}
+
+令 $L=\lfloor\log_2 n\rfloor\ge128$。
+设使能量增加的移动以固定概率 $z=A/B$ 被接受，其中 $A,B$ 为非负整数，且 $B>0$。
+本节使用的低温条件为
+\begin{equation}
+  z^2\le \frac{L}{2^{26}n}.
+  \label{eq:heat-cold}
+\end{equation}
+
+\begin{zpro}\label{prop:heat-cold-slice}
+对每个整数 $h\ge d_0$，记 $j=\lfloor(h-d_0)/2\rfloor$。
+若满足式~\eqref{eq:heat-cold}，则
+\begin{equation}
+  (2n^3+1)\,2^{\lfloor nL/16\rfloor}\,
+      16^h\mathcal B(n^2,j) z^h\le 1 .
+  \label{eq:heat-cold-slice}
+\end{equation}
+因此，将权重 $z^{M(Y)-M(X)}$ 在 $\mathcal C_X$ 中所有满足 $D(X,Y)=h$ 的局面上
+求和，所得结果至多为
+$2^{-\lfloor nL/16\rfloor}/(2n^3+1)$。
+\end{zpro}
+
+\begin{proof}
+令 $w=16z$、$u=\lfloor L/4\rfloor$、$\delta=h-2j$。
+则 $\delta\ge d_0$ 且 $2^u w\le1$。为证明后一个不等式，
+先由 $L\le2^{\lfloor L/2\rfloor}$ 得
+$2^{2u}L\le 2^L\le n$。将所需不等式两边平方，
+代入式~\eqref{eq:heat-cold} 即可。
+每个可能的根至少对应两个单位的位移，先分出剩余位移对应的因子 $w^\delta$。对于其余部分，
+由 $0\le w\le1$ 和二项式定理可得
+\begin{equation}
+ \mathcal B(n^2,j)w^{2j}
+ \le \sum_{i=0}^{\min(n^2,j)}\binom{n^2}{i}w^{2i}
+ \le (1+w^2)^{n^2}.
+ \label{eq:heat-generating}
+\end{equation}
+这里约定 $w^0=1$，包括 $w=0$ 的情形。
+
+取 $t=\lfloor4096n/L\rfloor$、$g=\lfloor nL/1024\rfloor$。
+这两个式子在取整前均至少为二，因此
+$t\ge2048n/L$，$g\ge nL/2048$，从而 $tg\ge n^2$。又有
+\[
+  2tw^2\le 2\cdot4096\cdot16^2/2^{26}\le1 .
+\]
+对 $v\ge0$ 且 $2tv\le1$，用归纳法可得
+$(1+v)^i\le1+2iv$，其中 $0\le i\le t$。
+在归纳步骤中只需用到 $2iv^2\le v$。于是
+$(1+w^2)^{n^2}\le ((1+w^2)^t)^g\le2^g$。
+合并上述估计，得到
+\[
+ 16^h\mathcal B(n^2,j)z^h\le 2^{g-u\delta}.
+\]
+
+最后，不等式 $2n^3+1\le2^{3L+5}$ 是 $n<2^{L+1}$ 的直接推论。
+由 $n\le3\delta$ 和 $L\le5u$ 得 $u\delta\ge nL/15$。
+当 $n\ge4096$ 且 $L\ge128$ 时，
+\[
+  3L+5+\lfloor nL/16\rfloor+g
+  \le nL\left(\frac{4}{4096}+\frac1{16}+\frac1{1024}\right)
+  \le \frac{nL}{15}.
+\]
+这就证明了式~\eqref{eq:heat-cold-slice}。在引理~\ref{lem:heat-slice}
+中取 $d=d_0$，结合式~\eqref{eq:heat-boundary}，便得到这一层中所有局面的权重总和的上界。
+根据式~\eqref{eq:heat-displacement}，因子 $2n^3+1$
+足以计入 $h$ 的全部可能取值。
+\end{proof}
+
+
+
+\section{预先固定温度时的两条概率上界}\label{sec:tm-balance}
+
+在由全部局面组成的状态空间上，记一次尝试的转移矩阵为 $\bal_z$。为方便计数，我们保留从目标不可达的连通分量。矩阵的每一行之和仍为一。若 $z>0$，则有
+\begin{equation}\label{eq:tm-rev}
+ z^{M(X)}\bal_z^i(X,Y)=z^{M(Y)}\bal_z^i(Y,X).
+\end{equation}
+先考察一次尝试。沿同一条边，朝能量增加的方向移动的概率为 $z/4$，朝能量减小的方向移动的概率为 $1/4$。原地停留时等式自然成立。把单步等式沿每条路径相乘，再对反向路径求和，即得 $i$ 次尝试后的公式。这里的转移矩阵描述的是到达 $T$ 后仍继续进行的随机游走。
+
+记 $\pathhit_t(X,z)=\Prb_{X,z}(\tau\le t)$，即截至时刻 $t$ 至少访问过一次 $T$ 的概率。分别估计各时刻访问目标的概率并求和，便得到这一概率的上界。这样可能重复计数，但无须假定各次访问相互独立。
+
+\begin{zlem}\label{lem:tm-two}
+令 $\theta=(L/(2^{26}n))^{1/2}$、$E=2r$。对每个 $X\in\W$ 和每个 $0\le z\le\theta$，有
+\begin{equation}\label{eq:tm-low}
+ \pathhit_t(X,z)\le(t+1)2^{-\lfloor nL/16\rfloor}.
+\end{equation}
+对每个子集 $U\subseteq\W$ 和每个 $0<z\le1$，有
+\begin{equation}\label{eq:tm-hot}
+ z^E\sum_{X\in U}\pathhit_t(X,z)\le t+1 .
+\end{equation}
+\end{zlem}
+\begin{proof}
+对 $X\in\W$，引理~\ref{lem:heat-crossing} 的假设成立。若 $z>0$，则由式~\eqref{eq:tm-rev} 得
+$\bal_z^i(X,Y)\le z^{M(Y)-M(X)}$。
+若 $z=0$，能量不可能增加，因此该上界在 $\mathcal C_X$ 上仍成立。
+由命题~\ref{prop:heat-cold-slice}，把式~\eqref{eq:heat-boundary} 中各位移层的上界相加，得到时刻 $i$ 处于 $\mathcal C_X$ 的概率至多为 $2^{-\lfloor nL/16\rfloor}$。由于各式均为有限项的连续函数，命题中的结论对实数 $z$ 也成立。最后对 $i=0,\ldots,t$ 求和，即得式~\eqref{eq:tm-low}。
+
+为证明式~\eqref{eq:tm-hot}，从 $T$ 出发反向考察路径。集合 $U$ 中各个初始局面的能量均为 $E$，于是
+\[
+ z^E\sum_{X\in U}\bal_z^i(X,T)=\sum_{X\in U}\bal_z^i(T,X)\le 1 .
+\]
+再对 $i$ 求和即可。
+\end{proof}
+
+低温上界对每个初始局面分别成立。在高温下，取 $U=\W$。由于
+$s z^2\ge s L/(2^{26}n)\ge4$，便得到很小的平均成功概率。后文还要用到式~\eqref{eq:tm-hot} 的另一个性质，即使把 $U$ 换成较小的子集，右端也保持不变。
+
+
+\section{根据初始局面选择温度}
+
+若要允许根据初始局面选择温度，一个直接的想法是先对式~\eqref{eq:tm-hot} 中的 $z$ 取最大值，再把取最大值的运算移入求和号内。然而，这样得到的不等式方向恰好与所需的相反。下面的引理表明，只要在上界中引入一个可控的因子，就能允许不同的初始局面分别选取温度。
+
+\begin{zlem}\label{lem:tm-bern}
+给定有限非空的初始局面集合 $U$ 和时限 $t$，总能从 $U$ 中选出一个与温度无关的局面 $X$，使得
+\begin{equation}\label{eq:tm-share}
+ \pathhit_t(X,z)\le
+ \frac{t+1}{|U|}\sum_{Y\in U}\pathhit_t(Y,z)
+ \qquad\text{对所有 }0\le z\le1\text{ 成立。}
+\end{equation}
+\end{zlem}
+\begin{proof}
+预先独立抽取 $t$ 个方向和 $t$ 个随机比特，每个比特取一的概率为 $z$。若所选方向越界或移动会使能量减小，就忽略对应的比特。对每个 $X$，有
+\[
+ \pathhit_t(X,z)=\sum_{j=0}^t c_{X,j}z^j(1-z)^{t-j}.
+\]
+其中，$4^t c_{X,j}$ 为满足下列条件的方向序列与比特串组成的有序对的数量。游走须在时限内到达目标，且计入所有被忽略的比特后，比特串中恰有 $j$ 个一。因此，即使游走提前到达目标，各项系数也都非负。记 $C_j=\sum_{Y\in U}c_{Y,j}$，略去分母为零的项，得到
+\[
+ \sum_{X\in U}\sum_{j:C_j>0}\frac{c_{X,j}}{C_j}\le t+1 .
+\]
+至少存在一个局面 $X$，使内层和不超过 $(t+1)/|U|$。由于各项非负，每一项也都不超过这个上界。因此 $c_{X,j}\le (t+1)C_j/|U|$ 对所有 $j$ 均成立，其中也包括刚才略去的项。分别乘以对应的非负基函数，再求和即得结论。
+\end{proof}
+
+\subsection{定理~\ref{thm:fixed} 的证明}
+\begin{proof}
+第~\ref{heat:tiles} 节已经给出初始局面族的构造及相应的移动序列。令 $t=t_*$，取
+\[
+ U=\{X\in\W:\text{存在 }z\in[0,1]\text{ 使 }\pathhit_t(X,z)>2^{-r}\}.
+\]
+假设 $|U|\ge s^r$。由引理~\ref{lem:tm-bern} 选取 $X$。若 $z\le\theta$，由于 $\lfloor nL/16\rfloor\ge 2r$ 且 $t+1=2^{r/2}$，由式~\eqref{eq:tm-low} 得 $\pathhit_t(X,z)\le 2^{-r}$。若 $z\ge\theta$，联立式~\eqref{eq:tm-share} 和式~\eqref{eq:tm-hot} 得
+\[
+ \pathhit_t(X,z)\le\frac{(t+1)^2}{|U|z^{2r}}
+ \le\frac{2^r}{(s\theta^2)^r}\le 2^{-r}.
+\]
+两种情形都与 $X\in U$ 矛盾。取 $\mathcal E=U$ 即得结论。
+\end{proof}
+
+\begin{zcor}\label{cor:tm-reset}
+取例外集 $\mathcal E$ 之外的初始局面 $X$，至多运行 $k$ 轮，每轮都从 $X$ 重新开始。允许根据此前的全部历史为本轮另选一个固定接受率。每轮独立抽样，至多尝试 $t_*$ 次。至少有一轮到达目标的概率至多为
+\[
+ 1-(1-2^{-r})^k\le k2^{-r}.
+\]
+\end{zcor}
+\begin{proof}
+给定此前各轮失败的全部历史，再给定本轮选用的接受率。即使本轮用完全部尝试次数，条件成功概率也至多为 $2^{-r}$。对接受率的选择求平均后，上界保持不变。将各轮的条件失败概率下界相乘，若实际运行不足 $k$ 轮，就以不作尝试的空轮补齐。最后一个不等式对 $k$ 归纳即可证明。
+\end{proof}
+
+这里每次重启都恢复到原来的初始局面。若从上一轮结束时的局面继续移动，就超出了上述推论的适用范围。
+
+\section{从预先给定的升温方案中选择}\label{sec:tm-rise}
+
+每个调温方案为第 $i$ 次尝试指定一个接受率 $z_i$。若
+$0\le z_1\le\cdots\le z_{t_*}\le1$，就称之为升温方案。选定方案后，不能根据运行过程中出现的局面修改它。
+
+\begin{zthm}\label{thm:tm-menu}
+在观察初始局面之前，先给定 $Q$ 个升温方案。对 $\W$ 中的任一局面，只要\emph{至少有一个}方案能以大于 $2^{-r}$ 的概率在不超过 $t_*$ 次尝试内到达 $T$，就把它列为例外。例外局面的比例至多为 $Q\,4^{-r}$。每个方案中严格升温的次数没有额外限制。
+\end{zthm}
+
+例如，预先给出 $2^r$ 个升温方案，例外比例仍至多为 $2^{-r}$。定理~\ref{thm:fixed} 对所有固定接受率同时成立，即使接受率可以在整个连续区间内选择，也不需要在上界中乘以选项数。若每个时刻都用一个独立变量表示接受率，按系数逐项求和的方法就会引入过大的因子。
+
+\begin{proof}
+先固定一个方案，记 $t=t_*$、$z_0=z_1$。暂假设各接受率均为正。任取 $U\subseteq\W$，满足 $|U|\ge s^r$。在每个 $X\in U$ 上放置一个单位的概率质量，记录每条路径的起点。路径一旦到达 $T$ 就停止。此外，若时刻 $i$ 有 $z_i<\theta$，且从 $X$ 出发的路径此时落在 $\mathcal C_X$ 中，也让这条路径停止。对每个起点，原游走到达 $T$ 的概率至多为按这两条规则停止的概率质量之和。
+
+记 $F_i(Y)$ 为从所有起点出发、在时刻 $i$ 到达 $Y$ 且此前尚未停止的概率质量之和。这里在第 $i$ 次检查是否停止之前取值。我们证明
+\begin{equation}\label{eq:tm-dom}
+ F_i(Y)\le g_i(Y),\qquad
+ g_i(Y)=\frac{z_i^{M(Y)}}{\min(z_i,\theta)^E}.
+\end{equation}
+各个初始局面互不相同，且能量均为 $E$，故上界在初始时刻成立。去掉时刻 $i$ 停止的概率质量后，对仍有正质量的每个局面 $Y$，都有 $g_{i+1}(Y)\ge g_i(Y)$。若 $z_i\ge\theta$，分母不再变化。若 $z_i<\theta$，则此前始终处于低温。根据引理~\ref{lem:heat-crossing}，尚未停止的路径中，空格从未到达第 $n-m+1$ 行。因此，起初互换的数字块都未动过，$M(Y)\ge E$。在这个能量范围内，$z^{M(Y)}/\min(z,\theta)^E$ 在 $\theta$ 两侧均单调不减，且在该点连续。故剩余概率质量以 $g_{i+1}$ 为上界。再由式~\eqref{eq:tm-rev} 及转移矩阵的行和为一，得到 $g_{i+1}\bal_{z_{i+1}}=g_{i+1}$，故下一步仍满足上界。
+
+在低温阶段，任何到达 $T$ 的路径都已因另一条规则提前停止。固定起点 $X$，在局面 $Y\in\mathcal C_X$ 处来自该起点的概率质量至多为 $F_i(Y)\le z_i^{D(X,Y)}$。由命题~\ref{prop:heat-cold-slice}，从这个起点出发且在此时停止的概率质量至多为 $2^{-\lfloor nL/16\rfloor}\le 4^{-r}$。在高温阶段，只需检查是否到达 $T$。此时\emph{所有起点合计}停止的概率质量至多为
+\[
+ g_i(T)=\theta^{-2r}\le s^r4^{-r}\le |U|4^{-r}.
+\]
+因此，$U$ 上的平均成功概率至多为 $(t+1)4^{-r}\le2^{-r}$。原游走的成功概率是有限多个接受率的连续函数。用 $\max(z_i,\epsilon)$ 代替 $z_i$，再令 $\epsilon$ 从上方趋于零，结论就推广到了包含零接受率的方案。辅助停止规则本身无须随参数连续变化。
+
+若至少有 $s^r$ 个局面的成功概率大于 $2^{-r}$，取这些局面组成 $U$ 即得矛盾。对所有预先给定的方案取例外集的并集，再除以 $(4s)^r$，即得结论。
+\end{proof}
+
+式~\eqref{eq:tm-dom} 依赖于接受率的单调性。降温时，即使某个局面上仍有正的概率质量，相应的上界也可能变小。这个论证与定理~\ref{thm:fixed} 均未解决一般降温方案下的问题，也未涵盖每次尝试前根据当前局面决定接受率的反馈策略。
+
+\section{形式化验证的范围}
+
+时限有限，因而可以直接处理实数接受率，无须假定随机游走已经混合。用小数点后的无限二进制展开表示接受率，数值 $1$ 用全一串表示。为每次尝试预先分配一串独立的公平随机比特，即使某次不需要作出接受决定也同样分配。将随机比特串的前 $k$ 位与接受率的相应前缀比较。若接受率前缀对应整数 $p$，就有 $p$ 个前缀比它小、$2^k-1-p$ 个比它大，恰有一个前缀尚不能确定比较结果。计算下界时，只计入所有比较都已确定且在时限内到达目标的序列。计算上界时，另外把所有含未决比较的序列都计为成功。提高比较精度后，所得区间包含在前一次的区间内，其宽度至多为
+\[
+ 1-(1-2^{-k})^t\le t\,2^{-k}.
+\]
+因此，上下界在极限中确定同一个概率。对可用两种方式表示的二进有理数，统一选用同一种展开。对于升温方案，取正接受率 $(p_i+1)/2^k$ 后，原有次序不变，已确定为成功的每段历史也全部保留。若有限个初始局面的成功概率都严格超过某个阈值，就能选取一个共同的有限精度，使相应的下界都超过该阈值。因此，有限情形只需比较整数。
+
+配套 Lean 证明在命名空间 \entry{Geo.Basin.Temp} 中提供以下入口。
+\begin{itemize}\raggedright
+ \item \entry{typical} 给出初始局面族、合法移动序列、最短解长度的上下界，以及有理接受率下的例外集。\entry{Poly.uniform} 证明了同时控制各项系数的结论。
+ \item \entry{binary} 和 \entry{real\_typical} 处理二进制展开，给出各个精度下的显式误差界。\entry{Reset.\allowbreak typical\_restart} 处理有限次重启组成的试验树。对有理概率模型证明了两条重启上界，对极限表示则证明了线性上界。
+ \item \entry{Rise.\allowbreak average} 验证了正有理接受率下的停止概率质量估计。\entry{Rise.\allowbreak one\_ramp}、\entry{Rise.\allowbreak all\_ramps} 和 \entry{Rise.\allowbreak guarantee} 给出二进制表示下的例外数量与成功概率上界。
+\end{itemize}
+期望的推导、二进制展开与实数的对应、给定任意历史后的条件概率解释，以及渐近记号的使用均由正文说明。有限情形的定理不依赖混合时间估计、随机抽样或对指数规模的初始局面集合进行实际枚举。
+\bibliography{references}
+\end{document}
+

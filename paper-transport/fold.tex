@@ -1,0 +1,204 @@
+\section{Two orders of travel and clearing across phases}\label{sec:fold}
+
+Fixing the source row and the destination column fixes the two lines used by a horizontal-then-vertical transfer. The other two coordinates affect only the stops along the lines. We can leave those coordinates free if we also change the order of the two legs for the complementary role. The resulting lines have many possible stops per box. We give a schedule that serves them even when a single phase is too short to clear the line.
+
+\begin{theorem}\label{thm:fold}
+There is a deterministic polynomial-time algorithm with the same worst-case guarantee as in Theorem~\ref{th:main}. For a uniform solvable board, its length $L$ satisfies, with $G(n)=n^{12/5}(\log n)^5$ and some constant $C$,
+\[
+ \E[L-M]=O(G(n)),\qquad
+ \Pr\{L-M>C G(n)\}\le\exp(-\Omega(n^{1/10})).
+\]
+In particular $\E\OPT=2n^3/3+O(G(n))$. There is a sufficient test on the initial permutation for the improved slide bound.
+\end{theorem}
+
+\subsection{The layout and the two roles}
+We redefine the parameters for this section. Use $m=n^2$, and for sufficiently large $n$ take
+\begin{align*}
+ u&=\lfloor n^{1/20}\rfloor, & k&=u^8,& b&=\lfloor(n-1)/k\rfloor,& d&=b-4,\\
+ R&=u^4,& P&=R^2,& J&=R,& s&=\lfloor d/R\rfloor .
+\end{align*}
+There are $P$ phases, indexed in row-major order by $(r,v)\in\{0,\ldots,R-1\}^2$. Split each into $J$ batches. Put
+\[
+ q=\left\lfloor\frac{d^2-[24(R+1)]^2}{2R^3}\right\rfloor,\qquad
+ t_z=\lfloor zq/J\rfloor,\qquad w_z=t_{z+1}-t_z\quad(0\le z<PJ).
+\]
+The global batch index $z$ belongs to phase $p=\lfloor z/J\rfloor$. Its width $w_z$ is either $\lfloor q/J\rfloor$ or $\lceil q/J\rceil$. The widths sum to $q$ in each phase. Rounding each width down separately could lose $2R^3J$ places per box.
+
+A real group consists of a batch and a role $\rho$. At each end it has $w_z$ places per box and value of the free coordinate, $f$ at the source and $g$ at the destination. The two free coordinates take values in $\{0,\ldots,R-1\}$ independently.
+\[
+\begin{array}{ccccc}
+ \toprule
+ \rho & \text{source residue}&\text{destination residue}
+      &\text{reverse simulation}&\text{forward simulation}\\
+ \midrule
+ 0 &(r,f)&(g,v)&\text{horizontal}&\text{vertical}\\
+ 1 &(f,v)&(r,g)&\text{vertical}&\text{horizontal}\\
+ \bottomrule
+\end{array}
+\]
+At each end of a group there are $W_z=Rw_z$ places per box. Summing over compatible groups gives $Q=2Rq$ places per box and residue, and $N=k^2R^2Q$ transfers. Indeed, fixing a role and a residue leaves $R$ choices of phase and one value of the free coordinate per such phase. We have
+\[
+ b\sim u^{12},\qquad s\sim u^8,\qquad w_z\sim u^8/2,\qquad
+ m-N\le10nk+k^2\bigl([24(R+1)]^2+2R^3\bigr)=O(u^{28}).
+\]
+The last inequality uses $n-kd\le5k$.
+
+\heading{Fixed stops at the ends.}
+For a box index $j$ define $p_j(a)=as$ except that $p_0(a)=p_{k-1}(a)=0$. Use this rule for \emph{both} coordinates of every reference point and for the placement of lines. A point of residue $(a,a')$ in box $(i,j)$ now has offsets $(p_i(a),p_j(a'))$. Keep all place indices distinct even when their points coincide.
+
+For role $\rho$ and direction bit $\sigma$ let $t=2\rho+\sigma$. The horizontal line has row offset $p_i(r)+8+4t$ and the vertical line has column offset $p_j(v)+8+4t$ in box $(i,j)$. Delete the four vertical crossings from every horizontal line and the four horizontal crossings from every vertical line in the box. No crossing is used for storage. Along either axis write $x(j,a)=dj+p_j(a)$ in the compressed line. For a transfer from box $(i,j)$ to box $(i',j')$ use these intervals, in simulation order,
+\[
+\begin{array}{ccc}
+ \toprule
+ \rho &\text{reverse simulation}&\text{forward simulation}\\
+ \midrule
+ 0 & x(j',v)\to x(j,f)& x(i,r)\to x(i',g)\\
+ 1 & x(i',r)\to x(i,f)& x(j,v)\to x(j',g)\\
+ \bottomrule
+\end{array}
+\]
+The sign selects the direction, with a fixed choice on equality. The first and last boxes have a single stop each, for either direction, throughout all phases. At each end the station lies within 24 of its reference point. The two stations at a turn are within constant distance. Lifting back to physical indices adds at most four per compressed coordinate. Since $0\le p_j(a)<d$, compressing the bands cannot increase the sum of the two interval lengths beyond the distance between the reference points.
+
+\heading{Cells and execution.}
+Use the compressed slots of Section~\ref{sec:mesh}. Reserve pairs at all combinations of the old line offsets, including those no longer used at the boundary. This keeps a pair near every skip and within $O(s)$ of every station. The capacity condition is $R^2Q\le d^2-[24(R+1)]^2$. For a slot compared to its new reference point use the base cost $2s+8$. The surcharges per end total at most
+\[
+ E=2bk^2R^2\bigl(Q-\min(Q,s(s-24))\bigr)+4bkR^2Q=O(u^{44}).
+\]
+The first term follows from $Q<(s+1)^2$. The second counts two boundary bands on each axis at cost $b$ per affected axis. Each individual surcharge is at most $4b$.
+
+The reverse simulation now uses the horizontal lines of role 0 and vertical lines of role 1. The forward simulation uses the other lines. These systems are disjoint. Assign source places bijectively to ordinary slots of the same box and residue. As in Lemma~\ref{lem:two}, event $j$ unloads into its source slot $a_j$ in reverse simulation and into $a_{j-1}$ in forward simulation. The two operations still touch only slots of index at least $j$ and below $j$, respectively. The blank therefore executes the same construction, with $O(k)$ skips per event. Each layout change costs $O(n^2)$ by the argument following \eqref{eq:spill}. In particular the $O(nk)$ line cells move by $O(b)$ each, while ordinary slots move by at most eight.
+
+\heading{Tour order.}
+For a transfer of batch $z$ and role $\rho$, use vertices $(z,i,j,\rho,f)$ and $(z,i',j',1-\rho,g)$, each represented by its own source point. Every vertex has indegree and outdegree $w_z$. Give the first vertex rank
+\[
+ 16Rk^2z+8Rki+4Rj+2R\rho+f .
+\]
+In one box and role each unit of rank costs at most $s$. Changing role in a box leaves a gap of at least $R$. Changing column by $a\ge1$ in one row and batch leaves at least $4Ra-3R\ge Ra$, while the distance is at most $(a+2)b$. Crossing a row or batch boundary leaves at least $4Rk$. As $b\le2Rs$, the rate $6s$ per rank unit suffices throughout. By Section~\ref{sec:order}, the batches can be kept consecutive with total restart cost
+\begin{equation}\label{eq:fold-tour}
+ Y_0\le 2n+96sRk^2PJ=O(u^{40}).
+\end{equation}
+Here $Y_0$ has the meaning of \eqref{eq:jump}, with the new reference points. We will need the bound even after multiplication by $P$.
+
+\subsection{Matching offers on a square grid}
+In one fixed layout index each box and residue's $Q$ ordinary slots by a role, an unused coordinate in $\{0,\ldots,R-1\}$, and an integer $0\le a<q$. Use the dummy group of Section~\ref{sec:offers} if either ticket is missing. Otherwise use the current ticket's role. The two residues determine $r,v,f,g$ in the table, hence phase $p$. Take the unique batch $z$ with
+\[
+ t_z\le pq+a<t_{z+1}.
+\]
+Protect the offer if $pq+a-t_z<\lfloor w_z/2\rfloor$. The unused coordinate provides $R$ copies for each serial number at the source. For assigned source places a bijection to slots is obtained by filling this coordinate with $v$ in role 0 and $r$ in role 1, and using $a=t_z-pq+\text{serial number}$. The matching may assign a tile to a different slot from its initial one.
+
+For one group and one end map the box and free coordinate $(i,j,a')$ to
+\[
+ \bigl(iD+\lfloor a'/D\rfloor,\ jD+(a'\bmod D)\bigr),\qquad D=u^2 .
+\]
+As $D^2=R$, this is a bijection onto a square of side $kD=u^{10}$. Call its cells leaves. Partition the square into aligned squares of side $d_i=u^{10-i}$ at level $i=0,\ldots,10$. A region in batch $z$ has capacity $w_z d_i^2$. For distances between representatives take
+\[
+ \lambda_0=2n,\qquad \lambda_i=4sD d_{i-1}\quad (1\le i\le10).
+\]
+Indeed at side $l$ divisible by $D$ the region spans $l/D$ whole boxes per axis and has diameter at most $2bl/D\le4sDl$. If $l$ divides $D$, the region is inside one box and the free coordinates differ by at most $(D+1)l$. Only one physical coordinate can change there. These cases cover all levels.
+
+\heading{The test.}
+Use $c=\lfloor R/4096\rfloor$. In each real group require at most $w_z$ protected offers in each leaf at each end. For role 0 require at least $c$ protected offers from each box to each column of boxes and from each row of boxes to each box. For role 1 interchange row and column. Include equal indices. Finally form $Z_i^\pm,S,A$ as in \eqref{eq:test}, using the new regions and costs through level 10, and require $A\le4096u^{48}$.
+
+The proof of Lemma~\ref{lem:balance} applies to these regions. In particular, for $B=2(m-N)$ the location cost satisfies
+\begin{equation}\label{eq:fold-place}
+ F\le 2\bigl[N(2s+8)+E+2nB\bigr]+4BS+A=O(u^{48}).
+\end{equation}
+For the reverse simulation the source counts bound the number of terminations per box in a batch by $W=\max_z W_z\le2u^{12}$. For the forward simulation use the destination counts. On any directed line, each strictly ordered pair of boxes receives at least $c$ transfers per batch. Indeed the two supply conditions specify the box at the end of the simulated interval and the box index of the turn along that line. Strict separation determines the direction.
+
+\subsection{A schedule spanning several phases}
+Number the boxes from 1 to $k$ in the direction of the line, and the logical coordinates from 1 to $kd$. Count time in simulation order, reversing the phases and batches for the reverse simulation. Let
+\[
+ h=2(\lfloor\log_2 n\rfloor+1),\qquad H=100000k .
+\]
+For sufficiently large $n$ we have $2^h\ge\max(H,kd)$, $h+1\le J$, and $Hc\ge6b$.
+
+\begin{lemma}\label{lem:fold-stock}
+There is a priority rule under which the number of tiles still in transit on one line and in its slots, counting all phases, is $O(nh^3)$ at each phase boundary. Each slot is selected $O(h^2)$ times per phase. A slot whose occupant is no longer in transit is never selected again.
+\end{lemma}
+\begin{proof}
+A registration time marks all tiles inserted strictly before it, including tiles from earlier phases. When serving that registration use the grades of Section~\ref{sec:clear}. The same registration can be served on disjoint windows. The counts $N_x$ in Lemma~\ref{lem:interval} never increase, even in the intervening events, because tiles never move backwards on the logical line. The lemma thus counts complete covers during service alone.
+
+\heading{Segments.}
+For an interior terminal box $i$, use the full blocks of Section~\ref{sec:clear} up to the first cell of box $i$. The start in box 1 is its fixed injection site. To reach any particular stop in box $i$, pad the list of internal edges to a power of two and decompose the required prefix into consecutive dyadic intervals. There are at most $4h+1$ segments in all. Indeed the preceding complete blocks $[2^j,2^{j+1}-1]$ number at most $h$, and the last partial block and the internal prefix each use at most $h$ intervals. At each edge collect all right endpoints of segments using it, over every stop. There are at most $2h+3$ such endpoints since the blocks containing a fixed edge form a chain at each of the two scales. The grades implement each right endpoint's priority simultaneously. During an uninterrupted registration every slot selection lowers that slot's grade, so each slot is selected at most $2h+5$ times.
+
+\heading{Required service.}
+Put $D_i=k-i$ and let $a$ be the least nonnegative integer with $D_i2^a\ge H$. Then $0\le a\le h$ and $D_i2^a\le2H$. Call $a$ the class of $i$. For this class a full round takes
+\[
+ B_a=(4h+1)2^a
+\]
+batches of service for a single registration. Use successive windows of $2^a$ service batches for successive segments, for all stops at once. A segment in a full block $[l,r]$, $2\le l\le r<2l$, receives at least $(l-1)(k-r)c$ complete covers per batch by strict crossings. For an internal segment use $l=r=i$. Its right endpoint, or the first coordinate after a full block, is at most $rd+1\le rb$. Since $r\le3(l-1)$, one window gives at least
+\[
+  (l-1)D_i c\,2^a\ge6(l-1)b\ge2rb
+\]
+covers. The first segment receives $(k-1)c$ or more per batch and ends at $d+1\le b$. Every registered tile starts at or beyond the first injection site. Lemma~\ref{lem:interval} now applies successively, since clearing a segment also clears it for every marked tile destined farther along the line. After one round all registered tiles destined for this class have reached or passed their stops.
+
+\heading{Interleaving the classes.}
+Set
+\[
+ M_0=\lfloor J/(h+1)\rfloor,\qquad
+ b_a=\min(M_0,B_a),\qquad o_a=J-(a+1)b_a,\qquad o_{-1}=J.
+\]
+Index batches from zero within a phase. Reserve offsets $[o_a,o_{a-1})$ for class $a$ in every phase. This interval has at least $b_a$ batches since $b_a$ is nondecreasing. Before $o_h$ mark no tile. Partition the phases for class $a$ into consecutive rounds of length
+\[
+ v_a=
+ \begin{cases}
+  1 & B_a\le M_0,\\
+  \lfloor B_a/M_0\rfloor+1 & B_a>M_0 ,
+ \end{cases}
+\]
+allowing an incomplete last round. Register at offset $o_a$ in the first phase of the round. At every later service in that round restore precisely the same registration. Thus a full round supplies at least $v_a b_a\ge B_a$ service batches. There are at most $h+2$ uninterrupted grading windows in one phase, proving the selection bound. A slot of grade zero is never selected, even at a change of registration.
+
+At a phase boundary use the registration of the latest completed round, or the start of the simulation if no round has finished. For $v_a=1$ the elapsed time is at most $(a+1)b_a$ batches. Otherwise $v_a\le2B_a/M_0$ and $J/M_0<2(h+1)$, so the elapsed time is at most $2v_aJ\le8(h+1)B_a$. In either case unfinished tiles for box $i$ were all inserted within $8(h+1)B_a$ batches. If their number is $A_i$, then
+\[
+ D_i A_i\le8(h+1)(4h+1)2HW .
+\]
+Sum using $\sum_{j=1}^k 1/j\le h+1$ and $HW=O(n)$. Terminations in the first box are already at their stop on insertion. In the last box one fixed stop suffices, and the cut immediately before it has at most $kd$ pending tiles by Lemma~\ref{lem:cut}. This gives the claimed $O(nh^3)$ bound.
+\end{proof}
+
+\subsection{Cost of a passing plan}
+The straight travel costs at most $M+F$. The skips, turns and layout changes cost $O(Nk+Ns+Pn^2)$. For slot access, the base cost and surcharges of new slots, including restarts in the forward simulation, give
+\[
+ O\bigl((Ns+E+Y_0)h^2\bigr)
+\]
+by Lemma~\ref{lem:fold-stock}. For old slots the station can have moved across its box. At the start of any phase only $O(nh^3)$ old slots on one line can ever be selected during the phase. Each such slot costs $O(b)$ per selection, including its own surcharge, plus a possible restart distance from \eqref{eq:fold-tour}. Summed over the $8k$ lines and $P$ phases, the old slots therefore cost
+\[
+ O\bigl(Pknb h^5+P Y_0 h^2\bigr).
+\]
+In particular the whole surcharge $E$ is paid in the creation phases only. The old-slot estimate uses the number of active slots and the individual bound $4b$.
+
+At a boundary after $t$ insertions on a line, at least $t-O(nh^3)$ of the first $t$ slots already hold permanent inserted tiles. Thus $O(nh^3)$ tiles from either side of this boundary can end in slots on the other side or, for the earlier tiles, on the line. Summing over all boundaries including the end, and comparing stations as in Section~\ref{sec:sum}, gives
+\[
+ D_0\le F+O\bigl(kn^2+Ns+E+Y_0+Pknb h^3\bigr).
+\]
+The first error term uses the cut bound, with each skipped cell costing at most a factor of two in coordinate distance. The last term pays one box width up to constants for each phase mismatch.
+
+Each of $kn^2,Ns,Pknb,PY_0,Pn^2,n(m-N)$ is $O(u^{48})$. By \eqref{eq:place} and \eqref{eq:fold-place} the total slide count is at most $M+O(u^{48}h^5)$. More generally the excess is $O(F+u^{48}h^5)$ whenever the place counts and the two families of supply bounds hold. Appendix~\ref{app:spread} applies the folded construction to a nearby solvable board satisfying all the tests.
+
+\subsection{Probability of the folded test}
+Work first on all permutations. For a fixed real group, source and destination sets of leaves $C_1,C_2$, and serial cutoff $T\le w_z$, the offer count is a hit count as in Lemma~\ref{lem:tail} with set sizes
+\[
+ R T |C_1|,\qquad Q |C_2| .
+\]
+In fact the source leaf fixes the residue and the cutoff leaves $RT$ tickets. Every destination ticket in the required leaf is eligible. This description also works when the free coordinate lies on the other axis. For a region at either end take all $k^2R$ leaves at the opposite end. With $T=w_z$ the mean is $w_z d_i^2 N/m$. For a protected leaf it is at most $w_z/2$. For a supply test the two sizes in leaves are $R$ and $kR$ in some order, so its mean is
+\[
+ R\lfloor w_z/2\rfloor N/(km)\sim u^4/4 .
+\]
+Thus $w_z\ge12c$ and the supply mean is at least $6c$. Lemma~\ref{lem:tail} bounds each protection or supply failure by $2^{-c}\le 2^{-u^2}$.
+
+For a region let $Q_*=w_z d_i^2\le2u^8d_i^2$. In \eqref{eq:flux} the offset and the step length may differ. For positive integers $v,x$ with $vx\ge Q_*$ and $j\ge Q_*+v$, sum the inequality over $x$ steps to get
+\[
+ \mu\bigl(T(j)-T(j+x)\bigr)\ge vx T(j+x).
+\]
+Here $T(j)$ denotes the upper-tail count of Section~\ref{sec:prob}. Since $\mu\le Q_*$ this halves the tail, with the zero-mean case immediate. Take $v=2u^5d_i$, $x=u^3d_i$ and $u^2$ such steps. Except with probability at most $2^{-u^2}$ the positive excess of this region is at most $3u^5d_i$.
+
+At each end the level has $2PJ u^{2i}$ regions over all groups. Consequently the simultaneous estimates give
+\[
+ Z_i^\pm\le6u^{27+i},\qquad
+ \lambda_i\le8u^{21-i}\ (i\ge1),\qquad S\le84u^{20}.
+\]
+Here $n\le2u^{20}$ and $s\le2u^8$. Substitution into \eqref{eq:test} gives $A\le4096u^{48}$. There are at most $64u^{36}$ tests in all, since per group the two supply families have $2k^3$ members and each level has at most $k^2R$ regions per end. Hence the probability of any failure is at most
+\[
+ 64u^{36}2^{-u^2}\le 2^{-\lfloor u^2/2\rfloor}.
+\]
+Conditioning on solvability costs a factor of two. Use Section~\ref{sec:all} for a fallback and return the shorter route whenever both are available. The contribution of failure to the mean excess is $O(n^{5/2}2^{1-\lfloor u^2/2\rfloor})=o(1)$. Together with the exact mean of $M$ this proves the estimates of Theorem~\ref{thm:fold}.
+

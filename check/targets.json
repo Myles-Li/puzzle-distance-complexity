@@ -1,0 +1,1014 @@
+{
+  "five": {
+    "roots": [
+      "Five"
+    ],
+    "theorems": [
+      "Five.witness"
+    ]
+  },
+  "transport": {
+    "roots": [
+      "LocalTransport"
+    ],
+    "theorems": [
+      "SlideCore.local_transport"
+    ]
+  },
+  "search": {
+    "roots": [
+      "BeltResult",
+      "BeltChecks",
+      "StrongScore"
+    ],
+    "theorems": [
+      "Belt.ride_inj",
+      "Belt.many",
+      "Belt.both_bound",
+      "Belt.patterns",
+      "Belt.top",
+      "Belt.exponential",
+      "Belt.hard_family",
+      "Belt.combined_hard",
+      "Belt.linear_inverse",
+      "Belt.all_semantics",
+      "Belt.explicit_verifiers"
+    ]
+  },
+  "loop": {
+    "roots": [
+      "LoopPacked",
+      "LoopLinearPacked",
+      "LoopStrong",
+      "LoopCompare"
+    ],
+    "theorems": [
+      "LoopLock.SAT.pack_size",
+      "LoopLock.SAT.packed_threshold",
+      "LoopLock.SAT.packed_optimal",
+      "LoopLock.Sparse.pack_size",
+      "LoopLock.Sparse.packed_threshold",
+      "LoopLock.Sparse.packed_optimal",
+      "LoopLock.Sharp.proper_subwords",
+      "LoopLock.Sharp.strong_distance",
+      "LoopLock.Sharp.strong_optimal",
+      "LoopLock.Sharp.strong_size",
+      "LoopLock.Compare.exact_count",
+      "LoopLock.Compare.cmp_exact",
+      "LoopLock.Compare.cmp_first",
+      "LoopLock.Compare.cmp_adjacent"
+    ]
+  },
+  "loopdiam": {
+    "roots": [
+      "RectDiameter"
+    ],
+    "theorems": [
+      "Rect.linear_diameter",
+      "Rect.pair_diameter"
+    ]
+  },
+  "slider": {
+    "roots": [
+      "SliderReduction"
+    ],
+    "theorems": [
+      "Physical.Walk.root_lower",
+      "Physical.Guarded.chain",
+      "Upper.Network.Dual.reference"
+    ]
+  },
+  "freight": {
+    "roots": [
+      "models.FreightFinal"
+    ],
+    "theorems": [
+      "SharedGrid.placement",
+      "SharedGrid.delivery",
+      "Freight.pointwise",
+      "Freight.square_bound",
+      "Freight.exact_range",
+      "Freight.all_solved",
+      "Freight.worst_goal"
+    ]
+  },
+  "size": {
+    "roots": [
+      "PuzzleTransfer",
+      "HiddenConvex",
+      "AdviceFull",
+      "QueryUnary",
+      "QWeightFinal",
+      "CutGap",
+      "NoiseFinal"
+    ],
+    "theorems": [
+      "SlideCore.cubic",
+      "Rect.linear_diameter",
+      "Rect.pair_diameter",
+      "SizeGate.slider_gate",
+      "SizeGate.loopover_gate",
+      "SizeGate.answer",
+      "SizeGate.slider_advice",
+      "SizeGate.loopover_advice",
+      "SizeGate.Diagonal.sharp",
+      "SizeGate.Diagonal.hidden_convex",
+      "SizeGate.Diagonal.binary_barrier",
+      "SizeGate.Diagonal.Grid.growth_sharp",
+      "SizeGate.either_unary",
+      "SizeGate.slide_adaptive",
+      "SizeGate.loop_adaptive",
+      "SizeGate.slide_binary",
+      "SizeGate.loop_binary",
+      "QueryPacking.one_query",
+      "QueryPacking.Forced.limit",
+      "QueryPacking.count_layer",
+      "QueryPacking.mean_length",
+      "QueryPacking.majority_large",
+      "QueryPacking.exclude_poly",
+      "WeightProjection.exact_projection",
+      "WeightProjection.strict_majority",
+      "LiteralLength.projection_bound",
+      "LiteralLength.product_length",
+      "LiteralLength.cubic_length",
+      "LiteralLength.gap_length",
+      "CubicNoise.linear"
+    ]
+  },
+  "layout": {
+    "roots": [
+      "SiteClosed",
+      "TileCaps"
+    ],
+    "theorems": [
+      "Tiles.Job.compile",
+      "Tiles.Job.traceable",
+      "TileNet.Frame.standard_bare",
+      "TileNet.Frame.bounded_bare"
+    ]
+  },
+  "compiled": {
+    "roots": [
+      "TileSAT"
+    ],
+    "theorems": [
+      "TileNet.Formula.puzzle",
+      "TileNet.Formula.certified",
+      "TileNet.Formula.result",
+      "TileNet.Formula.guarantee",
+      "AIG.Frame.blueprint"
+    ]
+  },
+  "relative": {
+    "roots": [
+      "LoomResultFull"
+    ],
+    "theorems": [
+      "Loom.finish_load",
+      "Loom.supply",
+      "Loom.Route.paths",
+      "Loom.Route.near"
+    ]
+  },
+  "geodesic": {
+    "roots": [
+      "GeoFull"
+    ],
+    "theorems": [
+      "Geo.circuit_md",
+      "Geo.circuit_eq",
+      "Geo.routes",
+      "Geo.every_size",
+      "Geo.arbitrarily_close",
+      "Geo.forced"
+    ]
+  },
+  "gap": {
+    "roots": [
+      "GeoIdeal",
+      "GeoEarlyResult",
+      "GeoTieFull",
+      "GeoTiePriority",
+      "Tiny24",
+      "MDAll",
+      "GeoSpace"
+    ],
+    "theorems": [
+      "Geo.closed_bound",
+      "Geo.LocalGate.connection",
+      "Geo.Gate.family",
+      "Geo.local_error",
+      "Geo.exact_gap",
+      "Geo.careful_good",
+      "Geo.careful_error",
+      "Geo.radius_gap",
+      "Geo.first_generation",
+      "Geo.all_scales",
+      "OptimalSearch.AStar.Tie.profile_curve",
+      "OptimalSearch.AStar.Tie.range",
+      "OptimalSearch.IDAStar.Perfect.direct",
+      "Geo.local_penalty",
+      "Geo.LocalGate.family",
+      "Geo.all_priorities",
+      "Geo.Tiny.result",
+      "StandardMD.all",
+      "Geo.converges",
+      "Geo.cubic_from",
+      "Geo.Serial.no_more",
+      "Geo.Family.both",
+      "Geo.LocalGate.marked"
+    ]
+  },
+  "fivecounts": {
+    "roots": [
+      "TinyTotal"
+    ],
+    "theorems": [
+      "Geo.Tiny.Sample.summary",
+      "Geo.Tiny.Sample.exact_counts",
+      "Geo.Tiny.Sample.forced"
+    ]
+  },
+  "manhattan": {
+    "roots": [
+      "MDFinal"
+    ],
+    "theorems": [
+      "MDFlow.Input.Sharp.classification",
+      "MDFlow.Input.Sharp.reduction",
+      "MDFlow.Input.Sharp.write_ok",
+      "MDFlow.Input.Sharp.read_ok",
+      "MDFlow.Input.Sharp.slope",
+      "MDFlow.Input.Sharp.constant",
+      "MDGrid.input_ratio",
+      "MDGrid.area_ratio",
+      "MDGrid.raw_size",
+      "MDCalls.Script.send_ok",
+      "MDCalls.Script.send_parse",
+      "MDCalls.Script.send_inj",
+      "MDCalls.Script.parse_inj",
+      "MDJoin.Dock.read",
+      "MDJoin.Dock.write",
+      "MDCalls.decision",
+      "MDCalls.delivered",
+      "MDCalls.extracted",
+      "MDCalls.routine",
+      "MDJoin.BoardOK.decision",
+      "MDJoin.BoardOK.word_iff",
+      "MDJoin.shell_elim",
+      "MDJoin.shell_intro",
+      "MDPad.tiny",
+      "MDPad.gap",
+      "MDPad.displayed",
+      "MDPad.linear_threshold",
+      "MDFlow.Input.equivalent",
+      "MDFlow.Input.Grid.provision",
+      "MDCalls.decode",
+      "MDCalls.printing_score",
+      "MDGrid.ready",
+      "MDJoin.road_legal",
+      "MDVisit.clock_iff",
+      "MDVisit.tap_iff",
+      "MDVisit.backup_iff",
+      "MDVisit.cross_iff"
+    ]
+  },
+  "stair": {
+    "roots": [
+      "StairDP",
+      "StairBackup",
+      "SnakeDP",
+      "SnakeRatio",
+      "SnakeAllowance"
+    ],
+    "theorems": [
+      "MDStair.combined",
+      "MDStair.Ring.bare",
+      "MDFlow.Input.Batch.result",
+      "MDFlow.Input.Batch.supplied_ok",
+      "MDFlow.Input.Pair.fixed",
+      "MDFlow.Input.Pair.both_sat",
+      "MDFlow.Input.Batch.Expansion.solved",
+      "MDFlow.Input.Batch.Expansion.word_ok",
+      "MDFlow.Input.Batch.Expansion.exact_iff",
+      "MDFlow.Input.Pair.quadratic",
+      "MDFlow.Input.Pair.absolute",
+      "MDFlow.Input.Pair.yes_word",
+      "MDStair.Snake.make",
+      "MDStair.Snake.cost",
+      "MDStair.Snake.price_bound",
+      "MDStair.Snake.separation",
+      "MDStair.Snake.finish",
+      "MDFlow.Input.Area.compile",
+      "MDFlow.Input.Area.slope",
+      "MDFlow.Input.Fraction.feedback",
+      "MDFlow.Input.Fraction.match_score",
+      "MDFlow.Input.Fraction.compare",
+      "MDFlow.Input.Allowance.threshold"
+    ]
+  },
+  "mdcount": {
+    "roots": [
+      "MDFOracleTape",
+      "MDFBudget",
+      "MDFBipBudget",
+      "MDGridReport",
+      "MDVLimits",
+      "MDVVerifier",
+      "MDVSignal"
+    ],
+    "theorems": [
+      "MDCalls.BIS.summary",
+      "MDCalls.BIS.verification",
+      "MDCalls.BIS.bijection",
+      "MDCalls.BIS.counted",
+      "MDCalls.Script.printing_time",
+      "MDCalls.RouteBook.raw_signal",
+      "MDGrid.Tables.active_output",
+      "MDGrid.Tables.report_score",
+      "MDJoin.Arrow.verify_iff",
+      "MDJoin.Arrow.timed",
+      "MDFlow.Bip.Source.one_query",
+      "MDFlow.Bip.Source.exact_words",
+      "MDFlow.Bip.Source.from_count",
+      "MDFlow.Bip.Source.side_formula",
+      "MDBudget.Input.polynomial",
+      "MDBudget.Input.correct",
+      "MDBudget.Answer.decode_ok",
+      "MDBudget.Answer.postprocess",
+      "MDBudget.Answer.graph_bound",
+      "MDBudget.Answer.oracle_bound",
+      "MDBudget.Bipartite.polynomial",
+      "MDBudget.FromTriple.polynomial"
+    ]
+  },
+  "grid": {
+    "roots": [
+      "GridLinear",
+      "GridRealOpt",
+      "GridSample",
+      "GridSensor",
+      "GridTime",
+      "GridTransfer",
+      "GridUnknown",
+      "TileEscape",
+      "TileMeasured",
+      "AllGrowth",
+      "RouteEffort",
+      "GridSharp",
+      "GridRound"
+    ],
+    "theorems": [
+      "Grid.Realization.realization",
+      "Grid.Realization.Ledger.within",
+      "Grid.Realization.Ledger.unpack",
+      "Grid.Realization.Ledger.via",
+      "Grid.Realization.Ledger.must",
+      "Grid.Realization.Ledger.over",
+      "Grid.compileDP",
+      "Grid.compileWorst",
+      "Grid.compileCount",
+      "Grid.compileMaxMin",
+      "Grid.compileD2",
+      "Grid.compileGame",
+      "Grid.answer_np",
+      "Grid.answer_sigma",
+      "Grid.Compass.force",
+      "Grid.Decoding.extract_timed",
+      "Grid.Census.correct",
+      "Grid.Census.graphs",
+      "Grid.Census.graph_count",
+      "Grid.Duo.all_inputs",
+      "Grid.Duo.unknown",
+      "Grid.Duo.hidden_upper",
+      "Grid.Dense.Blur.sharp",
+      "Grid.Dense.Blur.robust_sharp",
+      "Grid.Dense.Sample.rare",
+      "TileNet.Formula.plateau",
+      "TileNet.Formula.large_instances",
+      "TileNet.Formula.reconfiguration",
+      "TileNet.Formula.accepts",
+      "TileNet.Formula.terminals",
+      "TileNet.Formula.charged",
+      "TileNet.Ends.connected_cost",
+      "TileNet.Plateau.existential",
+      "TileNet.Double.combined",
+      "TileNet.Answers.board_only",
+      "Upper.Forge.Factory.measured_bound",
+      "Upper.Forge.Survey.bills_bound",
+      "Physical.Sync.all_caps",
+      "AIG.Frame.circuit_tree",
+      "AIG.Frame.Work.counted",
+      "Grid.rapid",
+      "Grid.Space.fixed_corner",
+      "Grid.Space.sharp",
+      "Grid.Round.setup",
+      "Grid.Round.leaf",
+      "Grid.Round.winning",
+      "Grid.Round.count"
+    ]
+  },
+  "torus": {
+    "roots": [
+      "LoopTranslation",
+      "LoopCountPacked",
+      "LoopExamples",
+      "LoopGap"
+    ],
+    "theorems": [
+      "LoopLock.graph_distance",
+      "LoopLock.SAT.sat_sound",
+      "LoopLock.SAT.distance_formula",
+      "LoopLock.SAT.packed_optimal",
+      "LoopLock.SAT.packed_threshold",
+      "LoopLock.SAT.pack_size",
+      "LoopLock.Sparse.distance_formula",
+      "LoopLock.Sparse.packed_threshold",
+      "LoopLock.Sparse.packed_optimal",
+      "LoopLock.Sparse.pack_size",
+      "LoopLock.Sharp.strong_distance",
+      "LoopLock.Sharp.packed_first",
+      "LoopLock.Sharp.packed_promise",
+      "LoopLock.Sharp.packed_optimal",
+      "LoopLock.SumGraph.exact_pair",
+      "LoopLock.SumGraph.packed_pair",
+      "LoopLock.Compare.private_first",
+      "LoopLock.Compare.exact_jump",
+      "LoopLock.Compare.packed_count",
+      "LoopLock.Compare.packed_adjacent",
+      "LoopLock.Compare.packed_first",
+      "LoopLock.Compare.compare_size",
+      "LoopLock.Query.oracle_first",
+      "LoopLock.Query.oracle_neighbor",
+      "LoopLock.Query.value_recovers",
+      "LoopLock.Query.oracle_bit",
+      "LoopLock.Query.oracle_twin",
+      "LoopLock.Query.twin_size",
+      "LoopLock.Query.oracle_fixed",
+      "LoopLock.Query.fixed_size",
+      "LoopLock.Normal.canonical_solution",
+      "LoopLock.Normal.all_first",
+      "LoopLock.Counting.solution_count",
+      "LoopLock.Counting.exact_cardinality",
+      "LoopLock.Counting.packed_count",
+      "LoopLock.Counting.packed_known",
+      "LoopLock.Normal.wide_net",
+      "LoopLock.Paper.tiny_card",
+      "LoopLock.Tours.path_cover_identity",
+      "LoopLock.Tours.transfer",
+      "LoopLock.Tours.transfer_gap",
+      "LoopLock.Tours.gap_672",
+      "LoopLock.graphReadSolution_spec"
+    ]
+  },
+  "average": {
+    "roots": [
+      "sparse.MeanMain"
+    ],
+    "theorems": [
+      "Ticket.Scale.main",
+      "Ticket.Scale.every",
+      "SampleFlux.expected_MD",
+      "SampleFlux.opt_spec"
+    ]
+  },
+  "excess": {
+    "roots": [
+      "ExcessChecks"
+    ],
+    "theorems": [
+      "MDPad.tiny",
+      "MDStair.combined",
+      "MDFlow.Bip.Source.one_query",
+      "MDBudget.FromCircuit.one_query",
+      "MDGrid.Tables.active_output",
+      "MDFlow.Input.Sharp.classification",
+      "MDFlow.Input.Sharp.supplied_ok",
+      "MDFlow.Input.Sharp.read_ok",
+      "MDFlow.Input.Sharp.write_ok",
+      "MDFlow.Input.Sharp.constant",
+      "MDFlow.Input.Sharp.slope",
+      "MDFlow.Input.Pair.relative",
+      "MDFlow.Input.Pair.percentage",
+      "MDFlow.Input.Pair.presented",
+      "MDFlow.Input.Pair.function_mass",
+      "MDFlow.Input.Pair.function_side",
+      "MDFlow.Input.Pair.quadratic",
+      "MDFlow.Input.Pair.absolute",
+      "MDFlow.Input.Batch.Expansion.solved",
+      "MDFlow.Input.Batch.padded_exact",
+      "MDFlow.Input.Batch.padded_supply",
+      "MDFlow.Input.Fraction.compare",
+      "MDFlow.Input.Allowance.threshold",
+      "MDFlow.Parsimonious.forward",
+      "MDFlow.Parsimonious.backward",
+      "MDFlow.Parsimonious.backup",
+      "MDFlow.Parsimonious.sizes",
+      "MDFlow.Input.Tune.amount",
+      "MDFlow.Input.Tune.percentage",
+      "MDFlow.Input.Tune.relative",
+      "MDFlow.Input.Tune.wide_size",
+      "MDFlow.Input.Tune.compact_size",
+      "MDStair.Strip.supplied",
+      "MDFlow.Parsimonious.law",
+      "MDBudget.PriorityBoard.total",
+      "MDBudget.PriorityBoard.gap",
+      "MDBudget.PriorityBoard.one_to_one",
+      "MDBudget.PriorityBoard.bonus_count",
+      "MDBudget.PriorityBoard.bonus_inverse",
+      "MDBudget.Priority.certified",
+      "MDBudget.Priority.taken",
+      "MDFlow.Short.CNF.parsimonious",
+      "MDBudget.FromCircuit.table_eval",
+      "MDBudget.PriorityBoard.grid_count",
+      "MDBudget.PriorityBoard.grid_other",
+      "MDBudget.Named.outcome",
+      "MDBudget.Named.total",
+      "MDBudget.Named.explicit",
+      "MDBudget.Named.costed",
+      "MDBudget.Named.ordinary_statement",
+      "MDBudget.Named.known_statement",
+      "MDFlow.Parsimonious.Examples.empty_count",
+      "MDFlow.Parsimonious.Examples.impossible_count"
+    ]
+  },
+  "mdarray": {
+    "roots": [
+      "MDBReadBack",
+      "MDBReport"
+    ],
+    "theorems": [
+      "MDBudget.PriorityBoard.dimensions",
+      "MDBudget.PriorityBoard.circuit_count",
+      "MDBudget.PriorityBoard.circuit_gap",
+      "MDBudget.PriorityBoard.circuit_inverse",
+      "MDBudget.PriorityBoard.circuit_more",
+      "MDBudget.PriorityBoard.circuit_alternates",
+      "MDBudget.PriorityBoard.grid_count",
+      "MDBudget.PriorityBoard.other_strings",
+      "MDBudget.PriorityBoard.grid_other",
+      "MDBudget.Marker.basic",
+      "MDBudget.Marker.extra"
+    ]
+  },
+  "tail": {
+    "roots": [
+      "AvgFortyTwo"
+    ],
+    "theorems": [
+      "BoardSpread.moment",
+      "BoardSpread.tail_bound",
+      "BoardSpread.jump_span",
+      "BoardSpread.transfer",
+      "BoardSpread.median_tail",
+      "BoardSpread.average_tail",
+      "BoardSpread.scale_tail",
+      "BoardSpread.sharp",
+      "BoardSpread.forty_two"
+    ]
+  },
+  "uncertain": {
+    "roots": [
+      "TableRoute",
+      "LoopQEmit",
+      "LoopQBill"
+    ],
+    "theorems": [
+      "LoopLock.Quant.sound",
+      "LoopLock.Quant.hamilton_iff",
+      "LoopLock.Quant.cost_one",
+      "LoopLock.Quant.cost_two",
+      "LoopLock.Quant.bounds",
+      "LoopLock.Quant.triple_code",
+      "LoopLock.Quant.pair_code",
+      "LoopLock.Quant.universal",
+      "LoopLock.Quant.metric",
+      "LoopLock.Quant.support",
+      "LoopLock.Quant.completed",
+      "LoopLock.Quant.available",
+      "LoopLock.Quant.alone",
+      "LoopLock.Quant.same_print",
+      "LoopLock.Quant.isometry",
+      "LoopLock.Quant.short_iff",
+      "LoopLock.Quant.enough",
+      "LoopLock.Quant.hits",
+      "LoopLock.Quant.misses",
+      "LoopLock.Quant.worst_gap",
+      "LoopLock.Quant.possible",
+      "LoopLock.Quant.cube",
+      "LoopLock.Quant.census",
+      "LoopLock.Quant.optimal",
+      "LoopLock.Quant.accepted",
+      "LoopLock.Quant.rejected",
+      "LoopLock.Quant.Guard.bad_bijection",
+      "LoopLock.Quant.Guard.bad_isometry",
+      "LoopLock.Quant.Guard.forall_iff",
+      "LoopLock.Quant.Guard.ball_witness",
+      "LoopLock.Quant.Guard.endpoint",
+      "LoopLock.Quant.Guard.ball_sharp",
+      "LoopLock.Quant.Guard.growth",
+      "LoopLock.Quant.Guard.graph_match",
+      "LoopLock.ThreeWay.Spec.tables",
+      "LoopLock.ThreeWay.Spec.recover",
+      "LoopLock.ThreeWay.Spec.table_read",
+      "LoopLock.ThreeWay.Spec.changes",
+      "LoopLock.ThreeWay.Spec.relative",
+      "LoopLock.ThreeWay.Spec.relative_fixed",
+      "LoopLock.ThreeWay.Spec.hamming",
+      "LoopLock.ThreeWay.Spec.endpoint_count",
+      "LoopLock.Odd.minimum",
+      "LoopLock.Odd.pair_minimum",
+      "LoopLock.Odd.count_bound",
+      "LoopLock.Family.Net.wideSlide",
+      "LoopLock.Family.Net.wideRoute_ok",
+      "LoopLock.Family.Net.wideHamming",
+      "LoopLock.Family.Net.widePrepared",
+      "LoopLock.Family.Net.wideRead_short",
+      "LoopLock.Family.Net.signed_travel",
+      "LoopLock.Family.Net.wideLow",
+      "LoopLock.Family.Net.wideHigh",
+      "LoopLock.Ternary.charge_trace",
+      "LoopLock.Ternary.route_plan",
+      "LoopLock.Ternary.route_cost",
+      "LoopLock.Quant.attained",
+      "LoopLock.Quant.sharp",
+      "LoopLock.Quant.edge_size",
+      "LoopLock.Quant.side_estimate",
+      "LoopLock.Quant.decision",
+      "LoopLock.Quant.Middle.decision",
+      "LoopLock.Quant.Middle.finite",
+      "LoopLock.Quant.Middle.side_estimate",
+      "LoopLock.Quant.Middle.ham_pack",
+      "LoopLock.Quant.Middle.center",
+      "LoopLock.Quant.Middle.distance",
+      "LoopLock.Quant.Middle.endpoints",
+      "LoopLock.Quant.Middle.accepts",
+      "LoopLock.Quant.Middle.automatic",
+      "LoopLock.Quant.Middle.easy_away",
+      "LoopLock.Quant.Middle.easy_near",
+      "LoopLock.Quant.Middle.bad_bijection",
+      "LoopLock.Quant.Middle.bad_count",
+      "LoopLock.Quant.Middle.rare",
+      "LoopLock.Quant.hamiltonOrder_ok",
+      "LoopLock.Quant.hamiltonOrder_one",
+      "LoopLock.Quant.guaranteed",
+      "LoopLock.Quant.witness_route",
+      "LoopLock.Quant.Middle.bypass",
+      "LoopLock.Quant.Middle.printed_end",
+      "LoopLock.Quant.Middle.graph_bound",
+      "LoopLock.Quant.middle_side",
+      "LoopLock.Family.Net.closed_forms",
+      "LoopLock.Quant.Program.via_ok",
+      "LoopLock.Quant.Program.backup_ok",
+      "LoopLock.Quant.Program.automatic_ok",
+      "LoopLock.Quant.Program.away_ok",
+      "LoopLock.Quant.Program.end_ok"
+    ]
+  },
+  "gateword": {
+    "roots": [
+      "GateWordFinal"
+    ],
+    "theorems": [
+      "SizeGate.Word.slides",
+      "SizeGate.Word.loops",
+      "SizeGate.Word.tight",
+      "SizeGate.Word.unary_gate",
+      "SizeGate.Word.binary_gate"
+    ]
+  },
+  "aligned": {
+    "roots": [
+      "GateWordAligned"
+    ],
+    "theorems": [
+      "SizeGate.Word.Aligned.gate",
+      "SizeGate.Word.Aligned.unary_exact",
+      "SizeGate.Word.Aligned.binary_exact"
+    ]
+  },
+  "square": {
+    "roots": [
+      "SqLower"
+    ],
+    "theorems": [
+      "Freight.worst_goal",
+      "SmallPrime.exists_prime",
+      "SquareProjection.gap_unique",
+      "SquareProjection.slider_projection",
+      "SquareProjection.slider_majority",
+      "SquareProjection.slider_quadratic",
+      "LiteralLength.standard_length"
+    ]
+  },
+  "temperature": {
+    "roots": [
+      "RiseMenu",
+      "HeatResetReal"
+    ],
+    "theorems": [
+      "Geo.Basin.Heat.bounds",
+      "Geo.Basin.Heat.full_exists",
+      "Geo.Basin.Heat.goal_in",
+      "Geo.Basin.Heat.all_filled",
+      "Geo.Basin.Heat.coeff_directions",
+      "Geo.Basin.Heat.holds_on_rejection",
+      "Geo.Basin.Heat.balance",
+      "Geo.Basin.Heat.stochastic",
+      "Geo.Basin.Heat.positive",
+      "Geo.Basin.Heat.frozen",
+      "Geo.Basin.Heat.held_ne_score",
+      "Geo.Basin.Heat.slice_sum",
+      "Geo.Basin.Heat.cold_sum",
+      "Geo.Basin.Heat.hot",
+      "Geo.Basin.Heat.cold",
+      "Geo.Basin.Heat.family_bounds",
+      "Geo.Basin.Heat.wall",
+      "Geo.Basin.Temp.Poly.uniform",
+      "Geo.Basin.Temp.total_mass",
+      "Geo.Basin.Temp.reverse_time",
+      "Geo.Basin.Temp.crossing",
+      "Geo.Basin.Temp.goal_bound",
+      "Geo.Basin.Temp.hit_poly",
+      "Geo.Basin.Temp.same_wins",
+      "Geo.Basin.Temp.detailed",
+      "Geo.Basin.Temp.independent",
+      "Geo.Basin.Temp.uphill",
+      "Geo.Basin.Temp.to_goal",
+      "Geo.Basin.Temp.hot_event",
+      "Geo.Basin.Temp.cold_event",
+      "Geo.Basin.Temp.uniform",
+      "Geo.Basin.Temp.hard",
+      "Geo.Basin.Temp.small_bad",
+      "Geo.Basin.Temp.typical",
+      "Geo.Basin.Temp.split_mass",
+      "Geo.Basin.Temp.refine_bits",
+      "Geo.Basin.Temp.nest",
+      "Geo.Basin.Temp.slack",
+      "Geo.Basin.Temp.coarse",
+      "Geo.Basin.Temp.binary",
+      "Geo.Basin.Temp.real_typical",
+      "Geo.Basin.Temp.Reset.union",
+      "Geo.Basin.Temp.Reset.product",
+      "Geo.Basin.Temp.Reset.short",
+      "Geo.Basin.Temp.Reset.fixed",
+      "Geo.Basin.Temp.Reset.rational",
+      "Geo.Basin.Temp.Reset.finite_cover",
+      "Geo.Basin.Temp.Reset.real",
+      "Geo.Basin.Temp.Reset.typical_restart",
+      "Geo.Basin.Temp.Rise.conserved",
+      "Geo.Basin.Temp.Rise.more_paid",
+      "Geo.Basin.Temp.Rise.bill",
+      "Geo.Basin.Temp.Rise.advance",
+      "Geo.Basin.Temp.Rise.update",
+      "Geo.Basin.Temp.Rise.threshold",
+      "Geo.Basin.Temp.Rise.held",
+      "Geo.Basin.Temp.Rise.dominate",
+      "Geo.Basin.Temp.Rise.chill_budget",
+      "Geo.Basin.Temp.Rise.hot_budget",
+      "Geo.Basin.Temp.Rise.average",
+      "Geo.Basin.Temp.Rise.small",
+      "Geo.Basin.Temp.Rise.lift_spend",
+      "Geo.Basin.Temp.Rise.lift_hit",
+      "Geo.Basin.Temp.Rise.double",
+      "Geo.Basin.Temp.Rise.narrow",
+      "Geo.Basin.Temp.Rise.same_bits",
+      "Geo.Basin.Temp.Rise.one_ramp",
+      "Geo.Basin.Temp.Rise.all_ramps",
+      "Geo.Basin.Temp.Rise.guarantee"
+    ]
+  },
+  "basin": {
+    "roots": [
+      "TinySolutions",
+      "TinyDiscount",
+      "TinyRegimes"
+    ],
+    "theorems": [
+      "Geo.Basin.Tiny.exact_paths",
+      "Geo.Basin.Tiny.five",
+      "Geo.Basin.Tiny.graph_discount",
+      "Geo.Basin.Tiny.last_rounds",
+      "Geo.Basin.Tiny.two_rounds",
+      "Geo.Basin.Tiny.three_rounds",
+      "Geo.Basin.Tiny.five_discount"
+    ]
+  },
+  "spread": {
+    "roots": [
+      "AvgStats",
+      "AvgLimit",
+      "sparse.CrossMain",
+      "sparse.CrossComplete"
+    ],
+    "theorems": [
+      "BoardSpread.jump_span",
+      "BoardSpread.subgaussian",
+      "BoardSpread.variance",
+      "BoardSpread.statistics",
+      "BoardSpread.fold_tail",
+      "BoardSpread.explicit_tail",
+      "Ticket.Fold.Unit.main",
+      "Ticket.Fold.Unit.complete"
+    ]
+  },
+  "edit": {
+    "roots": [
+      "GridMiddleGap",
+      "LoopEvenWitness",
+      "EditPuzzles",
+      "LoopQPrinted",
+      "LoopQReads",
+      "LoopQCompose"
+    ],
+    "theorems": [
+      "Grid.Duo.Middle.geometry",
+      "Grid.Duo.Middle.isometric",
+      "Grid.Duo.Middle.Four.costs_two",
+      "Grid.Duo.Middle.Four.shortest",
+      "Grid.Duo.Middle.realization",
+      "Grid.Duo.Middle.worst",
+      "Grid.Duo.Middle.route_ok",
+      "Grid.Duo.Middle.center_solution",
+      "Grid.Duo.Middle.witnessed",
+      "Grid.Duo.Middle.tally",
+      "Grid.Duo.Middle.separation",
+      "Grid.Duo.Middle.central",
+      "Grid.Duo.Middle.central_high",
+      "Grid.Duo.Middle.separated_high",
+      "Grid.Duo.Middle.board_count",
+      "Grid.Duo.Middle.Edition.geometry",
+      "Grid.Duo.Middle.Edition.distance_rule",
+      "Grid.Duo.Middle.Edition.opposite_unique",
+      "Grid.Duo.Middle.Edition.diagonals",
+      "Grid.Duo.Middle.Edition.edges",
+      "Grid.Duo.Middle.Edition.slide_gap",
+      "Grid.Duo.Middle.Edition.loop_gap",
+      "Grid.Duo.Middle.Edition.slide_universal",
+      "Grid.Duo.Middle.Edition.loop_universal",
+      "LoopLock.Odd.same_parity_minimum",
+      "LoopLock.EvenWitness.counterexample",
+      "LoopLock.Audit.possible_iff",
+      "LoopLock.Audit.forced_parity",
+      "LoopLock.Audit.short_decode",
+      "LoopLock.Audit.spectrum",
+      "LoopLock.Audit.short_list",
+      "LoopLock.Audit.length_test",
+      "LoopLock.Audit.worst_all",
+      "LoopLock.Quant.Program.make_eq",
+      "LoopLock.Quant.Program.fromBits_ok",
+      "LoopLock.Quant.Program.reads",
+      "LoopLock.Quant.Program.reads_bound"
+    ]
+  },
+  "passage": {
+    "roots": [
+      "MDBUnrestricted",
+      "MDTwinMargin"
+    ],
+    "theorems": [
+      "MDBudget.AnyBoard.unrestricted",
+      "MDBudget.AnyBoard.verify_length",
+      "MDBudget.AnyBoard.genuine",
+      "MDBudget.AnyBoard.band",
+      "MDBudget.Weighted.earliest",
+      "MDFlow.Boolean.Twin.ordered",
+      "MDFlow.Boolean.Twin.both",
+      "MDFlow.Boolean.Twin.tally",
+      "MDFlow.Boolean.Twin.margin",
+      "MDBudget.Passage.read_mode",
+      "MDBudget.Ballot.correspondence",
+      "MDBudget.Ballot.complete",
+      "MDBudget.Ballot.delivered",
+      "MDBudget.Ballot.majority",
+      "MDBudget.Ballot.truth",
+      "MDBudget.Digits.bounded",
+      "MDBudget.Weighted.votes_ok",
+      "MDBudget.Weighted.tested",
+      "MDBudget.Weighted.capacity"
+    ]
+  },
+  "pattern": {
+    "roots": [
+      "PayerSearch",
+      "PayerWildcard",
+      "PayerOverlay",
+      "PayerFinal",
+      "PayerCutResult",
+      "PayerBoundary",
+      "PayerSignedResult",
+      "PayerSignedTight",
+      "PayerClaims",
+      "RosterResult"
+    ],
+    "theorems": [
+      "Geo.PDB.complete",
+      "Geo.Roster.additions",
+      "Geo.Roster.necessary"
+    ]
+  },
+  "steer": {
+    "roots": [
+      "SteerExec"
+    ],
+    "theorems": [
+      "BoardSpread.Steer.tangent",
+      "BoardSpread.Steer.curve",
+      "BoardSpread.Steer.average",
+      "BoardSpread.Steer.flow",
+      "BoardSpread.Steer.step_pos",
+      "BoardSpread.Steer.lookup_eq",
+      "BoardSpread.Steer.cap",
+      "BoardSpread.Steer.valid",
+      "BoardSpread.Steer.nearby",
+      "BoardSpread.Steer.expand",
+      "BoardSpread.Steer.moment",
+      "BoardSpread.Steer.ready_start",
+      "BoardSpread.Steer.expected",
+      "BoardSpread.Steer.global",
+      "BoardSpread.Steer.scarce",
+      "Ticket.Screen.expense",
+      "Ticket.Screen.clear",
+      "Ticket.Fold.Guide.screenSecure",
+      "Ticket.Fold.Guide.screenFee",
+      "Ticket.Fold.Guide.screenAll",
+      "BoardSpread.Steer.quarter",
+      "BoardSpread.Steer.arrange",
+      "BoardSpread.Steer.route",
+      "BoardSpread.Steer.minroute",
+      "BoardSpread.Steer.dimensions",
+      "BoardSpread.Steer.few_changes",
+      "BoardSpread.Steer.room_for_moves",
+      "BoardSpread.Steer.power_bound",
+      "BoardSpread.Steer.strong",
+      "BoardSpread.Steer.planned",
+      "BoardSpread.Steer.every_size",
+      "BoardSpread.Steer.miss_eq",
+      "BoardSpread.Steer.half_free",
+      "BoardSpread.Steer.badCount_eq",
+      "BoardSpread.Steer.at_end",
+      "BoardSpread.Steer.lose",
+      "BoardSpread.Steer.gain",
+      "BoardSpread.Steer.group",
+      "BoardSpread.Steer.reject_eq",
+      "BoardSpread.Steer.watch_eq",
+      "BoardSpread.Steer.fetch",
+      "BoardSpread.Steer.table_eq",
+      "BoardSpread.Steer.consult_eq",
+      "BoardSpread.Steer.failures_eq",
+      "BoardSpread.Steer.score_fast",
+      "BoardSpread.Steer.argmax_eq",
+      "BoardSpread.Steer.apply_eq",
+      "BoardSpread.Steer.execute_eq"
+    ]
+  },
+  "example": {
+    "roots": [
+      "FourBoards"
+    ],
+    "theorems": [
+      "GuideFour.play",
+      "GuideFour.necessary",
+      "GuideFour.both",
+      "GuideFour.first",
+      "GuideFour.second",
+      "GuideFour.mixed",
+      "GuideFour.last",
+      "GuideFour.four",
+      "GuideFour.worst"
+    ]
+  },
+  "replays": {
+    "roots": [
+      "MDFAnswerTests",
+      "MDFBooleanExamples",
+      "MDFCache",
+      "MDFDraw",
+      "MDFExamples",
+      "MDFPhysical",
+      "MDFPrice",
+      "MDFSmallCount"
+    ],
+    "standalone": [
+      "MDFBonusRender",
+      "MDFPriorityRender",
+      "MDFReplay"
+    ],
+    "theorems": [
+      "MDBudget.Answer.Examples.unit_decode",
+      "MDBudget.FromCircuit.Sample.nand_count",
+      "MDBudget.FromCircuit.Sample.bare_count",
+      "MDFlow.Export.cable_eq",
+      "MDFlow.Input.Examples.sizes",
+      "MDFlow.Input.Examples.empty_formula",
+      "MDFlow.Input.Examples.empty_clause",
+      "MDFlow.Input.Local.forward",
+      "MDFlow.Input.Local.backward",
+      "MDFlow.Input.Local.reconstruct",
+      "MDFlow.Input.Local.compiled",
+      "MDBudget.Input.cubic",
+      "MDFlow.Bip.Small.three",
+      "MDFlow.Bip.Small.weighted"
+    ]
+  }
+}

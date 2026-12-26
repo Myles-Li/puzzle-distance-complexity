@@ -1,0 +1,94 @@
+\section{Why every test accepts the Manhattan counts}\label{sec:save}
+
+Fix one of the states $U$ of Lemma~\ref{up:geo} and set $w_{i,d}=m_{i,d}(U)$. We describe the paths from $T$ towards $U$, and reverse them when applying the tests at $U$. Reversal leaves the axis of every move unchanged. Each path starts with the construction in Section~\ref{port:sec} and then uses the same upper walk from $V$ to this $U$. All lower tiles that moved before reaching $V$ are untouched on that upper walk. The only surplus in an ordinary path is two vertical moves of the selected tile at $F$.
+
+\subsection{Charging anonymous moves}
+
+Write $b_0=8j$ for the local height of a band. Use every tooth except its last, so $a=4i+8$ with $0\le i<k-1$. Its window is the set of nine cells
+\[
+ \{a,a+1,a+2\}\times\{b_0+2,b_0+3,b_0+4\}.
+\]
+The $t(k-1)$ windows are disjoint. For any pattern of width less than this number, one window contains no home cell of any tracked tile. Here we select the entrance \mbox{$F=(a+1,b_0+2)$} of that window.
+
+\newcommand{\figwindow}{Four slides or two}
+\newcommand{\figleft}{Left tiles}
+\newcommand{\figright}{Right tiles}
+\newcommand{\figturn}{Temporary reversal}
+\newcommand{\figexplain}{Left, the blank can use $C$ instead of the upper three cells in the projection. Right, the two rows in each snapshot show the descending tiles of three teeth on either side of a cut. At the pause $Y_0$ every left tile follows every right tile in row order.}
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=32pt,y=24pt,>=Stealth,font=\small,line join=round]
+\begin{scope}
+ \fill[ink!5] (-.47,-.49) rectangle (2.47,2.5);
+ \foreach \y/\v in {0/2,1/3,2/4}{
+   \draw[ink!17] (-.47,\y)--(2.47,\y);
+   \node[anchor=east,font=\small] at (-.45,\y) {$b_0+\v$};}
+ \foreach \x/\lab in {0/a,1/a+1,2/a+2}{
+   \draw[ink!17] (\x,-.49)--(\x,2.5);
+   \node[font=\small] at (\x,2.95) {$\lab$};}
+ \foreach \x/\y/\u/\v in {2/1/2/2,2/2/1/2,1/2/0/2,0/2/0/1}
+   \draw[amber,->,line width=1.3pt,shorten >=8pt,shorten <=7pt] (\x,\y)--(\u,\v);
+ \foreach \x/\u in {2/1,1/0}
+   \draw[lake,->,line width=1.4pt,shorten >=8pt,shorten <=7pt] (\x,1)--(\u,1);
+ \foreach \x/\y/\lab in {2/1/Y,1/1/C,0/1/X,0/0/A,1/0/F,0/2/z_0,1/2/z_1,2/2/z_2}
+   \node[circle,inner sep=0pt,minimum size=14pt,draw=ink,fill=white] at (\x,\y) {$\lab$};
+ \node[font=\small] at (1,-.98) {\figwindow};
+\end{scope}
+\begin{scope}[shift={(6.65,0)},x=20pt,y=24pt]
+ \foreach \y/\lab in {2/T,1/Y_0,0/U}{
+   \node[anchor=east] at (-.55,\y) {$\lab$};
+   \draw[ink!21] (-.27,\y+.17)--(5.28,\y+.17) (-.27,\y-.17)--(5.28,\y-.17);}
+ \foreach \x in {0,1,2}{
+   \foreach \y in {2.17,.83,-.17}
+     \filldraw[draw=amber,fill=amber!20] (\x,\y)circle(3.8pt);
+   \foreach \y in {2.17,1.17,-.17}
+     \filldraw[draw=lake,fill=lake!20] (\x+2.83,\y-.14) rectangle (\x+3.17,\y+.14);}
+ \node[font=\small,amber] at (1,2.95) {\figleft};
+ \node[font=\small,lake] at (4,2.95) {\figright};
+ \node[font=\small] at (2.5,-.98) {\figturn};
+\end{scope}
+\end{tikzpicture}
+\caption{\figexplain}
+\label{fig:shortcut}
+\end{figure}
+
+Figure~\ref{fig:shortcut} shows the last four blank steps backwards along $P$, namely
+\[
+ Y\to z_2\to z_1\to z_0\to X,\qquad
+ Y=(a+2,b_0+3),\qquad z_s=(a+s,b_0+4).
+\]
+This uses the next tooth. At $Y$, the tiles at $z_2,z_1,z_0,X$ are all still the original ones. Indeed, $W$ avoids the window, entry used only $F,A$ there, and the simple traversal of $P$ has yet to visit these four cells. The tile at $C$ is also original, since $C$ is off $P$ and the traversal of $Q$ has yet to start. All five tiles are anonymous.
+
+Replace these four steps by $Y\to C\to X$ in the projected path. The blank reaches the very same cell, and no tracked tile changes position in either version. Hence the rest of the projected path is legal. The replacement keeps two anonymous horizontal moves and removes two anonymous vertical moves. The selected tile at $F$ is itself anonymous. Its extra vertical moves somewhere else in the walk are exactly compensated. Each tracked count is now $w_{i,d}$, and each anonymous count is the sum of $w_{i,d}$ over the omitted tiles. In fact the same replacement works even if every tile whose home is outside this window is tracked.
+
+\subsection{Two exchanges suffice even with all tile identities}
+
+For a protected set of size less than $tk$, choose any unprotected marked tile. Let $\Gamma$ be the portion of~\eqref{port:trip} from the first visit to $F$ to the second. With the blank at $F$, this is a legal closed walk changing only cells of $Z$. On all other input cells of $Z$ its effect equals the shifts on $P,Q$ in that order.
+
+For the same-column test simply make the two exchanges $p\leftrightarrow F$ free. For the same-row test, follow $W$ until the blank occupies a cell $v$ on the row of $F$. Such a cell exists because $W$ runs from the bottom to row $e$, and it lies outside $Z$. Swap the blank with the tile at $F$ for free, run $\Gamma$, undo the exchange and resume $W$. The waiting tile is still at $v$. No other cell of $W$ changed during the insertion. The ordinary moves in $Z$ and along $W$ therefore have exactly the intended effect, with no charge for the marked tile. Concatenating the upper walk gives the required exact counts on every tile and axis.
+
+This argument also explains why a direct lower bound from the full set of row and column counts can fail. The two tests can use different cells of $W$. A real slide has to obey both coordinates simultaneously.
+
+\subsection{Reversals in two row readings}
+
+The ordinary walk uses exactly $M_{\colaxis}(U)$ horizontal moves, so~\eqref{eq:invs} holds on that axis. The two extra vertical moves require another argument. We locate pairs whose order changes and changes back.
+
+For any fixed reading let $I(A,B)$ count the unordered pairs in opposite orders on $A$ and $B$. If $p$ pairs agree at the endpoints $A,B$ and disagree with both at a middle board $Y_0$, then
+\begin{equation}\label{eq:twice}
+ I(A,B)+2p\le I(A,Y_0)+I(Y_0,B).
+\end{equation}
+Each of the $p$ pairs contributes twice on the right. Each pair counted by $I(A,B)$ contributes once on the right.
+
+Take the lowest band $j=0$ and enter at tooth $m=\lfloor k/3\rfloor$. We have $m\ge42$, $2m+1<k$ and $n\le12m+19$, so $m^2\ge n-1$. Pause at $Y_0$ when the blank first reaches $(6,4)$ during the backwards traversal of $P$. The earlier teeth $0,\ldots,m-1$ have been traversed. The later teeth $m+1,\ldots,2m$ have yet to be visited.
+
+For left-to-right reading, mark the tile at $(4i+6,3)$ in each of these two groups of teeth. These tiles start in a common row, with the first group on the left. At the pause the first group has descended to height 2. The second is still at height 3, so all $m^2$ pairs across the groups have reversed order. At $U$ both groups have height 2, in their original order. Indeed $Q$ misses these destinations. For right-to-left reading use $(4i+8,3)$ instead. The first group now rises to height 4 before the second, again reversing all cross pairs and restoring them at the end. Neither destination group is touched by $Q$ or by the upper walk.
+
+On the path $T,Y_0,U$, the sum of the two inversion counts on the right of~\eqref{eq:twice} is at most $(n-1)(M_{\rowaxis}(U)+2)$. Subtracting $2m^2$ gives the required bound for both row readings.
+
+\subsection{Completion of the proof}
+
+All three tests accept $w$ at $U$, so $\J_{b,r}(U)=M(U)$. For $x$ on the selected shortest path from $S$ to $U$, prepending the portion from $x$ to $U$ gives
+\[
+ M(x)\le\J_{b,r}(x)\le\dist(x,U)+\J_{b,r}(U)=M(x).
+\]
+The distance assertions and the bound in bits were proved in Lemma~\ref{up:geo} and Section~\ref{up:join}. This completes Theorem~\ref{th:budget}. Equation~\eqref{eq:count} and the pattern cost bound give the expansion bounds of Theorem~\ref{th:main}, including $b=0,1$ where no linear conflict term is needed.\hfill\BlackBox

@@ -1,0 +1,540 @@
+{
+  "axioms": {
+    "GuideFour.both": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GuideFour.first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GuideFour.four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GuideFour.last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GuideFour.mixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GuideFour.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GuideFour.play": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GuideFour.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GuideFour.worst": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "modules": {
+    "FourBoards": {
+      "imports": [
+        "FourPaths",
+        "sparse.BoardParity",
+        "sparse.ExactLocal"
+      ],
+      "path": "formal/FourBoards.lean",
+      "sha256": "405c434a26ca0eb295375c2f2f8d15706bacf9ef151dbf7ff44622338e1a492f",
+      "warnings": []
+    },
+    "FourCheck": {
+      "imports": [
+        "models.UnitCost"
+      ],
+      "path": "formal/FourCheck.lean",
+      "sha256": "01253b5b9510108bea662a9a8f8093e50cd34f7cfb1fbc8b37b68da9303d4323",
+      "warnings": []
+    },
+    "FourPaths": {
+      "imports": [
+        "FourCheck"
+      ],
+      "path": "formal/FourPaths.lean",
+      "sha256": "643895b65e4d2dddc7f53ddeed698ebdf53ba5a1c89b32ffc91d7aecee8027d5",
+      "warnings": []
+    },
+    "LaneAcross": {
+      "imports": [
+        "LaneColor",
+        "LanePlane"
+      ],
+      "path": "formal/LaneAcross.lean",
+      "sha256": "f524b97bdc1787ba539d0e2cbc6b6d46ea6f40cf94cea0c137c398ca23d3a311",
+      "warnings": []
+    },
+    "LaneBase": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "formal/LaneBase.lean",
+      "sha256": "b7fcaef1854ad4321d887fd521b8e28ebbbe33856207088710e9a4ca8119ef95",
+      "warnings": []
+    },
+    "LaneColor": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "formal/LaneColor.lean",
+      "sha256": "782f69b20cc48b149985e5658354d68a53eeb2d0511cbab9ba62a6c9246e7a56",
+      "warnings": []
+    },
+    "LaneGroup": {
+      "imports": [
+        "LaneAcross"
+      ],
+      "path": "formal/LaneGroup.lean",
+      "sha256": "b2ce25cd32c737cec2b3d88145e9b8b93da7646f10664bdcee3a115b38241881",
+      "warnings": []
+    },
+    "LaneOdd": {
+      "imports": [
+        "LaneBase"
+      ],
+      "path": "formal/LaneOdd.lean",
+      "sha256": "be4f076a473f61c2bb075f6646e77c156adb7aea67c90db65b9663d7c0362422",
+      "warnings": []
+    },
+    "LanePlane": {
+      "imports": [
+        "LaneOdd"
+      ],
+      "path": "formal/LanePlane.lean",
+      "sha256": "c403054c3e93bfc456df8ade38eef8ba11b94ade3996b9d7529cb8703187ab39",
+      "warnings": []
+    },
+    "LocalTransport": {
+      "imports": [
+        "LaneGroup"
+      ],
+      "path": "formal/LocalTransport.lean",
+      "sha256": "fd136ec12975a988bd7aac6a52c67c5103649ef32cea6254287952678cbba71b",
+      "warnings": []
+    },
+    "RectCore": {
+      "imports": [],
+      "path": "audit/RectCore.lean",
+      "sha256": "dc5f28eb7081990484e8ccdd5a2f0a0286f33fabe781dde016039341cd39134a",
+      "warnings": []
+    },
+    "RectHall": {
+      "imports": [
+        "RectCore"
+      ],
+      "path": "audit/RectHall.lean",
+      "sha256": "f9718c60f586f02343a9c6bb8005a35fc86d756d1e783d19298a8789fae46a6e",
+      "warnings": []
+    },
+    "RectLayer": {
+      "imports": [
+        "RectHall"
+      ],
+      "path": "audit/RectLayer.lean",
+      "sha256": "4ac1204d4a0d0e66574282468d68968e30416d8710568d9220255d2d10498601",
+      "warnings": []
+    },
+    "SlideCore": {
+      "imports": [],
+      "path": "SlideCore.lean",
+      "sha256": "2f1fbc20210874716225bb3ed7902c68a6ee939e664ab0e419020b1da0124801",
+      "warnings": []
+    },
+    "SlideDiameter": {
+      "imports": [
+        "SlideFinite"
+      ],
+      "path": "audit/SlideDiameter.lean",
+      "sha256": "89f6cda825db5e0c9fb98307a7d6bd155099579ce850fe189e0ea6c4f49802c4",
+      "warnings": []
+    },
+    "SlideEnergy": {
+      "imports": [
+        "RectLayer",
+        "SlideFinish"
+      ],
+      "path": "audit/SlideEnergy.lean",
+      "sha256": "0460b9d279d3cdfa78f58164c046f05f78090f0fbc610a8cd2aa7144f9a264a6",
+      "warnings": []
+    },
+    "SlideFinish": {
+      "imports": [
+        "SlideParity"
+      ],
+      "path": "audit/SlideFinish.lean",
+      "sha256": "d7cc023c9aa6ff0fc889dc60792843e3694b732db2b877b1a770605e22467174",
+      "warnings": []
+    },
+    "SlideFinite": {
+      "imports": [
+        "SlideLower"
+      ],
+      "path": "audit/SlideFinite.lean",
+      "sha256": "5ae4e6fbb28c781159ac4215a3c0035d24c20c6a67a05de1b91cd6c4e2259cd1",
+      "warnings": []
+    },
+    "SlideLower": {
+      "imports": [
+        "SlideEnergy"
+      ],
+      "path": "audit/SlideLower.lean",
+      "sha256": "52194909cd5c83d96a69cb1ca3b4b4520df3091e782175b933e0f75076c50a83",
+      "warnings": []
+    },
+    "SlideParity": {
+      "imports": [
+        "SlideSign"
+      ],
+      "path": "audit/SlideParity.lean",
+      "sha256": "ce0bf973775ce92e7672a93cccb778d07135f6b395550feb85f9b0216dc2ef83",
+      "warnings": []
+    },
+    "SlideSign": {
+      "imports": [
+        "LocalTransport"
+      ],
+      "path": "audit/SlideSign.lean",
+      "sha256": "0e345915f332c79ee6567ca3fd8a8003b7284beecdb12846fc63894bba233d5f",
+      "warnings": []
+    },
+    "models.BlankNormal": {
+      "imports": [
+        "models.CoreOrder"
+      ],
+      "path": "models/BlankNormal.lean",
+      "sha256": "db896a89012513b5246f7810f3c4c5e4dd2ad8e5df407eb7ac61738b9ea5c25a",
+      "warnings": []
+    },
+    "models.CarrySort": {
+      "imports": [
+        "models.BlankNormal",
+        "models.GoodCargo",
+        "sparse.Delivery"
+      ],
+      "path": "models/CarrySort.lean",
+      "sha256": "bab667799686aa16473f97d066d9b3287d359193a83ccb5f32edcd4bdbe52723",
+      "warnings": []
+    },
+    "models.CoreOrder": {
+      "imports": [
+        "models.Tour"
+      ],
+      "path": "models/CoreOrder.lean",
+      "sha256": "b33e7ff7f4e000f00ee3cc83fc39c0ce52567ce4425d3468c332b34ffc4cee48",
+      "warnings": []
+    },
+    "models.GoodCargo": {
+      "imports": [
+        "models.CoreOrder"
+      ],
+      "path": "models/GoodCargo.lean",
+      "sha256": "dd885e5d999e80262341fbd872cfca02dfd207d3cb81c5498340d8d6177d5f3f",
+      "warnings": []
+    },
+    "models.GridPrefix": {
+      "imports": [
+        "models.GridTotal"
+      ],
+      "path": "models/GridPrefix.lean",
+      "sha256": "8c54ff98d552ba826a4ba9526b309a0cb17ae6b79c351336c386536532a0717e",
+      "warnings": []
+    },
+    "models.GridTotal": {
+      "imports": [
+        "models.Placement"
+      ],
+      "path": "models/GridTotal.lean",
+      "sha256": "78915022ebf77658b4d6f142c2a2ff0ab93c8c08bed31112fb866ffdf8981886",
+      "warnings": []
+    },
+    "models.Placement": {
+      "imports": [
+        "sparse.SharedGrid"
+      ],
+      "path": "models/Placement.lean",
+      "sha256": "8acd47e050ab85dff3d89b24038101c73ed4b0d8a82d3da5a752314f9d03c40e",
+      "warnings": []
+    },
+    "models.SharedBound": {
+      "imports": [
+        "SlideFinish",
+        "models.CarrySort"
+      ],
+      "path": "models/SharedBound.lean",
+      "sha256": "23a522cfe2f0799f854f3e50066b22820b96d1c5d6b97219769c28153f95800a",
+      "warnings": []
+    },
+    "models.Tour": {
+      "imports": [
+        "models.TourStep"
+      ],
+      "path": "models/Tour.lean",
+      "sha256": "859d02985fb2321fed1163559d5d4a6f79916b845404900d326a13fc6afdbcb7",
+      "warnings": []
+    },
+    "models.TourStep": {
+      "imports": [
+        "models.GridPrefix"
+      ],
+      "path": "models/TourStep.lean",
+      "sha256": "56d95dbafa043dd0bd2d5ada2628b30a05cda13f3e4c6d2e318c4a6f77c1e883",
+      "warnings": []
+    },
+    "models.UnitCost": {
+      "imports": [
+        "SlideDiameter",
+        "models.SharedBound"
+      ],
+      "path": "models/UnitCost.lean",
+      "sha256": "d46274028998ac03fb89f1cf6615c5dd1163808df7b8f69d8d1d54956e65d1a1",
+      "warnings": []
+    },
+    "sparse.Bank": {
+      "imports": [
+        "sparse.Sweep"
+      ],
+      "path": "sparse/Bank.lean",
+      "sha256": "d19f2f98162625fc1917aedc9da788671857b43223ae060de91f38de553d0200",
+      "warnings": []
+    },
+    "sparse.BoardParity": {
+      "imports": [
+        "SlideLower",
+        "sparse.BoardRoster",
+        "sparse.ExactSort"
+      ],
+      "path": "sparse/BoardParity.lean",
+      "sha256": "4f3492a539f7d6d8e93e5cc4f6582cd3fdb58c2dcf71fd47732178d932fec47a",
+      "warnings": []
+    },
+    "sparse.BoardRoster": {
+      "imports": [
+        "sparse.ExactOrbit",
+        "sparse.SampleTail"
+      ],
+      "path": "sparse/BoardRoster.lean",
+      "sha256": "c6a95e344b3ace6025d01f554906eda366864077b1ee71b2f80fff2ca3efe480",
+      "warnings": []
+    },
+    "sparse.BoundedLines": {
+      "imports": [
+        "sparse.LineAction"
+      ],
+      "path": "sparse/BoundedLines.lean",
+      "sha256": "46ef8ef91b4ca7c8faac1e546e443e2a682052d13b255d4509f5b216fcd95436",
+      "warnings": []
+    },
+    "sparse.BoxAux": {
+      "imports": [
+        "sparse.GridMap"
+      ],
+      "path": "sparse/BoxAux.lean",
+      "sha256": "6d847cce55eb9b510a1864cd72ba10ce6b07237e7ec17fdd20817036a0bf4a1e",
+      "warnings": []
+    },
+    "sparse.CrossAux": {
+      "imports": [
+        "sparse.BoxAux"
+      ],
+      "path": "sparse/CrossAux.lean",
+      "sha256": "efe32d494788202163fdf4840711d8d3758ee52cf0fb6860bd7af19bbf7b346d",
+      "warnings": []
+    },
+    "sparse.Delivery": {
+      "imports": [
+        "sparse.Displacement"
+      ],
+      "path": "sparse/Delivery.lean",
+      "sha256": "81fc5bdcd0bb2edf0699824135930d1e882648b1c89af5314d5512fa2d0eee58",
+      "warnings": []
+    },
+    "sparse.Displacement": {
+      "imports": [
+        "sparse.GridBank"
+      ],
+      "path": "sparse/Displacement.lean",
+      "sha256": "83fc7d1fcb0dbb55adf02f2b2b6fddb2e94f350582cd145926327ff4c1c7a6a4",
+      "warnings": []
+    },
+    "sparse.Dual": {
+      "imports": [
+        "sparse.Bank"
+      ],
+      "path": "sparse/Dual.lean",
+      "sha256": "427c02dab51d9b9ecd1914d3458694998861429817000e9fd5846019a222b7bc",
+      "warnings": []
+    },
+    "sparse.ExactJump": {
+      "imports": [
+        "SlideParity",
+        "sparse.BoxAux",
+        "sparse.ExactOrbit"
+      ],
+      "path": "sparse/ExactJump.lean",
+      "sha256": "c7b03d50b40f19c40ce67a212bc1082e90a4be448bb728d7d3036e2501d6f35e",
+      "warnings": []
+    },
+    "sparse.ExactLocal": {
+      "imports": [
+        "sparse.ExactSort"
+      ],
+      "path": "sparse/ExactLocal.lean",
+      "sha256": "01ad3e7b3c8eb1e24049354c61b0377b53221c0e04c9b479480231a385422602",
+      "warnings": []
+    },
+    "sparse.ExactMatch": {
+      "imports": [
+        "sparse.ExactJump"
+      ],
+      "path": "sparse/ExactMatch.lean",
+      "sha256": "88369748f383dc39f8394c4a8acb276f32a726832eaf29fd4be0c59adc7a7e41",
+      "warnings": []
+    },
+    "sparse.ExactOrbit": {
+      "imports": [
+        "SlideSign",
+        "models.BlankNormal",
+        "models.TourStep"
+      ],
+      "path": "sparse/ExactOrbit.lean",
+      "sha256": "a606f26a7d85df2fcd05c1ae515173741222db758693a5436b7423f5c387a232",
+      "warnings": []
+    },
+    "sparse.ExactSort": {
+      "imports": [
+        "sparse.ExactMatch"
+      ],
+      "path": "sparse/ExactSort.lean",
+      "sha256": "a9f97a01b6092c3d73a5ce7107e052c1ced653219ecb17b26855f001fcebdb92",
+      "warnings": []
+    },
+    "sparse.GridBank": {
+      "imports": [
+        "sparse.GridCost"
+      ],
+      "path": "sparse/GridBank.lean",
+      "sha256": "0e8938fd26e11ae29ed7d2a1dc629b0ebbf937e59ae15776446da3a83bb018cc",
+      "warnings": []
+    },
+    "sparse.GridCost": {
+      "imports": [
+        "sparse.GridEvent"
+      ],
+      "path": "sparse/GridCost.lean",
+      "sha256": "b2efa5c8a91a21216567e86b429aaab79c9a56a93f7d54e714b1cae6fa54f562",
+      "warnings": []
+    },
+    "sparse.GridEvent": {
+      "imports": [
+        "sparse.CrossAux"
+      ],
+      "path": "sparse/GridEvent.lean",
+      "sha256": "a9a9513c7813d0347e64476a8554ba033128e3700f3dad0a471bac636b9dc04a",
+      "warnings": []
+    },
+    "sparse.GridMap": {
+      "imports": [
+        "sparse.SharedGrid"
+      ],
+      "path": "sparse/GridMap.lean",
+      "sha256": "d3b57903ba82dc5edaa0d13a54bfbd540d7c52fffd4f3488df06eb7c7d570e2b",
+      "warnings": []
+    },
+    "sparse.LineAction": {
+      "imports": [
+        "sparse.SharedLine"
+      ],
+      "path": "sparse/LineAction.lean",
+      "sha256": "689e02a0fe7217e36f8024d7b6c13f7ffbeb022bdb3ed86c1697c1bc25b8fc63",
+      "warnings": []
+    },
+    "sparse.PipelineCost": {
+      "imports": [
+        "LocalTransport",
+        "sparse.Dual"
+      ],
+      "path": "sparse/PipelineCost.lean",
+      "sha256": "99c94d4e89c109ebdf6b403e210cefbf61370fed22b3b246e7f9be3d82632432",
+      "warnings": []
+    },
+    "sparse.SampleFlux": {
+      "imports": [
+        "sparse.PipelineCost"
+      ],
+      "path": "sparse/SampleFlux.lean",
+      "sha256": "45f58bd5f2d92d0aac99a71d71416a946b2e77b021a587dff423684316f21d2b",
+      "warnings": []
+    },
+    "sparse.SampleSpread": {
+      "imports": [
+        "sparse.SampleFlux"
+      ],
+      "path": "sparse/SampleSpread.lean",
+      "sha256": "b5b23cfb74e473cb81f88c705d92da300717d78f40a658d8b35d7981914ae595",
+      "warnings": []
+    },
+    "sparse.SampleTail": {
+      "imports": [
+        "sparse.SampleSpread"
+      ],
+      "path": "sparse/SampleTail.lean",
+      "sha256": "29af3caa2fa383315457d0735b1a27e5c900c17d241e59a321c6de096ab493db",
+      "warnings": []
+    },
+    "sparse.SharedGrid": {
+      "imports": [
+        "sparse.PipelineCost"
+      ],
+      "path": "sparse/SharedGrid.lean",
+      "sha256": "774daef3f12b12f0e27bfc6a613f4b812b2677a4878221a6bf3ac249d6236d2d",
+      "warnings": []
+    },
+    "sparse.SharedLine": {
+      "imports": [],
+      "path": "sparse/SharedLine.lean",
+      "sha256": "a88fc49d9db84ad0f172239322807cc5c37a409f67435cea0b037d3c924aa25d",
+      "warnings": []
+    },
+    "sparse.SlideNet": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "sparse/SlideNet.lean",
+      "sha256": "2b05af0c234cf7d5376756fef72f13bb8d29d99ea5e886ec0e0930c0bc350e7c",
+      "warnings": []
+    },
+    "sparse.Sweep": {
+      "imports": [
+        "sparse.BoundedLines",
+        "sparse.SlideNet"
+      ],
+      "path": "sparse/Sweep.lean",
+      "sha256": "30fded873b4ad8ec8a472d09d4c7d445d8c5cef4d200edd3403f11b0f8dcc5dc",
+      "warnings": []
+    }
+  },
+  "targets": [
+    "example"
+  ],
+  "threads_per_module": 1,
+  "trust": 0
+}

@@ -1,0 +1,1450 @@
+{
+  "axioms": {
+    "TransferAudit.answer_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.batch_spec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.bill_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.bounded_code": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.calls_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.encode_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.exhaustive_spec": [
+      "propext"
+    ],
+    "TransferAudit.from_game": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.layers_spec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.reverse_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.run_spec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.search_bill": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.short_output": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.side_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TransferAudit.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "modules": {
+    "AdapCharge": {
+      "imports": [
+        "AdapSearch"
+      ],
+      "path": "audit/AdapCharge.lean",
+      "sha256": "8f8a7a73178fd539fc8c91dd85677db19253b348c673417540620adea584773d",
+      "warnings": []
+    },
+    "AdapClock": {
+      "imports": [
+        "AdapCharge"
+      ],
+      "path": "audit/AdapClock.lean",
+      "sha256": "991f94859c0d0c7beb8dfee3fd54d7b0d4b9b03a1486ce692975c35f0122267d",
+      "warnings": []
+    },
+    "AdapMachine": {
+      "imports": [
+        "AdapTab"
+      ],
+      "path": "audit/AdapMachine.lean",
+      "sha256": "29d3bb0e80270e521ccd405ada66a882a4801d696d82afc1a37c0f9711772d91",
+      "warnings": []
+    },
+    "AdapSearch": {
+      "imports": [
+        "AdapMachine"
+      ],
+      "path": "audit/AdapSearch.lean",
+      "sha256": "ffa4c454235b72ca34e479d4a8f30ebad48123a4d2a4f6388e01ef13be48bc02",
+      "warnings": []
+    },
+    "AdapTab": {
+      "imports": [
+        "SizeSparse"
+      ],
+      "path": "audit/AdapTab.lean",
+      "sha256": "c607c7582486528c04f73caf25dfbba6bbcbb86d0468e017a3bcf7869a070dc4",
+      "warnings": []
+    },
+    "GateWordAligned": {
+      "imports": [
+        "GateWordFinal"
+      ],
+      "path": "audit/GateWordAligned.lean",
+      "sha256": "97aeb8509216b4d85bc034b50cdcfe66d6655e787dba8d82f3bfe200b1ecc83f",
+      "warnings": []
+    },
+    "GateWordBits": {
+      "imports": [
+        "PuzzleSizes"
+      ],
+      "path": "models/GateWordBits.lean",
+      "sha256": "aee0ab7a0f32a7a9391e2bc2b97140013cbf00464a85e66e7b7333556a776649",
+      "warnings": []
+    },
+    "GateWordCost": {
+      "imports": [
+        "GateWordVerify"
+      ],
+      "path": "models/GateWordCost.lean",
+      "sha256": "85060e41a8e31b776f825be2d3bb32e0ba811b1efcad082e31e7098d51a656e9",
+      "warnings": []
+    },
+    "GateWordFinal": {
+      "imports": [
+        "GateWordCost"
+      ],
+      "path": "models/GateWordFinal.lean",
+      "sha256": "f0c1e2d08df9c3000785689f70f0144a59a65b8324239b3d7cfb5f687c304906",
+      "warnings": []
+    },
+    "GateWordLoop": {
+      "imports": [
+        "GateWordPlay"
+      ],
+      "path": "models/GateWordLoop.lean",
+      "sha256": "f787f8e0735e204a8701e0c496ef370a677bb083114c8af886813a963362ed9d",
+      "warnings": []
+    },
+    "GateWordPlay": {
+      "imports": [
+        "GateWordBits"
+      ],
+      "path": "models/GateWordPlay.lean",
+      "sha256": "e8745e93556222d13078709a9bd2172ff79effca4ef166258d3a84a3f8c138b0",
+      "warnings": []
+    },
+    "GateWordSlide": {
+      "imports": [
+        "GateWordPlay"
+      ],
+      "path": "models/GateWordSlide.lean",
+      "sha256": "0f90a7bd65914aaf55f1ef267f254ba0f6c539846eac8e75a7a33f5bf049178b",
+      "warnings": []
+    },
+    "GateWordVerify": {
+      "imports": [
+        "GateWordLoop",
+        "GateWordSlide"
+      ],
+      "path": "models/GateWordVerify.lean",
+      "sha256": "5612f305af80501b758c212ce60dbce852e6ee8e9da5d2c6b721d164b8ee23ab",
+      "warnings": []
+    },
+    "LaneAcross": {
+      "imports": [
+        "LaneColor",
+        "LanePlane"
+      ],
+      "path": "formal/LaneAcross.lean",
+      "sha256": "f524b97bdc1787ba539d0e2cbc6b6d46ea6f40cf94cea0c137c398ca23d3a311",
+      "warnings": []
+    },
+    "LaneBase": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "formal/LaneBase.lean",
+      "sha256": "b7fcaef1854ad4321d887fd521b8e28ebbbe33856207088710e9a4ca8119ef95",
+      "warnings": []
+    },
+    "LaneColor": {
+      "imports": [
+        "SlideCore"
+      ],
+      "path": "formal/LaneColor.lean",
+      "sha256": "782f69b20cc48b149985e5658354d68a53eeb2d0511cbab9ba62a6c9246e7a56",
+      "warnings": []
+    },
+    "LaneGroup": {
+      "imports": [
+        "LaneAcross"
+      ],
+      "path": "formal/LaneGroup.lean",
+      "sha256": "b2ce25cd32c737cec2b3d88145e9b8b93da7646f10664bdcee3a115b38241881",
+      "warnings": []
+    },
+    "LaneOdd": {
+      "imports": [
+        "LaneBase"
+      ],
+      "path": "formal/LaneOdd.lean",
+      "sha256": "be4f076a473f61c2bb075f6646e77c156adb7aea67c90db65b9663d7c0362422",
+      "warnings": []
+    },
+    "LanePlane": {
+      "imports": [
+        "LaneOdd"
+      ],
+      "path": "formal/LanePlane.lean",
+      "sha256": "c403054c3e93bfc456df8ade38eef8ba11b94ade3996b9d7529cb8703187ab39",
+      "warnings": []
+    },
+    "LocalTransport": {
+      "imports": [
+        "LaneGroup"
+      ],
+      "path": "formal/LocalTransport.lean",
+      "sha256": "fd136ec12975a988bd7aac6a52c67c5103649ef32cea6254287952678cbba71b",
+      "warnings": []
+    },
+    "PuzzleSizes": {
+      "imports": [
+        "RectDiameter",
+        "SizeAdvice",
+        "SlideDiameter"
+      ],
+      "path": "audit/PuzzleSizes.lean",
+      "sha256": "24911745910df46c3a2012b83d8e1163eebc60c849a56847a8a62bca4cf0cb81",
+      "warnings": []
+    },
+    "PuzzleTransfer": {
+      "imports": [
+        "AdapClock",
+        "PuzzleSizes"
+      ],
+      "path": "audit/PuzzleTransfer.lean",
+      "sha256": "a76b934746b790fd6063ee5f157f708f1e39c4bf3922ba5f330c3974ba83cb98",
+      "warnings": []
+    },
+    "RectCore": {
+      "imports": [],
+      "path": "audit/RectCore.lean",
+      "sha256": "dc5f28eb7081990484e8ccdd5a2f0a0286f33fabe781dde016039341cd39134a",
+      "warnings": []
+    },
+    "RectCross": {
+      "imports": [
+        "RectPairs"
+      ],
+      "path": "audit/RectCross.lean",
+      "sha256": "0e8b0c0e2dfcc94110825abb16ea4f185135c7422bba1e38139139a547760cbd",
+      "warnings": []
+    },
+    "RectDiameter": {
+      "imports": [
+        "RectLower"
+      ],
+      "path": "audit/RectDiameter.lean",
+      "sha256": "97fd3cc2d5a5a99aa876138cef6d2ed8b2e288eb791f0e8bc7261bfa61014e93",
+      "warnings": []
+    },
+    "RectHall": {
+      "imports": [
+        "RectCore"
+      ],
+      "path": "audit/RectHall.lean",
+      "sha256": "f9718c60f586f02343a9c6bb8005a35fc86d756d1e783d19298a8789fae46a6e",
+      "warnings": []
+    },
+    "RectInvol": {
+      "imports": [
+        "RectCore"
+      ],
+      "path": "audit/RectInvol.lean",
+      "sha256": "f62298ae4891818ebc517fcd168c54cc3f61f8134b3903ed430f5139460e03b3",
+      "warnings": []
+    },
+    "RectLayer": {
+      "imports": [
+        "RectHall"
+      ],
+      "path": "audit/RectLayer.lean",
+      "sha256": "4ac1204d4a0d0e66574282468d68968e30416d8710568d9220255d2d10498601",
+      "warnings": []
+    },
+    "RectLower": {
+      "imports": [
+        "RectPotential"
+      ],
+      "path": "audit/RectLower.lean",
+      "sha256": "e6db06d11c8fdbc4fe7c599ce29504bd74bcf52206dbfcc08aaaccce35786238",
+      "warnings": []
+    },
+    "RectMoves": {
+      "imports": [
+        "RectLayer",
+        "Sweep"
+      ],
+      "path": "audit/RectMoves.lean",
+      "sha256": "4520b6c7b37a8c55e4800162767dc7a7e012e5add4f9b7571115dd6e296d2197",
+      "warnings": []
+    },
+    "RectPacket": {
+      "imports": [
+        "RectInvol"
+      ],
+      "path": "audit/RectPacket.lean",
+      "sha256": "d060fa7abe1a42575259254dc8c703cff0f2e9f8671b4f5e93d4c8789f157bb9",
+      "warnings": []
+    },
+    "RectPairs": {
+      "imports": [
+        "RectSweep"
+      ],
+      "path": "audit/RectPairs.lean",
+      "sha256": "c8b118606e400ead77055a3dd4e303129df056d04209fffa60ab3126b773b00f",
+      "warnings": []
+    },
+    "RectPotential": {
+      "imports": [
+        "RectUpper"
+      ],
+      "path": "audit/RectPotential.lean",
+      "sha256": "7d4894da4ffb47b17e6d57db25504f0d0884fe19962c5ad6d03bdfc1135fc47c",
+      "warnings": []
+    },
+    "RectRadius": {
+      "imports": [
+        "RectCross"
+      ],
+      "path": "audit/RectRadius.lean",
+      "sha256": "50f965abe12f594f4f5701ba023cc6eca8cdaef44e761d88a3833b8bbc8e616d",
+      "warnings": []
+    },
+    "RectSweep": {
+      "imports": [
+        "RectMoves",
+        "RectPacket"
+      ],
+      "path": "audit/RectSweep.lean",
+      "sha256": "d68cc3596bad32dd01fa6ef6ebbcab74cfb5ce39e0a7f8eeae5e3765c03c7801",
+      "warnings": []
+    },
+    "RectUpper": {
+      "imports": [
+        "RectRadius"
+      ],
+      "path": "audit/RectUpper.lean",
+      "sha256": "eae33436e53e6f0306f5f5e13a3e0ca990f1ce466e23ff542980a29eb16c263d",
+      "warnings": []
+    },
+    "SatCircuit": {
+      "imports": [
+        "SizeCodec"
+      ],
+      "path": "audit/SatCircuit.lean",
+      "sha256": "a69cb48fb89e9bea4da00445cce73b11e40cd607f45c71a8006b8ee9d9c1cdec",
+      "warnings": []
+    },
+    "SizeAdvice": {
+      "imports": [
+        "SizeCodec"
+      ],
+      "path": "audit/SizeAdvice.lean",
+      "sha256": "1ee9a742542e2e0c5d76ac4846708ffe02743a145d84761fc8598b3f41af2fba",
+      "warnings": []
+    },
+    "SizeBoundary": {
+      "imports": [
+        "SizeBounds"
+      ],
+      "path": "audit/SizeBoundary.lean",
+      "sha256": "860a6285392be55d486698b8cef14ba5eab93b170a423c789cfcc74b240875a6",
+      "warnings": []
+    },
+    "SizeBounds": {
+      "imports": [
+        "SizeClock"
+      ],
+      "path": "audit/SizeBounds.lean",
+      "sha256": "0035fec799b1366f4df0d09b38cdb75bd66c5477d55ced8563e724eff3073ad4",
+      "warnings": []
+    },
+    "SizeClock": {
+      "imports": [
+        "SizePrune"
+      ],
+      "path": "audit/SizeClock.lean",
+      "sha256": "6fd843a3a30e8266ef7c8c6c9eae5bfd81ed232ac0fa6cea729ef38014f1436b",
+      "warnings": []
+    },
+    "SizeCodec": {
+      "imports": [
+        "Threshold"
+      ],
+      "path": "audit/SizeCodec.lean",
+      "sha256": "4c1dbfd4bc1844edd0a19babff558b9ea75c3b8e8121390ceffb0e21b81daf28",
+      "warnings": []
+    },
+    "SizeCompile": {
+      "imports": [
+        "SatCircuit",
+        "SizeAdvice"
+      ],
+      "path": "audit/SizeCompile.lean",
+      "sha256": "e7d257ae5c4623c7d6ecb40ca99f06fa8023ad528bca42f76d3d5a4e811b6350",
+      "warnings": []
+    },
+    "SizePrune": {
+      "imports": [
+        "SizeCompile"
+      ],
+      "path": "audit/SizePrune.lean",
+      "sha256": "520a3d6947cdd7b5bf3e647fbc146a47b801fc6285ab46a4b6f3050d890f2009",
+      "warnings": []
+    },
+    "SizeSparse": {
+      "imports": [
+        "SizeBoundary"
+      ],
+      "path": "audit/SizeSparse.lean",
+      "sha256": "100a92d4f2e24062ca6da637fbc3ad3195b8a7e48398fd59870b20cfc1a755c0",
+      "warnings": []
+    },
+    "SlideCore": {
+      "imports": [],
+      "path": "SlideCore.lean",
+      "sha256": "2f1fbc20210874716225bb3ed7902c68a6ee939e664ab0e419020b1da0124801",
+      "warnings": []
+    },
+    "SlideDiameter": {
+      "imports": [
+        "SlideFinite"
+      ],
+      "path": "audit/SlideDiameter.lean",
+      "sha256": "89f6cda825db5e0c9fb98307a7d6bd155099579ce850fe189e0ea6c4f49802c4",
+      "warnings": []
+    },
+    "SlideEnergy": {
+      "imports": [
+        "RectLayer",
+        "SlideFinish"
+      ],
+      "path": "audit/SlideEnergy.lean",
+      "sha256": "0460b9d279d3cdfa78f58164c046f05f78090f0fbc610a8cd2aa7144f9a264a6",
+      "warnings": []
+    },
+    "SlideFinish": {
+      "imports": [
+        "SlideParity"
+      ],
+      "path": "audit/SlideFinish.lean",
+      "sha256": "d7cc023c9aa6ff0fc889dc60792843e3694b732db2b877b1a770605e22467174",
+      "warnings": []
+    },
+    "SlideFinite": {
+      "imports": [
+        "SlideLower"
+      ],
+      "path": "audit/SlideFinite.lean",
+      "sha256": "5ae4e6fbb28c781159ac4215a3c0035d24c20c6a67a05de1b91cd6c4e2259cd1",
+      "warnings": []
+    },
+    "SlideLower": {
+      "imports": [
+        "SlideEnergy"
+      ],
+      "path": "audit/SlideLower.lean",
+      "sha256": "52194909cd5c83d96a69cb1ca3b4b4520df3091e782175b933e0f75076c50a83",
+      "warnings": []
+    },
+    "SlideParity": {
+      "imports": [
+        "SlideSign"
+      ],
+      "path": "audit/SlideParity.lean",
+      "sha256": "ce0bf973775ce92e7672a93cccb778d07135f6b395550feb85f9b0216dc2ef83",
+      "warnings": []
+    },
+    "SlideSign": {
+      "imports": [
+        "LocalTransport"
+      ],
+      "path": "audit/SlideSign.lean",
+      "sha256": "0e345915f332c79ee6567ca3fd8a8003b7284beecdb12846fc63894bba233d5f",
+      "warnings": []
+    },
+    "Sweep": {
+      "imports": [],
+      "path": "audit/Sweep.lean",
+      "sha256": "e01fe8b1d6a2352e4485849fedf9841bf8557e294a25a1587dbc9128dbd38935",
+      "warnings": []
+    },
+    "Threshold": {
+      "imports": [],
+      "path": "audit/Threshold.lean",
+      "sha256": "3842a042ca9e06a7f40e5a4320c55332a8b03bf153cf6045c7fbfb52f763d2fc",
+      "warnings": []
+    },
+    "TransferAudit": {
+      "imports": [
+        "GateWordAligned",
+        "PuzzleTransfer"
+      ],
+      "path": "TransferAudit.lean",
+      "sha256": "0aae994a7f7c917624b712c0bd0f0d3aff63cf17963323c597552caea286616a",
+      "warnings": []
+    }
+  },
+  "printed": {
+    "AdapCharge": {
+      "SizeGate.Adaptive.create_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.measured_eq": [
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.rows_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.steps_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.timed_eqM": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AdapClock": {
+      "SizeGate.Adaptive.bound_size": [
+        "propext"
+      ],
+      "SizeGate.Adaptive.layer_price": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.poly_search": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AdapMachine": {
+      "SizeGate.Adaptive.answer_ok": [
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.trial_equiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.trial_full": [
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.trial_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AdapSearch": {
+      "SizeGate.Adaptive.rows_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.rows_sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.search_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "AdapTab": {
+      "SizeGate.Adaptive.table_len": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Adaptive.true_key": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "GateWordAligned": {
+      "SizeGate.Word.Aligned.binary_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.Aligned.gate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.Aligned.unary_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "GateWordBits": {
+      "SizeGate.Word.decode_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.scan_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "GateWordCost": {
+      "SizeGate.Word.binary_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.binary_lengths": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.tally": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.unary_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "GateWordFinal": {
+      "SizeGate.Word.binary_gate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.loops": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.slides": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.unary_gate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "GateWordLoop": {
+      "SizeGate.Word.Loop.correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.Loop.sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.Loop.spell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "GateWordPlay": {
+      "SizeGate.Word.Game.binary_words": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.Game.test_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "GateWordSlide": {
+      "SizeGate.Word.Slide.correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.Slide.sound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.Slide.spell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "GateWordVerify": {
+      "SizeGate.Word.loops": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.slides": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.Word.verified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LaneAcross": {
+      "SlideCore.Lane.odd_hop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LaneGroup": {
+      "SlideCore.Lane.Triple.tricycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LaneOdd": {
+      "SlideCore.Lane.Pair.odd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LanePlane": {
+      "SlideCore.Lane.Plane.horizontal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LocalTransport": {
+      "SlideCore.local_transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PuzzleSizes": {
+      "SizeGate.loopover_advice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.loopover_gate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.slider_advice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.slider_gate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "PuzzleTransfer": {
+      "SizeGate.either_unary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.loop_adaptive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.loop_binary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.loop_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.one_search": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.slide_adaptive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.slide_binary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.slide_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectCross": {
+      "Rect.elbow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.two_sw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectDiameter": {
+      "Rect.exists_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.linear_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.pair_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.unique_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectHall": {
+      "Rect.color": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.hist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.regular_match": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectInvol": {
+      "Rect.factors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.join": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectLayer": {
+      "Rect.layer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.mass_reindex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectLower": {
+      "Rect.shifted_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.shifted_word": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.span_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectMoves": {
+      "Rect.Short.mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.Steps.rev": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectPacket": {
+      "Rect.packet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectPairs": {
+      "Rect.col_ref": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.row_ref": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectPotential": {
+      "Rect.energy_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectRadius": {
+      "Rect.strip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.two_balls": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectSweep": {
+      "Rect.comm_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.pair_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.unpack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RectUpper": {
+      "Rect.balls_connected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.between": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.even_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Rect.upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SatCircuit": {
+      "SizeGate.restrict_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.size_restrict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.takeWitness_exists": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SizeAdvice": {
+      "SizeGate.active.unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.answer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.fetch_pack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.logarithmic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SizeBoundary": {
+      "SizeGate.conjunction_fails": [
+        "propext"
+      ],
+      "SizeGate.hidden_growth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.hidden_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.hidden_reduction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.negative_fails": []
+    },
+    "SizeBounds": {
+      "SizeGate.binary_clock": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.binary_saving": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.poly_search": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SizeClock": {
+      "SizeGate.bucket_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.timed_solve_eq": [
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.trace_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.unary_clock": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SizeCodec": {
+      "SizeGate.canonical": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.gate_spelling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.parse_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SizeCompile": {
+      "SizeGate.compiled_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.lines_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.meaning_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SizePrune": {
+      "SizeGate.binary_search": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.unary_karp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.unary_search": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SizeSparse": {
+      "SizeGate.dense_no": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.dense_yes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.from_capped": [
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.rank_injective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.rank_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SizeGate.to_capped": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideDiameter": {
+      "SlideCore.cubic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.cubic_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.cubic_large": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideEnergy": {
+      "SlideCore.Finishing.box_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.Finishing.work_run": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideFinish": {
+      "SlideCore.Finishing.two_ready": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.sparse_finish": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideFinite": {
+      "SlideCore.Finishing.finite_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideLower": {
+      "SlideCore.Finishing.hard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.Finishing.lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideParity": {
+      "SlideCore.Finishing.no_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SlideCore.Finishing.residual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SlideSign": {
+      "SlideCore.Finishing.sign_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Sweep": {
+      "TorusSweep.correction": [],
+      "TorusSweep.pair_sweep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TorusSweep.total_length": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Threshold": {
+      "Threshold.active_key": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Threshold.advice_window": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Threshold.balance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Threshold.balanced_decision": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Threshold.bucket_good": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Threshold.frontier_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Threshold.prune_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Threshold.savings": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Threshold.signed_key": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "Threshold.witness_decision": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "TransferAudit": {
+      "TransferAudit.answer_iff": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.batch_spec": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.bill_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.bounded_code": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.calls_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.encode_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.exhaustive_spec": [
+        "propext"
+      ],
+      "TransferAudit.from_game": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.layers_spec": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.quadratic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.reverse_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.run_spec": [
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.search_bill": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.short_output": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.side_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "TransferAudit.transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "targets": [
+    "transfer"
+  ],
+  "threads_per_module": 1,
+  "trust": 0
+}

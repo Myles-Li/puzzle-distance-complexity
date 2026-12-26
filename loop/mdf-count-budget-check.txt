@@ -1,0 +1,719 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+loop/MDFRoute.lean  SHA256=7c539f8c48be0967a418e03f6ef6396b621f641fab0d2062bd68413f5f453dc4
+proof/Contact.lean  SHA256=d4736071436725047afa7e1402fcab8ac2e35a2360bf08fd14123665eba1bd01
+'Junction.linked_after' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Junction.local_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.rate_step' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Junction.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Junction.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+diameter/ContactTree.lean  SHA256=4af69122c4aa3a99d5aca0126360fb2fd07b3afa3ae750c43eedfe3d693e7fe3
+diameter/Marked.lean  SHA256=f31651434950ba14359f5699c6c0e408e04ad6975cc08e28db11aece9a9f3c03
+'Marked.zeros' does not depend on any axioms
+'Marked.dual_rail' does not depend on any axioms
+'Marked.binary_clause' does not depend on any axioms
+'Marked.clause' does not depend on any axioms
+'Marked.crossing' does not depend on any axioms
+'Marked.exclusive_wire' does not depend on any axioms
+'Marked.clause_visit' does not depend on any axioms
+'Marked.internal_choice' does not depend on any axioms
+'Marked.subdivision_choice' does not depend on any axioms
+'Marked.matched_contraction' does not depend on any axioms
+'Marked.pair_exclusion' does not depend on any axioms
+'Marked.connected_to_directed' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Marked.matched_to_tree' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Marked.next_injective' depends on axioms: [propext]
+'Marked.next_surjective' depends on axioms: [propext]
+'Marked.pins_disjoint' depends on axioms: [propext]
+'Marked.terminal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marked.guard_iff' does not depend on any axioms
+diameter/DirectedTRVB.lean  SHA256=3ef29ee39f42a42869de8cbdca22e08706e83c67e5eb413d706da76eb88790d9
+diameter/TRVBEnum.lean  SHA256=2ffcf4a4473da2342f88b32a557d73340354ad010c6ac1f7b5192c59632e80d3
+loop/MDFNet.lean  SHA256=54b919c301bc998a94d3d9b478b2a10646c3633aa7d8ad5f3cd64c2cc7463a61
+'MDFlow.Valid.unique' does not depend on any axioms
+shared/MDScene.lean  SHA256=9fc104e64eaa14b0429223cd28c73d43878ad57dc7071eda277470413a4ee5a1
+loop/MDFWide.lean  SHA256=7109ee8beae3d1a1a1ca31aeabf837312a92ee0b659e860582d5d9cf28c061c8
+loop/MDFChrono.lean  SHA256=3cfb15fbab61adfe0f76a98809d8e0514cd5801555779f7c4da5d5b6baa6581e
+loop/MDFTable.lean  SHA256=f49b7ccc385d206414dc2953d3016b11c1bb9f8f72e76d6a7c67822a7949fb03
+'MDFlow.Partition.left' depends on axioms: [propext, Quot.sound]
+'MDFlow.Partition.right' depends on axioms: [propext, Quot.sound]
+loop/MDFExpand.lean  SHA256=f2958f61b584e97fa49ef2b53fc5f52667f3404e3ee6b0369481dfd7a11c7976
+'MDFlow.Expansion.route' depends on axioms: [propext, Quot.sound]
+'MDFlow.Depth.run' depends on axioms: [propext]
+loop/MDFOpened.lean  SHA256=14355c4fb99bbc7126d828e25c55ec3daa598199c0ef36ba6b6fda9abf59fb5c
+'MDFlow.Expansion.opened' depends on axioms: [propext]
+'MDFlow.Route.clean' depends on axioms: [propext]
+loop/MDFEnums.lean  SHA256=20e963efd04236369b39985b9537584ffe6d3759bab039ea6ba0d773878d6c65
+'MDFlow.finite_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFSchema.lean  SHA256=0808d774536b12ae293363d6ee7e6e97fceaec9e02e868df046a9251d3f87e8e
+'MDFlow.Schema.pool_clean' depends on axioms: [propext, Quot.sound]
+loop/MDFInstall.lean  SHA256=770d56d500219ee34bfa186c7a3b2aca132940eb3e7d80f0b4d07d73187f36c7
+'MDFlow.Schema.partition' depends on axioms: [propext, Quot.sound]
+loop/MDFDepth.lean  SHA256=9549cf3595216bc0fe7cb48b0430150ca717c36e26b4b9593f0be341afa4eb79
+'MDFlow.Schema.route' depends on axioms: [propext, Quot.sound]
+loop/MDFTime.lean  SHA256=f14e9a0f83a1e5e457e6fb67441cded137a02b00b3f96775bfbc0d2878fc5315
+'MDFlow.Schema.on_time' depends on axioms: [propext, Quot.sound]
+'MDFlow.Schema.all_ports' depends on axioms: [propext, Quot.sound]
+loop/MDFLogic.lean  SHA256=f3d67f0ef26bf370c465c7745fa8db515dfe0dc2dd53cb1dff2e95c31010a720
+'MDFlow.Schema.possible' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFMonotone.lean  SHA256=9897af61dbfa62227f7c979d08924e31dc5ccdae11e7a068babdca2704a50d0e
+'MDFlow.Triple.equivalent' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Triple.backup' depends on axioms: [propext, Quot.sound]
+loop/MDFInput.lean  SHA256=c4344aa7ee5993436e0f0bd17de6064eca8cb7ff00af371469ca101fa24177c8
+'MDFlow.Input.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFSubroute.lean  SHA256=aea8a5c51fe8da722403ace0e7b8cf2c17838e3dec03cbca6f628d507ac5df87
+'MDFlow.WideRun.unsplit' depends on axioms: [propext]
+'MDFlow.Route.subdivide' depends on axioms: [propext]
+loop/MDFSubdivision.lean  SHA256=debd4de2636a7acace911d099fd5f03a9b5b45134aeb966747a5919e5d4d8162
+'MDFlow.Valid.widen' depends on axioms: [propext, Quot.sound]
+'MDFlow.WideValid.erase' depends on axioms: [propext]
+'MDFlow.WideValid.rebuild' depends on axioms: [propext, Quot.sound]
+'MDFlow.subdivision' depends on axioms: [propext, Quot.sound]
+loop/MDFCompile.lean  SHA256=9a76885bb0afdc1d0008be67f7eb9982f1d6ef09069b8722ff10d947ba8f276f
+'MDFlow.Input.equivalent' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.backup' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.linear' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFCount.lean  SHA256=16ca484bc6fe50edc414be3277eb08b4c2b1aeae17234a8321c0c3a5bc1b4c7c
+'MDFlow.valid_length' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.wide_length' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFBridge.lean  SHA256=7665a66bb8186755f983a34e0c659046a14a7d271b63f73bc3f66862b4e0ab90
+'MDFlow.Input.wide_equivalent' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.wide_backup' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.wide_trace_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.compile' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFWitness.lean  SHA256=dd18f4798cddaa0f42e2288420f75f0d585410ca80c3c2eb5f2f920559a0b354
+'MDFlow.Input.solution' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFRecover.lean  SHA256=c54b1b1c6a6f147a987c94a514be9a535a2a45efa7fec35059db723a1605a67b
+'MDFlow.Input.recover' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.accepted' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFExamples.lean  SHA256=ecd15b379fd7b9881c122b21f69cceda023a59ea12df9d132e62ce864f97d252
+(true, false, true, false)
+(189, 189, 33, 41)
+'MDFlow.Input.Examples.sizes' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.Examples.empty_formula' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Input.Examples.empty_clause' depends on axioms: [propext, Quot.sound, Classical.choice]
+shared/MDBudget.lean  SHA256=c9466963187af6368e28945bab38b769128bbc739fcfebab1800816a4c1e23af
+loop/MDFScan.lean  SHA256=185497d2ceb0424c7902a174a782b7b90efc3ba5b946c261ab5dea17e342c0ee
+'MDBudget.Input.collect_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDBudget.Input.get_ok' depends on axioms: [propext]
+loop/MDFNames.lean  SHA256=c093ea262146501a51190ac1039053965ac043368ba72daca6586b9799573d13
+'MDBudget.Input.literal_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFHomeBill.lean  SHA256=642dff8b0dc06c999f4bc8d74a2c0f451d4e0c3f03ebab14c2ea55c39b9623a1
+'MDBudget.Input.belongs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFLists.lean  SHA256=36a89256d8abf0f7cd4dab129e79ba859a3bb029ac2cf8ac5265967b9ef6fecc
+'MDBudget.Input.finiteWith_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.Input.union_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFEnumerate.lean  SHA256=0273debc713ba16e5801c89cb8346c28784097776408ad20eac4196685d9b337
+'MDBudget.Input.taps_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFCodeBill.lean  SHA256=bccc610ed21bb3c36f787281fcbb03925cafc1163b95728acd7885d9ea162d88
+'MDBudget.Input.code_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFFlatten.lean  SHA256=3528a1f0cbdb280d14e838b2bff403d294711df1c013dd3913406935cbd29bf6
+'MDBudget.Input.flat_lookup' depends on axioms: [propext, Quot.sound]
+'MDBudget.Input.flat_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFWireBill.lean  SHA256=38fe07a15d263f1c199cf9d2d8cfbcce6161b523c9acac2eb0c24ebb14907421
+'MDBudget.Input.wire_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDBudget.Input.wiresLen' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFTraceBill.lean  SHA256=9da92a6616d45a6e3874d55826388bf39d174f038103d5ca8c6c2b5d145e6fcd
+'MDBudget.Input.walk_val' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.Input.trace_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFBudget.lean  SHA256=89d705ba8f97c6f3fd550445877f86acbd06362c77288d49e8b7c20bd4ccf129
+'MDBudget.Input.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDBudget.Input.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFPrice.lean  SHA256=fcddff2a317ce39243923d0c0abb8371674d1ae4272f0a8c7a62c666a914bf64
+(9, 3, 34, 33, 2201, 4522)
+(11, 4, 42, 41, 3644, 65837)
+(25, 9, 94, 93, 17534, 255566)
+(51, 18, 190, 189, 74309, 644149)
+'MDBudget.Input.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFBip.lean  SHA256=999e85bf35b0fbb0acc661f416dcb0f43739efcf2c3af5a1be61ae610ecd2fec
+'MDFlow.Bip.partition' depends on axioms: [propext, Quot.sound]
+loop/MDFBipExpand.lean  SHA256=1c250603e0fb95c737cac35f3b5ae296ba17791e3f4c747c6e3b1fb715b86677
+'MDFlow.Bip.route' depends on axioms: [propext, Quot.sound]
+'MDFlow.Bip.every' depends on axioms: [propext, Quot.sound]
+loop/MDFBipartite.lean  SHA256=b1b56cf3636f95b316c77a2c708806fe200e2184a1d1cdcc46b127475baf8d47
+'MDFlow.Bip.forward' depends on axioms: [propext, Quot.sound]
+'MDFlow.Bip.recover' depends on axioms: [propext, Quot.sound]
+'MDFlow.Bip.known' depends on axioms: [propext, Quot.sound]
+'MDFlow.Bip.size' depends on axioms: [propext, Quot.sound]
+loop/MDFBipRows.lean  SHA256=ffa5fa6e6560febf03dd4b67e2ba68f2b886ff0001a3dbe793592414fe32b1aa
+'MDBudget.Bipartite.body_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFBipWires.lean  SHA256=36b356fd9b662dde19f629ac20b2fd131bc5a3cba8520756a3e3e9ac0f79035f
+'MDBudget.Bipartite.wire_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.Bipartite.wiresLen' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFBipTrace.lean  SHA256=0955ae8dfc1a30064601e5b66ca0f31d2c09493dcd9ad315feac27569297f654
+'MDBudget.Bipartite.trace_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFBipBudget.lean  SHA256=58915cd6a9c7cd9bb4230330f391bbd8277c1777355b6cb0845875943a34a4fd
+'MDBudget.Bipartite.correct' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.Bipartite.polynomial' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.Bipartite.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFBits.lean  SHA256=f98473495bc565ef35b77de68f20c981d451afcc51640326b929f58ed920d77f
+'MDFlow.Bip.transfer' depends on axioms: [propext, Quot.sound]
+loop/MDFVectors.lean  SHA256=30876be41a7af5ab2e21c06ea725be466139d744798e1c5c437a0720f2257288
+'MDFlow.Bip.Card.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDFlow.Bip.bits_apart' depends on axioms: [propext, Quot.sound]
+'MDFlow.Bip.independent_card' depends on axioms: [propext, Quot.sound]
+loop/MDFDigit.lean  SHA256=69104b9283370f1c84c959190ded0e21d8959299c24bdf94c9b15a98b8406d6b
+'MDFlow.Bip.recover_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFFibers.lean  SHA256=f714f7d7c9ae0c304310dd4d1ff22a6794aad06f3a207c2bd297fe9ab52c6b3d
+'MDFlow.Bip.count_by_fiber' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFGroups.lean  SHA256=102f03f5de5bc749cd6e29a27c3519d406dc8786ec2b72e926eb7aead40a66a0
+'MDFlow.Bip.Source.full' depends on axioms: [propext, Quot.sound]
+loop/MDFLift.lean  SHA256=5a56db651ddb89144b630ce8a666672f6a4718ab7d23c39aa104e4344fd0e7e2
+'MDFlow.Bip.Source.sizes' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Bip.Source.power_sum' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFProductBill.lean  SHA256=189ffd73cee43dfc6012d6740de65eeb3df2eaafb6ed600b59761c5092f0a54b
+'MDBudget.FromTriple.prodP_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFTripleRows.lean  SHA256=4982dc9a61077938d5b82d259ce5bb94e06ce0f7f87f1ad8e04d0cf8d09ba1be
+'MDBudget.FromTriple.copies_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.FromTriple.group_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFTripleRight.lean  SHA256=8992a7cf66685a7878c802fc5ec7489feb4704f8506d2f234c788477ddd11670
+'MDBudget.FromTriple.right_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFTripleSlots.lean  SHA256=c690add815e8147e12b00888e1ccbcd9c15f9e2847bb9eb5308cec01bcfa60c1
+'MDBudget.FromTriple.slots_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFTripleRay.lean  SHA256=659443008d08c295e38b98c9ac6e5f52e1b4d81afb56e8d695d0503d82784db4
+'MDBudget.FromTriple.rays_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFTripleEdges.lean  SHA256=6487fa5433b8fc1b39452c0d58d70009adad80b0798b41802138928659e095af
+'MDBudget.FromTriple.graph_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFTripleBudget.lean  SHA256=0f39fcbb082dfd3411572e60bfcd83aab6b9edbf8c4b73f0ef551207ca7a7f58
+'MDBudget.FromTriple.polynomial' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.FromTriple.correct' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFAnswerTape.lean  SHA256=1799fffe9f42b59dbe66d6433083faddab90291e40fc5384f9f7a8defde56f9a
+'MDBudget.Binary.bits_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDBudget.Binary.block_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFExact.lean  SHA256=849aa905203682b5fe078f3a535a9dacab6e26eae44887b47761aa8db742b240
+'MDFlow.Bip.Source.precise' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Bip.Source.count' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFFormulaCount.lean  SHA256=db919ea695fd598c2485b9168bcbb9420333d76baa11898d51833156b0195fd6
+'MDFlow.Bip.Source.sat_card' depends on axioms: [propext, Quot.sound]
+'MDFlow.Bip.Source.bit_value' depends on axioms: [propext, Quot.sound, Classical.choice]
+shared/MDVPiece.lean  SHA256=fb72102bd76213449962c90594064368f0b9a03ea18390a4f89e16902576e88d
+shared/MDWords.lean  SHA256=35530f8f3e791595374fdfddcb0f78edc15a601660ac3514f971c61278931bba
+shared/MDWell.lean  SHA256=49577706fb52cb63cce74eb7fb67cbe110dcca716c22f9295a424e0c66942196
+shared/MDTrailWord.lean  SHA256=1a321ead71ba8fdbaf9bffef767d396ef8f0ed93bc37b922a745c84831f1df3a
+reduction/MDVMount.lean  SHA256=89462e479aa30d9e944ea1324f454be09e609de37fb445c14d508b2aaadabf71
+'MDVisit.mount_legal_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.mount_extra_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVWell.lean  SHA256=0d159020bce95835688fc88c6d1a51677dbbfb4627f35dac14b88b7b306e56b1
+'MDVisit.well_tap' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.well_backup' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.well_clock' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.well_cross' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVPrice.lean  SHA256=a558bcdc4f18c249885c3843e52f28de76543696e9c033b5c9bdd86eb9964974
+'MDVisit.Well.length' depends on axioms: [propext, Quot.sound, Classical.choice]
+formal/MDDock.lean  SHA256=3b613269abbdb5e53a35ea2d2597b0210dbf4bf076efc5ba6eb211dd77e20e77
+formal/MDTag.lean  SHA256=7ed68f2fd33fe2ac30a32a9f90d2d1a81dd8e1a5b8ed0f208df8a5aa4aabc165
+'MDJoin.Dock.tag' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDJoin.Dock.fuse' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVReplay.lean  SHA256=4cada8ae0160b67de47a677178acd1f4be76730f1b5db981132f5ebac70a9ccd
+'MDVisit.covered_legal' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.covered_paid' depends on axioms: [propext, Quot.sound, Classical.choice]
+formal/MDSplice.lean  SHA256=99ee5aed0a002ffb4266de34c58408164f0246fc878d7f5222aee3387163703a
+'MDJoin.Dock.read' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVEnumerate.lean  SHA256=17b7d503dbc0783d1c116a7300eed32a889b1f6b2c5843bc655934fb92ff282e
+reduction/MDVNegative.lean  SHA256=aa666882681cf87fae1a3aa6ba404c12af007d8082d49448e02c5fe6f1a5525d
+'MDVisit.tap_only' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.cross_only' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVPositive.lean  SHA256=c769e62f7d80ef9f52d3c34a4f3f4d7332241dadff85068f5ed8ad2dbef4e3e0
+'MDVisit.escape_ok' depends on axioms: [propext, Quot.sound]
+'MDVisit.cross_ok' depends on axioms: [propext, Quot.sound]
+reduction/MDVResult.lean  SHA256=2f40b44594e79141459e9221e7a9d85a0dab52672b79cd30700bd95c7d8b2529
+'MDVisit.tap_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.backup_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.backup_paid' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.clock_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.cross_iff' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVUnique.lean  SHA256=1ac68769bb87c24b56e2cf9f32a163cd568c97a0027c1f4bbaca4dbb9f9a88da
+'MDVisit.serve_unique' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.serve_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVStream.lean  SHA256=b56013448b5fbcd3637a44162a2de6118380c0e8b50e657079ba4f19c9caf1bc
+'MDJoin.Tape.play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.Tape.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.Tape.reconstruct' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDJoin.Tape.unique' depends on axioms: [propext, Quot.sound, Classical.choice]
+shared/MDRoad.lean  SHA256=ee59fcb6bd0f9b0a2acac6bba1c5f433d5c82e94f2d778cbaffc326406b8a862
+audit/MDRoadProof.lean  SHA256=c4a15c9be960e055266fe7b74ad25ee8c2daef158d942b378224da37ff71e1e0
+'MDJoin.road_well' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.road_amount' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDJoin.road_legal' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVRigid.lean  SHA256=e53892c5376ba6e167417330c32ff2bddb5be653045c8b321d95a93bc7784d32
+'MDJoin.Tape.Short.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.Tape.road_unique' depends on axioms: [propext, Quot.sound, Classical.choice]
+formal/MDWeave.lean  SHA256=fa25e6cd9108041cee5dec0a40e8d79606e5c6685b0246a9487eaa2ef318f1c9
+'MDJoin.Dock.write' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVRender.lean  SHA256=ab04bf920205f16ff2ceb036a71310f34a1e97a03f49b0bec24af4564bdd01a4
+'MDJoin.Tape.render' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.Tape.peel' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVTen.lean  SHA256=ff3d4bb9dabf5450f543ccfc671f7f3b2863ef7aaaefecf4c2f8a64e922e8316
+reduction/MDVBail.lean  SHA256=52c68baf7af28f1f8c3652e13b8627f2f3d513fd862916b6935859b71d1a6582
+'MDVisit.Guard.exact_words' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.Guard.bail_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDVisit.Guard.escape_unique' depends on axioms: [propext, Quot.sound, Classical.choice]
+certificate/MDCalls.lean  SHA256=694c8efd0ace66aa9461f68b7a1a691e11afddd3ca8c06aa39d8f881f52b266d
+'MDCalls.node' does not depend on any axioms
+'MDCalls.Installed' does not depend on any axioms
+'MDCalls.Run' does not depend on any axioms
+'MDCalls.project' does not depend on any axioms
+'MDCalls.Works' depends on axioms: [propext, Quot.sound]
+certificate/MDCallPins.lean  SHA256=6578b6a84ff4daa391a5783a436d74c06572bb7f6b49494392de6658af151550
+'MDCalls.Installed.ins' depends on axioms: [propext, Quot.sound]
+'MDCalls.Installed.outs' depends on axioms: [propext, Quot.sound]
+'MDCalls.Installed.local_eq' depends on axioms: [propext]
+'MDCalls.inPos_inj' depends on axioms: [propext]
+'MDCalls.outPos_inj' depends on axioms: [propext, Quot.sound]
+certificate/MDCallOrder.lean  SHA256=8d95ab17fa67c4212c88a40dcccd45ee4a03637798e9118a4e9fa89cc1ad168f
+'MDCalls.ordered_two' depends on axioms: [propext]
+'MDCalls.three' depends on axioms: [propext]
+'MDCalls.pre_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDCalls.in_project' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDCalls.restrict_build' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDCalls.inputs' does not depend on any axioms
+certificate/MDCallPatterns.lean  SHA256=bd79bf0a9664e689f57bceaaf4b7054e87bec58c3e44e049819e0c781bb0e00a
+'MDCalls.listed' depends on axioms: [propext]
+'MDCalls.precedes' depends on axioms: [propext]
+'MDCalls.earlier' depends on axioms: [propext]
+'MDCalls.expected' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDCalls.of_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+certificate/MDCallWide.lean  SHA256=2b863338a4b089620e7c01629378a9f9845716ff7bf6015e433bb16326c409b7
+'MDCalls.node_wideOut' depends on axioms: [propext]
+'MDCalls.build_matched' depends on axioms: [propext, Quot.sound]
+'MDCalls.build_run' does not depend on any axioms
+'MDCalls.from_script' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDCalls.unique_outputs' depends on axioms: [propext, Quot.sound]
+certificate/MDCallWords.lean  SHA256=3b7e00b1101ee51342d4f554fbf3765f12d4c2ea33a88e128e8b49f875e9feb2
+'MDCalls.physical_table' depends on axioms: [Quot.sound, propext]
+'MDCalls.words_iff' depends on axioms: [Quot.sound, propext]
+'MDCalls.read_cell' depends on axioms: [propext, Quot.sound]
+'MDCalls.read_back' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.realize' depends on axioms: [Quot.sound, propext, Classical.choice]
+certificate/MDCallResult.lean  SHA256=498737387b875eebc804f0a4373e022f17501bdce478e6d5f08ef1c32e0cde9a
+'MDCalls.well' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.mass' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDCalls.Installed.legal' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.Installed.extra' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.read_valid' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.decode' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.valid' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.operate' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.forward' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.possible' depends on axioms: [propext, Quot.sound, Classical.choice]
+certificate/MDLocation.lean  SHA256=de427eeb77397bf863958af53a8b1becf477a614415d7e8380c496ebeb069de0
+'MDCalls.Root' does not depend on any axioms
+'MDCalls.track_mem' depends on axioms: [propext]
+'MDCalls.tip_inj' depends on axioms: [propext]
+'MDCalls.tip_off' depends on axioms: [propext, Quot.sound]
+'MDCalls.tip_cross' depends on axioms: [propext, Quot.sound]
+'MDCalls.place_unique' depends on axioms: [propext, Quot.sound]
+certificate/MDFigure.lean  SHA256=fe212a85483c11ac4b8f6d8f9196dbb1291fed852655e8836fc867cfa05428bd
+'MDCalls.depot_well' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.depot_src' depends on axioms: [propext, Quot.sound]
+'MDCalls.depot_dst' depends on axioms: [propext, Quot.sound]
+'MDCalls.figure' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.figure_src' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.figure_dst' depends on axioms: [propext, Quot.sound, Classical.choice]
+certificate/MDExposure.lean  SHA256=f2da8c9e718132116284783c0d0215ee397a78f7b0d3accd8b7a43a99954b975
+'MDCalls.floorplan.fit' does not depend on any axioms
+'MDCalls.floorplan.clear' does not depend on any axioms
+'MDCalls.used_iff' depends on axioms: [propext, Quot.sound]
+'MDCalls.figure_start' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.figure_end' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.segment_used' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.base_short' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDRoot.lean  SHA256=f5f7460421d455b5639e1728152d0c35266ae9179e77f49d22e25bf97abd222a
+'MDJoin.shell_elim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.shell_intro' depends on axioms: [propext, Quot.sound, Classical.choice]
+models/ClearRows.lean  SHA256=51038164459573342d9ab831bef67d65f033e2edb371000337bce182fa4a3f1e
+'ClearRows.down' depends on axioms: [Quot.sound, Classical.choice, propext]
+'ClearRows.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClearRows.clear_columns' depends on axioms: [propext, Quot.sound, Classical.choice]
+'ClearRows.sorted_addCol' depends on axioms: [Quot.sound, propext, Classical.choice]
+'ClearRows.one_round' depends on axioms: [Classical.choice, propext, Quot.sound]
+'ClearRows.clear_rect' depends on axioms: [Quot.sound, propext, Classical.choice]
+'ClearRows.safety' depends on axioms: [Classical.choice, propext, Quot.sound]
+'ClearRows.clear_band' depends on axioms: [Quot.sound, propext, Classical.choice]
+'ClearRows.choose_corridors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClearRows.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/Search.lean  SHA256=d9357c2f303b9c897ce3e58c7f15bbeec640d493d597946c05200b028f84cd0e
+landscape/Budget.lean  SHA256=c5be3dcac1e82920c15218eeb0c6762d9c3529a33f291e01182f47a4d4450202
+models/Projection.lean  SHA256=f7509a9e76f4de798880038801c80c37a679362558dbda4c180a443ccdb6643a
+'Parking.simulate' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Parking.liftClear' depends on axioms: [Quot.sound, propext]
+models/PathTools.lean  SHA256=dd2445c85f138cd26b0ea2f76241461311be8ff2a768c16c1ae8ac8e146cdf93
+'Parking.Path.rev' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Parking.Path.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parking.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/PatternSearch.lean  SHA256=0fdbda683e6719cd342a13bf1cca3e6ee77eed37354d268e5405bfcab305eb97
+'PatternSearch.reverse_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternSearch.axial_adjusted' depends on axioms: [Classical.choice, propext, Quot.sound]
+'PatternSearch.budget_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternSearch.lowKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternSearch.search_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternSearch.margin_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternSearch.grid_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternSearch.local_parking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternSearch.central_axis' depends on axioms: [Classical.choice, propext, Quot.sound]
+'PatternSearch.belt_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternSearch.markers_from_sweep' depends on axioms: [Classical.choice, propext, Quot.sound]
+'PatternSearch.wide_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternSearch.central_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/LiftTile.lean  SHA256=b85f0fb21edf6fdfa30335c0e3f18084ff458515eca4e676403f4654711db8ac
+'Parking.single_lift' depends on axioms: [Quot.sound, propext, Classical.choice]
+models/SinglePark.lean  SHA256=53861653540113aa4826ce2a65a29d6d970e1c721623ab90142f3c22b4c9dfd4
+'Parking.park_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/OrientPark.lean  SHA256=91251614d82a79bbf4e921afd90164f0c3ce6ddba12743841ef4f4851f71a025
+'Parking.park_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/ManyPark.lean  SHA256=693d76ec9753d3609f0cddc8e57c0c92806848638a6d1763b94d5e8a88f5cbc4
+'Parking.frontier' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Parking.many' depends on axioms: [Classical.choice, propext, Quot.sound]
+models/AssignPark.lean  SHA256=eaddc1fd1f884d8edce408692efd4af40eacb0953d90a249d4d54130237d8189
+'Parking.assign' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Parking.enum' depends on axioms: [propext, Quot.sound]
+models/Release.lean  SHA256=34ace724e4a3a524a6d9f843ba98a5d769b8f6bff07c17ca6847b193b597c6ec
+'Parking.release' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/Sides.lean  SHA256=40585483941530d1467663c2427c23f776829cfabbd8fd89aaca5c7bbe3697f5
+'Parking.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parking.side_budget' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Parking.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/PathBudget.lean  SHA256=64c91cc11a817ec4a51b1c527cf0f5f7cdcdfbff8e0b1aad29da923f0fd3723f
+'Parking.chargedFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/JointPark.lean  SHA256=3659ce46c35ec205e5e3b45099f714652c23c92f35f8fe9ca540a37333703f2d
+'Parking.join_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parking.joint_cash' depends on axioms: [propext, Quot.sound, Classical.choice]
+models/BoxBound.lean  SHA256=c5d841c324e92f231ea26ddf367858e2ccd21b7352409beb3ea56a7f69af79a3
+'Parking.bound_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/TotalPay.lean  SHA256=df744fa8190d8b82f0da13c615ea58fd21fb04219e5c5253749e3ee16eb17a23
+'Parking.total_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/SparePay.lean  SHA256=d2a669786fe932d2b5bf0bbf87f825435a4500d308e8ad74c5d0aa7aaa27e575
+'Parking.spare_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/UniformProjection.lean  SHA256=1fb8cfcc39213710999aef4046232a1234922713e353d8dc2e2881081288bea3
+'Parking.simulate' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Parking.uniform_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parking.dominates_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/PatternCost.lean  SHA256=a1ce6af096f7e0c6b541f3df5b41b883656a32f9577fe699daea3e5aef09f4af
+'OptimalSearch.minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.wallet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.dynamic_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.joint_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.joint_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.weighted_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.dominated_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.common_cash' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/ProjectionSearch.lean  SHA256=742c3d2ff91774e15b97798c68d3cdd206fb5d1b8edf9db1f8d8f743fb541655
+'Parking.joint_bound' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Parking.supports_changes' depends on axioms: [propext, Quot.sound, Classical.choice]
+models/StrictBudget.lean  SHA256=644865a3496d41fc2e8d6ea566f73b2d19513b6f41ce6092faf0cd723c22999b
+'Parking.strict_key' depends on axioms: [Classical.choice, propext, Quot.sound]
+formal/BeltCost.lean  SHA256=356b4b890374b54c8e5ab42ed1575f772dab80501d1d22f2b9732979db2832a2
+formal/BeltLine.lean  SHA256=f675dfc2f42e9ac2e693ef348dd449006e51016834d7dcd4c25df2e802cb3b79
+'Belt.line' depends on axioms: [Classical.choice, propext, Quot.sound]
+formal/BeltMap.lean  SHA256=4f2fab799cdd1f1557741fb662fa6e050f7908dd10e49a327d53296deab302f6
+formal/BeltReady.lean  SHA256=9005b3131f1c34ec8db1229fd7df591ab41d850199414f821eb5ac6516c5c9b4
+formal/BeltCycle.lean  SHA256=1388ad808cb348bea1c3fd92396ce9e6f34d87b48e364ac3d1e1b0104fe2a553
+'Belt.cycle' depends on axioms: [Classical.choice, propext, Quot.sound]
+formal/BeltOrder.lean  SHA256=6fcbcc562e1491cd86946242fef4c517b9b3020bc24963d4ac1a1790d5e58df5
+'Belt.inject_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+formal/BeltRank.lean  SHA256=5329bab6d4aa45bce65e83deb8dde33c51a51bf80582f210b2edfd2630fa2f73
+'Belt.code_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+formal/BeltTravel.lean  SHA256=febf7c7b0ac343b4c3b39ab65b78021449bf773ad53ebffe00cdb78353981db7
+formal/BeltBands.lean  SHA256=f0d3be359a7e65c5397746f820e1a089776d70ea1fed83b22e5673a01aaa7eb1
+'Belt.ride_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+models/EndpointKey.lean  SHA256=2093f0eaa1312cbd622087717a1fb0796f1bfad2c72303eec059d336eebe036e
+'Parking.endpoint_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parking.walk_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parking.walk_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parking.axes_from_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/AStar.lean  SHA256=cc002b0999569fd4ae490187cca432ad67fc23ea9844cb85e43f4df60243eb30
+'OptimalSearch.AStar.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.AStar.correct_any_tie' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OptimalSearch.AStar.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.AStar.incumbent' depends on axioms: [propext, Quot.sound, Classical.choice]
+landscape/IDAStar.lean  SHA256=030f80a14c5c5d756961811ada7c5a851e4d52458eada0710a96fd7fc2780382
+'OptimalSearch.IDAStar.visit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.IDAStar.simple_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.IDAStar.advances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.IDAStar.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.IDAStar.last_failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/BothSearch.lean  SHA256=0bc905739f8805d3f8264f270e47c444d2337ff5a8e7a6e328ca0e64617caddd
+'OptimalSearch.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/BoardSearch.lean  SHA256=1d77dd20c232a8d662a873feedd62171224620527ea04c2d3be47e1e847a9465
+'OptimalSearch.Sliding.enumerates' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OptimalSearch.Sliding.decideBoard' depends on axioms: [Quot.sound]
+'OptimalSearch.Sliding.projected_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/Inversion.lean  SHA256=20acdb596c5f488fe75c7de31763aebb547958c75b96b26acd314fc6e900c747
+'OptimalSearch.Sliding.crossed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.one_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.support_inversions' depends on axioms: [propext, Quot.sound, Classical.choice]
+'OptimalSearch.Sliding.Q_admissible' depends on axioms: [Classical.choice, propext, Quot.sound]
+'OptimalSearch.Sliding.Q_consistent' depends on axioms: [Classical.choice, propext, Quot.sound]
+'OptimalSearch.Sliding.Q_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/Start.lean  SHA256=9732e5118833b30c1d7e727b501a12b2a1b4f08ef0727829bafdd578bff69837
+'OptimalSearch.Sliding.Hard.goal_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.horizontal' depends on axioms: [Classical.choice, propext, Quot.sound]
+'OptimalSearch.Sliding.Hard.lower_lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.upper_lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.labels_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.labels_distinct' depends on axioms: [Classical.choice, propext, Quot.sound]
+'OptimalSearch.Sliding.Hard.labels_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+formal/BeltInstance.lean  SHA256=a333244292056057e600caaa94f92dee790f5ece037ac789f6575c94503a07f6
+'Belt.many' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.time_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/MixedBound.lean  SHA256=327166095589951e084d5e28b0e1231fbc24cd79d2f75d5848138882b335249e
+'OptimalSearch.Sliding.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.central_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/Measures.lean  SHA256=99ec1c9feaae1707fb0f3b202888ef7e18eed16a85a76379ab379e1170c73c04
+'OptimalSearch.Sliding.Hard.initial_axis_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/OmittedPairs.lean  SHA256=dd8c18f97127fc6e42a7fdcc4b47a37676f5216122dd5a4e05d2e05a75b18554
+'OptimalSearch.Sliding.Hard.omitted_pairs' depends on axioms: [Classical.choice, propext, Quot.sound]
+landscape/InitialPairs.lean  SHA256=9eb9781b10db86cf34bf7c950a34c9dabf46611c6a946d33b85b89af92c87200
+'OptimalSearch.Sliding.Hard.group_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.low_inverse' depends on axioms: [Classical.choice, propext, Quot.sound]
+landscape/CenterCost.lean  SHA256=35897baa81e7ce2d80cdf46f492dc940ce504b79a84aa1eeeb2248bb44c5bf88
+'OptimalSearch.Sliding.Hard.central_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.center_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.central_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/CenterPairs.lean  SHA256=d056727516175e1d367924c102c9a2b8474fa443a1f6df64d35312dee4f5789a
+'OptimalSearch.Sliding.Hard.pair_or_gap' depends on axioms: [Classical.choice, propext, Quot.sound]
+'OptimalSearch.Sliding.Hard.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.central_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/CenterProof.lean  SHA256=1a9cbe38a83ac3a9bbbec974c268648672b4d31241564fbea992bb92bc8d1fe7
+'OptimalSearch.Sliding.Hard.quadratic_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.initial_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.true_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/AxisReady.lean  SHA256=323ac11eb253266041ded6a647de1e7fc4ab94cbfa398d4d2b43b8d1e81937ca
+'OptimalSearch.Sliding.Hard.start_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.prefix_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+formal/BeltSearch.lean  SHA256=fed9254d261c746f723b3b99daf71f99b5ae3b366beb379751205ca7eb58193f
+'Belt.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Belt.both_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Belt.patterns' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Belt.top' depends on axioms: [propext, Quot.sound, Classical.choice]
+formal/BeltRate.lean  SHA256=a75d6347e24e918c00e73782565b0d14122356351aa78fc3df9fd8a056333227
+'Belt.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlideCore.lean  SHA256=2f1fbc20210874716225bb3ed7902c68a6ee939e664ab0e419020b1da0124801
+formal/LaneBase.lean  SHA256=b7fcaef1854ad4321d887fd521b8e28ebbbe33856207088710e9a4ca8119ef95
+formal/LaneOdd.lean  SHA256=be4f076a473f61c2bb075f6646e77c156adb7aea67c90db65b9663d7c0362422
+'SlideCore.Lane.Pair.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+formal/LanePlane.lean  SHA256=c403054c3e93bfc456df8ade38eef8ba11b94ade3996b9d7529cb8703187ab39
+'SlideCore.Lane.Plane.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+formal/LaneColor.lean  SHA256=782f69b20cc48b149985e5658354d68a53eeb2d0511cbab9ba62a6c9246e7a56
+formal/LaneAcross.lean  SHA256=f524b97bdc1787ba539d0e2cbc6b6d46ea6f40cf94cea0c137c398ca23d3a311
+'SlideCore.Lane.odd_hop' depends on axioms: [Classical.choice, propext, Quot.sound]
+formal/LaneGroup.lean  SHA256=b2ce25cd32c737cec2b3d88145e9b8b93da7646f10664bdcee3a115b38241881
+'SlideCore.Lane.Triple.tricycle' depends on axioms: [Classical.choice, propext, Quot.sound]
+formal/LocalTransport.lean  SHA256=fd136ec12975a988bd7aac6a52c67c5103649ef32cea6254287952678cbba71b
+'SlideCore.local_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/WalkLink.lean  SHA256=cf1f154a2239e4053eeebd43dfd017bc19039193defc5add403285c3c8ac44bf
+'OptimalSearch.Sliding.Hard.simulate_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.pair_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/Factors.lean  SHA256=d36d141e8cf8cb26e53397800a9f3e9c5de620b82a1c7235c62870a69dfc37ca
+'OptimalSearch.Sliding.Hard.reduce_word' depends on axioms: [Quot.sound, propext, Classical.choice]
+'OptimalSearch.Sliding.Hard.Even.execute' depends on axioms: [Quot.sound, propext, Classical.choice]
+landscape/Involutions.lean  SHA256=c13e60955554c845881462cdfc55635137135ba3ec98e342b53340e6a3ce208a
+'OptimalSearch.Sliding.Hard.even_invol' depends on axioms: [propext, Quot.sound]
+'OptimalSearch.Sliding.Hard.even_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.even_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/HorizontalMap.lean  SHA256=4e91e19f37740e0bd6729e84960d8f5101f7eb55c938602ddf3569c3cef30914
+'OptimalSearch.Sliding.Hard.jump_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.even_send' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/Reach.lean  SHA256=18748c12c756ec4e6e412aee1a3191fe4809dfdec20a8b50bf1a8f54c1117568
+'OptimalSearch.Sliding.Hard.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.standard_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.true_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Sliding.Hard.prefix_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+formal/BeltResult.lean  SHA256=dc970e9c28847d8e501a8698e9c2a88f95451dfa3af0a6894e6bcd162ff4cbaa
+'Belt.hard_family' depends on axioms: [propext, Quot.sound, Classical.choice]
+landscape/Verify.lean  SHA256=3984a7dbce62a105acd21308cd1213e7478ae9101dd800b574e59610e4dcda00
+'OptimalSearch.AStar.check_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.AStar.verify_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.IDAStar.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.IDAStar.verify_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/Universal.lean  SHA256=8375279e38d8b05abc78ea3ea011ff4e78e471718ef0568b830382d51da5dc14
+'OptimalSearch.every_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.every_verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/BeltChecks.lean  SHA256=ac6aece3a262b008ced69b06a6d0706dc5f3a5ffe9c7306e7b3fdc9789bfd0b0
+'Belt.all_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Belt.explicit_verifiers' depends on axioms: [propext, Quot.sound, Classical.choice]
+landscape/RelativeSearch.lean  SHA256=76c4a948dd58210d07b0bced48b3c97ee61b2fa11be1404afdb818e664ae8f5d
+'OptimalSearch.Relative.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Relative.all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Relative.top_consistent' depends on axioms: [Classical.choice, propext, Quot.sound]
+'OptimalSearch.Relative.top_value' depends on axioms: [Classical.choice, propext, Quot.sound]
+'OptimalSearch.Relative.top_maximal' depends on axioms: [Classical.choice, propext, Quot.sound]
+'OptimalSearch.Relative.all_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.Relative.top_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+landscape/RelativePot.lean  SHA256=8d848923cb6a47cdcb9ea6f71f7490e42b51cc28bf4df36ee317bb5f0764f3ee
+'Belt.Reversed.pot_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Belt.Reversed.lower' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.Reversed.direct' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.Reversed.direct_top' depends on axioms: [Classical.choice, propext, Quot.sound]
+landscape/RelativeRank.lean  SHA256=06b0116424e3f38dd229c36dbd57042bdc98723f6caa4f9976c8209f89aee1b2
+'Belt.Reversed.orig_number' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.Reversed.number_orig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Belt.Reversed.standard_edges' depends on axioms: [propext, Quot.sound, Classical.choice]
+landscape/RelativeBoard.lean  SHA256=964956f946b946ae60da22ec2d4c3c680dfc24642fb1614f7c29195c9fd95c7f
+'Belt.Reversed.rotate_start' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.Reversed.rotate_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.Reversed.transport_exact' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.Reversed.rotate_full' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.Reversed.rotate_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+landscape/RelativeRotate.lean  SHA256=7b7f6cce2d03d7e8df0ae3e62f22f0ae58bd427f8709a975f39744cd7011cd04
+'Belt.Reversed.renamed_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Belt.Reversed.standard' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.Reversed.standard_top' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Belt.Reversed.standard_concrete' depends on axioms: [Classical.choice, propext, Quot.sound]
+landscape/GeoFlow.lean  SHA256=63fc1ea7bca0b4599a29e8261c1f9ae772008eb271a7cf0f520a630219a76e94
+landscape/GeoMetric.lean  SHA256=c1c9b380ba16ea79ba56e05d0e0b056313188ca93443c30c656e62225d173c29
+'Geo.score_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geo.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Geo.score_on_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+shared/MDReal.lean  SHA256=89bae5457a07feb657975afbd3f63edb50c5430bfe568e10c78b5043f0de9876
+certificate/MDFrame.lean  SHA256=882fb78b31fab075fc262cecdc30a34f723eab1806b80a94dffd88463113be49
+'MDCalls.figure_shield' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.figure_first' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.figure_last' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.figure_short' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.shell_source' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.shell_target' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.figure_board' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.figure_safe' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVUnit.lean  SHA256=617f8cabed21ce0501c766538de954c5ec9ca338d50a3ce2b61f123b0d8414f6
+reduction/MDVScan.lean  SHA256=79c044c976968045c7022e1de3e1cd09fe35eecb0d2b50dc62c55dc9812a5a55
+'MDJoin.Tape.readLog_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+audit/MDRealBase.lean  SHA256=81a85759bf011524bf5c53778fd7dbc39170c1ef79a17b180ae4b8279eb8279a
+audit/MDRealStart.lean  SHA256=2106123b7ca860591ef348dd33912db10095bfcd5b0c7e043bc0cf2954a73916
+'MDJoin.BoardOK.solid' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDJoin.BoardOK.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.BoardOK.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit/MDRealSim.lean  SHA256=6f08c4023592586283b85df1823b583c6f400fb1c47a16b0fcf839b50959e6c4
+'MDJoin.Sim.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.Sim.slide' depends on axioms: [propext, Quot.sound, Classical.choice]
+audit/MDRealWord.lean  SHA256=c41dc3245158b7d3cc9dbffb1d64b593dfc049625525698d8c947546ac52d984
+'MDJoin.BoardOK.forward_word' depends on axioms: [Quot.sound, propext, Classical.choice]
+'MDJoin.BoardOK.forward' depends on axioms: [Quot.sound, propext, Classical.choice]
+'MDJoin.Sim.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit/MDTrail.lean  SHA256=cdbf52ab879ad869099db218934bd0c124d63e1714c6fb626106d61255d9d474
+'OptimalSearch.MD.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OptimalSearch.MD.Budget.one' depends on axioms: [Classical.choice, propext, Quot.sound]
+audit/MDMetric.lean  SHA256=3f74eace2cb83b05e9e7e53ddab08a52c167522dd7c78d35bc7bfbf906be1513
+'StandardMD.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardMD.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardMD.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit/MDRealProof.lean  SHA256=0284d70309d334bfcd943b797803926eba88649235638fa2b293214398334b3a
+'MDJoin.BoardOK.solid' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDJoin.BoardOK.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.BoardOK.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.BoardOK.forward' depends on axioms: [Quot.sound, propext, Classical.choice]
+'MDJoin.BoardOK.reverse_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.BoardOK.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.BoardOK.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit/MDRealIff.lean  SHA256=e255b3033e7e30aad4b46acd649c3c8008ad311335b95ad30e141b9ebc4f1515
+'MDJoin.BoardOK.strict_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.BoardOK.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.BoardOK.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.BoardOK.two_choices' depends on axioms: [Classical.choice, propext, Quot.sound]
+reduction/MDVWords.lean  SHA256=fa2da8a1f6efa7add085f7b0d898b41a4a73bb500c26c409b6d6219805c48201
+'MDCalls.RouteBook.encode' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.RouteBook.injective' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.RouteBook.decode' depends on axioms: [propext, Quot.sound, Classical.choice]
+formal/MDConnect.lean  SHA256=42936f9f50084ea3a72169d48aef2a9e2b2902c75343bafa0a99a2a7f0fa5b13
+'MDCalls.delivered' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.extracted' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVRoute.lean  SHA256=2daacb55352d834359997da2b6b1da0221ad970773101689d2889314f97413a0
+'MDCalls.RouteBook.run' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.RouteBook.reverse' depends on axioms: [propext, Quot.sound, Classical.choice]
+models/MDBranch.lean  SHA256=ac4e5412011e39264b57dd50182f8ae726ec31f34bcd43b5031693c2ef2ef313
+'MDGrid.Fan.ready' depends on axioms: [Classical.choice, propext, Quot.sound]
+diameter/MDColumns.lean  SHA256=3aca454e725a3f8be4c6310ea756adf3c379dacc4b64d18c5f76f64b41ecf6b6
+models/MDHeads.lean  SHA256=9dad4423d172824b043a0799fcf78b1e0f78e044e7c0b53218fe0c9843d27a9d
+'MDGrid.branch_chain' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDGrid.branch_fresh' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDGrid.branch_fit' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDGrid.center_fit' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDGrid.branch_only' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDGrid.branch_clear' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDGrid.center_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+diameter/MDSegments.lean  SHA256=0815e3075db45bbe369b231d9744c8d381a5f2ef74b6504079ba2bab80f5f6b2
+diameter/MDCross.lean  SHA256=d57eda59e4e115ead6128263e39fe951760512e66cba40272cd8d642f0a4a45c
+certificate/MDCallGrid.lean  SHA256=3410e9736c7f8f50a5555f28dc0250a0405668d431295f681f4db177231839c5
+'MDCalls.plug_input' depends on axioms: [Quot.sound, propext]
+'MDCalls.plug_output' depends on axioms: [Quot.sound, propext]
+'MDCalls.plugged' depends on axioms: [Quot.sound, propext]
+diameter/MDAligned.lean  SHA256=61154bfeb55a266a07ae8178d0c27fb23d0babdd4d55c10a8aac9c4bdbf071d6
+diameter/MDDraft.lean  SHA256=b68baf2d1dd7ef98431809392f45723d19541c52d7cef3c464bf90ee17c927cc
+'MDGrid.Sound.ready' depends on axioms: [propext, Quot.sound]
+diameter/MDKeys.lean  SHA256=f251843062df6f2eacdec1837fd8eb4411dd659fa1f5c27f5a285e8aee920788
+diameter/MDBlocks.lean  SHA256=5450cb247540f86fcc9eec1eda40f7829014e89772dca51c2207786be784f129
+diameter/MDAddress.lean  SHA256=0eee7ec81a52d4fc53df159e923248500a532870b60e8a06fa8bdf982628e7a2
+diameter/MDPatterns.lean  SHA256=fe9df990947e07c214455a01a25abe85f5da13ddd583a8ac8b00e3bbb55763d0
+'MDGrid.Patch.clear' depends on axioms: [propext, Quot.sound]
+diameter/MDLocate.lean  SHA256=92bf6993a2250a75966730be2a0b1995db405a4f389a76e6560a13c138cb02b8
+diameter/MDRails.lean  SHA256=846c8f0f18d664262352f13a49e40addd432e4938321994545fbfc984b6c921a
+diameter/MDEnds.lean  SHA256=bd97b21334c93cfc091fd46a91017857f61d0481dca0f02ef25946f3936c26d2
+diameter/MDCourse.lean  SHA256=6b8f606ba9d7110282bd97923b0179b9647efc86f2d4e4a778ef30c3c50e90fc
+diameter/MDFlowPath.lean  SHA256=386bb401bafcb65971912e471d19635dff453eebbd48e37b8859702316b357b8
+diameter/MDCables.lean  SHA256=bcdb0c826a497d539c62364cb94252c69febecbfd1d03eb03aafd81f6ab28133
+diameter/MDLayout.lean  SHA256=43705f28b598c86ecefdf0663ee7d60110897fadf4eee550503684c7e1ac5d36
+'MDGrid.split' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDGrid.layout' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDGrid.ready' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDGrid.size' depends on axioms: [propext, Quot.sound, Classical.choice]
+certificate/MDCallInstalled.lean  SHA256=8381f146f0bba6fb1e8a1700d79677803620f37828b608da5385081b78567598
+'MDCalls.installed' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.installed_root' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.units_size' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.printing' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.printed' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.printed_short' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVScript.lean  SHA256=ccfd84b8d9808a373a55e8250d5c88ee465d3aeebffc18ddcdcc37567c6318c7
+'MDCalls.Script.send' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.Script.parse' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.Script.send_ok' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.Script.parse_send' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.Script.send_parse' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.Script.parse_inj' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVArrows.lean  SHA256=20381dadf367efc5f7d937eee4d6585aafe7d4a1abbf3e09daf88474aa74990d
+'MDJoin.Arrow.encode' depends on axioms: [Classical.choice, propext, Quot.sound]
+'MDJoin.Arrow.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.Arrow.target_unique' does not depend on any axioms
+reduction/MDVBIS.lean  SHA256=0577c82a643b732951849a9201b027e7fe7dea13656377c5fc89e59a539b8c2a
+'MDCalls.BIS.directions' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.BIS.chosen' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.BIS.fit' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.BIS.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDCalls.BIS.small' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.BIS.optimum' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.BIS.known' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.BIS.bijection' depends on axioms: [propext, Quot.sound, Classical.choice]
+reduction/MDVVerifier.lean  SHA256=fbaca7e5974e287edc8f6d6a402b3526f92972a1b1185b27334c920196fd4577
+'MDJoin.Arrow.verify_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDJoin.Arrow.timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+reduction/MDVCount.lean  SHA256=e1048ba5070eb278148857c5e045303421fe1589e412ecf8800fec79351cc2dd
+'MDJoin.Arrow.strings_clean' depends on axioms: [propext, Quot.sound]
+'MDJoin.Arrow.strings_iff' depends on axioms: [propext, Quot.sound]
+'MDJoin.Arrow.census_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+reduction/MDVBISCount.lean  SHA256=a076c10ca11e247d3326806fe71700934d879a7d3c19da13eb5a6bf918f1aea8
+'MDCalls.BIS.card' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.BIS.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDCalls.BIS.word_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDCalls.BIS.verification' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFShortest.lean  SHA256=5b71119387ba47d8873f5893ba091c962a5bddb0118c03216756b6ffe4cbd79b
+'MDFlow.Bip.Source.side_formula' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Bip.Source.exact_words' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Bip.Source.from_count' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDFlow.Bip.Source.one_query' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFOracleTape.lean  SHA256=d7ae8743ae575b58e70d9e1f252bd852d5cec7ba1ee886d8ef9f9a175a983586
+'MDBudget.Answer.graph_bound' depends on axioms: [propext, Quot.sound, Classical.choice]
+'MDBudget.Answer.oracle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDBudget.Answer.decode_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MDBudget.Answer.postprocess' depends on axioms: [propext, Classical.choice, Quot.sound]
+loop/MDFSmallCount.lean  SHA256=e36e166dca77b66b64f99e9737df59d53420f8786f385274a94b9c5b6bf096ef
+3
+262665
+'MDFlow.Bip.Small.three' depends on axioms: [propext, Quot.sound]
+'MDFlow.Bip.Small.weighted' depends on axioms: [propext, Quot.sound, Classical.choice]
+loop/MDFAnswerTests.lean  SHA256=b2fc678ba8ac3c901b2a13da93860260bdc36d5153067ebc141f32d84f08761d
+(3, 1, 12, 11, 218, 450)
+(21, 36, 136, 135, 13349, 36053)
+([true, false, false], 1, 12, 12)
+'MDBudget.Answer.Examples.unit_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  modules=217  axiom_reports=459

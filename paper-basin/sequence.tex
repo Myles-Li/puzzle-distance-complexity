@@ -1,0 +1,47 @@
+% 三个时间点的顶部标签、空格位置和读出信息。每个图块只画部分行列。
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,>=Stealth,font=\small]
+\foreach \off/\board in {0/S,151/V_{\pi},302/X_{\pi}}{
+  \begin{scope}[shift={(\off,0)}]
+    \node[navy] at (51,113) {$\board$};
+    \fill[lake!7] (0,36) rectangle (102,104);
+    \fill[navy!7] (0,0) rectangle (102,36);
+    \draw[navy!55] (0,0) rectangle (102,104);
+    \foreach \y in {53,70,87}\draw[navy!25] (0,\y)--(102,\y);
+    \foreach \c in {25,51,77}\draw[navy!25] (\c,36)--(\c,104);
+    \draw[lake,line width=.8pt] (0,36)--(102,36);
+    \foreach \y/\s in {95.5/1,78.5/2,43.5/m}
+       \node[lake,font=\scriptsize] at (63,\y) {$\s$};
+    \node[lake,font=\scriptsize] at (63,63) {$\vdots$};
+    \node[navy,font=\scriptsize] at (12,63) {$\vdots$};
+    \ifnum\off<302
+      \foreach \y/\s in {95.5/2,78.5/3,43.5/{m+1}}
+        \node[rust,font=\scriptsize] at (12.5,\y) {$\s$};
+    \else
+      \draw[lake,fill=white] (7,90) rectangle (18,101);
+      \node[lake,font=\scriptsize] at (12.5,78.5) {$2$};
+      \node[lake,font=\scriptsize] at (12.5,43.5) {$m$};
+    \fi
+    \ifnum\off=0
+       \draw[navy,fill=white] (33,5) rectangle (44,16);
+       \node[rust,font=\scriptsize] at (14,25) {$1$};
+       \node[navy,font=\scriptsize] at (71,17) {\ifChinese 固定排列\else fixed\fi};
+    \else
+       \node[navy] at (66,17) {$\pi_1,\ldots,\pi_q$};
+       \ifnum\off=151
+         \draw[navy,fill=white] (7,21) rectangle (18,32);
+       \fi
+       \node[rust,font=\scriptsize] at (12.5,8) {$1$};
+    \fi
+  \end{scope}
+}
+\draw[->,thick,lake] (106,57)--(147,57);
+\draw[->,thick,lake] (257,57)--(298,57);
+\node[lake,font=\scriptsize] at (126.5,69) {$g_\pi^{-1}$};
+\node[lake,font=\scriptsize] at (277.5,69) {$\uparrow m$};
+\end{tikzpicture}
+\caption{\ifChinese 数字表示相应数字块的目标行号。第一列单独绘出，其余各列按行合并。白色方格表示空格。两段路径中的每一步都使曼哈顿距离和减少一。深色区域示意底部记录的置换，未按比例绘制。
+\else Numbers give home rows. The first column is shown separately from the remaining columns. White squares mark the blank. Both arrows decrease the score at every step. The lower strip indicates stored information and is schematic.\fi}
+\label{fig:sequence}
+\end{figure}

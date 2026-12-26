@@ -1,0 +1,963 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,booktabs}
+\newcommand{\PP}{\mathrm P}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\coNP}{\mathrm{coNP}}
+\newcommand{\PH}{\mathrm{PH}}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\AC}{\mathrm{AC}^0}
+\newcommand{\TC}{\mathrm{TC}^0}
+\newcommand{\SE}{\mathrm{S}_2\mathrm{E}}
+\newcommand{\Pie}{\Pi_2\mathrm E}
+\newcommand{\Pip}{\Pi_2^{\PP}}
+\newcommand{\bin}{\operatorname{bin}}
+\newcommand{\bit}{\ell}
+\newcommand{\ud}{U_D}
+\newcommand{\bd}{B_D}
+\newcommand{\Ds}{D_{\mathrm s}}
+\newcommand{\Dt}{D_{\mathrm t}}
+\newcommand{\ind}[1]{\left[#1\right]}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{pdftitle={Encoding the Worst-Case Distance of Two Permutation Puzzles},pdfauthor={}}
+\ShortHeadings{Encoding the Worst-Case Distance of Two Permutation Puzzles}{}
+\firstpageno{1}
+\begin{document}
+\title{Encoding the Worst-Case Distance\\of Two Permutation Puzzles}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Given only a side length $n$ and a move budget $k$, can every reachable board be solved within $k$ moves?
+We study the sliding puzzle and unit rotations of rows and columns on a torus.
+With a unary side and an unrestricted binary budget, the exact threshold admits logarithmic advice at each input length.
+A reduction from Circuit-SAT by disjunctions of signed queries would give a polynomial-time witness finder. The same holds for adaptive reductions visiting a constant number of distinct unary sides on the true computation.
+With both fields binary, we construct one language in symmetric exponential time for which any polynomial-time one-query reduction to either threshold needs different sides on all but constantly many inputs of each large length.
+We give matching orders for the length of adaptive and parallel queries.
+For the sliding puzzle, a projection of majority uses only constants and copied bits, even with an additive promise gap of $n^{3-\eta}$ for fixed $0<\eta<1$.
+Its quadratic length is optimal even with complemented input bits.
+The compact exact threshold thus exceeds prime-modulus constant-depth circuits, while its polynomial-time complexity remains open.
+\end{abstract}
+\begin{keywords}
+sliding puzzle, torus puzzle, sparse sets, advice complexity, oracle reductions
+\end{keywords}
+
+\section{A question with no board in the input}
+
+Finding a shortest solution and certifying a worst-case bound ask for different information.
+For example, a reduction for the sliding puzzle can encode a graph in the destinations of individual tiles \citep{demaine}.
+That part of the input disappears when the question is whether \emph{every} reachable position lies within a specified distance of the goal.
+The only possible carriers of an instance are now the side length and the budget.
+
+We use square boards of side $n\ge2$.
+In the sliding puzzle one numbered tile moves into an orthogonally adjacent blank.
+The row-major goal has the blank at bottom right.
+In the torus puzzle, also called Loopover, all $n^2$ tiles are distinct.
+One move rotates any one row or column by \emph{one} position in either direction.
+The goal is the row-major arrangement.
+For either set of rules, let $D(n)$ be the largest shortest distance to that goal among positions reachable from it.
+We write $\Ds$ and $\Dt$ for the two functions.
+This is the eccentricity of a fixed vertex.
+The torus graph is vertex-transitive on the goal component by relabeling.
+For the sliding puzzle we do not replace eccentricity by the diameter over arbitrary pairs.
+
+All logarithms are binary unless written $\ln$.
+Write $\bin(z)$ for the binary expansion without leading zeros, $\bin(0)=0$, and $\bit(z)=|\bin(z)|$.
+We count symbols over $\{0,1,\#\}$ and reject malformed strings.
+The two principal languages are
+\[
+\begin{aligned}
+ \ud &=\{1^n\#\bin(k): n\ge2,\ k\ge D(n)\},\\
+ \bd &=\{\bin(n)\#\bin(k): n\ge2,\ k\ge D(n)\}.
+\end{aligned}
+\]
+Circuit claims use a fixed bit representation of this alphabet.
+Exact length coefficients count one separator. Replacing the separator by any fixed overhead adjusts additive constants.
+
+\heading{Main distinctions}
+Table~\ref{tab:map} separates quantifier upper bounds from consequences of efficient reductions.
+The exponent $a$ is three for sliding tiles and two for the torus.
+An upper bound with a universal choice followed by an existential choice supplies no hardness reduction.
+In fact the unlimited length of the binary budget makes $\ud$ dense, but the answer at a fixed side has just one cutoff.
+That observation yields a direct search algorithm under a reduction hypothesis.
+It also limits how many consecutive input sizes can require advice simultaneously.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Encoding & Upper bound & Further result\\
+\midrule
+Unary side, binary budget & $\Pip$, $\PP/O(\log m)$, $\AC$ & Signed disjunctions admit pruning\\
+Unary budget, either side & $\Pip$, $\AC$ & Equivalent to $\ud$ under $\le_m^\PP$\\
+Both binary & $\Pie$ & One-query length at least $(a+1)m+1$\\
+Both binary, sliding tiles & $\Pie$ & Outside $\AC[p]$ for each prime $p$\\
+Sliding gap, both binary & $\TC$ & Majority by one projection and NOT\\
+\bottomrule
+\end{tabular}
+\caption{The length $m$ is the input length for upper bounds and the source length for reductions.
+ The one-query statement concerns a specific source language in $\SE$, at all sufficiently large lengths. The gap promise is $|k-\Ds(n)|\ge n^{3-\eta}$ with fixed $0<\eta<1$. Circuit classes are nonuniform.}
+\label{tab:map}
+\end{table}
+
+\heading{Prior results and scope}
+\citet{parberry} established the cubic order for sliding tiles.
+For the torus, \citet{amano} studied a model allowing arbitrary rotation amounts.
+\citet{caporrella} obtained a near-quadratic bound for squares using unit rotations, even with restrictions on direction.
+We give the quadratic estimate needed here by an explicit sweep in Appendix~\ref{app:torus}.
+Only the arithmetic application in Section~\ref{sec:majority} uses the sharper sliding bound from the external manuscript and proof repository of \citet{nested}.
+
+The classical sparse-hardness results of \citet{mahaney} and \citet{ogiwara} apply after truncation.
+The adaptive polynomial-query consequence uses the circuit argument of \citet{karp}.
+We give separate constructive arguments that also track signed queries, the number of distinct sizes on a true computation, and bounds in the number of unassigned variables.
+For compact inputs, the construction uses the single-valued range-avoidance theorem of \citet{li}.
+Its role is to produce a uniform hard table.
+The compression of that table by threshold comparisons, including the cost of repeated sizes, is proved here.
+The final circuit application transfers a majority lower bound of \citet{smolensky} to the actual sliding-puzzle threshold.
+
+\section{Distances, quantifiers and fixed-length information}\label{sec:advice}
+
+\begin{lemma}\label{lem:growth}
+For either puzzle there are fixed nonnegative integers $s,t$ such that for all $n\ge2$,
+\begin{equation}\label{eq:growth}
+ 2^{-s}n^a\le D(n)\le 2^t n^a.
+\end{equation}
+For all sufficiently large $n$ we also have $D(n)\ge\lfloor 4n^a/5\rfloor$.
+\end{lemma}
+\begin{proof}
+For sliding tiles use the upper bound of \citet{parberry}.
+For the lower bound rotate all positions by a half turn.
+The displacement sum, initially counting the blank, is $2n\lfloor n^2/2\rfloor$.
+Exchange the blank with the tile at the goal corner.
+This removes $4(n-1)$ from the sum.
+If necessary swap two adjacent numbered tiles, losing at most two more.
+With the blank back at its goal the even permutations of the tiles are reachable, by the usual parity criterion \citep{parberry}.
+Each move improves the remaining displacement sum by at most one.
+Thus $\Ds(n)\ge n^3-5n$.
+
+On the torus rotate every row and then every column by $\lfloor n/2\rfloor$.
+The sum of the toroidal Manhattan distances is $2n^2\lfloor n/2\rfloor$, and each step removes at most $n$ units.
+The displayed construction takes exactly $2n\lfloor n/2\rfloor$ unit steps, so its length is optimal.
+Appendix~\ref{app:torus} supplies the upper bound.
+All finitely many smaller cases are absorbed into $s,t$ because each board admits a nontrivial move.
+\end{proof}
+
+\begin{proposition}\label{prop:classes}
+The languages $\ud$ and $\bd$ belong respectively to $\Pip$ and $\Pie$.
+Here $\Pie$ permits two quantified strings and verification time bounded by $2^{O(m)}$ on length $m$, with the universal string first.
+\end{proposition}
+\begin{proof}
+Use the polynomial cap $p(n)=2^tn^a$ from~\eqref{eq:growth}.
+A legal input with $k\ge p(n)$ is accepted directly.
+For other inputs universally quantify a move word of length at most $p(n)$ from the goal.
+For a legal word require an existential word of length at most $k$ returning the resulting board to the goal.
+Accept invalid universal words vacuously and check existential legality explicitly.
+The cap and reversibility ensure that the universal words cover exactly the relevant positions.
+Word lengths in bits and simulation time are polynomial in $n$ and $m$.
+Now $n\le m$ in $\ud$ and $n<2^m$ in $\bd$.
+\end{proof}
+
+\heading{Other encodings}
+If the budget is unary, including the empty word for zero, a possibly positive query has $n^a\le 2^s m$.
+Convert the side to unary after rejecting larger values, and convert the budget to binary.
+In the reverse direction cap the budget of a $\ud$ query at $p(n)$ before conversion.
+All encodings with at least one unary field are therefore polynomial-time many-one equivalent.
+Any rejection in a translation can use a single fixed malformed output.
+For any of these encodings, polynomial-size constant-depth circuits with unbounded AND and OR gates and negations suffice.
+For each candidate side up to the polynomial bound, check the syntax in parallel and hardwire the appropriate cutoff.
+Binary comparisons use the first differing bit. Unary counts are given by separator positions.
+For either binary-budget encoding, threshold queries permit binary search for $D(n)$ in $O(\log n)$ calls, with bit lengths polynomial in the original input length.
+In the opposite direction one evaluation and comparison suffice.
+
+\begin{theorem}\label{thm:window}
+Assume~\eqref{eq:growth}, with no regularity of $D$ as $n$ varies.
+At total length exactly $m$, a polynomial-time decoder decides $\ud$ using at most
+\[
+  (s+t+1)\bigl(t+a\bit(m)+1\bigr)
+\]
+bits of advice. If $D$ is nondecreasing, one block of $t+a\bit(m)+1$ bits suffices.
+\end{theorem}
+\begin{proof}
+First reject malformed strings. Resolve the two ranges $2^sk<n^a$ and $k\ge2^tn^a$ by arithmetic.
+For two remaining queries of equal length and $n_1\le n_2$,
+\[
+ 2^{\bit(k_1)-1}\le k_1<2^tn_1^a
+ \le 2^{s+t}k_2<2^{s+t+\bit(k_2)}.
+\]
+The remaining budgets are positive. Hence
+$n_2-n_1=\bit(k_1)-\bit(k_2)\le s+t$.
+
+Store $D(n)$ for these sides in blocks indexed by $n\bmod(s+t+1)$.
+There is no collision and each cutoff is at most $2^tm^a$.
+
+For the second claim let $V=2^tm^a$ and advise the minimum of $V$ and all budgets accepted at length $m$.
+On legal inputs of that length the side is $m-1-\bit(k)$, which cannot increase as $k$ increases.
+Since $D$ is nondecreasing, the answer is exactly whether the budget reaches the advised minimum.
+\end{proof}
+
+For example, at total length $10$ the strings $1^5\#1001$ and $1^4\#10000$ have different sides.
+The decoder can share a cutoff for them under the monotonicity hypothesis.
+The first part of the theorem avoids this hypothesis.
+It also uses the absence of leading zeros. Padding the budget destroys the lower bound on its value in terms of its written length.
+Advice here serves one length exactly. To answer all queries of lengths up to $m$, a simple complete table takes $O(m\log m)$ bits.
+
+\subsection{How sharp is the monotone bound?}
+
+\begin{theorem}\label{thm:sharp}
+For each integer $a\ge2$ there is a computable strictly increasing integer function $F(n)=\Theta(n^a)$ with nondecreasing first differences of order $n^{a-1}$ such that every polynomial-time advice decoder for $U_F$ needs at least
+$a\log m-O_a(1)$ bits at infinitely many lengths $m$.
+\end{theorem}
+\begin{proof}
+Enumerate clocked polynomial-time decoders. Assign each decoder infinitely many stages $r\ge1$ by a computable schedule.
+At stage $r$, put $h=2^r$ and $d=ar$.
+Consider the $2^d$ queries of side $h$ and budget $4\cdot 2^d+b$ with $0\le b<2^d$.
+Their common length is $m=h+d+4$.
+Each advice string of length less than $d$ gives a number of rejections on this list.
+There are only $2^d-1$ such strings.
+Choose a missing number $b_r\in[0,2^d)$ and set $F(h)=g_r=4h^a+b_r$.
+This cutoff rejects exactly $b_r$ queries. No shorter advice works, and $d=a\log m-O_a(1)$.
+
+It remains to meet the shape conditions with these independently assigned values.
+Take $F(0)=0$ and $g_0=4$.
+Write $G_r=g_{r+1}-g_r=h q_r+e_r$ with $0\le e_r<h$.
+For $0\le j\le h$ put
+\[
+ F(h+j)=g_r+j q_r+\max\{0,j-(h-e_r)\}.
+\]
+The successive increments are $q_r$ followed by $q_r+1$, the latter used $e_r$ times.
+We have $(4\cdot2^a-5)h^a\le G_r<5(2h)^a$.
+In particular $G_{r+1}\ge 2G_r+2h$, since $4\cdot2^a-5\ge11$ and $(2h)^a\ge 2h$.
+Thus $q_{r+1}\ge q_r+1$.
+The first increment from zero is four, and $q_0\ge11$.
+This proves strict increase, discrete convexity and the asserted growth rates.
+All choices use finite simulations of clocked machines.
+\end{proof}
+
+
+\begin{proposition}\label{prop:window-tight}
+For integer $a\ge2$ and $s+t>0$, the leading coefficient $(s+t+1)a$ in Theorem~\ref{thm:window} is sharp for computable tables subject only to~\eqref{eq:growth}.
+\end{proposition}
+\begin{proof}
+Use the same clocked schedule. At stage $r$ let $d=ar$ and
+$m=\lfloor(3/2)^{1/a}2^r\rfloor$.
+For each $\ell=d+1-s,\ldots,d+1+t$ choose the side $n_\ell=m-1-\ell$ and write $v_\ell=2^{\ell-1}$.
+Uniformly over these constantly many sides,
+$n_\ell^a=(3/2+o(1))2^d$.
+At the smallest $\ell$, choose the cutoff independently in
+$[7v_\ell/4,15v_\ell/8)$.
+At every other $\ell$ use $[9v_\ell/8,5v_\ell/4)$.
+For large stages all these intervals lie strictly within the bounds in~\eqref{eq:growth} and the $\ell$-bit range.
+In particular the smallest and largest indices are distinct.
+The side sets are disjoint across sufficiently large stages.
+
+Distinct cutoff vectors induce distinct length-$m$ answer tables, since each difference can be queried at that side with exactly $\ell$ budget bits.
+The number of vectors is
+$2^{\sum_\ell(\ell-4)}$.
+Choose one missed by all advice strings shorter than $\sum_\ell(\ell-4)$ for the current decoder, and put $F(n)=n^a$ elsewhere.
+Integer root comparisons suffice to compute the chosen lengths.
+This yields the required lower bound $(s+t+1)a\log m-O_{a,s,t}(1)$ infinitely often for every decoder.
+When $s=t=0$, the bounds force the known function $n^a$.
+\end{proof}
+
+The lower bound concerns tables under the stated growth and shape restrictions.
+Neither actual puzzle has been shown to require that advice.
+The contrast with compact inputs is stronger still.
+For any binary language $L$, define
+\begin{equation}\label{eq:hidden}
+ F(n)=n^a+\ind{\text{the suffix of $\bin(n)$ after its first two bits is outside $L$}}.
+\end{equation}
+Take $n$ with $\bin(n)=10x$ and ask at budget $n^a$.
+The answer is exactly $[x\in L]$.
+For $a\ge2$ this strictly increasing table is discretely convex on $n\ge2$.
+The second difference of $n^a$ is at least two by the binomial theorem, and a binary perturbation reduces it by at most two.
+
+\section{Which reductions would solve satisfiability?}\label{sec:prune}
+
+\heading{Sparse equivalence}
+The language $\ud$ itself is not sparse. At the fixed side two, all sufficiently long canonical budgets are accepted, giving exponentially many strings of a single length.
+Malformed inputs supply exponentially many rejected strings as well.
+However, the restriction
+\[
+ U_D^{\le p}=\{1^n\#\bin(k):D(n)\le k\le p(n),\ n\ge2\}
+\]
+has at most $(m+1)(p(m)+1)$ members of length at most $m$.
+To reduce $\ud$ to it, cap legal budgets at $p(n)$.
+In reverse, reject malformed or over-cap inputs and copy the rest.
+Thus NP-hardness of $\ud$ under polynomial-time many-one or bounded truth-table reductions would imply $\PP=\NP$ \citep{mahaney,ogiwara}.
+A constant number of adaptive calls also gives only a constant-size decision tree.
+The same consequence holds for $\coNP$-hardness by complementing an answer, and for $\Pip$-hardness by inclusion.
+
+For arbitrary polynomial-time Turing reductions, the table of all cutoffs through the longest possible query gives a different consequence.
+NP-hardness would imply $\NP\subseteq\PP/\poly$ and hence $\PH=\Sigma_2^{\PP}$ \citep{karp}.
+Indeed, for a polynomial-time relation $R(x,y,z)$ one could construct polynomial-size circuits for finding $z$ by successive prefix-extension questions.
+Then $\forall y\,\exists z\, R(x,y,z)$ is equivalent to the existence of a polynomial-size circuit $C$ satisfying $R(x,y,C(y))$ for all $y$.
+This yields the collapse. The table argument alone gives no polynomial-time uniform decoder.
+
+\subsection{Keeping a witness without consulting the threshold}
+
+A circuit with $v$ inputs admits restrictions by constants.
+We count an explicit encoding of length $M$ with $v\le M$.
+The input count and gate references can for example be written in unary.
+After fixing any prefix of the inputs, the restricted circuit has the remaining number of input slots and length polynomial in $M$.
+
+
+\begin{theorem}\label{thm:prune}
+Suppose a uniform polynomial-time procedure maps each circuit to a list of signed queries whose disjunction is true exactly when that circuit is satisfiable.
+A positive query means $D(n)\le k$ and a negative query means $D(n)>k$.
+At level $j$ let $W_j$ bound the number of distinct pairs of side and sign in the lists actually generated there, counting one extra key for true constants.
+There is a deterministic algorithm returning a satisfying assignment or reporting unsatisfiability, without oracle calls, in time
+\[
+ \poly(M)\left(1+\sum_{j=1}^v\min\{2^j,W_j\}\right).
+\]
+This statement requires only that each positive test is upward closed in its budget.
+\end{theorem}
+\begin{proof}
+Start with the empty prefix.
+Extend the retained prefixes by each of the two values of the next variable and generate lists for the resulting circuits.
+Translate malformed queries into constants before applying the signs.
+Drop false literals and group all true constants together.
+For each positive side keep the largest budget, and for each negative side the smallest budget.
+Retain the prefix supplying each chosen literal.
+
+If some child is satisfiable, one of its literals is true.
+The chosen literal in that group is true, so its source child is satisfiable.
+Conversely all retained children belong to the original batch.
+Discard duplicate prefixes or retain the entire batch when this is shorter.
+The invariant is existence of a satisfiable prefix.
+The retained number at level $j$ is at most both $2^j$ and $W_j$.
+At depth $v$ evaluate the retained assignments directly, including the empty assignment when $v=0$.
+
+Each retained item generates two children with polynomially many records of polynomial length.
+Sorting by side, sign and budget uses polynomially many sequential bit passes on a multitape machine.
+The cost at the next level is bounded by a polynomial in $M$ times the current width, proving the estimate.
+\end{proof}
+
+For a unary side every level has polynomial width, even if the procedure emits polynomially many signed queries.
+Thus such a reduction would put Circuit-SAT in $\PP$ and yield $\PP=\NP$.
+
+The same proof works for binary sides if only polynomially many sides occur \emph{across the level}.
+The sign and disjunction hypotheses matter.
+At cutoff one the negative budget-zero literal is true while the negative budget-one literal is false.
+For two conjunctive tests with both cutoffs one, consider the three budget pairs
+$(1,1),(2,0),(0,2)$.
+Only the first pair passes, yet taking coordinatewise winners discards it.
+
+\begin{corollary}\label{cor:adaptive}
+Assume a deterministic polynomial-time oracle algorithm decides Circuit-SAT using $\ud$.
+Suppose that on each input its computation on true oracle answers visits at most $c$ distinct legal sides.
+For constant $c$ there is a polynomial-time algorithm finding witnesses without the oracle.
+More generally the time is $M^{O(1+c)}$ for a computable bound $c$ shared by all the restrictions under consideration, when that bound is available within this time.
+\end{corollary}
+\begin{proof}
+Let $L$ bound query lengths on restrictions, with a polynomial clock imposed also on fictitious computations.
+Enumerate partial tables of up to $c$ pairs $(n,i)$, with $2\le n\le L$ and $0\le i\le p(n)$.
+The number of encodings with optional empty slots is at most
+\[
+ \big((L+1)(p(L)+1)+1\big)^c.
+\]
+Simulate each table, rejecting missing entries and conflicting specifications.
+For each accepting simulation emit a key consisting of the table.
+Interpret the key as the assertion that all of its entries equal their true cutoffs.
+An honest accepting computation supplies one such true key.
+Every true emitted key replays the true computation.
+Thus satisfiability is the disjunction of the emitted keys.
+Keep one source child per identical key as in Theorem~\ref{thm:prune}.
+No upper bound on the number of sides visited under false answers is needed.
+\end{proof}
+
+\subsection{A quantitative consequence for compact queries}
+
+\begin{corollary}\label{cor:length}
+In Theorem~\ref{thm:prune} use $\bd$ and suppose~\eqref{eq:growth} holds.
+If a circuit with $u$ input slots produces only queries of length at most $Au+O(\log M)$, uniformly on restrictions, the search time is
+
+\[
+ \poly(M)\,2^{Av/(A+a+1)}.
+\]
+For a bound $Au^\beta+O(\log M)$ with fixed $\beta\ge1$ and fixed $A>0$ the time is
+$\poly(M)\,2^{v-\Omega(v^{1/\beta})}$.
+\end{corollary}
+\begin{proof}
+Replace a query with $2^sk<n^a$ by its known signed answer.
+Every remaining query of length at most $L$ satisfies
+$n^{a+1}\le 2^snk<2^{L+s}$.
+Thus only $O(2^{L/(a+1)})$ distinct keys can remain.
+In the linear case the base-two logarithm of the positive width at depth $j$ is bounded by
+\[
+ \min\left\{j,\frac{A(v-j)}{a+1}\right\}+O(\log M)
+ \le\frac{Av}{A+a+1}+O(\log M).
+\]
+For the power bound, take $r=\lfloor c v^{1/\beta}\rfloor$ for a sufficiently small fixed $c>0$.
+Then $r\le v/2$ and $Ar^\beta/(a+1)\le v/2$.
+Use the binary-tree bound through depth $v-r$ and the key count thereafter.
+\end{proof}
+
+A polynomial bound in the full circuit size alone does not imply either restriction on the number of input slots.
+The saving is a consequence of the stated query bounds and has no dependence on an exponential-time hypothesis.
+
+\section{Information carried by compact queries}\label{sec:pack}
+
+There is a converse limitation involving a different source problem.
+We use $\SE$ in its symmetric sense.
+A deterministic verifier runs in $2^{O(m)}$ time on an $m$-bit input and two certificates of length $2^{O(m)}$.
+A yes instance has a row certificate forcing acceptance against every column.
+A no instance has a column certificate forcing rejection against every row.
+In particular $\SE\subseteq\Sigma_2\mathrm E\cap\Pie$.
+
+Fix a table satisfying Lemma~\ref{lem:growth} with $a\in\{2,3\}$.
+
+Classify malformed queries, a fixed finite set of small sides, budgets below $\lfloor4n^a/5\rfloor$ and budgets at least $p(n)$ as settled.
+This test uses a fixed finite table and polynomial-time arithmetic.
+Call all other queries active. Write $Z(x)$ for the largest active side on the true computation, or zero in its absence.
+Write $L(x)$ for the maximum length of \emph{any} query on that computation, again using zero for an empty list.
+
+\begin{theorem}\label{thm:hard}
+There is a single $H\in\SE$ with the following properties for both puzzles.
+Let $R$ be any fixed deterministic polynomial-time reduction deciding $H$ by queries to $\bd$.
+At length $m$ put $N=2^m$ and take the uniform distribution on inputs.
+\begin{enumerate}
+\item
+With at most one query, at all sufficiently large lengths one can retain $N-O_R(1)$ inputs whose queries are active and have pairwise distinct sides.
+Consequently $\max_{|x|=m} L(x)\ge(a+1)m+1$ and
+$\mathbb E L(x)\ge(a+1)m-O_R(1)$.
+In every sufficiently late triple $3i,3i+1,3i+2$ at least one length $j$ satisfies
+$\max_{|x|=j}L(x)\ge(a+1)(j+1)+1$.
+\item
+For a bound $q=q(m)\ge1$ on the number of calls, let
+\[
+ b=\begin{cases}
+ \min\{m,q\}&\text{for adaptive queries},\\
+ \min\{m,\lceil\log(q+1)\rceil\}&\text{for nonadaptive queries}.
+ \end{cases}
+\]
+At all sufficiently large lengths and all real $u\ge0$,
+\begin{align}
+ \Pr[Z(x)\le N/(b\,2^u)] &\le O_R\big((1+u)2^{-u}+1/N\big),\label{eq:tail}\\
+ \mathbb E L(x)&\ge(a+1)(m-\log b)-O_R(1).\label{eq:mean}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+The theorem restricts reductions, not the running time of a puzzle solver.
+Its source belongs to the exponential hierarchy.
+It does not rule out a polynomial-time many-one reduction with unrestricted polynomial output length.
+
+\subsection{A single language for all comparisons}
+
+\begin{lemma}\label{lem:table}
+One can choose $H\in\SE$ so that the following inequality holds for every fixed decoder mode described below.
+Select one length or the whole triple $3i,3i+1,3i+2$, with $V$ selected inputs in total.
+Suppose a header of $h$ bits and a sequence of digits suffice to decode the selected answers.
+If $V-C$ answers are supplied by individual binary digits and the other radices have product $P$, then
+\begin{equation}\label{eq:capacity}
+ C<1+h+\log P.
+\end{equation}
+The decoder can compute a radix from the preceding transcript.
+\end{lemma}
+\begin{proof}
+Let $M=7\cdot2^{3i}$ be the combined truth-table length of the triple.
+Fix a universal deterministic decoder with $M-1$ input bits and $M$ output bits.
+A self-delimiting header chooses the lengths, a program and a mode, and supplies any numerical parameters.
+Read the $M-V$ unselected answers verbatim.
+Interpret the remaining $w=V-1-h$ bits as one integer, reading digits by taking remainders and dividing by the current radix.
+
+For clarity, the decoder simulates a program on the selected inputs in lexicographic order, with $M$ simulated steps per input or hypothetical branch.
+It can tabulate the first active question on every input, unroll at most $m$ binary levels for a chosen length $m$, or collect a batch of parallel queries.
+It can sort the resulting lists and replay the program with answers supplied by the digits.
+A side limit can trigger reading one output bit and skipping the remaining simulation for that input.
+All these operations, including integer arithmetic on the payload, have one fixed polynomial bound in $M$.
+Malformed programs or excess work may give a default output.
+Every fixed polynomial-time reduction is within the simulation clock on its true branches for large $i$.
+
+Compile the decoder uniformly into a polynomial-size circuit in time polynomial in $M$ by unrolling its bounded computation.
+By Definition 2.6 and Corollary 4.7 of \citet{li}, there is a single-valued $\mathrm{FS}_2\PP$ procedure producing an $M$-bit string outside this circuit's range.
+Use that string as the three successive truth tables of $H$.
+Both a forcing row and a forcing column exist for the \emph{entire same output string}.
+Reading the bit indexed by the input gives the required symmetric verifier, since $\poly(M)=2^{O(m)}$.
+This step uses the range-avoidance result for every input circuit, rather than only a lower bound for infinitely many lengths.
+
+For a correct digit sequence with digits $d_j$ and radices $r_j$, pack
+$d_1+r_1(d_2+r_2(\cdots))$.
+This integer is below $\prod_j r_j$ even when the radices depend on the preceding digits.
+If $2^{V-C}P\le2^w$, the combined table is in the decoder's range, a contradiction.
+Taking logarithms proves~\eqref{eq:capacity}. When $w<0$ the assertion is immediate.
+\end{proof}
+
+\subsection{One query}
+
+Before receiving the first active answer, the program's behavior is predictable.
+At a particular side with $r$ occurrences in the list, sorting by budget leaves at most $r+1$ possible answer patterns.
+Repeated budgets cannot increase this count.
+Read one digit of radix $r+1$ for the location of the cutoff.
+The subsequent computation and its output bit are deterministic.
+
+Let $S$ be the number of used active sides and $r_1,\ldots,r_S$ their positive multiplicities.
+For one length or the full triple the header length is $h=O_R(1)$.
+Lemma~\ref{lem:table} with $C=V$ gives
+\[
+ V<1+h+\sum_{i=1}^S\log(r_i+1).
+\]
+For $r\ge1$ we have $(r+1)^3\le2^{2r+1}$.
+There is equality at one, and thereafter the left side grows by a factor at most $27/8<4$.
+As $\sum_i r_i\le V$, it follows that $V-S\le3h+2$.
+Retain one input per side.
+
+For one length the largest retained side is at least $2^m-O_R(1)$.
+For large $m$ its binary field has at least $m$ bits and its budget at least $am$ bits.
+Counting the separator proves the maximum bound.
+The $j$th smallest retained side is at least $j$.
+Summing $(a+1)\log j-O(1)$ over retained inputs and using $\log(S!)=S\log S-O(S)$ proves the mean bound.
+For the whole triple put $m=3i+2$.
+The largest side is at least $(7/4)2^m-O_R(1)$.
+Since $(4/5)(7/4)^a>2^{a-1}$ for $a=2,3$, the two fields have at least $m+1$ and $a(m+1)$ bits.
+The query arose at some length $j\le m$, as claimed.
+
+\subsection{Several queries}
+
+Fix one length and an integer cutoff $1\le z\le N$.
+Let $C_z$ count inputs with $Z(x)\le z$.
+On the first active question above $z$, the decoder reads the answer of the \emph{source language} on this input and moves to the next input.
+It otherwise simulates the reduction.
+All earlier oracle replies on a true transcript will be recovered exactly, so $C=C_z$ in~\eqref{eq:capacity}.
+
+One method reads the entire cutoff $D(n)$ at the first occurrence of each active $n\le z$, in radix $p(n)+1$.
+Later questions at that side reuse it.
+The header stores $z$ in $O_R(1+\log(z+1))$ bits.
+This gives
+\begin{equation}\label{eq:whole}
+ C_z=O_R\big(1+z\log(z+1)\big).
+\end{equation}
+For $q\le m$ adaptive queries, instead enumerate each input's possible transcripts up to $q$ questions.
+Stop a branch at the specified side limit or the simulation clock.
+The collected list contains all required active questions with sides at most $z$ along true transcripts.
+It has size at most $N(2^q-1)$.
+For nonadaptive queries simply collect all questions, at most $Nq$.
+Using one cutoff digit for each side on this entire list, the arithmetic-geometric mean inequality gives
+\begin{equation}\label{eq:batch}
+ C_z\le O_R(1+\log(z+1)+\log(q+1))+
+ z\log\left(1+\frac{NA}{z}\right),
+\end{equation}
+where $A=2^q-1$ for adaptive and $A=q$ for nonadaptive queries.
+Here $q$ can be capped at the actual polynomial time bound.
+
+Use~\eqref{eq:whole} when the minimum defining $b$ is attained by $m$, and~\eqref{eq:batch} otherwise.
+In either case
+\[
+ C_z=O_R\big(1+z(b+\log(N/z))\big).
+\]
+For $z=0$ simulate until the first active question, then read the source bit.
+This gives $C_0=O_R(1)$ directly.
+Substitute $z=\lfloor N/(b2^u)\rfloor$.
+If $z>0$, it is at least $N/(2b2^u)$.
+Using $\log b\le b$ proves~\eqref{eq:tail}.
+Sum the integer tails of the positive part of $m-\log b-\log\max\{1,Z(x)\}$.
+The term $(1+u)2^{-u}$ is summable and the term $1/N$ occurs at most $m+1$ times.
+Hence the expected deficit is bounded.
+An active query has length at least $(a+1)\log n-O(1)$, which gives~\eqref{eq:mean} and finishes the proof of Theorem~\ref{thm:hard}.
+
+\begin{corollary}\label{cor:notunary}
+For either puzzle, no encoding with a unary field is hard for $\SE$ under deterministic polynomial-time Turing reductions.
+In particular it cannot be $\Pie$-hard under those reductions.
+\end{corollary}
+\begin{proof}
+By the translations in Section~\ref{sec:advice} it suffices to exclude $\ud$.
+A polynomial-time reduction from $H$ to $\ud$ could translate each legal query to $\bd$ with the same side and resolve malformed queries directly.
+It would have $Z(x)\le\poly(m)$ on every input.
+For $u=\lfloor m/2\rfloor$ and $b\le m$ this makes the left side of~\eqref{eq:tail} equal to one, while the right side tends to zero.
+\end{proof}
+
+\subsection{Matching examples under growth assumptions}
+
+These examples are artificial threshold functions.
+They show what extra progress would require beyond numerical growth.
+For one query change~\eqref{eq:hidden} to drop only the first bit and take $\bin(n)=1x$ for nonempty $x$.
+The query has length at most $(a+1)(m+1)+1$, attaining the triple bound for a table encoding $H$.
+
+For $q=m$ take $d=d(m)$ to be the largest power of two at most $m/2$ in the adaptive model, and at most $\log(m+1)$ in the parallel model.
+Ignore finitely many small lengths.
+Cut the truth table on $m$-bit inputs into $A=2^m/d$ blocks of $d$ bits.
+If block $i$ represents the integer $z_i$, put
+\[
+ n=(2+(m\bmod 2))A+i,\qquad
+ F(n)=n^a+z_i,\qquad 0\le i<A.
+\]
+At unused sides put $F(n)=n^a$.
+The integer $m-\log d(m)$ advances by zero or one with each length, with no consecutive zero advances for all large lengths.
+The bit length of $n$ determines this integer.
+The first two bits determine the parity of $m$, so no sides collide.
+Also $2^d\le n$, hence $F$ is strictly increasing and $F(n)/n^a\to1$.
+
+Binary search with $d$ calls, or $2^d-1\le m$ simultaneous comparisons, recovers a block.
+Every query has length at most $(a+1)(m-\log b)+O(1)$.
+The block location and the desired bit within it are computable from the source input in polynomial time.
+If the stored language is $H$, the threshold languages are themselves in $\SE$.
+A forcing row for the comparison concatenates the appropriate forcing rows for every bit of the block and then evaluates the comparison on the resulting bits.
+The column works identically.
+The length relation $m=O(\bit(n))$ keeps this verification within singly exponential time.
+
+\section{A majority projection for the sliding puzzle}\label{sec:majority}
+
+Consider the promise problem of deciding $\bd$ for the sliding puzzle on inputs satisfying
+\[
+ |\Ds(n)-k|\ge n^{3-\eta},\qquad 0<\eta<1
+\]
+for fixed $\eta$.
+On malformed or off-promise inputs the circuit for the promise problem may behave arbitrarily.
+
+\begin{theorem}\label{thm:majority}
+For $m$ input bits and $0\le t<m$ there is a projection to a promised query of length $O_\eta(m^2)$ with answer $\ind{\sum_i x_i\le t}$.
+Each output symbol is constant or a copy of one input bit.
+The promise problem is complete for nonuniform $\TC$ under constant-depth polynomial-size $\AC$ circuits with promise-respecting query gates.
+For every prime $p$, neither the exact language for sliding tiles nor its complement belongs to nonuniform $\AC[p]$.
+\end{theorem}
+
+\heading{Two distance estimates}
+The projection uses the following bound for $n\ge5$ proved in \code{FreightFinal.lean} as \code{Freight.worst_goal}.
+\begin{equation}\label{eq:transport}
+ n^3-3n-2\le\Ds(n)\le n^3+K n^{5/2},\qquad K=10001802528062.
+\end{equation}
+The upper bound combines the maximal Manhattan sum bound $n^3$ with the shared-line routing algorithm.
+We will use \eqref{eq:transport} for every $\eta$ in the reduction, including the lower bound against $\AC[p]$.
+
+Two other arguments compare $k$ directly to $n^3$ on \emph{arbitrary} promised queries.
+For $0<\eta<1/2$, the error in \eqref{eq:transport} is already $o(n^{3-\eta})$.
+For $1/2\le\eta<1$ we use the sharper estimate
+\begin{equation}\label{eq:cubic}
+ \Ds(n)=n^3+O(n^2\log n).
+\end{equation}
+Its lower bound follows from Lemma~\ref{lem:growth}.
+For the upper bound, the theorem \code{pair_bound} of \citet{nested} gives at most
+$n^3+4161n^2\ln n-12148n^2$ moves between any mutually reachable boards for $n\ge256$.
+This includes our fixed goal.
+
+\begin{proof}
+Fix a positive integer $r\ge1/\eta$ and an odd prime $\max(m,64)<q\le128(m+64)$.
+Bertrand's postulate suffices. Set
+\[
+ G=2q(m+1),\qquad f_i=2G+2qi+(i^2\bmod q),\qquad 0\le i<m .
+\]
+The marks $f_i$ lie in $[2G,3G)$ and consecutive marks differ by more than $q$.
+Every positive difference $f_j-f_i$ determines its pair.
+Rounding the difference divided by $2q$ recovers $j-i$.
+Reducing modulo $q$ then gives $(j-i)(j+i)$, determining $j+i$ modulo $q$.
+The odd modulus and the index range recover both indices.
+This is a translated segment of the Sidon construction of \citet{erdos}.
+Unordered pair sums are distinct, since a collision would repeat a positive difference.
+
+Use base $B=256$, with eight bits per digit. Set
+\[
+\begin{aligned}
+ H&=(8r+24)8G,& S&=H-16G,& E&=H+2S,\\
+ P&=B^H,& U&=B^E,& n&=P+A+X,\\
+ A&=\sum_i B^{S+f_i},& X&=\sum_i x_i B^{S-f_i},&
+ C&=\sum_{i<j}x_i B^{E+f_j-f_i}.
+\end{aligned}
+\]
+The budget is given by
+\[
+ H_0=P^3+3P^2(A+X)+3PA^2+6C,\qquad k=H_0+(6t+3)U .
+\]
+
+\heading{The output is a projection}
+The three portions of $n$ occupy disjoint positions.
+Measure the positions in $k$ from $E$.
+The variable digits of $3P^2(A+X)$ are $3x_i$ at offsets $16G-f_i$.
+The constant digits occur at $16G+f_i$.
+The digits of $3PA^2$ are three or six at pair sums in $[4G,6G)$.
+Those of $6C$ are $6x_i$ at positive differences in $(q,G)$.
+The constant $6t+3$ fits in the first $q$ digits, since
+$17(m+1)^3<B^q$ by $m+1\le2^m$ and $q>m$.
+These bands are disjoint and lie below the leading digit of $P^3$ at offset $32G$.
+There are no carries. Both $3x_i$ and $6x_i$ use only copies and zeros.
+The fixed leading digits of $P$ and $P^3$ ensure canonical outputs of total length $32H+3$ with the separator.
+
+\heading{The margin}
+Write $w=\sum_i x_i$ and $Z=\sum_{i>j}x_iB^{E+f_j-f_i}$.
+Since $PAX=C+wU+Z$,
+\[
+ n^3=H_0+6wU+R,\qquad R=6Z+3PX^2+(A+X)^3 .
+\]
+Each power in $Z$ has exponent at most $E-q$.
+Also $X\le mB^{S-q}$ and $A+X\le2mB^{S+3G}$.
+Since $E-3(S+3G)=7G\ge q$, we obtain
+\[
+ 0\le R/U\le (6m^2+3m^2+8m^3)B^{-q}<1 .
+\]
+
+Put $T=8H$ and $J=8E$. Then $T\ge256$, $2^T\le n<2^{T+1}$ and $U=2^J$.
+Because $3T-J=256G$ and $T=(512r+1536)G$,
+\[
+ 5(T+1)+88\le2J,\qquad (T+1)(3r-1)\le rJ .
+\]
+The first inequality and $K^2\le2^{88}$ give $K^2n^5\le U^2$.
+Thus \eqref{eq:transport} implies $|\Ds(n)-n^3|\le U$.
+The second gives $n^{3r-1}\le U^r$, so $n^{3-\eta}\le U$.
+If $w\le t$ then $\Ds(n)+U\le k$, whereas if $w>t$ then $k+U\le\Ds(n)$.
+This works for every $m\ge1$.
+
+\heading{Circuit consequences}
+Choosing $t=\lceil m/2\rceil-1$ and negating the output computes majority.
+Each majority gate in a constant-depth threshold circuit can thus be replaced by a promised query and a negation.
+All queries satisfy the promise for every assignment to their input wires.
+The prime-modulus majority lower bound of \citet{smolensky} now excludes $\AC[p]$, the class allowing an additional unbounded $\mathrm{MOD}_p$ gate type.
+Indeed the projection increases length only quadratically.
+At every fixed depth there is $c>0$ such that infinitely many lengths $s$ require size at least $\exp(s^c)$.
+Negating the output gives the same exclusion for the complement.
+
+For the promise upper bound, compare $n^3$ with $k$ at large sides using \eqref{eq:transport} for $\eta<1/2$ and \eqref{eq:cubic} otherwise.
+Hardwire the finitely many smaller cutoffs.
+To see the constant-depth threshold implementation explicitly, work in parallel for each separator position.
+
+For input length $s$ let $Q=2^b$ be the smallest power of two exceeding $s^3$.
+If $a_i$ are the bits of $n$, group the products $a_ia_ja_l2^{i+j+l}$ by $\lfloor (i+j+l)/b\rfloor$.
+After removing the common power of $Q$, each group is a sum of at most $s^3$ bits with integer weights below $Q$, hence is below $Q^2$.
+Replicate wires by these weights and use padded majority gates to test all possible thresholds.
+Adjacent tests determine the exact sum and its two base-$Q$ digits.
+Concatenating the low digits and the shifted high digits leaves two binary numbers to add.
+A carry is an OR over lower generating positions with propagation at every intervening position.
+This and the final comparison have constant depth and polynomial size.
+\end{proof}
+
+This lower bound can arise for the purely arithmetic function $n^3$.
+It gives no separation from polynomial time.
+The promise circuit need not give correct answers close to $\Ds(n)$.
+For the torus the order $\Theta(n^2)$ alone cannot supply a corresponding projection.
+For example the threshold $2^{2\lfloor\log n\rfloor}$ can be compared by bit lengths alone.
+
+\subsection{How many bits must a single projection write?}
+
+A middle block of a product can count bits \citep{kaveh}.
+For a product equality test, \citet{elegia} separated off-diagonal terms using distinct differences.
+For a product inequality with one fixed factor, \citet[Lemma 5.3]{liu} gave a uniform projection with $O(m^3\log(m+1))$ bits.
+Our question here is the minimum length without a uniformity constraint.
+
+In a \emph{literal projection}, each output bit is a constant, an input bit or a complemented input bit.
+The answer may also be complemented.
+Write $s,u$ for the fixed widths of the two binary fields.
+A sequence is convex on an integer interval if its consecutive differences are nondecreasing, and concave if they are nonincreasing.
+Singletons are allowed.
+
+\begin{theorem}\label{thm:bits}
+Suppose a literal projection realizes the test $\sum_{i=1}^m x_i\le t$, $1\le t\le m-2$, by a single comparison $D(n)\le k$.
+Let $q$ be the number of input variables used by the $n$ field.
+Then $q\ge m-2$.
+Suppose the domain of $D$ covering the represented range is partitioned into $b$ integer intervals, on each of which $D$ is convex or concave.
+For each $6\le r\le q$ with $t-1\le q-r$,
+\[
+ \binom{q-r}{t-1}<2b
+ \quad\text{or}\quad
+ (r-5)(r-4)\le64(s+u).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $n=N+\sum_i A_ix_i$ and $k=K+\sum_i B_ix_i$.
+Each coefficient is a sum of signed powers of two.
+Within either field the sets of exponents are disjoint across variables.
+Order the nonzero coefficients in that field by their highest exponent.
+The magnitude of each exceeds the sum of all earlier magnitudes.
+Indeed, even if all the lower bits are used to oppose the leading bit, their total is smaller.
+
+At most two variables can have $A_i=0$.
+Otherwise keep three of them free and fix the rest at weight $t-1$.
+With $n$ fixed, increasing any one of the three bits from weight one to two must change the answer.
+Thus their $B_i$ are nonzero with the same sign.
+The largest in magnitude dominates the other two together, contradicting separation of singletons from pairs.
+
+\heading{Two intervals give a common slope}
+Fix all variables with $A_i=0$ to zero.
+Keep free the $r$ smallest remaining coefficients by magnitude.
+Every weight-$(t-1)$ choice of the other $q-r$ variables defines an interval from the least to the greatest possible $n$ with these $r$ bits free.
+These intervals are disjoint.
+For any two choices, the largest coefficient where they differ dominates all smaller terms, including all free terms.
+
+Assume there are at least $2b$ such intervals.
+At most $b-1$ straddle a cut of the partition, so two lie in the same piece.
+Let $\alpha$ be the slope from the right end of the earlier interval to the left end of the later one.
+For a convex piece, every secant slope within the first interval is at most $\alpha$ and every one within the second is at least $\alpha$.
+For a concave piece the inequalities reverse.
+
+Choose $\sigma\in\{1,-1\}$ so that $\sigma(D(n)-k)$ is strictly larger at any free pair than at any free singleton within the same interval.
+The changes $\Delta n,\Delta k$ from any such singleton to any such pair agree across the two intervals.
+One of the intervals satisfies $\sigma\Delta D\le \sigma\alpha\Delta n$, by choosing the side according to the sign of $\sigma\Delta n$ and the direction of convexity.
+Consequently $\sigma(\alpha\Delta n-\Delta k)>0$.
+Putting $C_i=\sigma(\alpha A_i-B_i)$, we get
+\[
+ C_i>0,\qquad C_i<C_j+C_h \quad(i,j,h\ \text{distinct}).
+\]
+The first comparison uses a singleton and the pair obtained by adding $i$.
+If $H=\max_i C_i$, all but at most one $C_i$ are at least $H/2$.
+
+\heading{Counting powers of two}
+Discard one minimum and number the remaining $r-1$ indices by increasing $|A_i|$.
+Then $|A_i|>4|A_j|$ for $j\le i-4$, since magnitude more than doubles every two indices.
+For every such pair,
+\[
+ \tfrac14 |A_i| H
+ \ \le\ |B_i A_j-A_i B_j|
+ = |A_i C_j-A_j C_i|
+ \ \le\ \tfrac54 |A_i| H .
+\]
+Fix $i\ge5$ and take a power of two $T$ in $[4|A_i|H,8|A_i|H)$.
+This is an integer power with nonnegative exponent since the determinant is a nonzero integer.
+Expand both products in their original signed bit positions.
+Omit every term with magnitude at least $T$.
+The remaining sum equals the determinant modulo $T$.
+Since the determinant has magnitude below $T/2$, the sum of the remaining absolute values is at least its magnitude, hence exceeds $T/32$.
+
+Sum over all $j\le i-4$.
+Each bit at exponent $e$ on the $i$ side contributes less than $T$ in total.
+Its partners in the other field use disjoint exponents $f$ and $\sum_{f:\,2^{e+f}<T}2^{e+f}<T$.
+Thus the two fields together spend at least $(i-4)/32$ bits on $i$.
+Summing over $5\le i\le r-1$ proves the bound.
+\end{proof}
+
+\begin{corollary}\label{cor:optimal}
+For $t=m/2+O(1)$, the minimum length of a single literal projection to the sliding gap problem is $\Theta_\eta(m^2)$.
+The minimum total length for one comparison $en\le k$ with a positive integer multiplier $e$ fixed at each input length is $\Theta(m^2)$.
+\end{corollary}
+
+\begin{proof}
+If the separator can vary in a fixed-width code for symbols, take a position that codes the separator on some input.
+Fix the bounded number of input bits controlling that position accordingly.
+Validity on every input forces the other positions to be binary symbols, each still a constant or a literal by inspecting a code bit that distinguishes zero and one.
+This changes $m,t$ by at most constants.
+
+For the sliding comparison, $s\ge q\ge m-2$ and the $n$ field is canonical.
+For all sufficiently large $m$, the gap exceeds the error in \eqref{eq:transport} for $\eta<1/2$ and in \eqref{eq:cubic} otherwise, on every projected input.
+Hence the comparison can be replaced by $n^3\le k$.
+Use Theorem~\ref{thm:bits} with $b=1$ and $r=\lfloor m/3\rfloor$, for this comparison or for $en\le k$.
+The sliding upper bound is Theorem~\ref{thm:majority}.
+
+For the product upper bound use the same $f_i$ as above, put $L=4G$, and take
+\[
+\begin{aligned}
+ e&=2\sum_i8^{f_i},& n&=8^{2L}+\sum_i x_i8^{L-f_i},\\
+ k&=e8^{2L}+(2t+1)8^L
+       +2\sum_{i<j}x_i8^{L+f_j-f_i}.
+\end{aligned}
+\]
+Positive differences are distinct and exceed $q$, here the prime used in the construction.
+The omitted negative differences contribute less than $8^L$, since $2m^2 8^{-q}<1$.
+Thus $en\le k$ gives the desired test.
+All three fields have fixed leading bits and use only constants and copies.
+\end{proof}
+
+The lower bound quantifies the irregularity needed to evade it.
+If an exact projection at a central threshold has $s+u=o(m^2)$, choose $r=\lceil8\sqrt{s+u}\rceil+6$.
+The first alternative of Theorem~\ref{thm:bits} then forces $b\ge 2^{m-O(\sqrt{s+u})}$.
+Indeed with $a=\min(t-1,q-r-t+1)$ one has $\binom{q-r}{t-1}\ge\binom{2a}a\ge 2^{2a}/(2a+1)$.
+No such regularity of the exact sliding distances is assumed.
+
+\begin{proposition}\label{prop:noise}
+For every language $V$ there is a strictly increasing integer table $D$ with $n^3\le D(n)\le n^3+n^2$ such that membership in $V$ projects to an exact comparison $D(n)\le k$ with $O(m)$ symbols, using only constants and copies.
+If $V$ is decidable, so is the table.
+\end{proposition}
+
+\begin{proof}
+For $x\in\{0,1\}^m$ set $N=2^{4m+4}$ and
+\[
+ X=\sum_{i=0}^{m-1} x_i4^i,\qquad
+ n=N+X,\qquad k=N^3+N^2/2+3N^2X .
+\]
+The three terms of $k$ occupy separate binary positions, and each bit of $X$ is repeated twice by the factor three.
+All encoded $n$ are distinct, also across lengths.
+Set $D(n)=k-1$ for $x\in V$, $D(n)=k+1$ for $x\notin V$, and $D(n)=n^3$ elsewhere.
+Since $X<4^m$ and $X^2<N/16$, the omitted terms $3NX^2+X^3$ sum to less than $N^2/4$.
+This proves the envelope.
+It implies strict increase since $n^3+n^2<(n+1)^3$.
+The code is recognizable by its leading position and the spaced bits below it.
+\end{proof}
+
+\section{Verification and limitations}\label{sec:verify}
+
+The companion Lean 4.8 source uses only the core library.
+The entry \code{PuzzleTransfer} connects the physical movement bounds to canonical encodings, signed query lists, residual NAND circuits, witness search and the distinct-side adaptive simulation.
+The code counts records and oracle-program operations under explicit size and clock hypotheses.
+The conversion of those counts to multitape time, and the complexity-class consequences, are arguments in this paper.
+The two input encodings reject malformed tapes.
+The entry \code{GateWordFinal} uses genuine bit strings for both move words in Proposition~\ref{prop:classes}.
+The entry \code{GateWordAligned} covers the early acceptance test and equal, exact certificate lengths.
+The formal torus bound is $1168n^2$, obtained by a different parity repair from the smaller human proof in Appendix~\ref{app:torus}.
+For sliding tiles the coarse formal constants are $s=9,t=64$ in~\eqref{eq:growth}.
+They only serve as fixed bounds.
+
+\code{AdviceSharp} and \code{HiddenConvex} formalize the interpolation, the diagonal counting for a specified sequence of decoders, and the one-bit perturbation.
+
+The enumerability of clocked machines is used externally.
+\code{QueryPacking} checks threshold cuts, decoding with adaptive radices, and the one-query counting inequality under a range-avoidance hypothesis.
+It does not formalize Li's theorem or the uniform circuit compilation.
+The entry \code{SqActual} proves the quadratic projection for the actual sliding puzzle, from prime selection and digit separation through every output bit and the integer margin $n^{3r-1}\le|\Ds(n)-k|^r$.
+For fixed field lengths $s,u$, the entry \code{SqLower} proves $m^2\le1024(s+u)$ when $m-2\le2t\le m$, $m\ge88r+4$, $r\ge1$, and the margin is at least $n^{5/2+1/(2r)}$.
+Here $r$ is an integer. This covers every fixed $0<\eta<1/2$ by choosing $r$ large enough.
+The more general lower bound in \code{CutGap} assumes an explicit error bound of order $n^2\log n$.
+The circuit lower bound and the external proof of~\eqref{eq:cubic} are separate.
+We rebuilt the 56 modules for \code{pair_bound} with Lean 4.33.1 and cached mathlib, and replayed them against their imports.
+The accompanying verification notes give entry points and scope.
+
+These distinctions leave several concrete questions.
+Can either fixed-goal eccentricity be evaluated in time polynomial in a unary side?
+Can the exact compact comparison be handled without resolving the lower-order terms of the extremal distance?
+The results here identify consequences of reductions, the information content of one comparison, and a circuit lower bound under compact encoding.
+They do not classify either exact threshold as complete for a uniform complexity class.
+
+\appendix
+\section{A quadratic bound using unit torus rotations}\label{app:torus}
+
+We prove the square-board growth bound in~\eqref{eq:growth} directly.
+We use the adjacent inverse-permutation sweep from the companion torus study and charge each sweep for undoing its global translation immediately.
+Indices are cyclic and composition acts from right to left.
+
+\heading{A paired sweep}
+Let $K_i(\pi)$ apply a column permutation $\pi$ in row $i$ and $\pi^{-1}$ in row $i-1$.
+At time $t=0,\ldots,n-1$, push down once each column $\pi(j)$ with $\pi(j)-j=t\bmod n$, then shift row $i$ right once.
+Slot $j$ in that row reaches its target column when it is pushed.
+Its tile exits to row $i+1$ and its column is never pushed again.
+The tile from row $i-1$ in column $\pi(j)$ enters slot $j$ and ends in column $j$.
+Every other tile moves down once in its original column.
+This includes $n=2$.
+Shift all columns up once to obtain $K_i(\pi)$ in $3n$ moves.
+
+\heading{One even row permutation}
+Write an even permutation $P$ as a product $VU$ of conjugate involutions.
+On each cycle $P(j)=j+1$ indexed modulo its length, set $U(j)=s-j$ and $V(j)=s+1-j$.
+On odd cycles each involution has one fixed point.
+On even cycles they have zero and two in either order.
+There is an even number of even cycles, so use $s=0$ on half and $s=1$ on half.
+The two involutions now have equally many transpositions, so $V=b^{-1}Ub$ for some $b$.
+With $a=U$ and $c=(ab)^{-1}$ perform $K_i(a),K_i(b),K_i(c)$ in that order.
+Row $i$ receives $cba=b^{-1}a^{-1}ba=VU=P$ and the other row receives $c^{-1}b^{-1}a^{-1}=1$.
+
+\heading{An even layer}
+For row permutations $P_i$ of even total sign set $q_n=1$.
+For $i=n-1,\ldots,1$ set $q_i=P_iq_{i+1}$ and perform $K_i(q_i)$.
+Row $i$ already carries $q_{i+1}^{-1}$ and is thus completed.
+The remaining even permutation $P_0q_1$ on row zero takes three sweeps.
+Hence an even row or column layer costs at most $3n(n+2)$.
+
+\heading{Three layers and parity}
+Join the source and target rows of each tile in a bipartite multigraph.
+All degrees are $n$, so any set of left vertices has at least as many neighbors by edge counting.
+Repeated use of Hall's theorem gives $n$ perfect matchings.
+Route each tile along its row to the column indexed by its matching, then to its target row, then to its destination.
+This gives $P=R_3 C R_1$.
+
+For even $P$ let $e_1,e_3\in\{0,1\}$ be the parities of $R_1,R_3$, zero for even.
+Let $\tau,\sigma$ transpose the first two cells of row zero and column zero, respectively.
+The layers
+\[
+ A=\tau^{e_1}R_1,\qquad B=\sigma^{e_3}C\sigma^{e_1},\qquad
+ F=R_3\tau^{e_3}
+\]
+are even and $P=F(\tau\sigma)^{e_3}B(\sigma\tau)^{e_1}A$.
+If $R,S$ shift row zero right and column zero down, then $RSR^{-1}S^{-1}=\sigma\tau$, cycling the intersection and its two forward neighbors.
+Each intervening product thus costs four moves.
+For odd $n$ every generator is even.
+For even $n$ one unit rotation corrects odd parity.
+Hence every reachable permutation costs at most $9n(n+2)+9$.
+
+\bibliography{references}
+\end{document}

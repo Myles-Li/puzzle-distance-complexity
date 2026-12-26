@@ -1,0 +1,134 @@
+[
+  {
+    "n": 17,
+    "e": 1,
+    "t": 2,
+    "k": 2,
+    "tested_walks": 4,
+    "tested_windows": 2,
+    "tested_exchanges": 8,
+    "manhattan": 212,
+    "extra": 2
+  },
+  {
+    "n": 32,
+    "e": 1,
+    "t": 3,
+    "k": 6,
+    "tested_walks": 18,
+    "tested_windows": 15,
+    "tested_exchanges": 36,
+    "manhattan": 670,
+    "extra": 2
+  },
+  {
+    "n": 512,
+    "e": 17,
+    "t": 61,
+    "k": 126,
+    "tested_walks": 4,
+    "tested_windows": 3,
+    "tested_exchanges": 8,
+    "manhattan": 218638,
+    "extra": 2,
+    "ports": 7686,
+    "windows": 7625,
+    "reversal_pairs": 1764,
+    "intermediate_states": [
+      {
+        "order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "horizontal": 216971,
+        "vertical": 33391,
+        "inversions_H": [
+          76340903,
+          76339073
+        ],
+        "inversions_V": [
+          14005869,
+          14052285
+        ],
+        "intermediate_md": 250362
+      },
+      {
+        "order": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "horizontal": 216971,
+        "vertical": 33391,
+        "inversions_H": [
+          76340927,
+          76339097
+        ],
+        "inversions_V": [
+          14005877,
+          14052293
+        ],
+        "intermediate_md": 250362
+      },
+      {
+        "order": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "horizontal": 216971,
+        "vertical": 33391,
+        "inversions_H": [
+          76340927,
+          76339097
+        ],
+        "inversions_V": [
+          14005877,
+          14052293
+        ],
+        "intermediate_md": 250362
+      },
+      {
+        "order": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "horizontal": 216971,
+        "vertical": 33391,
+        "inversions_H": [
+          76340935,
+          76339105
+        ],
+        "inversions_V": [
+          14005885,
+          14052301
+        ],
+        "intermediate_md": 250362
+      }
+    ],
+    "start_md": 377116,
+    "distance": 377118
+  }
+]

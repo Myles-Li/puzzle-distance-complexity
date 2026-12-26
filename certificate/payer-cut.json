@@ -1,0 +1,68 @@
+[
+  {
+    "n": 12,
+    "e": 1,
+    "md": 74,
+    "length": 76,
+    "distinguished_tile": 117,
+    "directed_arcs_checked": 528,
+    "crossing_edges": 30,
+    "tables": 143,
+    "entries": 2944656,
+    "total": 76,
+    "special_cost": 4
+  },
+  {
+    "n": 16,
+    "e": 1,
+    "md": 110,
+    "length": 112,
+    "distinguished_tile": 217,
+    "directed_arcs_checked": 960,
+    "crossing_edges": 38,
+    "tables": 255,
+    "entries": 16646400,
+    "total": 112,
+    "special_cost": 4
+  },
+  {
+    "n": 17,
+    "e": 1,
+    "md": 212,
+    "length": 214,
+    "distinguished_tile": 247,
+    "directed_arcs_checked": 1088,
+    "crossing_edges": 72,
+    "tables": 288,
+    "entries": 23970816,
+    "total": 214,
+    "special_cost": 4
+  },
+  {
+    "n": 512,
+    "e": 17,
+    "md": 377116,
+    "length": 377118,
+    "distinguished_tile": 260617,
+    "directed_arcs_checked": 1046528,
+    "crossing_edges": 62590
+  },
+  {
+    "n": 513,
+    "e": 17,
+    "md": 381194,
+    "length": 381196,
+    "distinguished_tile": 261639,
+    "directed_arcs_checked": 1050624,
+    "crossing_edges": 63616
+  },
+  {
+    "n": 768,
+    "e": 25,
+    "md": 1030842,
+    "length": 1030844,
+    "distinguished_tile": 587529,
+    "directed_arcs_checked": 2356224,
+    "crossing_edges": 141500
+  }
+]

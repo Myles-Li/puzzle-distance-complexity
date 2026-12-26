@@ -1,0 +1,31 @@
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.72cm,>=Latex,box/.style={draw=ink,fill=white,rounded corners=2pt,minimum width=8mm,minimum height=6mm,font=\small},late/.style={box,fill=amber!9,draw=amber},go/.style={box,fill=lake!12,draw=lake}]
+  \foreach \x/\a/\b/\c/\name in {0/C/A/B/1,5/B/A/C/2,10/D/B/C/3}{
+    \draw[ink!25,thick] (\x,0)--(\x+2,0);
+    \node[font=\scriptsize,text=ink] at (\x,.74) {1};
+    \node[font=\scriptsize,text=ink] at (\x+2,.74) {2};
+    \node[box] at (\x,0) {$\a$};
+    \node[box] at (\x+2,0) {$\b$};
+    \draw[ink!45,dashed] (\x,-.44)--(\x,-1.03);
+    \node[box] at (\x,-1.5) {$\c$};
+    \node[font=\small,text=ink] at (\x+1,1.6)
+      {\ifcase\name\or\ifZH 调回前\else Before\fi\or\ifZH 调回后\else Retrieval\fi\or\ifZH 前移后\else After shift\fi\fi};
+  }
+  \node[go] at (0,-1.5) {$B$};
+  \node[go] at (5,0) {$B$};
+  \node[go] at (12,0) {$B$};
+  \node[late] at (12,-1.5) {$A$};
+  \draw[ink!45,dashed] (12,-.44)--(12,-1.03);
+  \draw[<->,very thick,lake] (.56,0) to[bend left=45] (.56,-1.5);
+  \draw[->,very thick,lake] (5.57,0)--(6.43,0);
+  \draw[->,thick,amber] (7,-.5)--(7,-1);
+  \draw[->,thick,ink] (3.68,0) node[left] {$D$}--(4.42,0);
+\end{tikzpicture}
+\ifZH
+\caption{第四次转移。上排为线路上的格子，下排仅画出相关的暂存格。将终点为 2 的 $B$ 调回线路，代替终点为 1 的 $C$ 前进。$A$ 在上一次经过长区间时已经越过终点。}
+\else
+\caption{Retrieval at event four. The top row is the line. Only relevant slots are shown below. Tile $B$ with target 2 advances in place of $C$ with target 1. Tile $A$ overshot its target in the preceding long interval.}
+\fi
+\label{fig:line}
+\end{figure}

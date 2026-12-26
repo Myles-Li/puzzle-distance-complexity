@@ -1,0 +1,42 @@
+\section{All shortest solutions of the three-cycle}\label{app:atlas}
+
+For the board $Z$ of Section~\ref{sec:corner} write $D=4n-4$ and
+\[
+ I=\{x:d(Z,x)+d(x,T)=D\},\qquad
+ P=\binom{2n-4}{n-2},\qquad
+ U=2\binom{2n-2}{n-1}-2+3P .
+\]
+Thus $I$ includes both endpoints.
+
+\begin{theorem}\label{th:atlas}
+For $n\ge3$ there are exactly $P$ shortest solutions and $|I|=U$. The boards at the peaks of these shortest solutions are all distinct. For $n\ge5$ the set of nearest strictly better boards consists of exactly eight states. These are obtained from $T$ by moving the blank three times, each time up or left.
+\end{theorem}
+
+\heading{All shortest routes}
+Equality in Section~\ref{sec:corner} forces $\rho=2n-4$ initial steps up or left. The first misplaced tile to move is the one at $(1,2)$ with home $(2,1)$. It can reduce its distance by entering $(1,1)$ or $(2,2)$. The former cell is still occupied by an initially misplaced tile. Thus the approach ends at $(2,2)$.
+
+After this move every tile is within one step of home. Every remaining step must decrease the score and therefore must move the unique tile whose home is the current blank. Every monotone approach to $(2,2)$ admits the solution in Section~\ref{sec:corner}. The forced continuation is consequently up, left, down, right from $(2,2)$ and then the reverse of that approach. This gives $P$ solutions. As in Section~\ref{sec:ehc}, the tile that reached the original blank reveals the first move. Reading recursively distinguishes all approaches even from the board at the peak.
+
+\heading{Counting boards}
+Every monotone prefix with $i$ upward and $j$ leftward steps, where $0\le i,j\le n-2$, can be completed. The endpoints for different $(i,j)$ have different blank positions. For fixed $(i,j)$ they are distinguished by the same recursive reading. The number of boards up to and including the peak is therefore
+\[
+ \sum_{i=0}^{n-2}\sum_{j=0}^{n-2}\binom{i+j}{i}
+    = \binom{2n-2}{n-1}-1
+\]
+by two applications of Pascal's identity. Reversing the final approach from $T$ contributes the same number. The two sets occupy different distances from $Z$. The three intervening layers each contribute $P$, since the prescribed moves can be reversed from their outputs. This proves the formula for $U$.
+
+Every nearest improvement extends by three slides to a shortest solution, by Section~\ref{sec:corner}. Conversely every shortest solution reaches its first improvement three moves from the end. For $n\ge5$ any three-step prefix going up or left from $T$ stays in rows and columns at least two and extends to a monotone approach. The eight choices are distinct.\hfill\BlackBox
+
+For $n=5$, compare Figure~\ref{fig:atlas} with the full breadth-first layer in Section~\ref{sec:corner}. Of the $53186$ boards at distance 13 from $Z$, exactly eight lie on a shortest solution. These are precisely the eight improvements at that distance.
+
+\input{atlas-bars}
+
+\heading{Tie choices for an exact heuristic}
+Consider graph A* with $f=g+d(\cdot,T)$, keeping the best generated cost per board and testing the goal on removal. Expanding a board adds all legal neighbors. Selecting the goal itself costs no expansion. We count expansions only, leaving out the cost of evaluating exact distances. With ordinary removal, the possible counts are all integers in $[D,U-1]$. If the goal has priority among minimum keys, they are all integers in $[D,U-2]$. The extremal results of \citet[Section 4]{fukunaga2026} use the second convention. We give the interpolation argument for both to make the counts reproducible.
+
+Until termination, the first unexpanded state of a shortest route is pending at its true depth. Indeed its predecessor was expanded at the true depth. This induction starts at $Z$ and proves that the minimum key is $D$ and every selected state lies in $I$ at its true depth. No state is expanded twice. At least $D$ expansions are necessary. Taking the smallest $g$ on ties exhausts all $U-1$ non-goals before removing $T$. With goal priority, expansion of the first goal neighbor ends the search. Both neighbors of $T$ occur in $I$, so this gives the upper bound $U-2$, attained by the same small-$g$ rule on non-goals.
+
+After $k$ expansions preferring small $g$, let $r$ be the largest depth among pending states of key $D$. Switch to preferring large $g$. A state at that largest depth has a successor on a shortest solution at depth $r+1$, unless it is the goal. No such successor has been expanded, since the initial part was in increasing depth order. Selecting at maximum depth now continues to advance by one each time. The total count is $k+D-r$. Increasing the switching time by one raises $r$ by zero or one. Consequently the count starts at $D$ and reaches the maximum without skipping any integer. For goal priority, switch at the latest just before the first goal neighbor would be expanded. At that point $k=U-3$ and $r=D-1$.
+
+At $n=5$, $P=20$ and $U=198$. The two ranges are $16$ through $197$ and $16$ through $196$. The program \file{check\_atlas.py} reconstructs all shortest solutions from two radius-eight balls, each containing $1494$ states, and tests the tie choices on $I$. The Lean results \file{Tiny.eight}, \file{Tiny.exact\_paths}, \file{Tiny.exact\_interval} and \file{Tiny.five} verify the counts. The executable tie procedures and their general proofs are shared with the companion manuscript.
+

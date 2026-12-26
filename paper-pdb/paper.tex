@@ -1,0 +1,52 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{lake}{HTML}{11676C}
+\definecolor{amber}{HTML}{A1461E}
+\definecolor{ink}{HTML}{1B354A}
+\newcommand{\Astar}{\ensuremath{\mathrm{A}^{*}}}
+\newcommand{\IDA}{\ensuremath{\mathrm{IDA}^{*}}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\bits}{\mathcal B}
+\newcommand{\cells}{\mathcal R}
+\newcommand{\I}{\mathcal I}
+\newcommand{\colmark}[1]{\textcolor{lake}{\mathbf{#1}}}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\entry}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\LC}{\mathrm{LC}}
+\newcommand{\WD}{\mathrm{WD}}
+\newcommand{\Iv}{\mathrm{Inv}}
+\newcommand{\rowaxis}{\mathrm{v}}
+\newcommand{\colaxis}{\mathrm{h}}
+\newcommand{\pairtest}{\mathrm{E}}
+\hypersetup{pdftitle={An Exponential Search Lower Bound for Sliding-Tile Pattern Databases},pdfauthor={}}
+\ShortHeadings{Search with Large Sliding-Tile Patterns}{}
+\firstpageno{1}
+
+\begin{document}
+\raggedbottom
+\title{An Exponential Search Lower Bound for\\ Sliding-Tile Pattern Databases}
+\author{}
+\maketitle
+\thispagestyle{plain}
+\input{front-en}
+\input{budget-en}
+\input{payer-en}
+\input{geo-slice-en}
+\input{savings-en}
+\input{signed-en}
+\input{boundary-en}
+\input{checks-en}
+\input{roster-en}
+\begingroup
+\raggedright
+\setlength{\bibsep}{2pt}
+\interlinepenalty=10000
+\bibliography{references}
+\endgroup
+\end{document}

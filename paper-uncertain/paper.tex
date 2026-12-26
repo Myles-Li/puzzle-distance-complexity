@@ -1,0 +1,755 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{lake}{HTML}{11676C}
+\definecolor{amber}{HTML}{A1461E}
+\definecolor{ink}{HTML}{1B354A}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\newcommand{\entry}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\PiTwo}{\Pi_2^{\mathrm P}}
+\newcommand{\SiTwo}{\Sigma_2^{\mathrm P}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\coNP}{\mathrm{coNP}}
+\newcommand{\cnt}{\#\!\cdot\!}
+\hypersetup{pdftitle={Worst Completions of Two Puzzle Boards with Known Optimal Solutions},pdfauthor={}}
+\ShortHeadings{Worst Completions of Two Puzzle Boards}{}
+\firstpageno{1}
+\begin{document}
+\title{Worst Completions of Two Puzzle Boards\\ with Known Optimal Solutions}
+\author{}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+Knowing how to solve two examples optimally can leave a difficult verification problem. Take two permutation tables and choose a label in each cell from either table, subject to using every label exactly once. Can every reachable completion be solved within $K$ moves? We prove $\PiTwo$-completeness for both the standard sliding-tile puzzle and the unit-shift torus puzzle. Both input tables may come with optimal solutions of length $K$. Every completion is reachable and has distance $K$ or $K+2$. The longer ones can be confined to an exponentially small fraction of the completions, all exactly halfway between the input tables in Hamming distance. The proof for the torus puzzle represents a controlled graph edge by a change of three cells and decodes arbitrary short solutions. For sliding tiles we use a separate realization of the distance to a set of Boolean assignments. We also determine exactly how deleting the longer completions affects distances in the graph of three-cell edits.
+\end{abstract}
+\begin{keywords}
+sliding-tile puzzle, Loopover, quantified Boolean formulas, robust optimization, isometric subgraphs
+\end{keywords}
+
+\section{When both examples have short solutions}
+
+Consider the two input tables on the left of Figure~\ref{uq:fig}. The blank is denoted by a dot. The labels $1,3,7$ occupy the same three cells in both tables, in cyclically different orders. Choosing a side at any of those cells forces the same choice at the other two. The labels $5,6,8$ form a second such group. There are four completed boards. Each input takes twelve slides to solve. Choosing the first group from the left and the second from the right gives a board requiring fourteen slides.
+
+\begin{figure}[ht]
+\centering
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Left & Right & Right, left & Left, right\\
+\midrule
+$\begin{matrix}1&5&2\\7&4&6\\3&8&\cdot\end{matrix}$&
+$\begin{matrix}3&6&2\\1&4&8\\7&5&\cdot\end{matrix}$&
+$\begin{matrix}3&5&2\\1&4&6\\7&8&\cdot\end{matrix}$&
+$\begin{matrix}1&6&2\\7&4&8\\3&5&\cdot\end{matrix}$\\[1ex]
+12 & 12 & 12 & \textbf{14}\\
+\bottomrule
+\end{tabular}
+\caption{Two tables and the other two completions. The distances below the boards can be checked by breadth-first search from the row-major goal through layer fourteen.}
+\label{uq:fig}
+\end{figure}
+
+Suppose a supplier certifies each input table by a shortest solution. Does this help decide whether the same budget suffices for every completion? The question concerns optimal play, with no restriction on the method of solution or the information available to the solver.
+
+\begin{theorem}\label{uq:main}
+For either puzzle, testing whether every reachable completion has a solution of length at most $K$ is $\PiTwo$-complete under polynomial-time many-one reductions. Hardness holds on instances with the following properties for any fixed integer $d\ge1$ and a growing integer $q\ge1$. Set $M=2dq$.
+\begin{itemize}
+ \item There are exactly $2^M$ completions. They are all reachable. Both input tables are supplied with shortest solutions of length $K$.
+ \item Every completion has distance $K$ or $K+2$. At most $2^q$ completions have the larger distance. Each of these differs from each input table in exactly $3dq$ cells. Any two distinct such completions differ in at least $6d$ cells.
+ \item The tables differ in $3M$ cells. The sliding puzzle has a fixed corner blank throughout the family of initial boards. The torus puzzle has odd side.
+\end{itemize}
+\end{theorem}
+
+The upper bound is for the full decision problem. The listed properties describe the output of a reduction. The verifier need not establish the optimality of the two extra words in order to use the upper bound. An instance with no longer completion is permitted. Even in a no instance the success probability of detecting a violation by testing one uniform completion is at most $2^{q-M}$.
+
+\heading{Related results}
+For a specified sliding board the classical short-solution problem is NP-complete \citep{grid:ratner,grid:dr}. For the torus puzzle, \citet{amano} and \citet{caporrella} study the number of unit shifts needed to solve reachable boards. The companion paper on the torus puzzle \citep{travel} gives an exact path-cover reduction for a specified board. Its displacement vectors have entries zero and one. Here a signed entry lets us switch the endpoint of an edge by changing just three labels. The companion paper on sliding tiles \citep{drawings} gives the distance construction used in Section~\ref{uq:slide} and proves the unrestricted two-table classification for sliding tiles. Our additions there concern certified endpoints, the location and separation of the exceptions, and the metric on edits.
+
+There is an important distinction from the fixed-goal worst distance $D(n)$ over the whole reachable component. For input $(1^n,K)$ the test $D(n)\le K$ has only one cutoff per size. With a polynomial diameter bound we can cap $K$ and use a canonical representation, obtaining a sparse language. NP-hardness of that test would imply $\mathrm P=\NP$ by \citet{grid:mahaney}. Theorem~\ref{uq:main} uses the actual tables in its input. Its proof cannot simply discard them.
+
+\section{Tables, moves and distances}\label{uq:model}
+
+Use a square of side $n$. A table lists the label at each cell. All $n^2$ labels must occur once, including the blank for sliding tiles. In that puzzle a slide swaps the blank with an orthogonal neighbor. In Loopover a move shifts any row or column cyclically by \emph{one} cell in either direction. In both cases each tile is named by its home cell. The fixed goal is the identity, with the sliding blank at bottom right.
+
+For tables $P,Q$ a completion is a permutation table $A$ with $A(i)\in\{P(i),Q(i)\}$ for every cell $i$. Denote by $D(A)$ the minimum number of moves to the goal, or $+\infty$ if the goal is unreachable. The quantity tested in Theorem~\ref{uq:main} is
+\[
+ W(P,Q)=\max\bigl(\{0\}\cup\{D(A): A\text{ completes }P,Q,\ D(A)<+\infty\}\bigr).
+\]
+A completion is counted once regardless of the number of ways to solve it or the number of cells on which the two input tables agree.
+
+\begin{proposition}\label{uq:parity}
+If $P^{-1}Q$ has $c$ nontrivial cycles, there are $2^c$ completions. The number of differing cells is at least $3c$ in each of the following cases.
+\begin{enumerate}
+ \item The blank is fixed in the sliding puzzle and every completion is reachable.
+ \item The Loopover side is odd and every completion is reachable.
+ \item The Loopover side is arbitrary and solutions for all completions can be chosen to have the same length parity.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+A label at $Q(i)=P(j)$ with $i\ne j$ must be used exactly once, so the choices at $i,j$ agree. Conversely choosing a side for each cycle suffices. Toggling a cycle of even length changes the sign of the permutation. For sliding tiles every move reverses the sign and changes the color of the blank on a checkerboard. With a fixed initial blank all solvable boards therefore have the same sign. A Loopover move has sign $(-1)^{n-1}$. In either Loopover case the sign must again be constant. Every nontrivial cycle has length at least three.
+\end{proof}
+
+Both constructions below attain equality. For odd Loopover the parity argument cannot simply be carried over to all even sides. On side four consider the identity and the table interchanging just $(0,0)$ and $(0,1)$. With $H_i^+$ denoting right, $V_j^+$ down and minus signs denoting the inverses, the following word, read from left to right, produces the interchange.
+\[
+ V_2^+H_0^+V_2^-H_0^-H_0^-V_2^+H_0^+V_2^-H_0^+ .
+\]
+Following row zero and column two verifies the exchange, and every other cell is fixed. Both completions are reachable although only two cells differ.
+
+\subsection{Why short certificates suffice}
+
+For sliding tiles reachability is tested by the sign and blank-color invariant just used, and solvable boards have solutions of length $O(n^3)$ \citep{grid:parberry}. One can first put the blank at its goal. Any remaining even permutation is generated by three-cycles of the numbered tiles. For completeness, a square loop of the blank realizes a three-cycle. For each elementary square, approach its bottom right corner from the goal by moving up the right boundary and then left in its bottom row, avoiding the other three corners. Undo the approach after the loop. These triples connect all nonblank cells since each cell other than bottom right belongs to one, and neighboring squares have intersecting triples. Three-cycles on a connected collection of triples generate the alternating group on the union. To see this, add triples meeting the current union. With two old entries, conjugation by old even permutations and inversion produce any pair of old entries with the new one. With only one old entry, first replace it by another old entry by conjugation. Combining the two cycles with opposite orientations gives a cycle on two old entries and one new one, reducing to the previous case. The single-cell puzzle is immediate.
+
+In Loopover a commutator of a row and column shift produces a three-cycle at their intersection with one horizontal and one vertical neighbor \citep{amano}. Two transpositions of consecutive grid edges therefore take a bounded number of moves. For collinear edges insert twice a perpendicular edge transposition at the joint. To exchange two arbitrary labels, expand a transposition along a simple grid path, going out and back except for the last edge. Two transpositions sharing an endpoint can use paths starting there, so consecutive edges in their combined expansion meet. For two disjoint transpositions insert twice a transposition linking their endpoints. Pairing the transpositions of an even permutation now gives $O(n^3)$ unit moves in total. An odd permutation is reachable exactly when $n$ is even, in which case a single row shift reduces to the even case. These bounds suffice for binary as well as unary budgets.
+\section{A graph with one controlled edge per input bit}
+\label{uqg:graph}
+
+Fix a list $F$ of $m$ clauses of width at most three with $r$ literal
+occurrences. Names are integers. The literal $(z,b)$ holds when the
+value of $z$ is $b\in\{0,1\}$. We allow repeated names, both polarities,
+empty clauses and an empty list. For $x\in\{0,1\}^q$ put
+\[
+ \mathcal A(F,x) \quad\Longleftrightarrow\quad
+ \text{some model of $F$ sets name $i$ to $x_i$ for every $0\le i<q$.}
+\]
+The $q$ inputs are listed explicitly, including any that do not occur
+in $F$. An order of a nonempty vertex set lists each vertex exactly
+once. Cut an order at each consecutive pair that is not an edge.
+Write $p_x(\pi)$ for the number of resulting paths in a graph $G_x$.
+The minimum over orders equals the minimum number of vertex-disjoint
+paths covering the vertices, since one can concatenate the paths of a
+cover in any order.
+
+\begin{theorem}\label{uqg:family}
+One can construct a common list of $V$ vertices, a common edge set $E_0$,
+distinct marked vertices $s_i$, and $2q$ distinct unmarked vertices
+$t_{i,b}$, in polynomial time. For every $x$ the graph
+\begin{equation}
+ G_x=\bigl(\mathcal V,\ E_0\cup\{\{s_i,t_{i,x_i}\}:0\le i<q\}\bigr)
+ \label{uqg:edges}
+\end{equation}
+is simple of maximum degree at most four. Each $s_i$ has one fixed
+neighbor. Every simple path containing all unmarked vertices also
+contains all marked vertices. Moreover,
+\begin{equation}
+ \min_\pi p_x(\pi)=
+ \begin{cases}
+ 1 & \text{if }\mathcal A(F,x),\\
+ 2 & \text{otherwise}.
+ \end{cases}
+ \label{uqg:cover}
+\end{equation}
+An assignment witnessing $\mathcal A(F,x)$ gives an explicit one-piece
+order. An explicit two-piece order is available for every $x$.
+If $a$ counts clauses of length three whose second and third literals
+have the same name, regardless of polarity, then
+\begin{equation}
+ V=45m+21r+87q+27-9a.
+ \label{uqg:vertices}
+\end{equation}
+\end{theorem}
+
+\subsection{One formula, with a fixed assignment available for each input}
+\label{uqg:protect}
+
+Prepend the tautologies $(i,\neg i)$ for $i=q-1,\ldots,0$, where $i$
+denotes the positive literal on name $i$. Number the occurrences of
+the padded formula starting at zero. Assign each name its first
+occurrence index and retain all $r+2q$ indices, including unused ones.
+Write $\kappa_i$ for the index of input $i$. All $\kappa_i$ exist and
+are distinct.
+
+For each padded clause $j$ let $A_j$ denote its first literal and $B_j$
+the disjunction of the remaining literals. An empty part is false.
+Use fresh variables $h_j$ and one further variable $t$, and form the
+clauses
+\begin{equation}
+ (t\lor h_j\lor A_j),\qquad
+ (\neg h_j\lor B_j),\qquad C_*=(\neg t).
+ \label{uqg:protectclauses}
+\end{equation}
+Take all left clauses in order, then all right clauses, then one copy
+of $C_*$. The numbers of variable indices and clauses are
+\[
+ P=m+r+3q+1,\qquad L=2(m+q)+1.
+\]
+The last clause forces $t=0$. Each pair then implies $A_j\lor B_j$.
+Conversely, a satisfying assignment extends by $t=0$ and
+$h_j=\neg A_j$. Both directions preserve every input value.
+
+For an arbitrary $x$, set the inputs as prescribed, take $t=1$ and
+set all other indices to zero. The witnesses $t$ and $\neg h_j$
+satisfy every left and right clause, respectively. The sole missing
+clause is $C_*$. We shall use the same choices of witnesses at every
+$x$.
+
+\subsection{Forced directions in a sparse graph}
+\label{uqg:directed}
+
+For each index $k<P$, list in decreasing order the distinct clause indices in~\eqref{uqg:protectclauses} in which $k$ occurs. Call the entries sites and let
+$b_k$ be their number. Put a bidirected path on
+\[
+ L_k,\ G_{k,0},\
+ A_{k,0},B_{k,0},G_{k,1},\ldots,
+ A_{k,b_k-1},B_{k,b_k-1},G_{k,b_k},\ U_k .
+\]
+When $b_k=0$ the list is $L_k,G_{k,0},U_k$. The double subscripts
+distinguish these vertices from the parts of a clause. Introduce
+connectors $K_0,\ldots,K_P$ with arcs from $K_k$ to $L_k,U_k$ and
+from $L_k,U_k$ to $K_{k+1}$. At $k=\kappa_i$ keep only the exit to
+$L_k$ for $x_i=1$ or only the exit to $U_k$ for $x_i=0$.
+
+Create one vertex $C_j$ per protected clause. If site $(k,u)$
+represents clause $j$, add
+\[
+ A_{k,u}\longrightarrow C_j\longrightarrow B_{k,u}
+\]
+for a positive occurrence of $k$ and the reversed detour for a
+negative occurrence. Keep both when both polarities occur. Always
+keep the original path arcs. Identical signed occurrences add a single
+detour. Each indegree and outdegree is at most three, since a clause
+has at most three distinct signed literals and a site contributes at
+most one extra incoming and one extra outgoing arc at each of its two
+path vertices.
+
+A satisfying assignment gives a directed Hamiltonian path. Traverse
+the path for $k$ from $L_k$ to $U_k$ when its value is one and in
+reverse otherwise. Insert the connectors. In each protected clause
+take the first true literal and replace its direct site arc by the
+detour through $C_j$. These replacements are compatible because a site
+belongs to just one clause.
+
+Conversely any directed Hamiltonian path starts at $K_0$ and ends at
+$K_P$, by their missing incoming and outgoing arcs. Each internal
+$G_{k,u}$ has only two neighbors and uses both. This fixes one path
+neighbor of each $A_{k,u}$ and $B_{k,u}$. If they do not use their
+mutual edge, both require the same $C_j$ as their remaining neighbor.
+Thus a clause vertex cannot be entered at one site and left at
+another. Contracting these detours restores the full path for every
+$k$, with one direction throughout. The entrance at each connector
+fixes its value, in particular $x_i$ at $\kappa_i$. Each detour is
+then a true literal in its own clause. Equation~\eqref{uqg:protectclauses}
+recovers a witness for $\mathcal A(F,x)$.
+
+\subsection{Undirected expansion and missing marks}
+\label{uqg:expand}
+
+Expand each vertex $v$ into a path $I(v),M(v),O(v)$.
+Each arc $v\to w$ gives one undirected edge from $O(v)$ to $I(w)$.
+Exclude both possible exits at each controlled connector. The
+remaining edges and the internal edges form $E_0$. Set
+\[
+ s_i=O(K_{\kappa_i}),\qquad
+ t_{i,0}=I(U_{\kappa_i}),\qquad t_{i,1}=I(L_{\kappa_i}).
+\]
+The required distinctions follow from the labels and the injectivity
+of $\kappa$. Each mark has fixed neighbor $M(K_{\kappa_i})$.
+The expansion is simple and raises the degree bound to four.
+
+The two unmarked leaves $I(K_0)$ and $O(K_P)$ force the ends of a
+path through all unmarked vertices. Omitting $s_i$ would leave
+$M(K_{\kappa_i})$ with just one possible path neighbor, a third forced
+end distinct from those leaves. This argument works for any nonempty
+set of omitted marks. When all vertices are present, each $M(v)$ is
+internal and forces its whole triple. Starting at $I(K_0)$ the path
+reads every triple from $I$ to $O$, so contraction gives a directed
+Hamiltonian path. Expansion gives the converse.
+
+Use the assignment missing only $C_*$ to obtain a directed path through
+the other vertices. Expand it and append the triple of $C_*$. The
+join is a break since $O(K_P)$ has no edge to $I(C_*)$. This gives
+exactly two pieces, proving~\eqref{uqg:cover}. Fixing all input bits
+to zero in this last construction gives a common list in which we can
+number the vertices once. Later changes of $x$ leave the numbers fixed.
+
+\subsection{Exact size}
+\label{uqg:size}
+
+Each pair in~\eqref{uqg:protectclauses} contributes three incidences
+from $t,h_j$ and one for each original occurrence, except that equal
+names in the two positions of $B_j$ share a site. Equal names in
+different clauses of the pair still give distinct sites. Each
+tautology contributes five incidences and $C_*$ contributes one.
+Consequently
+\[
+ S=\sum_{k<P} b_k=3m+r+5q+1-a,\qquad
+ V=3(3S+4P+L+1).
+\]
+The second identity counts $3b_k+3$ path vertices per variable index,
+$P+1$ connectors and $L$ clause vertices, then triples the total.
+This gives~\eqref{uqg:vertices} and
+\[
+ 45m+18r+87q+27\ \le V\le\ 108m+87q+27
+\]
+by $3a\le r\le 3m$. In particular $V-q\ge86q+27$. At fixed $m,q$ the
+minimum $45m+87q+27$ is attained by empty clauses. The maximum is
+attained by clauses of length three with distinct last two names.
+
+One implementation finds first occurrences by a scan, tests each
+index against each protected clause, and numbers the expanded list as
+above. For each ordered pair of expanded vertices test adjacency and
+retain only the last copy of each unordered edge. These loops have
+polynomial bounds in the input length, including the cost of comparing
+integer names. To produce either order, keep the occurrence lists and
+the chosen literal for each protected clause, scan each path in the
+specified direction, and replace the resulting triples by their fixed
+numbers. This completes the proof of Theorem~\ref{uqg:family}.
+
+\section{Signed incidence vectors and the cost of a prescribed order}
+\label{uqg:signed}
+
+Write $E=|E_0|+q$ for the number of edges of any $G_x$. A column
+associated with a subset of vertices is its indicator vector.
+Start with the $|E_0|$ edge columns. For each $i$, append a pair of
+columns with the following supports.
+\[
+\begin{array}{c|cc}
+ x_i & \text{first support} & \text{second support}\\ \hline
+ 0 & \{s_i,t_{i,0}\} & \{t_{i,1}\}\\
+ 1 & \{t_{i,0}\} & \{s_i,t_{i,1}\}
+\end{array}
+\]
+A singleton contributes a single one. Write $D(v)$ for the number
+of ones in row $v$. This number is independent of $x$. In each pair,
+replace $(u,w)$ in every row by $(u-w,0)$. Write $f_x(v)$ for the
+resulting row vector, padded by zeros to any length $n\ge J=E+q$.
+Coordinates are read modulo $n$.
+
+\begin{lemma}\label{uqg:trip}
+Changing $x_i$ from zero to one changes just the first coordinate of
+its pair at $s_i$, from $+1$ to $-1$. For any set of distinct row
+labels the sum of absolute values in a column is at most three.
+For a list $\pi$ of distinct vertices the length $T_x(\pi)$ of the
+closed $\ell_1$ tour from zero through $f_x(v)$ in list order and
+back to zero is
+\begin{equation}
+ T_x(\pi)=2\sum_{v\in\pi}\bigl(D(v)-1\bigr)+2p_x(\pi),
+ \qquad p_x(\varnothing)=0.
+ \label{uqg:tripcost}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Disjoint supports leave three possible entries in a pair. The first
+column takes value $-1$ on $(0,1)$, zero on $(0,0)$, and one on
+$(1,0)$. All pairwise $\ell_1$ distances are preserved, including
+the distances to zero. The replacement therefore preserves the cost
+of any list, even with repetitions. The supports also give the claims
+about changes and column sums.
+
+Before replacement, two distinct vertices share one nonzero
+coordinate if they are adjacent and none otherwise. A singleton
+cannot contribute a shared coordinate. Between consecutive vertices
+the sum of the row norms therefore overcounts by two precisely at an
+edge. Each vertex contributes its norm twice, including the trips to
+and from zero. There are $|\pi|-p_x(\pi)$ consecutive edges, giving
+\eqref{uqg:tripcost}.
+\end{proof}
+
+For a full order the sum in~\eqref{uqg:tripcost} is
+$2|E_0|+3q-V=2E+q-V$. In the construction assigning eight horizontal
+rows to every unmarked vertex and one to every marked vertex, use
+\begin{align}
+ H&=8V-7q,& n&=6H+1=48V-42q+1,\label{uqg:side}\\
+ K&=H+2(2E+q-V)+2=6V+4E-5q+2.&&\label{uqg:budget}
+\end{align}
+There is room for all columns since $E\le2V$ and $q\le V$.
+The prescribed route that pays $H$ horizontal moves and $T_x(\pi)$
+vertical moves has length $K$ for the one-piece order and $K+2$ for
+the two-piece order. This is a construction of words. A lower bound
+on arbitrary solutions requires a separate argument about the board.
+The precise side of the formula construction is
+\begin{equation}
+ n=2160m+1008r+4134q+1297-432a.
+ \label{uqg:rawside}
+\end{equation}
+
+\paragraph{Counting table visits.}
+Consider word generation given the graph tables and an order.
+Store the two supports of each pair once. For a transition between
+row vectors, scan the $J$ columns in increasing order and prepend
+the required zero, one or two unit moves for each column. This gives
+the decreasing column order used in the route. The remaining columns
+have zero difference. At each vertex scan the two lists of unmarked
+and marked vertices. Advance a block index by eight or one per entry
+and emit the rows of the matching block. Reverse the word and invert
+its moves when solving from the target configuration. Induction on a
+column prefix, then on the list of visited vertices, gives exactly
+the same word as separate coordinate lookups and filtering the
+entire row list by owner.
+
+Count one visit for a stored column record at a transition and one
+for a vertex record in a block search. There are $V+1$ transitions
+and $V$ block searches, so the exact count $R$ satisfies
+\begin{equation}
+ R=(V+1)J+V^2,\qquad V^2\le R\le4V^2+3V .
+ \label{uqg:reads}
+\end{equation}
+The count excludes graph construction, finding the order, and the
+cost of writing or reversing the moves. In particular it measures
+table visits for a specified implementation, independently of the
+time taken to find an assignment.
+
+\section{Realizing a switch in three cells}\label{uq:physical}
+
+We now build the Loopover tables. We use the graph of Theorem~\ref{uqg:family} and the parameters of \eqref{uqg:side}--\eqref{uqg:budget}. In particular $V-q\ge86q+27$, $E\le2V$, $J\le H$ and $K+2<n$. Every unmarked vertex has $D(v)\le8$. In fact it has at most four incident edges and at most one extra singleton, since the alternative endpoints are distinct. Each mark has $D(s_i)=2$.
+
+\begin{theorem}\label{uq:torus}
+One can print two Loopover tables whose completions are indexed bijectively by $x\in\{0,1\}^q$. Write $A_x$ for the table indexed by $x$. For any $x,x'$,
+\begin{equation}\label{uq:torus-cost}
+ \Delta(A_x,A_{x'})=3d_{\mathrm H}(x,x'),\qquad
+ D(A_x)=
+ \begin{cases}
+ K&\text{if }\mathcal A(F,x),\\
+ K+2&\text{otherwise},
+ \end{cases}
+\end{equation}
+where $\Delta$ counts differing cells. Every table has an explicit $(K+2)$-move solution. An extension witnessing $\mathcal A(F,x)$ gives an explicit $K$-move solution.
+\end{theorem}
+
+\subsection{The permutation and the printed table}
+
+Coordinates in this section are residues modulo $n$. Assign the $H$ rows
+$0,6,\ldots,6(H-1)$ to the vertices, in successive blocks of eight for the unmarked vertices and then one per mark. Call these the centers, with owner $v(r)$ for center $r$. Write $f_r=f_x(v(r))$. For each center form the cycle
+\[
+ L_r(c)=(r-f_r(c),c),\qquad B_x(L_r(c))=L_r(c+1).
+\]
+All other cells are fixed. The bands of radius one about the centers are disjoint, even across the cyclic boundary. Thus $B_x$ is a permutation sending the tile initially at a cell to its new position. The printed table of labels is $A_x=B_x^{-1}$.
+
+Switching bit $i$ changes a single cycle entry in a single band. In the switched column $c$ the old entry $a=(r-1,c)$ is replaced by $b=(r+1,c)$. Let $w$ be the unchanged next entry and $u$ the unchanged predecessor. At positions $(a,b,w)$ the printed labels are related by
+\begin{equation}\label{uq:three}
+        (u,b,a)\quad\longleftrightarrow\quad(a,u,b).
+\end{equation}
+All other labels stay fixed. The triples are disjoint and use disjoint label sets for different bits. The two tables printed at $0^q$ and $1^q$ therefore have exactly the claimed completions and distances in cells. This also explains the use of a single center for a mark. Repeating it in many bands would give independent choices that the two tables could not synchronize.
+
+\subsection{Generating the word}
+
+Generate the position from the goal, then reverse the moves and invert each. Let $y(c)$ be the integer number of down shifts minus up shifts so far in column $c$. Use a moving coordinate $(i,c)$ for the physical position $(i+y(c),c)$. A vertical shift leaves all labels at their moving coordinates. A right shift at row $r$ acts there by
+\[
+       (r-y(c),c)\longmapsto(r-y(c+1),c+1).
+\]
+Follow the tour in \eqref{uqg:tripcost}, applying unit column shifts. At the vector of vertex $v$, shift every row owned by $v$ once to the right. These actions give precisely the disjoint cycles of $B_x$, and the final displacement is zero. The number of moves is $H+T_x(\pi)$. Equation~\eqref{uqg:cover} and the explicit orders prove both upper bounds.
+
+\subsection{Decoding arbitrary solutions}
+
+Invert any solution of length $\ell<K+2$. The resulting generating word has $h$ horizontal moves, of which $b$ go left, and vertical counts $v_c$ with sum $v$. We have $\ell+1<n$.
+
+\heading{Net displacements}
+Of the tiles starting in a given column, at most $h$ ever move horizontally. Each horizontal step can be the first such step for at most one, since before that step the tile is still in its original column. At least one never moves horizontally. It must end at its starting cell since every nonfixed tile of $B_x$ changes column. Thus the net column displacement is zero modulo $n$, hence zero over the integers since $v<n$. Also $h\ge H$, by the $H$ nonfixed entries of the column.
+
+At least $n-v>h\ge H\ge J$ tiles of each row never move vertically, by the same first-move argument. At least one starts in a padding column. Its required horizontal displacement is one on a center and zero otherwise. This fixes the net row shifts over the integers since $h+1<n$. In particular,
+\begin{equation}\label{uq:net}
+                       h=H+2b.
+\end{equation}
+
+Call a center clean if no left shift occurs within cyclic distance two of it. In this neighborhood the only horizontal shift is the unique right shift of that center. Choose one clean center for each vertex that has one. Read the selected shifts in chronological order to obtain a list $\pi$ of distinct vertices. If $k$ unmarked vertices and $a'$ marks are absent, the disjoint radius-two neighborhoods imply
+\begin{equation}\label{uq:missing}
+                       b\ge8k+a'.
+\end{equation}
+
+\begin{lemma}\label{uq:lock}
+For each column $c$ the variation of the sequence consisting of zero, the entries $f_x(v)(c)$ in list order $\pi$, and a final zero is at most $v_c$.
+\end{lemma}
+\begin{proof}
+If $v_c\ge6$, the variation is at most twice the sum of absolute values of the entries. That sum is at most three by Lemma~\ref{uqg:trip}. Suppose $v_c\le5$. The vertical displacement is an integer walk returning to zero, with at most two steps of each sign. Its values at any two times differ by at most two.
+
+Take a chosen row $r$ at the time of its right shift and let $y_*$ be the displacement of column $c$ then. The moving coordinate $(r-y_*,c)$ stays within two physical rows of $r$ throughout the entire word. The right shift changes its occupant, and no other horizontal move touches it. Since the final displacement is zero, this coordinate must be a nonfixed cell of $B_x$. It therefore belongs to a cycle with center at cyclic distance at most $2+1$ from $r$. The spacing forces this center to be $r$ itself. Thus $y_*=f_r(c)$ modulo $n$ and hence over the integers as both magnitudes are at most two. Reading these values at the selected times exhibits the required sequence as a subsequence of the displacement walk with its endpoints. Its variation is at most $v_c$.
+\end{proof}
+
+Summing Lemma~\ref{uq:lock} gives $v\ge T_x(\pi)$ using the \emph{same} list in every column. A missing unmarked vertex removes at most seven from $\sum(D(v)-1)$ and a missing mark removes one. By \eqref{uqg:tripcost}, \eqref{uq:net} and \eqref{uq:missing},
+\begin{align*}
+ \ell&\ge H+2(8k+a')+
+    2\left(\sum_{v\in\mathcal V}(D(v)-1)-7k-a'\right)+2p_x(\pi)\\
+     &=K+2\bigl(k+p_x(\pi)-1\bigr).
+\end{align*}
+Thus $k+p_x(\pi)\le1$. There are at least two unmarked vertices, so the list is nonempty. We obtain $k=0$, $p_x(\pi)=1$ and $\ell\ge K$. The resulting path contains every unmarked vertex. By Theorem~\ref{uqg:family} it contains every mark as well, so $\mathcal A(F,x)$ holds. This proves Theorem~\ref{uq:torus}.
+\section{Placing all rejected inputs in the middle layer}
+\label{uqg:middle}
+
+For $q,d\ge1$ set $M=2dq$ and define a map $c_d$ on $q$-bit strings
+by concatenating $d$ copies of $x$ followed by $d$ copies of its
+bitwise complement. For an $M$-bit string $y$ let $x(y)$ be its first
+$q$ bits. Hamming distance is denoted by $\rho$.
+
+\begin{theorem}\label{uqg:code}
+There is an explicit formula $F_d$ of width at most three on $M$
+input bits and additional variables with
+\begin{equation}
+ \neg\mathcal A(F_d,y)
+ \quad\Longleftrightarrow\quad
+ y=c_d(x(y))\ \text{ and }\ \neg\mathcal A(F,x(y)).
+ \label{uqg:bad}
+\end{equation}
+The map $c_d$ is a bijection of the rejected inputs onto the rejected
+inputs of $F_d$ and multiplies all Hamming distances by $2d$. Every
+rejected input has distance $dq$ from each of $0^M$ and $1^M$. For
+every string outside the image of $c_d$ an explicit satisfying
+assignment and one-piece order can be computed without deciding
+$\mathcal A(F,x(y))$.
+\end{theorem}
+\begin{proof}
+Use flags $g_0,\ldots,g_M$ and two auxiliary bits $u_{j,0},u_{j,1}$
+per position. Insert the unit clause $(g_0)$. For each $0\le j<M$
+and $b\in\{0,1\}$ insert the two implications
+\begin{align*}
+ g_j\land (y_{j\bmod q}=b)&\ \Longrightarrow\ u_{j,b},\\
+ u_{j,b}\land (y_j=\sigma_j(b))&\ \Longrightarrow\ g_{j+1},
+ \qquad
+ \sigma_j(b)=
+ \begin{cases} b&j<dq,\\ 1-b&j\ge dq.\end{cases}
+\end{align*}
+Each implication is one clause of three literals with the consequent
+last. Retain the tests of the first $q$ positions. Split each
+original clause $A_i\lor B_i$ as before and add
+\begin{equation}
+ (\neg g_M\lor z_i\lor A_i),\qquad(\neg z_i\lor B_i)
+ \label{uqg:body}
+\end{equation}
+with fresh $z_i$. Here the original inputs use the first $q$ positions.
+
+For clarity, a disjoint naming convention sends an original integer
+$w<0$ to $3w$, keeps $0\le w<q$, and sends $w\ge q$ to $w+2M$.
+Use $f(k)=-3k-1$ and $h(k)=-3k-2$. Assign names
+$f(2j)$ to $g_j$, $f(2j+1)$ to $u_{j,0}$, $h(j)$ to $u_{j,1}$ and
+$h(M+i)$ to $z_i$. These ranges avoid all renamed variables and all
+new input positions.
+
+If $y=c_d(x(y))$, induction forces $g_j=1$ at every position. At
+step $j$ use the branch $b=y_{j\bmod q}$, for which both antecedents
+hold in succession. Then~\eqref{uqg:body} implies all original
+clauses. Conversely, take $g_j$ to indicate whether the first $j$
+positions match $c_d(x(y))$ and take
+$u_{j,b}=g_j\land(y_{j\bmod q}=b)$. Both implications hold.
+On a match, extend a given original witness. On a mismatch, give
+value zero to every original name outside the first $q$ positions.
+In either case set $z_i=g_M\land B_i$. These values satisfy both
+clauses of~\eqref{uqg:body}, proving~\eqref{uqg:bad}.
+
+Reading the first $q$ bits inverts $c_d$ on its image. Each
+disagreement in the original strings appears $2d$ times. Each string
+in the image has exactly $dq$ ones. The explicit mismatch assignment
+feeds directly into Theorem~\ref{uqg:family}.
+\end{proof}
+
+Consequently both constant strings, every string off the middle layer,
+and every string at distance strictly between zero and $2d$ from some
+$c_d(x)$ have explicit one-piece orders. The last statement follows
+because two different codewords are at distance at least $2d$.
+The procedure in Section~\ref{uqg:signed} gives words of length $K$
+for all of them. On a codeword an original satisfying assignment gives
+the same length. An unconditional word of length $K+2$ is available
+at every string. In particular, requiring witnesses for the two
+constant strings leaves the universal test unchanged,
+\[
+ \bigl(\forall y\ \mathcal A(F_d,y)\bigr)
+ \quad\Longleftrightarrow\quad
+ \bigl(\forall x\ \mathcal A(F,x)\bigr).
+\]
+
+There are $m'=2m+4M+1$ clauses and $r'=3m+r+12M+1$ occurrences.
+The last two names in a test are an input and a fresh auxiliary.
+The first clause of~\eqref{uqg:body} introduces no equal last pair,
+and the second keeps exactly the original equal last pairs. Hence
+$a'=a$. Applying~\eqref{uqg:vertices} and~\eqref{uqg:rawside} gives
+\begin{align}
+ V'&=153m+21r+519M+93-9a,\label{uqg:codevertices}\\
+ n'&=7344m+1008r+24870M+4465-432a.\label{uqg:codeside}
+\end{align}
+These sizes are linear in $m+M+1$. A polynomial-time reduction can
+take $d=1$ or any $d$ polynomially bounded in the input length.
+
+\paragraph{A shorter variant for two endpoint neighborhoods.}
+If the spacing between rejected inputs is immaterial, append $2s$
+input bits for $s\ge1$. Check for the suffix $0^s1^s$ by a unit
+$g_0$ and one clause per suffix position expressing
+$g_j\land(y_{q+j}=[j\ge s])\Longrightarrow g_{j+1}$.
+Use~\eqref{uqg:body} with $g_{2s}$. Prefix agreement again gives an
+explicit witness at every mismatch, while exact agreement forces the
+original formula. Thus the rejected inputs acquire a common suffix,
+preserving their mutual Hamming distances and increasing their
+distances to the respective constant strings by $s$. The two balls
+of radius $s-1$ always have witnesses. There are $2m+2s+1$ clauses
+and $3m+r+6s+1$ occurrences with the same $a$, so the number of
+vertices increases by exactly $108m+390s+66$.
+
+\section{The sliding-tile construction}\label{uq:slide}
+
+Here we give the precise interface to the sliding-tile realization and explain the extra condition on the first slide. The base result is Theorem~29 in Section~9 of the companion paper \citep{drawings}. Its proof decodes actual walks on a square with no walls. There is no restriction that a competing solution follow a proposed route.
+
+\heading{Distance realization}
+Let $\Phi(y,u)$ be a Boolean formula of size $s$ with $h$ visible and $a$ auxiliary bits. Put $S=\{y:\exists u\ \Phi(y,u)\}$. If $S\ne\varnothing$, the construction gives a common integer $K$ and boards $A(w)$ for all $h$-bit words with
+\begin{equation}\label{uq:slidecost}
+ D(A(w))=K+2\min_{y\in S}d_{\mathrm H}(w,y),\qquad
+ n=O\bigl((h+1)(h+a+s+1)^4\bigr).
+\end{equation}
+The blank starts at its goal corner and every tile is at most two grid steps from home. For each satisfying assignment a word of the indicated cost for its $y$ is available. The two possible first slides can be labeled by the two values of a distinguished auxiliary bit. The possible first slides of shortest words are exactly its values in minimizing assignments. Each such word returns by its first edge.
+
+Locally the visible choice prints one of $(a,c,e,b)$ and $(e,a,c,b)$ in a group of four cells. The first three entries are a cyclic permutation of the same three labels. Different groups are disjoint. Fixing any visible coordinates and taking the all-zero and all-one choices on the rest therefore gives exactly one completion per free word, with
+$\Delta(A(w),A(w'))=3d_{\mathrm H}(w,w')$.
+
+\heading{Unrestricted inputs}
+For an arbitrary Boolean test $F(x,u)$ use the formula $v\lor F(x,u)$, where $v$ is visible but printed as zero in both tables. The other visible bits are $x$. The option $v=1$ shows that the minimum in \eqref{uq:slidecost} is at most one. It is zero exactly when $x$ has an extension. This recovers the unrestricted two-distance construction of the companion paper, including formulas with no satisfying assignment.
+
+\begin{theorem}\label{uq:slidecenter}
+With $M=2dq$ as in Theorem~\ref{uqg:code}, the sliding puzzle admits the same distance rule on the central code. Every completion has a unique optimal first direction, although it need not have a unique shortest solution. The two original tables have explicit optimal $K$-slide solutions.
+\end{theorem}
+\begin{proof}
+For the visible word $y$ let $B(y)$ test equality to $c_d(x(y))$. Use the distinguished auxiliary bit $z$ in
+\[
+  (z\leftrightarrow B(y))\ \land\ (\neg z\lor F(x(y),u)).
+\]
+The test $B$ compares each position with the corresponding bit of the first copy or its complement. With the binary operations of the formal construction, the whole expression has size $|F|+4M+10$. Indeed the two conjunctions of $M/2$ comparisons each use one true leaf and four units per position. Their conjunction costs one more unit. Equating the result to $z$ and adding the other clause and the outer conjunction costs seven units in addition to $|F|$.
+
+Every noncodeword extends using $z=0$ and any auxiliary bits $u$. Every codeword has a noncodeword at distance one, obtained by flipping its first bit. Distinct codewords have distance at least two. Thus on a rejected codeword the nearest extending words are all noncodewords, at distance one. On an accepted codeword the unique nearest visible word is itself and requires $z=1$. Off the code the nearest visible word is also itself and requires $z=0$. Equation~\eqref{uq:slidecost} now gives $K+2$ precisely at rejected codewords, with only one optimal first direction at every completion. The two constant strings lie off the code. Their extensions and words are available directly.
+\end{proof}
+
+For either puzzle the high-distance completions are therefore in bijection with the original rejected inputs. Two such completions differ in $6d$ times the original Hamming distance in cells, and each differs from both constant tables in $3dq$ cells. This proves the geometric claims of Theorem~\ref{uq:main}.
+
+\section{Worst distances and counting}\label{uq:complex}
+
+We use the quantified characterization of the polynomial hierarchy \citep{hierarchy}. For a class $\mathcal C$, $\cnt\mathcal C$ counts strings of a prescribed polynomial length that satisfy a predicate in $\mathcal C$ \citep{qnt:count}. A parsimonious reduction preserves this integer exactly. In particular, when the predicate is existential, distinct witnesses to the same string do not increase the count.
+
+\begin{theorem}\label{uq:counts}
+For either puzzle, testing $W(P,Q)>K$ is $\SiTwo$-complete. Counting reachable completions of distance at most $K$ is $\cnt\NP$-complete. Counting reachable completions of distance greater than $K$ is $\cnt\coNP$-complete. Both counting reductions are parsimonious. The latter count and the decision lower bounds hold under the extra restrictions of Theorem~\ref{uq:main}.
+\end{theorem}
+\begin{proof}
+Use one canonical encoding of each board, padding by zeros to a common length. Membership for $W\le K$ asks universally for a candidate table and existentially for a short word. Accept automatically if the candidate is malformed, incompatible or unreachable. Otherwise check that the word solves the board within budget. The polynomial bounds in Section~\ref{uq:model} justify the lengths and the reachability test. Complementation gives membership for $W>K$. The short-board predicate is in $\NP$ and the long-board predicate on reachable completions is in $\coNP$.
+
+For hardness, a polynomial-time predicate on an instance and strings can be written as a polynomial-size circuit by unrolling its computation, with the instance fixed. Introduce a bit per gate and clauses of width at most three to check fan-in-two gates and a true output. Put gate values among the existential bits. This gives a test $\mathcal A(F,x)$ of the form used in Section~\ref{uqg:graph}. The same transformation represents any coNP predicate by $\neg\mathcal A(F,x)$, by starting with its complement. In both cases preserve the entire counted string $x$, including unused positions.
+
+Using \eqref{uq:torus-cost} or the unrestricted construction of Section~\ref{uq:slide} gives one reachable completion for each $x$. Thus the two counts equal the numbers of accepting and rejecting strings, respectively. In particular $\forall x\,\mathcal A(F,x)$ is equivalent to $W\le K$. This proves the unrestricted hardness assertions.
+
+For the restricted assertion use Theorem~\ref{uqg:code} followed by Theorem~\ref{uq:torus}, or use Theorem~\ref{uq:slidecenter} directly. Rejection is preserved bijectively. Endpoints and their shortest words are produced without solving the quantified formula. The number $q$ can be assumed positive. If necessary in a counting reduction with no counted bit, add one bit and make its value one automatically accepted so that only value zero can contribute to rejection. In the decision reduction we may add unused universal bits. This proves Theorem~\ref{uq:main} and the restricted assertions here.
+\end{proof}
+
+We deliberately distinguish the two counts. With two certified short endpoints the short count is never zero. A parsimonious reduction from all of $\cnt\NP$ to this promised count is therefore impossible. Even without the endpoint promise, these are counts of \emph{boards}. Counting solving words is a different problem.
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Editing a completion under a solution budget}\label{ued:section}
+
+Fix the two input tables.  Write $\Delta(A,C)$ for the number of cells
+whose labels differ in two completions.  The \emph{edit graph} joins
+two completions when $\Delta=3$.  Let $H_K$ be its induced subgraph on
+completions admitting a solution of at most $K$ puzzle moves.  Write
+$\rho_K$ for shortest path distance in $H_K$, with value $+\infty$
+across components.  An edit changes the instance.  The puzzle moves
+used to certify a vertex do not count towards $\rho_K$.
+
+For the two constructions, the full edit graph is the $M$-cube and
+its distance is $\Delta/3$.  Indeed, the completed boards are in
+bijection with words $w$ of length $M$, with
+$\Delta(A(u),A(v))=3d_{\mathrm H}(u,v)$.  This description concerns
+labels inside the board.  In particular, arbitrary extensions of a
+Loopover table outside the board are identified.
+
+\begin{theorem}\label{ued:metric}
+Use the central construction with $q,d\ge1$, $M=2dq\ge4$.
+The graph $H_K$ is connected with diameter $M$.  For its vertices
+$A,C$, let $t=\Delta(A,C)/3$.  Then
+\[
+ \rho_K(A,C)=
+ \begin{cases}
+  4 & \text{if $t=2$ and both common cube neighbors are absent},\\
+  t & \text{otherwise}.
+ \end{cases}
+\]
+Only $d=1$ permits the first case.  For $d=1$ the unordered pairs in
+that case are in bijection with edges induced in the $q$-cube by
+the original inputs having no extension.
+\end{theorem}
+
+\begin{proof}
+Every deleted word has the form $x^d(\neg x)^d$, where powers denote
+concatenated copies.  Distances between such words are $2d$ times
+the original Hamming distances.  Thus no two deleted words are
+adjacent, and any vertex has at most two deleted neighbors.
+Indeed, three such neighbors would decode to three pairwise adjacent
+vertices of a cube.  If $d\ge2$ even two are impossible.
+
+At distance greater than three, take a surviving step towards the
+target and use induction.  At distance three, work in the subcube on
+the three differing coordinates.  If the start has a deleted forward
+neighbor in direction $i$, use a surviving forward direction $j$,
+then $i$.  The resulting word is adjacent to the deleted neighbor,
+so survives.  If all three forward neighbors survive, choose a
+surviving backward neighbor of the target and reach it in two steps.
+
+At distance two the two possible intermediate words decide whether
+a shortest cube path survives.  If both are deleted, flip any third
+coordinate, cross the two original coordinates, then undo the extra
+flip.  The first and last internal vertices survive by the bound of
+two deleted neighbors, and the middle vertex is adjacent to a deleted
+word.  Bipartiteness excludes length three.  The two constant words
+survive and realize distance $M$.  Finally, two deleted words at
+distance two and their two surviving common neighbors form a square.
+Exchanging its diagonals is an involution, giving the claimed
+bijection.  For $q=d=1$, deletion of both central words separates
+the two constant words.
+\end{proof}
+
+\begin{theorem}\label{ued:local}
+For either puzzle, deciding whether two specified vertices have
+$\rho_K\le2$ is $\mathrm{NP}$-complete.  Hardness holds for sixteen
+completions, twelve differing cells in the two input tables and
+six differing cells in the specified pair.  Optimal $K$-move
+solutions of both specified vertices may be supplied.  The graph
+$H_K$ has diameter four and the queried distance is two or four.
+\end{theorem}
+
+\begin{proof}
+For membership, verify a path of at most two edits and a solution
+at each vertex.  Throughout these decision problems one may take
+$K$ in unary.  The polynomial diameter bounds for reachable boards
+give the same membership for binary $K$.
+
+Given a formula in 3-CNF, add two unused visible variables and put
+$d=1$.  Use the completions indexed by $0001$ and $1011$.  Neither
+is a codeword, so the constructions provide their optimal solutions
+without a satisfying assignment.  The two common neighbors are
+$1001$ and $0011$.  Both are codewords, and both survive exactly
+when the formula is satisfiable.  Theorem~\ref{ued:metric} gives
+the gap and diameter.
+\end{proof}
+
+\begin{theorem}\label{ued:global}
+For either puzzle, deciding whether $H_K$ is isometric in the full
+edit graph is $\Pi_2^{\mathrm P}$-complete.  Hardness holds for
+connected $H_K$ of unchanged diameter, with every puzzle distance
+equal to $K$ or $K+2$.
+\end{theorem}
+
+\begin{proof}
+For arbitrary permutation tables, decompose their relative permutation
+into nontrivial cycles.  A bijective completion selects one side
+throughout each cycle.  Each edit toggles just one three-cycle.
+Thus components fix all longer cycles and all two-cycles, and the
+ambient distance in a component is $\Delta/3$.  Universally quantify
+two completions in the same component and solutions witnessing the
+budget at both.  For valid data require an existential path of
+$\Delta/3$ edits with solutions certifying all its vertices.
+All strings have polynomial length.
+
+For hardness append an unused visible bit $b$ to the inputs $x$ of
+a quantified formula and take $d=1$.  An input $x$ with no extension
+gives two adjacent bad inputs $(x,0),(x,1)$.  By
+Theorem~\ref{ued:metric} this causes a stretched pair.  If all inputs
+extend, every vertex survives.  We can assume at least one original
+input bit by padding.
+\end{proof}
+
+
+
+\section{Proofs and reproducible checks}\label{uq:audit}
+
+The supplementary Lean files cover the mathematical constructions and statements on finite objects. The following names locate the main results. The prefix for the torus construction is \entry{LoopLock}.
+\begin{itemize}\raggedright
+ \item \entry{Quant.hamilton\_iff} and \entry{Quant.sharp} cover the switched graph. \entry{Family.Net.wideRead\_short} decodes the inverse of a short solution. \entry{Quant.short\_iff}, \entry{Quant.census} and \entry{Quant.worst\_gap} connect the physical words to the finite printed tables.
+ \item \entry{Quant.Middle.bad\_bijection}, \entry{Quant.Middle.rare} and \entry{Quant.Program.end\_ok} handle the middle layer, its size, and the endpoint words. \entry{Odd.minimum}, \entry{Odd.same\_parity\_minimum} and \entry{EvenWitness.counterexample} concern the cell bounds for Loopover.
+ \item In \entry{Grid.Duo.Middle}, see \entry{realization}, \entry{route\_ok} and \entry{witnessed} for sliding tiles. In its namespace \entry{Edition}, see \entry{distance\_rule}, \entry{edges}, \entry{slide\_gap}, \entry{loop\_gap}, \entry{slide\_universal} and \entry{loop\_universal} for the edit graph.
+\end{itemize}
+
+Two independent programs accompany the proofs. Figure~\ref{uq:fig} can be checked with \entry{check/four\_boards.py}. The program \entry{check/loop\_tables.py} uses small graphs with up to two switches, enumerates all table choices, minimizes path counts by dynamic programming and replays the resulting words. It checks the encoding independently of the formula construction. The proofs of the lower bounds for arbitrary walks do not rely on these experiments.
+
+General reductions from machine computations to formulas, the time bounds in the standard bit model, the use of published results, and the complexity-class conclusions from those ingredients are mathematical arguments in the papers. In particular the exact table-visit count \eqref{uqg:reads} is not a machine model for the entire reduction.
+\bibliography{references}
+\end{document}
+

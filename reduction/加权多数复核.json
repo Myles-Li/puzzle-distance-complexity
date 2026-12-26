@@ -1,0 +1,429 @@
+{
+  "summary": {
+    "version": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+    "external_modules": 0,
+    "own_modules": 4,
+    "own_lines": 444,
+    "declarations": 62,
+    "kinds": {
+      "abbrev": 5,
+      "def": 25,
+      "theorem": 32
+    },
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "modules": {
+    "MDDigits": {
+      "path": "reduction/MDDigits.lean",
+      "sha256": "4f7a925948ae1693eeb427b0bdab1909ddc90c33265142d09594a931b869103e",
+      "imports": [],
+      "lines": 88,
+      "declarations": {
+        "MDBudget.Digits.Tally": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "MDBudget.Digits.left": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Digits.right": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Digits.value": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Digits.first": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Digits.low": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Digits.sign": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Digits.less": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Digits.limit": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Digits.winning": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Digits.bounded": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    },
+    "MDWeight": {
+      "path": "reduction/MDWeight.lean",
+      "sha256": "2ce39ebd08c2172629df9b02ac73e60ab8fa0312d3f6b796ea924e385c4af814",
+      "imports": [
+        "MDDigits"
+      ],
+      "lines": 136,
+      "declarations": {
+        "MDBudget.Weighted.Row": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "MDBudget.Weighted.Table": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "MDBudget.Weighted.tally": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.volume": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.slots": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.amount": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.unit": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.digit": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.rowVotes": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.row_count": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.base": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.radix": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.bits": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.width": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.capacity": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.room": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.votes": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.evaluate": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.side": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.count": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.length_ok": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.enough": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "MDBudget.Weighted.permitted": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.fair": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    },
+    "MDClaim": {
+      "path": "reduction/MDClaim.lean",
+      "sha256": "d6b453edd8a324459d7fa63a8a26f9d324ec990236e0afb22015a5199cca7d35",
+      "imports": [
+        "MDWeight"
+      ],
+      "lines": 99,
+      "declarations": {
+        "MDBudget.Weighted.seen": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.exclude": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.sizes": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.focus": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.missed": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.precise": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.same_table": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.claimed": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    },
+    "MDWeightedWords": {
+      "path": "reduction/MDWeightedWords.lean",
+      "sha256": "bcb31a232deca4a73fff15ba3c192e20ac9ad52a807f39d13793fcb2d77cb28c",
+      "imports": [
+        "MDClaim"
+      ],
+      "lines": 121,
+      "declarations": {
+        "MDBudget.Weighted.Sym": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "MDBudget.Weighted.Check": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "MDBudget.Weighted.four": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.four_len": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.put": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.pad": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.pad_len": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.pad_one": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.row": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.row_len": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.row_same": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.indices": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.tail": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.lengths": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.padded": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.actual": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDBudget.Weighted.correct": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.votes_ok": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDBudget.Weighted.tested": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4257 @@
+{
+  "lean": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+  "targets": [
+    "PayerSearch",
+    "PayerWildcard",
+    "PayerOverlay",
+    "PayerFinal",
+    "PayerCutResult",
+    "PayerBoundary",
+    "PayerSignedResult",
+    "PayerSignedTight",
+    "PayerClaims",
+    "RosterResult"
+  ],
+  "modules": {
+    "models/ClearRows.lean": {
+      "sha256": "51038164459573342d9ab831bef67d65f033e2edb371000337bce182fa4a3f1e",
+      "axioms": {
+        "ClearRows.down": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ClearRows.one_column": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ClearRows.clear_columns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ClearRows.sorted_addCol": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ClearRows.one_round": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ClearRows.clear_rect": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ClearRows.safety": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ClearRows.clear_band": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ClearRows.choose_corridors": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ClearRows.reserve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/Search.lean": {
+      "sha256": "d9357c2f303b9c897ce3e58c7f15bbeec640d493d597946c05200b028f84cd0e",
+      "axioms": {
+        "OptimalSearch.Strict.first": []
+      }
+    },
+    "landscape/Budget.lean": {
+      "sha256": "c5be3dcac1e82920c15218eeb0c6762d9c3529a33f291e01182f47a4d4450202",
+      "axioms": {
+        "OptimalSearch.wallet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/Projection.lean": {
+      "sha256": "f7509a9e76f4de798880038801c80c37a679362558dbda4c180a443ccdb6643a",
+      "axioms": {
+        "Parking.simulate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.liftClear": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/PathTools.lean": {
+      "sha256": "dd2445c85f138cd26b0ea2f76241461311be8ff2a768c16c1ae8ac8e146cdf93",
+      "axioms": {
+        "Parking.Path.rev": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.Path.flip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/PatternSearch.lean": {
+      "sha256": "0fdbda683e6719cd342a13bf1cca3e6ee77eed37354d268e5405bfcab305eb97",
+      "axioms": {
+        "PatternSearch.reverse_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.axial_adjusted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.budget_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.lowKey": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.search_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.margin_numeric": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.grid_line": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.local_parking": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.central_axis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.belt_margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.markers_from_sweep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.wide_margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "PatternSearch.central_gain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/LiftTile.lean": {
+      "sha256": "b85f0fb21edf6fdfa30335c0e3f18084ff458515eca4e676403f4654711db8ac",
+      "axioms": {
+        "Parking.single_lift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/SinglePark.lean": {
+      "sha256": "53861653540113aa4826ce2a65a29d6d970e1c721623ab90142f3c22b4c9dfd4",
+      "axioms": {
+        "Parking.park_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/OrientPark.lean": {
+      "sha256": "91251614d82a79bbf4e921afd90164f0c3ce6ddba12743841ef4f4851f71a025",
+      "axioms": {
+        "Parking.park_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/ManyPark.lean": {
+      "sha256": "693d76ec9753d3609f0cddc8e57c0c92806848638a6d1763b94d5e8a88f5cbc4",
+      "axioms": {
+        "Parking.frontier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.many": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/AssignPark.lean": {
+      "sha256": "eaddc1fd1f884d8edce408692efd4af40eacb0953d90a249d4d54130237d8189",
+      "axioms": {
+        "Parking.assign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.enum": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/Release.lean": {
+      "sha256": "34ace724e4a3a524a6d9f843ba98a5d769b8f6bff07c17ca6847b193b597c6ec",
+      "axioms": {
+        "Parking.release": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/Sides.lean": {
+      "sha256": "40585483941530d1467663c2427c23f776829cfabbd8fd89aaca5c7bbe3697f5",
+      "axioms": {
+        "Parking.prepare": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.side_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.one_side": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/PathBudget.lean": {
+      "sha256": "64c91cc11a817ec4a51b1c527cf0f5f7cdcdfbff8e0b1aad29da923f0fd3723f",
+      "axioms": {
+        "Parking.chargedFits": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/JointPark.lean": {
+      "sha256": "3659ce46c35ec205e5e3b45099f714652c23c92f35f8fe9ca540a37333703f2d",
+      "axioms": {
+        "Parking.join_sides": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.joint_cash": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/BoxBound.lean": {
+      "sha256": "c5d841c324e92f231ea26ddf367858e2ccd21b7352409beb3ea56a7f69af79a3",
+      "axioms": {
+        "Parking.bound_rect": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/TotalPay.lean": {
+      "sha256": "df744fa8190d8b82f0da13c615ea58fd21fb04219e5c5253749e3ee16eb17a23",
+      "axioms": {
+        "Parking.total_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/SparePay.lean": {
+      "sha256": "d2a669786fe932d2b5bf0bbf87f825435a4500d308e8ad74c5d0aa7aaa27e575",
+      "axioms": {
+        "Parking.spare_axis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/UniformProjection.lean": {
+      "sha256": "1fb8cfcc39213710999aef4046232a1234922713e353d8dc2e2881081288bea3",
+      "axioms": {
+        "Parking.simulate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.uniform_projection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.dominates_V": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/PatternCost.lean": {
+      "sha256": "a1ce6af096f7e0c6b541f3df5b41b883656a32f9577fe699daea3e5aef09f4af",
+      "axioms": {
+        "OptimalSearch.minimum_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.wallet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.weighted_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.dynamic_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.joint_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.joint_consistent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.weighted_joint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.dominated_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.common_cash": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/ProjectionSearch.lean": {
+      "sha256": "742c3d2ff91774e15b97798c68d3cdd206fb5d1b8edf9db1f8d8f743fb541655",
+      "axioms": {
+        "Parking.joint_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.supports_changes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/StrictBudget.lean": {
+      "sha256": "644865a3496d41fc2e8d6ea566f73b2d19513b6f41ce6092faf0cd723c22999b",
+      "axioms": {
+        "Parking.strict_key": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltCost.lean": {
+      "sha256": "356b4b890374b54c8e5ab42ed1575f772dab80501d1d22f2b9732979db2832a2",
+      "axioms": {
+        "Belt.flatten_eq": [
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltLine.lean": {
+      "sha256": "f675dfc2f42e9ac2e693ef348dd449006e51016834d7dcd4c25df2e802cb3b79",
+      "axioms": {
+        "Belt.line": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltMap.lean": {
+      "sha256": "4f2fab799cdd1f1557741fb662fa6e050f7908dd10e49a327d53296deab302f6",
+      "axioms": {
+        "Belt.left_lap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltReady.lean": {
+      "sha256": "9005b3131f1c34ec8db1229fd7df591ab41d850199414f821eb5ac6516c5c9b4",
+      "axioms": {
+        "Belt.Guard_return": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltCycle.lean": {
+      "sha256": "1388ad808cb348bea1c3fd92396ce9e6f34d87b48e364ac3d1e1b0104fe2a553",
+      "axioms": {
+        "Belt.cycle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltOrder.lean": {
+      "sha256": "6fcbcc562e1491cd86946242fef4c517b9b3020bc24963d4ac1a1790d5e58df5",
+      "axioms": {
+        "Belt.inject_order": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltRank.lean": {
+      "sha256": "5329bab6d4aa45bce65e83deb8dde33c51a51bf80582f210b2edfd2630fa2f73",
+      "axioms": {
+        "Belt.code_inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltTravel.lean": {
+      "sha256": "febf7c7b0ac343b4c3b39ab65b78021449bf773ad53ebffe00cdb78353981db7",
+      "axioms": {
+        "Belt.band_blank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltBands.lean": {
+      "sha256": "f0d3be359a7e65c5397746f820e1a089776d70ea1fed83b22e5673a01aaa7eb1",
+      "axioms": {
+        "Belt.ride_inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "models/EndpointKey.lean": {
+      "sha256": "2093f0eaa1312cbd622087717a1fb0796f1bfad2c72303eec059d336eebe036e",
+      "axioms": {
+        "Parking.endpoint_key": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.walk_axes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.walk_proper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Parking.axes_from_start": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/AStar.lean": {
+      "sha256": "cc002b0999569fd4ae490187cca432ad67fc23ea9844cb85e43f4df60243eb30",
+      "axioms": {
+        "OptimalSearch.AStar.run_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.AStar.correct_any_tie": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.AStar.solve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.AStar.incumbent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/IDAStar.lean": {
+      "sha256": "030f80a14c5c5d756961811ada7c5a851e4d52458eada0710a96fd7fc2780382",
+      "axioms": {
+        "OptimalSearch.IDAStar.visit_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.IDAStar.simple_strict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.IDAStar.advances": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.IDAStar.solve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.IDAStar.last_failed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/BothSearch.lean": {
+      "sha256": "0bc905739f8805d3f8264f270e47c444d2337ff5a8e7a6e328ca0e64617caddd",
+      "axioms": {
+        "OptimalSearch.both": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/BoardSearch.lean": {
+      "sha256": "1d77dd20c232a8d662a873feedd62171224620527ea04c2d3be47e1e847a9465",
+      "axioms": {
+        "OptimalSearch.Sliding.enumerates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.decideBoard": [
+          "Quot.sound"
+        ],
+        "OptimalSearch.Sliding.projected_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/Inversion.lean": {
+      "sha256": "20acdb596c5f488fe75c7de31763aebb547958c75b96b26acd314fc6e900c747",
+      "axioms": {
+        "OptimalSearch.Sliding.crossed_count": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.one_axis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.support_inversions": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Q_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Q_consistent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Q_weighted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/Start.lean": {
+      "sha256": "9732e5118833b30c1d7e727b501a12b2a1b4f08ef0727829bafdd578bff69837",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.goal_ok": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.horizontal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.lower_lane": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.upper_lane": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.labels_size": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.labels_distinct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.labels_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltInstance.lean": {
+      "sha256": "a333244292056057e600caaa94f92dee790f5ece037ac789f6575c94503a07f6",
+      "axioms": {
+        "Belt.many": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.time_up": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/MixedBound.lean": {
+      "sha256": "327166095589951e084d5e28b0e1231fbc24cd79d2f75d5848138882b335249e",
+      "axioms": {
+        "OptimalSearch.Sliding.mixed_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.central_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/Measures.lean": {
+      "sha256": "99ec1c9feaae1707fb0f3b202888ef7e18eed16a85a76379ab379e1170c73c04",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.initial_axis_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/OmittedPairs.lean": {
+      "sha256": "dd8c18f97127fc6e42a7fdcc4b47a37676f5216122dd5a4e05d2e05a75b18554",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.omitted_pairs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/InitialPairs.lean": {
+      "sha256": "9eb9781b10db86cf34bf7c950a34c9dabf46611c6a946d33b85b89af92c87200",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.group_many": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.increasing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.low_inverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/CenterCost.lean": {
+      "sha256": "35897baa81e7ce2d80cdf46f492dc940ce504b79a84aa1eeeb2248bb44c5bf88",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.central_count": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.center_data": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.central_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/CenterPairs.lean": {
+      "sha256": "d056727516175e1d367924c102c9a2b8474fa443a1f6df64d35312dee4f5789a",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.pair_or_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.pair_count": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.central_quarter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/CenterProof.lean": {
+      "sha256": "1a9cbe38a83ac3a9bbbec974c268648672b4d31241564fbea992bb92bc8d1fe7",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.quadratic_slack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.initial_extra": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.true_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/AxisReady.lean": {
+      "sha256": "323ac11eb253266041ded6a647de1e7fc4ab94cbfa398d4d2b43b8d1e81937ca",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.start_ready": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.prefix_ready": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltSearch.lean": {
+      "sha256": "fed9254d261c746f723b3b99daf71f99b5ae3b366beb379751205ca7eb58193f",
+      "axioms": {
+        "Belt.strict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.both_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.patterns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.top": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltRate.lean": {
+      "sha256": "a75d6347e24e918c00e73782565b0d14122356351aa78fc3df9fd8a056333227",
+      "axioms": {
+        "Belt.exponential": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "SlideCore.lean": {
+      "sha256": "2f1fbc20210874716225bb3ed7902c68a6ee939e664ab0e419020b1da0124801",
+      "axioms": {
+        "SlideCore.Run.reverse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/LaneBase.lean": {
+      "sha256": "b7fcaef1854ad4321d887fd521b8e28ebbbe33856207088710e9a4ca8119ef95",
+      "axioms": {
+        "SlideCore.Lane.Pair.turn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/LaneOdd.lean": {
+      "sha256": "be4f076a473f61c2bb075f6646e77c156adb7aea67c90db65b9663d7c0362422",
+      "axioms": {
+        "SlideCore.Lane.Pair.odd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/LanePlane.lean": {
+      "sha256": "c403054c3e93bfc456df8ade38eef8ba11b94ade3996b9d7529cb8703187ab39",
+      "axioms": {
+        "SlideCore.Lane.Plane.horizontal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/LaneColor.lean": {
+      "sha256": "782f69b20cc48b149985e5658354d68a53eeb2d0511cbab9ba62a6c9246e7a56",
+      "axioms": {
+        "SlideCore.Lane.two_axes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/LaneAcross.lean": {
+      "sha256": "f524b97bdc1787ba539d0e2cbc6b6d46ea6f40cf94cea0c137c398ca23d3a311",
+      "axioms": {
+        "SlideCore.Lane.odd_hop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/LaneGroup.lean": {
+      "sha256": "b2ce25cd32c737cec2b3d88145e9b8b93da7646f10664bdcee3a115b38241881",
+      "axioms": {
+        "SlideCore.Lane.Triple.tricycle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/LocalTransport.lean": {
+      "sha256": "fd136ec12975a988bd7aac6a52c67c5103649ef32cea6254287952678cbba71b",
+      "axioms": {
+        "SlideCore.local_transport": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/WalkLink.lean": {
+      "sha256": "cf1f154a2239e4053eeebd43dfd017bc19039193defc5add403285c3c8ac44bf",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.simulate_run": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.pair_moves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/Factors.lean": {
+      "sha256": "d36d141e8cf8cb26e53397800a9f3e9c5de620b82a1c7235c62870a69dfc37ca",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.reduce_word": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.Even.execute": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/Involutions.lean": {
+      "sha256": "c13e60955554c845881462cdfc55635137135ba3ec98e342b53340e6a3ce208a",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.even_invol": [
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.even_vertical": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.even_line": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/HorizontalMap.lean": {
+      "sha256": "4e91e19f37740e0bd6729e84960d8f5101f7eb55c938602ddf3569c3cef30914",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.jump_product": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.even_send": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/Reach.lean": {
+      "sha256": "18748c12c756ec4e6e412aee1a3191fe4809dfdec20a8b50bf1a8f54c1117568",
+      "axioms": {
+        "OptimalSearch.Sliding.Hard.reach": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.standard_goal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.true_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Hard.prefix_ready": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/BeltResult.lean": {
+      "sha256": "dc970e9c28847d8e501a8698e9c2a88f95451dfa3af0a6894e6bcd162ff4cbaa",
+      "axioms": {
+        "Belt.hard_family": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/Verify.lean": {
+      "sha256": "3984a7dbce62a105acd21308cd1213e7478ae9101dd800b574e59610e4dcda00",
+      "axioms": {
+        "OptimalSearch.AStar.check_result": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.AStar.verify_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.IDAStar.accepts_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.IDAStar.verify_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/Universal.lean": {
+      "sha256": "8375279e38d8b05abc78ea3ea011ff4e78e471718ef0568b830382d51da5dc14",
+      "axioms": {
+        "OptimalSearch.every_run": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.every_verify": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/BeltChecks.lean": {
+      "sha256": "ac6aece3a262b008ced69b06a6d0706dc5f3a5ffe9c7306e7b3fdc9789bfd0b0",
+      "axioms": {
+        "Belt.all_semantics": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.explicit_verifiers": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/RelativeSearch.lean": {
+      "sha256": "76c4a948dd58210d07b0bced48b3c97ee61b2fa11be1404afdb818e664ae8f5d",
+      "axioms": {
+        "OptimalSearch.Relative.gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Relative.all_prefixes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Relative.top_consistent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Relative.top_value": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Relative.top_maximal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Relative.all_semantics": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Relative.top_semantics": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/RelativePot.lean": {
+      "sha256": "8d848923cb6a47cdcb9ea6f71f7490e42b51cc28bf4df36ee317bb5f0764f3ee",
+      "axioms": {
+        "Belt.Reversed.pot_lip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.direct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.direct_top": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/RelativeRank.lean": {
+      "sha256": "06b0116424e3f38dd229c36dbd57042bdc98723f6caa4f9976c8209f89aee1b2",
+      "axioms": {
+        "Belt.Reversed.orig_number": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.number_orig": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.standard_edges": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/RelativeBoard.lean": {
+      "sha256": "964956f946b946ae60da22ec2d4c3c680dfc24642fb1614f7c29195c9fd95c7f",
+      "axioms": {
+        "Belt.Reversed.rotate_start": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.rotate_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.transport_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.rotate_full": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.rotate_count": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/RelativeRotate.lean": {
+      "sha256": "7b7f6cce2d03d7e8df0ae3e62f22f0ae58bd427f8709a975f39744cd7011cd04",
+      "axioms": {
+        "Belt.Reversed.renamed_top": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.standard": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.standard_top": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Belt.Reversed.standard_concrete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoFlow.lean": {
+      "sha256": "63fc1ea7bca0b4599a29e8261c1f9ae772008eb271a7cf0f520a630219a76e94",
+      "axioms": {
+        "Geo.unit_compose": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/GeoSegment.lean": {
+      "sha256": "6b587044780f926d823fed1fdd41b57b620d8cd30beade4ee47855e8ee32413f",
+      "axioms": {
+        "Geo.line_adj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/GeoLineJoin.lean": {
+      "sha256": "8c3ed13af54b2f4a1ffc001c02ee7a6cd37a627730b74e7e9c408426a244b188",
+      "axioms": {
+        "Geo.join_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.join_left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.join_down": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.join_up": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/GeoStep.lean": {
+      "sha256": "d1c87c1da1196efd2b1ac6a7b8472fe4471eeb0c07b39fbb45db30fb3b0c1999",
+      "axioms": {
+        "Geo.sound_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/GeoLine.lean": {
+      "sha256": "e36a9fc4cc9270eda8ca11758157bfc27dbed2990e985bd8be0ee3fc4d2d2708",
+      "axioms": {
+        "Geo.sound_line": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoPlain.lean": {
+      "sha256": "23f615ed5d545fd4f0caf8a434568923db7f8d9bef464a1292b65cb3ae60821c",
+      "axioms": {
+        "Geo.sound_tailLap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoFront.lean": {
+      "sha256": "08893d0047d1f21ba91a3e9a1ba72ce6d62fd1b44a7378649fc852e7a33ec128",
+      "axioms": {
+        "Geo.plainLap_advance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoMotion.lean": {
+      "sha256": "5e4c8a60dd5fbf3843a86c151f18ba7b2f9d57bd1a870c8e17a48ff86d155eb4",
+      "axioms": {
+        "Geo.jump_support": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoInner.lean": {
+      "sha256": "a424f8e9844ae052fe2d67b8044404ef1505cb3060355bfe3401e782c04585ce",
+      "axioms": {
+        "Geo.marks_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "reduction/GeoConditions.lean": {
+      "sha256": "60e12fd0bc7c02090643d315c4e47adb65d3b6af360d327949709001f920548e",
+      "axioms": {
+        "Geo.sweep_else": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "reduction/GeoHop.lean": {
+      "sha256": "f94cba368d432931c50677459b074441444930483dbbb961c286045975638d2d",
+      "axioms": {
+        "Geo.split_sweep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "reduction/GeoPair.lean": {
+      "sha256": "1afccbc0c930625270c5dbc554f1ba610b4834f9b002cc3a89a0fe4b68e52cf4",
+      "axioms": {
+        "Geo.sound_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.pair_mid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.pair_far": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.pair_other": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoTracking.lean": {
+      "sha256": "18c485d2754f68704491d0eae90bd4d4d011cc7f01438451ef38dba6eccbb080",
+      "axioms": {
+        "Geo.compare_drop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoStageRun.lean": {
+      "sha256": "75cf8a9b2697e5736a62383ea1bdf63f572806dd61d1199d14ccdc1631692015",
+      "axioms": {
+        "Geo.Bound.play": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoSlots.lean": {
+      "sha256": "9f5aecb60b03232e5b993a91c3669eb3228177277c81273f009c327f0a8ea1a8",
+      "axioms": {
+        "Geo.exch_other": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoStage.lean": {
+      "sha256": "27986507552fb4ae52c79e4b35eae0770385044a3e67d21953bb4aab9ebd02b8",
+      "axioms": {
+        "Geo.x_slot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.y_slot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoMarked.lean": {
+      "sha256": "e70658759683f47eae42a18f5c162a4e1772d7cf62a53019439f7cc7091257aa",
+      "axioms": {
+        "Geo.markedA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.markedB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.markedC": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.markedD": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.read_slot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoFree.lean": {
+      "sha256": "ecd145945a014761ad114cc6a8d7399356b0dadb0ca249a03c6d8dbd0601bbe6",
+      "axioms": {
+        "Geo.outer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoCircuit.lean": {
+      "sha256": "e7011f11ab47f1ff90dd371ed5a7664d916e00861b0d583e115108819588bf2e",
+      "axioms": {
+        "Geo.circuit_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.circuit_md": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.read_slot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "shared/GeoShell.lean": {
+      "sha256": "930ceca692c6548f6c642332cf8641b4a775fd897ceed25d86620aa3f9ef38c3",
+      "axioms": {
+        "Geo.Network": []
+      }
+    },
+    "formal/GeoParts.lean": {
+      "sha256": "36cf5e1cc8f78072a566e7ebe966ffe835cce0d48d10aec831510c81311c4d89",
+      "axioms": {
+        "Geo.empty_regular": []
+      }
+    },
+    "formal/GeoBack.lean": {
+      "sha256": "5a715119d57d3c34a466808784319c07c21508877c608374348f2339d314b546",
+      "axioms": {
+        "Geo.back_body": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoCorridor.lean": {
+      "sha256": "3ddf55b08b5e258811d6ca8d9fa9f370b5f6ebdb40af0441ca7ee86c7616e6a1",
+      "axioms": {
+        "Geo.corridor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoRails.lean": {
+      "sha256": "069c9a1154821c8b079e8ccd7feba7dd31c6caba1b9a19f09716c690060ac9ff",
+      "axioms": {
+        "Geo.exit_down": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoWrap.lean": {
+      "sha256": "2dd3462147041e8b8196e292c1b1a59a5387b64aa207a81c58aaaa5d076aea35",
+      "axioms": {
+        "Geo.down_outer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoLift.lean": {
+      "sha256": "0fa6d3638c61d524e678e9d0553dad51269e3d37b3be6ede5f5ed00ebbc35010",
+      "axioms": {
+        "Geo.together": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "reduction/GeoNest.lean": {
+      "sha256": "f68abbd5fb086111efcc5d49d72f9f06b2fa94f4b596f6a56e65dc16e2f53e4d",
+      "axioms": {
+        "Geo.Nest.tape_all": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "reduction/GeoNetwork.lean": {
+      "sha256": "6137f334f8e39625cd05c8c9d83476efa3a59ce92b4d028b028987532b9faf0d",
+      "axioms": {
+        "Geo.build_network": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoRibbon.lean": {
+      "sha256": "4cfa3a4cbf04fde2fc56865e2c0540cbb73f6600bf1c05b0afe435807361db77",
+      "axioms": {
+        "Geo.ribbon": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.routes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoPerm.lean": {
+      "sha256": "e6cbf31e226c75336560200e3c62c6b76e5756f7ee5da73775c16dc6cf4edeb7",
+      "axioms": {
+        "Geo.layers_inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoRate.lean": {
+      "sha256": "7bc80558a62fe0ebdf310d78b1444e87b186f099c03ec21e4672041f05a75685",
+      "axioms": {
+        "Geo.square_fact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.growth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.bit_growth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoMetric.lean": {
+      "sha256": "c1c9b380ba16ea79ba56e05d0e0b056313188ca93443c30c656e62225d173c29",
+      "axioms": {
+        "Geo.score_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.score_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.score_on_route": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoMiddle.lean": {
+      "sha256": "f3cf8fd94beb8fbd3dd2e9a65195c890fa487a634e1057427c255ad9f85e39e5",
+      "axioms": {
+        "Geo.exact_link": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.distinguish": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.cloud": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoStrict.lean": {
+      "sha256": "09cf6dd9f6cdcf087f3e22a897ffe644d12e6778a54e814dcb8e7755ac9f9432",
+      "axioms": {
+        "Geo.Along.path": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.tight_consistent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.tight_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.tight_greatest": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoProgram.lean": {
+      "sha256": "bde2156011f0c7c88c851471b3d3c75295119367d411c5a58c5f9c4190451170",
+      "axioms": {
+        "Geo.Cloud.searches": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cloud.examples": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.program": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoResult.lean": {
+      "sha256": "85b6132657bf26c33f24c02c0ac4212f423afbbffd2872e1d1a895279a86d1a6",
+      "axioms": {
+        "Geo.complete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.actual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.arbitrary_precision": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoFull.lean": {
+      "sha256": "16207aba599628a591b616f4263af9ff9a5347e92c9d533153f654eb895da077",
+      "axioms": {
+        "Geo.every_size": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.arbitrarily_close": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.forced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoClosed.lean": {
+      "sha256": "c1d71d9dd8a6c6ac9c9e1faae0cd9b3d101fef85c915ee9228e12972a8f32941",
+      "axioms": {
+        "Geo.closed_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "shared/GeoGate.lean": {
+      "sha256": "115c3509979a388d7a4e3d49b1bb4f9d92bc9396480e1eda521c6559ab54f52b",
+      "axioms": {
+        "Geo.Gate": [],
+        "Geo.Gate.motion": []
+      }
+    },
+    "shared/GeoLocal.lean": {
+      "sha256": "d46318cb6d5cb2fbfa480699030d4a4a0776834016f280cf647812767108967e",
+      "axioms": {
+        "Geo.LocalGate": [],
+        "Geo.LocalGate.motion": [],
+        "Geo.Gate.localize": []
+      }
+    },
+    "landscape/GeoLedger.lean": {
+      "sha256": "44a7ddb2b9b3b6539b79438b08fd198bcc4b464ca324d295c90f1ad8ce769426",
+      "axioms": {
+        "Geo.readable_score": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/TiePick.lean": {
+      "sha256": "cc720ee1452d224bc4e4520af048c79e18f81675c81490d7f4298176dd37959d",
+      "axioms": {
+        "OptimalSearch.AStar.Tie.choice": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/TieRun.lean": {
+      "sha256": "1d0fffe54db2407672361507cf41e4f99da771f6b7684c9c549dcf9b84075804",
+      "axioms": {
+        "OptimalSearch.AStar.Tie.solves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/TieShallow.lean": {
+      "sha256": "bbfd3f54eee1df524ec25da45692f50173e523cb06b161de3e29810e3e6f337b",
+      "axioms": {
+        "OptimalSearch.AStar.Tie.shallow_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.AStar.Tie.shallow_many": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/TieExact.lean": {
+      "sha256": "85089632dec3d60755a6cd574bc7802ab484fc92a08de2a67f10fc2598c84dab",
+      "axioms": {
+        "OptimalSearch.AStar.Tie.past_no_repeat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.AStar.Tie.shallow_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/TieChain.lean": {
+      "sha256": "dfdb9e9db6192952ed77ea39e2398e0c92644c4a46195e6059a11905ff4c30be",
+      "axioms": {
+        "OptimalSearch.AStar.Tie.generated": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.AStar.Tie.Chain.path": []
+      }
+    },
+    "audit/TieDeep.lean": {
+      "sha256": "921f6bc007961a7948dd8f7e9a8e726ae5f5f150a87013fbb8c65da7a8cdd66a",
+      "axioms": {
+        "OptimalSearch.AStar.Tie.deep_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/TieResults.lean": {
+      "sha256": "e1229e11cf412762ab93c6f3740d1e2860a06586d05d5b5faad417a898f12b0b",
+      "axioms": {
+        "OptimalSearch.AStar.Tie.both_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.AStar.Tie.gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "audit/GeoTieBoard.lean": {
+      "sha256": "dfefb113a671633be5cdb31842f273900dd807c721ec6a96f98f743584ef1d09",
+      "axioms": {
+        "Geo.score_ceiling": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cloud.shallow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoDistant.lean": {
+      "sha256": "6a535167d11441ef756446eab7471c6e32bdf2f1838c012c06ec0ae83905c932",
+      "axioms": {
+        "Geo.distant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoMount.lean": {
+      "sha256": "1c7692216ec1ff5e6113bbba910d0edb23edec738a48881105e149b5b42c6984",
+      "axioms": {
+        "Geo.LocalGate.full_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoAddition.lean": {
+      "sha256": "a5ab900a431513e4e0b74ea8ab739fe0a461992de2dac82c8a36b654df29c84c",
+      "axioms": {
+        "Geo.LocalGate.connection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoWithGap.lean": {
+      "sha256": "e48d45160b9ed7a83f1d5294e89e277379b4232b53b273319b99b6154c92a841",
+      "axioms": {
+        "Geo.LocalGate.family": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoEarly.lean": {
+      "sha256": "5e35b80952db5dadc3856fa746001ccc5e26a34bcf4ef187592c88453533dc92",
+      "axioms": {
+        "OptimalSearch.AStar.Early.stops": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoEarlyTie.lean": {
+      "sha256": "dc1695d0d024bdaa80f4f89fc45f8b4b4efd834c1a62b1c5814d62b0a8c864aa",
+      "axioms": {
+        "OptimalSearch.AStar.Early.Found.fast": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.AStar.Early.Found.shallow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoRadius.lean": {
+      "sha256": "df59915643a73308923b6b1ebe1f58c8d3305dde2ba4f94a08866557b17ba792",
+      "axioms": {
+        "Geo.cutExact_lip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.cutMD_last": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/GeoEarlyHard.lean": {
+      "sha256": "e6f10c9b4865691d5e170e613ac5eb6ccea4c450f54e549d6508a5fd4934be56",
+      "axioms": {
+        "Geo.DistantCloud.cut_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.DistantCloud.cut_md": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "reduction/GeoPatch.lean": {
+      "sha256": "8b751be9852e5b52daeebc24ac07010db2da7e654c4f4033d56b4a585771bb88",
+      "axioms": {
+        "Geo.Patch.sound_kick": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Patch.kick_off": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Patch.kick_in": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Patch.kick_change": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Patch.ready": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "reduction/GeoSingle.lean": {
+      "sha256": "6013a1d4a57aec540c46e3a3965221dbb8c3c33c3b99b8784dfa289e3207a79d",
+      "axioms": {
+        "Geo.Patch.depart_resume": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Patch.singleGate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "formal/GeoForced.lean": {
+      "sha256": "4f826a8565c7394417c4c5a223d180cb45a33ac20e360d436de9ae0d308f6195",
+      "axioms": {
+        "Geo.Family.force": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.exact_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/PairCharges.lean": {
+      "sha256": "5965e2c3970fb2ec79066bad89151fe172b466eeaa1da44a508f28b76bb5a91e",
+      "axioms": {
+        "OptimalSearch.Sliding.counted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.cover_manhattan": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.cover_conflict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "landscape/LinearConflict.lean": {
+      "sha256": "67e90d0cf27964f457c3e5ca6a09d68d7da757db36dab7ecc0a9aca4fe4fa423",
+      "axioms": {
+        "OptimalSearch.Sliding.Q_manhattan": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.Q_linear": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.jointScore_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OptimalSearch.Sliding.jointScore_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerWallet.lean": {
+      "sha256": "b969112dfd216a0fb250827ad03fd26adba4269480ba17ee2259dfd023f26081",
+      "axioms": {
+        "Geo.Axis.wallet_size": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.wallet_entry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.one_axis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.trace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.exact_axes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.forgotten": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerDB.lean": {
+      "sha256": "93cdb37444fc6c63895d241fc1d4bf34926085156eb245b5f19f27b0734b378a",
+      "axioms": {
+        "Geo.Axis.cost_supported": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.one_path": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.db_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.db_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.omitted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Many.exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Many.allocated": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerDynamic.lean": {
+      "sha256": "2110b24f2c316c6dd6c10745e732ba4ee2ac04248cd00bb64e0721c5a367f9cb",
+      "axioms": {
+        "Geo.Axis.db_extend": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Eligible.adm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Eligible.follow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.strict_to": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.weak_route": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.many_forced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.estimate_ok": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerLoop.lean": {
+      "sha256": "a15f69174784e4dcf6934d2384596d70ad2307a4290583122c5bc8da8dd4c77a",
+      "axioms": {
+        "Geo.Payer.Ring.hit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.descended": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.changed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.sound_cut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.missing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.move": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerShape.lean": {
+      "sha256": "530649fa0ff592794992eee72de95d66e90a096f8823ae2007de0fc8a5e9c2b0",
+      "axioms": {
+        "Geo.Payer.first_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.second_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.first_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.second_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.first_no_gate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.first_link": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.second_link": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerMap.lean": {
+      "sha256": "0c575f7cfa22c0b0ef3ec8d97eac4e4b5fc225410cbae32f7b249f8d8f14d88d",
+      "axioms": {
+        "Geo.Payer.primary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.secondary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.crossing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.first_port": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.second_port": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerNet.lean": {
+      "sha256": "5708befa4fb769507a078f5b2284e596960e1a8baa33f49665947aa52890a966",
+      "axioms": {
+        "Geo.Payer.net_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.net_moves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.net_fixes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.fence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSlip.lean": {
+      "sha256": "d8933e29a6a485223f757c731de20285d53c5418dc779d8624ee4e1544a5eb0a",
+      "axioms": {
+        "Geo.Payer.sound_in": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.sound_circles": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.sound_out": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.slip_moves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerArc.lean": {
+      "sha256": "41deb896779955eff6c360786ec182b9e6e72c13aeaddeaa9b712a3624d1fa2e",
+      "axioms": {
+        "Geo.Comb.Arc.cat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.has_cat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.step_left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.step_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.close": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.closed_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerLines.lean": {
+      "sha256": "45819d4c5b98913a697850f3ff7ba47a3a56a4cd9768bd67c0f49c712405b1ff",
+      "axioms": {
+        "Geo.Comb.Arc.segment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.has_h": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.has_v": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.detour": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.detour_has": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerField.lean": {
+      "sha256": "38ce941ed3ab55b7a8e5d71fd9b4367ef29595b265e094a7dcd167734429fb45",
+      "axioms": {
+        "Geo.Comb.meet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.central_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.buffer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.port_clear": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Room.valid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerRed.lean": {
+      "sha256": "0a562c542aa626b1f4c56a64ea63133201bcb7d3d4fb42a9103a1d126c4ac970",
+      "axioms": {
+        "Geo.Comb.redStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.redStrip_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.redStrip_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.red_body": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.red_chain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerBlue.lean": {
+      "sha256": "abdfba83997947a35ce2cd419ad223dd5cdcfb669f07e918beb0cf66018c928d",
+      "axioms": {
+        "Geo.Comb.blueStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.blueStrip_step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.blueStrip_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.blue_chain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerRoad.lean": {
+      "sha256": "b414a39d5597b3c43477beb51186e94c5a47cd5786ecdfa5ed2b1466abf015ba",
+      "axioms": {
+        "Geo.Comb.street": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.route_body": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.cap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.road_available": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerTravel.lean": {
+      "sha256": "4f2b317afbdbcc5e6a77b8911d458be4b838df3fe2cf782cc6beba02541ec64e",
+      "axioms": {
+        "Geo.Comb.Road.travel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Road.slice": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Road.vacant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Road.exterior": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Road.split_run": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Road.base_metric": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerRings.lean": {
+      "sha256": "dcc174e36847fac7f16bb6e10a748fd823931a671bf3fdb5af3011ac2b496e66",
+      "axioms": {
+        "Geo.Comb.loom_available": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.buffered_fence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Loom.exact_pay": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Loom.fence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Loom.net_in": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Loom.net_moves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Loom.net_fixes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerTrip.lean": {
+      "sha256": "fb700f411ad09a6773bd5bf2a9e84b8bf76b95a3297a66826348ee9e69a9bffb",
+      "axioms": {
+        "Geo.Comb.region_valid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.sound_enter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Loom.sound_leave": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Loom.trip_moves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSplice.lean": {
+      "sha256": "dc52042bbec9127adfab8c499af9e1215a4d168550af74f5c5b2ad487d9f506f",
+      "axioms": {
+        "Geo.Comb.active": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.return_to_road": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.gate_left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.in_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.out_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.bill": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSquare.lean": {
+      "sha256": "1546985aa9720f0b7b48528fb2c1b7855477d8bb8a3c6f34a6c0408993a18cbc",
+      "axioms": {
+        "Geo.Comb.label_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.gate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.exists_gate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.large": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.quadratic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSearch.lean": {
+      "sha256": "f27449109971b9e6e3de12ef17c1e5f39114c61242b1e7e051834e5807f6afd7",
+      "axioms": {
+        "Geo.Axis.quadratic_search": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.all_plans": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSpan.lean": {
+      "sha256": "42b79abcb409b9a82e6d59cc6f731837be3c936f8737b2370fdb601d3b56fb66",
+      "axioms": {
+        "Geo.Comb.Arc.Span.left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.Span.right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Arc.Span.step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerBands.lean": {
+      "sha256": "68088aff22f3297363c03874f5bb3a1d18d99431315ffa9c4e4b24c36e121bb6",
+      "axioms": {
+        "Geo.Comb.red_spans": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.red_tracks": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerCrest.lean": {
+      "sha256": "76d5a076db2df27c72179dfcac51db4c704717b9067b44eb03bbe4a980af14af",
+      "axioms": {
+        "Geo.Comb.crest_spot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.available_teeth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerVault.lean": {
+      "sha256": "e12c5b35204edb550756e223ade2fdb93ac94cbc6f4d86e8c711a12762fa8ee8",
+      "axioms": {
+        "Geo.Axis.Shortcut.pass": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Shortcut.bill": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.vertical_extra": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.reduced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Vault.pay": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerHidden.lean": {
+      "sha256": "b4e0a7d4dbe1a4566a1d2b94ddbe1637dc3e72f94f7e993df05bcf6d7be31c7a",
+      "axioms": {
+        "Geo.Axis.empty_window": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Doors.cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Doors.weak": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Doors.equality": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Doors.linear": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerWindow.lean": {
+      "sha256": "db53f63d57e5c622cdd02575f0044e20e25f2a3309555e6cb2f010d4e4f13c91",
+      "axioms": {
+        "Geo.Comb.window_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.seat_mem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.above_off": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.loc": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.shift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSlope.lean": {
+      "sha256": "4f8b726071229e84f136f61a29fea930929fabcac14067c1b9ce23f4555c1711",
+      "axioms": {
+        "Geo.Payer.Ring.shoulder_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.shoulder_off": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.shoulder_fixed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.shoulder_cut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerBreak.lean": {
+      "sha256": "3fde8fdc2ee685b84106e85d4f2b91288dba3cd231dce96cee9b089eddf33eca",
+      "axioms": {
+        "Geo.Comb.Peak.till_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.through": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.afterPeak_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.whole": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.seat_still": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.hollow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.lifted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerPause.lean": {
+      "sha256": "240e0cecb5fee4bd84f2603c4e22318501e0ae5212685dce4579c72006d1ac73",
+      "axioms": {
+        "Geo.Comb.Pause.shifted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Pause.unchanged": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Pause.pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Pause.shortcut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerInvoice.lean": {
+      "sha256": "8e92154857b96a086cd8667240c0f903eda0b699366db54e5b0ad9c35b017e06",
+      "axioms": {
+        "Geo.Axis.inlet_fee": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.legs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerAccess.lean": {
+      "sha256": "6fe66c703ea3ce455bee8a484ce0f00a850b56d7dd9c2200fae5233545cee5f9",
+      "axioms": {
+        "Geo.Comb.port_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.expose": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.windows_separate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.doors": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerMosaic.lean": {
+      "sha256": "4a5a6864d760cee3c1c2c3b3d2addbbcd8d1286f357b291019eb845627410550",
+      "axioms": {
+        "Geo.Comb.array": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.supply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.landscape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerWildcard.lean": {
+      "sha256": "e67093bc0077e4c4423b8de7823dfefbb9897996a1a0ee09a4071fd988cb800e",
+      "axioms": {
+        "Geo.Axis.Supported.adm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Supported.groups": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Supported.path": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Gallery.force": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.full_supported": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.uniform": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.unrestricted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerCheckpoint.lean": {
+      "sha256": "1e198d09fa285c86826863ad22f3beb085a5bd930f3bc8bb87ea644b61ce818b",
+      "axioms": {
+        "Geo.Payer.Ring.initial_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.initial_shift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Payer.Ring.resume_cut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerEngraved.lean": {
+      "sha256": "3c90435b9d892cee733f6114e540d89254ae6da8942500f56de44e830346f030",
+      "axioms": {
+        "Geo.Comb.engraved": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.BandZero.peak": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.BandZero.mark": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerTriangle.lean": {
+      "sha256": "43bff1a7cf06ab6c50ad3ab8f0247b1db0740733d6c1d30bc2db880707ba02c5",
+      "axioms": {
+        "Geo.Axis.penalty_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.toll_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.switch_triangle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerReading.lean": {
+      "sha256": "afb1abc6cf0b2d1b8d12fb8c7a26d2558da08730fe4440f0562a381a2e2167cc",
+      "axioms": {
+        "Geo.Axis.path_counts": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.receipt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Verified.inversions_ok": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerClusters.lean": {
+      "sha256": "9ca5c18d6b5d4b2ee35a5d8ced842ec265ee8e73d824d6cf406f3c087f6bdf23",
+      "axioms": {
+        "Geo.Comb.members": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.order_marks": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.cluster_order": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerTurn.lean": {
+      "sha256": "e133505cfba18c8f830854a86f7b0b7ed71508213caacf13844cdeb9ffd6f55f",
+      "axioms": {
+        "Geo.Comb.Peak.pause_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.continue_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.paused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Peak.displaced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.BandZero.shifted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.BandZero.paused": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.BandZero.tag": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.BandZero.verify": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerAlbum.lean": {
+      "sha256": "f67732d0458e0b98cdbf0d2a7ac43513f9883d1f56603e8b2b25ccdf54534569",
+      "axioms": {
+        "Geo.Comb.album": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.combined": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerJoint.lean": {
+      "sha256": "066cc8c18a23b54091b0f3659091ecf47cfc58ef3d20082db3208180059e272d",
+      "axioms": {
+        "Geo.Axis.exact_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.prefix_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Reinforced.adm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Album.force": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Album.start": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerOverlay.lean": {
+      "sha256": "b69ac6caaada7b4c83caae4c54d135880a6eb33f6b670d49dcd096104c68bbdb",
+      "axioms": {
+        "Geo.Axis.global_reinforced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.overlay_reinforced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Album.overlay_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.superposition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerJump.lean": {
+      "sha256": "679237bac2946334851a90a4080ccdf5a0cffb06bb2930956b0dbca35c1abfac",
+      "axioms": {
+        "Geo.Comb.Loom.center_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Loom.center_moves": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Road.match_axis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.Road.whole": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSlideBy.lean": {
+      "sha256": "68933181182e3d739b96227716e19c3bd2f71c0d6aeff7dc53c864158e17ae86",
+      "axioms": {
+        "Geo.Axis.exchange_full": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.exchange_twice": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.transcript": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Bypass.replay": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerExchange.lean": {
+      "sha256": "5dab5d4616b6c8a6f1ecf487f027a2a17989fbb83ca901780564f5f97c91edf5",
+      "axioms": {
+        "Geo.Comb.Loom.virtual": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.clean_total": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.clean_partial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.gate_bypass": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerLineBudget.lean": {
+      "sha256": "928f03ae307a793f707447ef6939114914fc1413be3c0133eb1ff3ea21529ef2",
+      "axioms": {
+        "Geo.Axis.Exams.extend": [
+          "propext"
+        ],
+        "Geo.Axis.Permitted.extend": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.paid_walk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.joint_equal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.joint_consistent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.joint_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerPanels.lean": {
+      "sha256": "dda7c18f36b652f899ff5e66b0932da28449dd24568c2d7325157e76006e795d",
+      "axioms": {
+        "Geo.Comb.build": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.build_large": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.panels": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Comb.collected": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerWalking.lean": {
+      "sha256": "041fd5c321261e8a85d923a5d6a9e00161f828e3c68abb79e7fa60f375915c4b",
+      "axioms": {
+        "Geo.Axis.coordinate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.counted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Replay.walk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.walking_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerMix.lean": {
+      "sha256": "0e168394e6b3f3dcf7f0d0da77650cb0b4ae22015d7c530e83b2c3d747ad1320",
+      "axioms": {
+        "Geo.Axis.trial_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.eachSide_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.mixture_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.mixture_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerFinal.lean": {
+      "sha256": "20ead19890d55893e0c93ccdc3ff662467673f2d8539ecc6f2cec402a7768896",
+      "axioms": {
+        "Geo.Axis.allowed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.optimal_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.Panels.force": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.all_estimates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Axis.one_width": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerCut.lean": {
+      "sha256": "209e00124f03d6d1118b259f6bd8ec092391d5fa536f15d745d50947aa803b1c",
+      "axioms": {
+        "Geo.Cut.charged_one": [
+          "propext"
+        ],
+        "Geo.Cut.account": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.consistency": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerCutValue.lean": {
+      "sha256": "b83fd7b2d0f8da5c59499004cc8fde9e48133d48699be35ca61c041a202e208d",
+      "axioms": {
+        "Geo.Cut.external": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.ordinary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.step": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.path": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.detects": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.exact_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerCutColor.lean": {
+      "sha256": "97e6f68e5fb24485d2170a45d2e7cb50bd25279dd1ea19806c0a316b7a06a0e3",
+      "axioms": {
+        "Geo.Cut.tint_flip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.stable_two": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.works_two": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerCutFold.lean": {
+      "sha256": "e6753abec7a3315412cf095143fb8d01ef42f98ef98c25b2a88eb4b235849e81",
+      "axioms": {
+        "Geo.Cut.nearby": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.collapse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.works_high": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerCutGeo.lean": {
+      "sha256": "a2c0d83e3099fbb14eb3075d4ca846543e73329a63dfa1980b628af450b7dcbd",
+      "axioms": {
+        "Geo.Cut.blue_safe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.on_cycles": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.on_road": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.assembled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.located": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerCutExact.lean": {
+      "sha256": "8926a117ea0efb3efcec4c91f51e392cc71cf4b5da0c0137f8ee2226ad112736",
+      "axioms": {
+        "Geo.Cut.along": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.sharp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerCutResult.lean": {
+      "sha256": "4fe8d0f873434173ac8946cfab3c67fae8232b0b0024a12e140f8c2fff5835e9",
+      "axioms": {
+        "Geo.Cut.divide": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.distinguish": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerWindSigns.lean": {
+      "sha256": "194dc1533e23eac6d842a7daa239475685c03d5245e4a46e411321a9dc5f9085",
+      "axioms": {
+        "Geo.Wind.tracked": [
+          "propext"
+        ],
+        "Geo.Wind.anonymous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.displacement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerWindPath.lean": {
+      "sha256": "9dc37fde25f44ed89f2aa3b4dc4c2f5c1b38c780af8bec6547c57ce451c10d68",
+      "axioms": {
+        "Geo.Wind.oriented": [
+          "propext"
+        ],
+        "Geo.Wind.net": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.signs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.balanced": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.paid_signs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerWindCaps.lean": {
+      "sha256": "809e14b4bea5bb42faaed29ef81471afa15fa16679d3ad222e1a4829508c5939",
+      "axioms": {
+        "Geo.Wind.halve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.orient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.restore": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.equivalence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.wallet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerWindRate.lean": {
+      "sha256": "d03cda9989a8bd03ef37e96147ca894ef8ea76acedc62b69fdbc351be0707491",
+      "axioms": {
+        "Geo.Wind.charge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.weighted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.combined_flat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.combined_only": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.priced_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.aggregate_check": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSeparation.lean": {
+      "sha256": "51ebcd45cd0b6523abf7910c74b3a4113f19071dee1beda6bb6f096f0944b81f",
+      "axioms": {
+        "Geo.Wind.separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Wind.quadratic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerBoundary.lean": {
+      "sha256": "e1f8711d2515d60b20c2d934c4257c9bd186585ae855faa7a9f4a41d4459a334",
+      "axioms": {
+        "Geo.Cut.no_scan": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Cut.one_bit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedTotals.lean": {
+      "sha256": "685d6dc1b1a4aa65ded23d35842a1e474f3c1849087bfff1fcfb1467011b7e23",
+      "axioms": {
+        "Geo.Drift.swap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.skew": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedMirror.lean": {
+      "sha256": "c9a750d857365410405dc54af11a68824654b8836931339f0f8f55ff49edf052",
+      "axioms": {
+        "Geo.Drift.split": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.reflect": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedReserve.lean": {
+      "sha256": "005d328f1279297ee5e9d10adfdc63f5f95190fcdd4ce8651c7643a304c6813c",
+      "axioms": {
+        "Geo.Drift.pair_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.credit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedSum.lean": {
+      "sha256": "03bcef94f38900019dbcd74b1681ee569f19317be317c75db0d23da0a1826b0c",
+      "axioms": {
+        "Geo.Drift.assigned": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.combined": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.mirrored": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedBound.lean": {
+      "sha256": "190246ad91981c030639d8331ee469a482a27d17ba1d32f7e183b8ba18b1a0a9",
+      "axioms": {
+        "Geo.Drift.domination": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.symmetrize": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.full": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.side": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedSearch.lean": {
+      "sha256": "5a715fcd7ef8b7ddd3d5f8e1d51a9d05be4e472547c4d3d186e146fb0f2fdb36",
+      "axioms": {
+        "Geo.Drift.simple": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.complex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedReach.lean": {
+      "sha256": "6e073ca97a3f6df55aa7518b78a05cb75588603b9c4dd852a213cbba2ef4686a",
+      "axioms": {
+        "Geo.Drift.rectangle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.near": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.round": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedLoop.lean": {
+      "sha256": "1f457441411e488b3a73b592320c26fb2f0ef4f77d26ae1d51d830a89a6ba55e",
+      "axioms": {
+        "Geo.Drift.invert": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.bounded": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.supported": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedGeneral.lean": {
+      "sha256": "15dad632b6fde35b1be223ce3c932ed401a43d95890f61b160a3a1448fdc857b",
+      "axioms": {
+        "Geo.Drift.stable_normalize": [
+          "propext"
+        ],
+        "Geo.Drift.regular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.normalize_ready": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.finite_symmetrize": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedResult.lean": {
+      "sha256": "3e1b6e54770b6db8bf714af3dfa9f8ffcea635f584b27f3f0603c0885d11bc4b",
+      "axioms": {
+        "Geo.Drift.identical": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.widen": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.boundary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerSignedTight.lean": {
+      "sha256": "c4c85fe847143256eec47a4458d381c7772a6a722f5ad080acd881838bbbc635",
+      "axioms": {
+        "Geo.Drift.zero_gain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.equal_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Drift.exact_conversion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/PayerClaims.lean": {
+      "sha256": "afa63faa68bf2466b6e96cb5023449197576d4c39e3655a98d66a847d468096b",
+      "axioms": {
+        "Geo.PDB.scale": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.PDB.interval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.PDB.slice": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.PDB.bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.PDB.complete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterPatch.lean": {
+      "sha256": "3f91e8bd0afba3ea75e985cbe4951bdc5b394a31d407a13be4e1bd1b818dcee2",
+      "axioms": {
+        "Geo.Roster.double_swap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.patch": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterPush.lean": {
+      "sha256": "9f5439ed611bb2be6dad10c1e443a6418b1e9f688a9b6e7eaaaff3a0a75476da",
+      "axioms": {
+        "Geo.Roster.carry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.send": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.remote": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterBoard.lean": {
+      "sha256": "f20a14f8081a4149f0f5917696a582890ec27ef127a0c9b793524e3da0a001c3",
+      "axioms": {
+        "Geo.Roster.two_rows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.rows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.solvable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterEnds.lean": {
+      "sha256": "5002ee33159489552808c19d9cc3e37dac38f32a2c1ab27cd63161938201f138",
+      "axioms": {
+        "Geo.Roster.choose_ends": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.sum_dx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.md_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterSigned.lean": {
+      "sha256": "9507fdee333750186dcf8b736c97b0de0791b1b10a1569e6360810d928927ca3",
+      "axioms": {
+        "Geo.Roster.local_fee": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.price_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterOffer.lean": {
+      "sha256": "e1cbcd4d7d3b2c146f8a90e4511c2a5105da9b0e2dd40f3211e6775c12331333",
+      "axioms": {
+        "Geo.Roster.fee_finite": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.sharing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.high": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterPass.lean": {
+      "sha256": "30dd754655cc61b0b28b59343df5ac4e0775a094da04742a9a8eba603e3c05e0",
+      "axioms": {
+        "Geo.Roster.Pass.chain": [
+          "propext"
+        ],
+        "Geo.Roster.aside": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.advance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterCross.lean": {
+      "sha256": "3664e8c93e2556cc8444bdb522d14cb2c029a552a82b5f58abba452417d0561d",
+      "axioms": {
+        "Geo.Roster.contact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterRun.lean": {
+      "sha256": "c6641e61bb99890b8310349304afc5e9adc6dd45af5a0278ba53c132457b89d8",
+      "axioms": {
+        "Geo.Roster.forward": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.direct": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterVoucher.lean": {
+      "sha256": "361460ea95d21f7ec0e7fd3c95e8cec9a9b08fda109dba3cc191822498774b89",
+      "axioms": {
+        "Geo.Roster.available": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.anonymous": [
+          "propext"
+        ],
+        "Geo.Roster.covered": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterSum.lean": {
+      "sha256": "d30126e2dfab907fd13d28be654a2ea75fc8c3258e8aad0fb650f1b23a021e8d",
+      "axioms": {
+        "Geo.Roster.upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.need": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    "certificate/RosterResult.lean": {
+      "sha256": "c102d2f53b72b7117dcc4c765f5882ecf57c709ca334967138461493abc41ac3",
+      "axioms": {
+        "Geo.Roster.additions": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Geo.Roster.necessary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  }
+}

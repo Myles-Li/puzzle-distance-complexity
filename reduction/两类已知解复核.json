@@ -1,0 +1,564 @@
+{
+  "summary": {
+    "version": "Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)",
+    "external_modules": 39,
+    "own_modules": 2,
+    "own_lines": 203,
+    "declarations": 29,
+    "kinds": {
+      "abbrev": 3,
+      "def": 11,
+      "theorem": 15
+    },
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "modules": {
+    "MDFRoute": {
+      "path": "loop/MDFRoute.lean",
+      "sha256": "7c539f8c48be0967a418e03f6ef6396b621f641fab0d2062bd68413f5f453dc4",
+      "imports": [
+        "Init"
+      ],
+      "lines": 72
+    },
+    "Contact": {
+      "path": "proof/Contact.lean",
+      "sha256": "d4736071436725047afa7e1402fcab8ac2e35a2360bf08fd14123665eba1bd01",
+      "imports": [
+        "Init"
+      ],
+      "lines": 292
+    },
+    "ContactTree": {
+      "path": "diameter/ContactTree.lean",
+      "sha256": "4af69122c4aa3a99d5aca0126360fb2fd07b3afa3ae750c43eedfe3d693e7fe3",
+      "imports": [
+        "Contact"
+      ],
+      "lines": 350
+    },
+    "Marked": {
+      "path": "diameter/Marked.lean",
+      "sha256": "f31651434950ba14359f5699c6c0e408e04ad6975cc08e28db11aece9a9f3c03",
+      "imports": [
+        "Init"
+      ],
+      "lines": 435
+    },
+    "DirectedTRVB": {
+      "path": "diameter/DirectedTRVB.lean",
+      "sha256": "3ef29ee39f42a42869de8cbdca22e08706e83c67e5eb413d706da76eb88790d9",
+      "imports": [
+        "ContactTree",
+        "Marked"
+      ],
+      "lines": 360
+    },
+    "TRVBEnum": {
+      "path": "diameter/TRVBEnum.lean",
+      "sha256": "2ffcf4a4473da2342f88b32a557d73340354ad010c6ac1f7b5192c59632e80d3",
+      "imports": [
+        "DirectedTRVB"
+      ],
+      "lines": 276
+    },
+    "MDFNet": {
+      "path": "loop/MDFNet.lean",
+      "sha256": "54b919c301bc998a94d3d9b478b2a10646c3633aa7d8ad5f3cd64c2cc7463a61",
+      "imports": [
+        "MDFRoute",
+        "TRVBEnum"
+      ],
+      "lines": 35
+    },
+    "MDScene": {
+      "path": "shared/MDScene.lean",
+      "sha256": "9fc104e64eaa14b0429223cd28c73d43878ad57dc7071eda277470413a4ee5a1",
+      "imports": [
+        "MDFRoute"
+      ],
+      "lines": 73
+    },
+    "MDFWide": {
+      "path": "loop/MDFWide.lean",
+      "sha256": "7109ee8beae3d1a1a1ca31aeabf837312a92ee0b659e860582d5d9cf28c061c8",
+      "imports": [
+        "MDFNet",
+        "MDScene"
+      ],
+      "lines": 47
+    },
+    "MDFChrono": {
+      "path": "loop/MDFChrono.lean",
+      "sha256": "3cfb15fbab61adfe0f76a98809d8e0514cd5801555779f7c4da5d5b6baa6581e",
+      "imports": [
+        "MDFWide"
+      ],
+      "lines": 119
+    },
+    "MDFTable": {
+      "path": "loop/MDFTable.lean",
+      "sha256": "f49b7ccc385d206414dc2953d3016b11c1bb9f8f72e76d6a7c67822a7949fb03",
+      "imports": [
+        "MDFChrono"
+      ],
+      "lines": 150
+    },
+    "MDFExpand": {
+      "path": "loop/MDFExpand.lean",
+      "sha256": "f2958f61b584e97fa49ef2b53fc5f52667f3404e3ee6b0369481dfd7a11c7976",
+      "imports": [
+        "MDFTable"
+      ],
+      "lines": 108
+    },
+    "MDFOpened": {
+      "path": "loop/MDFOpened.lean",
+      "sha256": "14355c4fb99bbc7126d828e25c55ec3daa598199c0ef36ba6b6fda9abf59fb5c",
+      "imports": [
+        "MDFExpand"
+      ],
+      "lines": 74
+    },
+    "MDFEnums": {
+      "path": "loop/MDFEnums.lean",
+      "sha256": "20e963efd04236369b39985b9537584ffe6d3759bab039ea6ba0d773878d6c65",
+      "imports": [
+        "MDFOpened"
+      ],
+      "lines": 80
+    },
+    "MDFSubroute": {
+      "path": "loop/MDFSubroute.lean",
+      "sha256": "aea8a5c51fe8da722403ace0e7b8cf2c17838e3dec03cbca6f628d507ac5df87",
+      "imports": [
+        "MDFChrono"
+      ],
+      "lines": 113
+    },
+    "MDFSubdivision": {
+      "path": "loop/MDFSubdivision.lean",
+      "sha256": "debd4de2636a7acace911d099fd5f03a9b5b45134aeb966747a5919e5d4d8162",
+      "imports": [
+        "MDFSubroute"
+      ],
+      "lines": 82
+    },
+    "MDFBip": {
+      "path": "loop/MDFBip.lean",
+      "sha256": "999e85bf35b0fbb0acc661f416dcb0f43739efcf2c3af5a1be61ae610ecd2fec",
+      "imports": [
+        "MDFEnums",
+        "MDFSubdivision"
+      ],
+      "lines": 145
+    },
+    "MDFBipExpand": {
+      "path": "loop/MDFBipExpand.lean",
+      "sha256": "1c250603e0fb95c737cac35f3b5ae296ba17791e3f4c747c6e3b1fb715b86677",
+      "imports": [
+        "MDFBip"
+      ],
+      "lines": 86
+    },
+    "MDFBipartite": {
+      "path": "loop/MDFBipartite.lean",
+      "sha256": "b1b56cf3636f95b316c77a2c708806fe200e2184a1d1cdcc46b127475baf8d47",
+      "imports": [
+        "MDFBipExpand"
+      ],
+      "lines": 73
+    },
+    "MDFBits": {
+      "path": "loop/MDFBits.lean",
+      "sha256": "f98473495bc565ef35b77de68f20c981d451afcc51640326b929f58ed920d77f",
+      "imports": [
+        "MDFBipartite"
+      ],
+      "lines": 38
+    },
+    "MDFSchema": {
+      "path": "loop/MDFSchema.lean",
+      "sha256": "0808d774536b12ae293363d6ee7e6e97fceaec9e02e868df046a9251d3f87e8e",
+      "imports": [
+        "MDFEnums"
+      ],
+      "lines": 101
+    },
+    "MDFInstall": {
+      "path": "loop/MDFInstall.lean",
+      "sha256": "770d56d500219ee34bfa186c7a3b2aca132940eb3e7d80f0b4d07d73187f36c7",
+      "imports": [
+        "MDFSchema"
+      ],
+      "lines": 75
+    },
+    "MDFDepth": {
+      "path": "loop/MDFDepth.lean",
+      "sha256": "9549cf3595216bc0fe7cb48b0430150ca717c36e26b4b9593f0be341afa4eb79",
+      "imports": [
+        "MDFInstall"
+      ],
+      "lines": 91
+    },
+    "MDFTime": {
+      "path": "loop/MDFTime.lean",
+      "sha256": "f14e9a0f83a1e5e457e6fb67441cded137a02b00b3f96775bfbc0d2878fc5315",
+      "imports": [
+        "MDFDepth"
+      ],
+      "lines": 92
+    },
+    "MDFLogic": {
+      "path": "loop/MDFLogic.lean",
+      "sha256": "f3d67f0ef26bf370c465c7745fa8db515dfe0dc2dd53cb1dff2e95c31010a720",
+      "imports": [
+        "MDFTime"
+      ],
+      "lines": 70
+    },
+    "MDFMonotone": {
+      "path": "loop/MDFMonotone.lean",
+      "sha256": "9897af61dbfa62227f7c979d08924e31dc5ccdae11e7a068babdca2704a50d0e",
+      "imports": [
+        "MDFLogic"
+      ],
+      "lines": 104
+    },
+    "MDFInput": {
+      "path": "loop/MDFInput.lean",
+      "sha256": "c4344aa7ee5993436e0f0bd17de6064eca8cb7ff00af371469ca101fa24177c8",
+      "imports": [
+        "MDFMonotone"
+      ],
+      "lines": 117
+    },
+    "MDFCompile": {
+      "path": "loop/MDFCompile.lean",
+      "sha256": "9a76885bb0afdc1d0008be67f7eb9982f1d6ef09069b8722ff10d947ba8f276f",
+      "imports": [
+        "MDFInput",
+        "MDFSubdivision"
+      ],
+      "lines": 90
+    },
+    "MDFCount": {
+      "path": "loop/MDFCount.lean",
+      "sha256": "16ca484bc6fe50edc414be3277eb08b4c2b1aeae17234a8321c0c3a5bc1b4c7c",
+      "imports": [
+        "MDFCompile"
+      ],
+      "lines": 93
+    },
+    "MDFVectors": {
+      "path": "loop/MDFVectors.lean",
+      "sha256": "30876be41a7af5ab2e21c06ea725be466139d744798e1c5c437a0720f2257288",
+      "imports": [
+        "MDFBits",
+        "MDFCount"
+      ],
+      "lines": 121
+    },
+    "MDFDigit": {
+      "path": "loop/MDFDigit.lean",
+      "sha256": "69104b9283370f1c84c959190ded0e21d8959299c24bdf94c9b15a98b8406d6b",
+      "imports": [
+        "MDFBipartite"
+      ],
+      "lines": 70
+    },
+    "MDFFibers": {
+      "path": "loop/MDFFibers.lean",
+      "sha256": "f714f7d7c9ae0c304310dd4d1ff22a6794aad06f3a207c2bd297fe9ab52c6b3d",
+      "imports": [
+        "MDFVectors",
+        "MDFDigit"
+      ],
+      "lines": 99
+    },
+    "MDFGroups": {
+      "path": "loop/MDFGroups.lean",
+      "sha256": "102f03f5de5bc749cd6e29a27c3519d406dc8786ec2b72e926eb7aead40a66a0",
+      "imports": [
+        "MDFFibers"
+      ],
+      "lines": 105
+    },
+    "MDFLift": {
+      "path": "loop/MDFLift.lean",
+      "sha256": "5a56db651ddb89144b630ce8a666672f6a4718ab7d23c39aa104e4344fd0e7e2",
+      "imports": [
+        "MDFGroups"
+      ],
+      "lines": 95
+    },
+    "MDFExact": {
+      "path": "loop/MDFExact.lean",
+      "sha256": "849aa905203682b5fe078f3a535a9dacab6e26eae44887b47761aa8db742b240",
+      "imports": [
+        "MDFLift"
+      ],
+      "lines": 94
+    },
+    "MDFFormulaCount": {
+      "path": "loop/MDFFormulaCount.lean",
+      "sha256": "db919ea695fd598c2485b9168bcbb9420333d76baa11898d51833156b0195fd6",
+      "imports": [
+        "MDFExact"
+      ],
+      "lines": 33
+    },
+    "MDFBoolean": {
+      "path": "loop/MDFBoolean.lean",
+      "sha256": "19bf729c63531b55e5a7db4f6500e19462d3345ba87b91ad58949b7765058415",
+      "imports": [
+        "MDFFormulaCount"
+      ],
+      "lines": 107
+    },
+    "MDTwinCircuit": {
+      "path": "reduction/MDTwinCircuit.lean",
+      "sha256": "a993db5850cf86cf4a1f6f55adda9838f528cad9356002a29b8ad7d3613002bc",
+      "imports": [
+        "MDFBoolean"
+      ],
+      "lines": 131,
+      "declarations": {
+        "MDFlow.Boolean.Twin.Label": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "MDFlow.Boolean.Twin.Wire": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "MDFlow.Boolean.Twin.Part": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "MDFlow.Boolean.Twin.raiseIndex": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.raise": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.lift": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.visible_up": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.lifted": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.run": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.g0": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.g1": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.g2": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.g3": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.gates": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.select": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.size": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.ordered": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.input": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDFlow.Boolean.Twin.original": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MDFlow.Boolean.Twin.unpack": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "MDFlow.Boolean.Twin.old": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.logic": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "MDFlow.Boolean.Twin.answer": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.both": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    },
+    "MDFBooleanClauses": {
+      "path": "loop/MDFBooleanClauses.lean",
+      "sha256": "491e1d668157458fc55e875adfe7d6681649816f6b0590d10b889e284ae88d4d",
+      "imports": [
+        "MDFBoolean"
+      ],
+      "lines": 74
+    },
+    "MDFParsimonious": {
+      "path": "loop/MDFParsimonious.lean",
+      "sha256": "1e1c2fcb992414769de1c3649669d24219e007705d59e3435cc87b768a28fecc",
+      "imports": [
+        "MDFBooleanClauses"
+      ],
+      "lines": 32
+    },
+    "MDTwinMargin": {
+      "path": "reduction/MDTwinMargin.lean",
+      "sha256": "7c3f3d2c36398ce8041178625f5917b4ea10af0e289b754a43981a883480adc8",
+      "imports": [
+        "MDTwinCircuit",
+        "MDFParsimonious"
+      ],
+      "lines": 72,
+      "declarations": {
+        "MDFlow.Boolean.Twin.image": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.combine": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.tally": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.total_bound": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "MDFlow.Boolean.Twin.margin": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    }
+  }
+}

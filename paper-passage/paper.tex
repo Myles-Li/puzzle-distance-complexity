@@ -1,0 +1,203 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\setlength{\emergencystretch}{1em}
+\renewenvironment{proof}{\par\noindent{\bfseries Proof\ }}{\hfill\BlackBox\par\addvspace{2mm}}
+\hypersetup{pdftitle={Do Most Shortest Sliding Puzzle Solutions Cross a Fixed Edge?},pdfauthor={}}
+\ShortHeadings{A Fixed Edge in Shortest Sliding Puzzle Solutions}{}
+\firstpageno{1}
+\newcommand{\PP}{\mathrm{PP}}
+\newcommand{\shP}{\#\mathrm{P}}
+\newcommand{\yes}{\mathcal H}
+\newcommand{\sol}{\mathcal S}
+\begin{document}
+\title{Do Most Shortest Sliding Puzzle Solutions\\ Cross a Fixed Edge?}
+\author{}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+We fix a single undirected edge by its offset from the lower right corner of a square sliding puzzle. Deciding whether the blank crosses this edge in a strict majority of shortest solutions is $\PP$-complete. Hardness holds with a supplied shortest solution that attains the Manhattan lower bound, the blank initially at its goal, and all tiles within two steps of their goals. Given a circuit on $v$ input bits, we obtain exactly $2^v$ shortest direction words, one per input. The words that cross the edge correspond exactly to accepting inputs. Even two shortest solutions, one crossing and one avoiding the edge, may be supplied. The upper bound needs only the board. A comparison of two counting functions selects the first nonempty length and rejects ties.
+\end{abstract}
+\begin{keywords}
+sliding puzzle, shortest solutions, majority, parsimonious reduction
+\end{keywords}
+
+\section{A question about one grid edge}
+
+Suppose we know how to solve a puzzle optimally. If we draw a shortest solution uniformly at random, does the blank cross a particular grid edge with probability greater than one half? The edge in this question can be chosen before we see the puzzle.
+
+An input $A$ lists all cells of an $n$ by $n$ square in row order, for $n\ge1$. Tiles are numbered from $1$ to $n^2-1$ and the blank is $0$. The goal lists the numbered tiles in increasing order followed by the blank. A move swaps the blank with a horizontal or vertical neighbor. We count distinct words of blank directions. Let $d(A)$ be the minimum length, with $d(A)=\infty$ for an unsolvable board. Write $M(A)$ for the sum of the Manhattan distances of the numbered tiles to their goals and $\Delta(A)$ for the maximum (zero if there are no tiles). Each slide changes $M$ by one in absolute value. Thus a \emph{strict solution}, of length $M(A)$, is shortest and decreases the sum at every step.
+
+Rows and columns start at $1$. For $n\ge410$ fix the unordered pair
+\[
+ H_n=\{(n-9,n-409),\ (n-9,n-408)\}.
+\]
+Let $\sol(A)$ be the set of shortest solutions and $\yes(A)$ its subset using $H_n$ at least once, in either direction. Take $\sol(A)=\varnothing$ for an unsolvable board and $\yes(A)=\varnothing$ if the edge is absent. The decision test is
+\begin{equation}\label{test}
+ 2|\yes(A)|>|\sol(A)|.
+\end{equation}
+Malformed inputs, ties and unsolvable boards are rejected. In the version with a supplied strict solution we first check that word, rejecting an invalid certificate. It still counts among the shortest solutions.
+
+\begin{theorem}\label{result}
+Test~\eqref{test} is $\PP$-complete under polynomial-time many-one reductions, both for the board alone and with a supplied strict solution. Hardness holds when the blank starts at its goal, $\Delta(A)\le2$, and the total number of shortest solutions is a power of two.
+\end{theorem}
+
+\section{Reading a bit from a shortest word}\label{bit}
+
+Our starting point is Theorem~22 of \emph{Attaining the Manhattan Bound in Sliding Puzzles} \citep{companion}. In that construction, a formula has a list of $a$ variables and $m$ clauses of three literal positions each. Repeated literals and unused variables are allowed. The construction produces a board in polynomial time with
+\[
+ n=136(16a+7m+1)+123,\qquad \Delta(A)\le2,
+\]
+and the blank in the lower right corner. Its strict solutions are in bijection with satisfying assignments, with polynomial-time maps in both directions. Even clauses with several true literals give a unique choice. We specify the gate order below.
+
+\begin{lemma}\label{bit-lemma}
+Let $b$ be the first variable. In the strict solution associated with an assignment, the blank crosses $H_n$ exactly once if $b=0$, and never if $b=1$. For the edge
+\[
+ V_n=\{(n-8,n-408),\ (n-9,n-408)\}
+\]
+the two cases are reversed.
+\end{lemma}
+
+\begin{proof}
+List the guard first, then one pair of call gates per variable in order $0,1$, then the selectors. In a strict solution, exactly one gate in each pair is in mode $0$ (true). Its index in the pair is the variable value. The second gate for $b$ has global index $2$, counting from zero. It is in mode $1$ precisely when $b=0$.
+
+The four core cells are $P=(0,0)$, $Z=(1,0)$, $R=(0,1)$ and $Q=(1,1)$. The tile starting at $R$ has goal $Z$. Its shortest route goes through $P$ or $Q$. A call deposits it there, and a later return removes it. Figure~\ref{gate} lists all visits as blank positions, using the local rule and walk decomposition in Sections~3--5 of the companion. The direct visit can occur anywhere.
+\begin{figure}[htbp]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Mode & Call & Return & Direct & Edge\\
+\midrule
+$0$ & $I_0\,P\,R\,O_C$ & $I_R\,Z\,P\,O_0$ & $I_1\,Q\,O_1$ & $V_n$\\
+$1$ & $I_1\,Q\,R\,O_C$ & $I_R\,Z\,Q\,O_1$ & $I_0\,P\,O_0$ & $H_n$\\
+\bottomrule
+\end{tabular}
+\hspace{1.4em}
+\begin{tikzpicture}[x=9.8mm,y=-9.8mm,>=stealth,baseline=(current bounding box.center)]
+  \fill[black!6] (-.5,-.5) rectangle (1.5,1.5);
+  \draw[gray] (-.5,-.5) rectangle (1.5,1.5);
+  \draw[gray] (.5,-.5)--(.5,1.5) (-.5,.5)--(1.5,.5);
+  \node at (0,0) {$Q$}; \node at (1,0) {$R$};
+  \node at (0,1) {$Z$}; \node at (1,1) {$P$};
+  \draw[->,very thick] (.22,0)--(.78,0);
+  \draw[->,very thick] (1,.78)--(1,.22);
+\end{tikzpicture}
+\caption{The gate at index $2$ in board orientation. The arrows show the two alternative blank moves into $R$. Only one occurs in any strict solution.}\label{gate}
+\end{figure}
+
+Gate $t$ is translated by $(136(t+1),8)$ in layout coordinates. A layout point $(x,y)$ has board row and column $(n-y,n-x)$. For $t=2$, the blank step $Q\to R$ uses $H_n$, and $P\to R$ uses $V_n$. The table excludes both reverse steps. Every step between two cells of this core belongs to a visit to this gate, by the decomposition theorem. This last fact excludes extra traversals through neighboring wires on the wall-free board.
+\end{proof}
+
+\section{One shortest solution per input}\label{circuit}
+
+An ordered circuit $D$ lists $v$ input bits and $q$ gates. Each gate is a constant or a NAND of two earlier signals. The designated output $o$ can be any signal. Write $N(D)$ for the number of accepting inputs, counting all listed bits.
+
+\begin{theorem}\label{counts}
+We can construct $A_D$ and one strict solution in polynomial time, with
+\[
+\begin{aligned}
+ n&=136(16v+37q+31)+123, & \Delta(A_D)&\le2,\\
+ |\sol(A_D)|&=2^v, & |\yes(A_D)|&=N(D).
+\end{aligned}
+\]
+The blank starts at its goal. Each shortest solution crosses exactly one of $H_n,V_n$, once. The input corresponding to the solution can be recovered in polynomial time.
+\end{theorem}
+
+\begin{proof}
+List a new variable $b$ first, then all input bits and all gate signals. Encode $z=\operatorname{NAND}(x,y)$ by
+\[
+ (\neg x\vee\neg y\vee\neg z),\qquad (x\vee z\vee z),\qquad (y\vee z\vee z).
+\]
+The last two clauses force $z=1$ when an input is zero. The first forces $z=0$ when both inputs are one. A constant gate uses three copies of the prescribed unit clause, with each literal repeated three times. Add
+\[
+ (b\vee o\vee o),\qquad (\neg b\vee\neg o\vee\neg o).
+\]
+These force $b=\neg o$. The formula has $a=v+q+1$ variables and $m=3q+2$ clauses. In gate order, every input determines a unique satisfying assignment, and reading the input signals inverts this map.
+
+Apply the construction of Section~\ref{bit}. Substitution gives the claimed side. Evaluate $D$ on the all-zero input and write the corresponding strict solution. Its existence forces $d=M$, so the strict solutions exhaust the shortest ones. Lemma~\ref{bit-lemma} selects exactly the inputs with $o=1$. Inverting the two bijections proves the last assertion.
+\end{proof}
+
+A single NAND on two inputs gives side $13723$ and four shortest words. Inputs $00,01,10$ give horizontal crossings and $11$ a vertical one. Using the first bit as output gives a tie.
+
+\paragraph{Hardness.}
+We use the fixed-length witness definitions of $\PP$ and $\shP$ \citep{gill,valiant}. A polynomial-time predicate on the instance and $v$ bits defines a count of accepting strings. The strict-majority test accepts when twice that count exceeds $2^v$. Fixing the instance and unrolling the bounded computation gives a polynomial-size circuit on exactly those $v$ bits. Each time layer records the next tape symbols, head positions and control state by Boolean operations, holding halted configurations fixed. Replacing the operations by NAND gates and constants preserves the input set. Theorem~\ref{counts} therefore proves both hardness claims in Theorem~\ref{result}.
+
+The denominator here is $2^v$, the number of \emph{input} strings. Testing a majority over all $2^{v+q+1}$ assignments to the intermediate formula is a different question. Strict majority on three-literal CNF is polynomial-time decidable \citep{akmal}.
+
+\begin{proposition}\label{both}
+The decision is $\PP$-complete with two supplied strict solutions, one using $H_n$ and one avoiding it. Hardness holds with the crossing fraction in $[1/4,3/4]$.
+\end{proposition}
+\begin{proof}
+Add two inputs $s,b'$ to $D$ and choose output $D(x)$ when $s=1$, and $b'$ when $s=0$. Four NAND gates suffice. With $\bar s=\operatorname{NAND}(s,s)$ the last gate takes the NAND of $\operatorname{NAND}(s,D(x))$ and $\operatorname{NAND}(\bar s,b')$. Apply Theorem~\ref{counts}. Of the $4\cdot2^v$ shortest words, exactly $2^v+2N(D)$ cross $H_n$. Their fraction lies in the stated interval and exceeds $1/2$ precisely when $2N(D)>2^v$. Take $s=0$ and $x$ all zero. The two values of $b'$ yield the required words. Verifying both takes polynomial time, so the upper bound below applies.
+\end{proof}
+
+\section{What the solver has to know}\label{classes}
+
+\paragraph{Visible optimum.}
+For a fixed polynomially bounded length, count by guessing two bits per move, simulating from the actual blank, and recording a flag for traversing $H_n$ in either direction. Reject illegal slides and require the goal at the end. Use unique zero padding to a common witness length when needed. Invalid instances have count zero. This gives a $\shP$ count for strict solutions using $H_n$ on every board. It counts the shortest solutions using $H_n$ whenever $d=M$, in particular after a supplied strict solution has been checked. Theorem~\ref{counts} makes both the strict count and the count with a supplied strict solution $\shP$-complete under parsimonious reductions. With the latter input convention, existence of such a solution is NP-complete by the same proof.
+
+A promised correct optimal length or a promised shortest word likewise suffices for this counting procedure. On unrestricted boards Theorem~\ref{counts} gives $\shP$-hardness for $|\yes(A)|$. We make no $\shP$ membership claim for that unrestricted function.
+
+\paragraph{Unknown optimum.}
+Fix a polynomial $L=L(n)$ bounding every finite $d(A)$. Such a polynomial exists by the $5n^3+O(n^2)$ construction of \citet[Theorem~1]{parberry}, enlarging the bound for small boards if necessary. For $0\le j\le L$ let $a_j,c_j$ count the length-$j$ solutions using and avoiding $H_n$, respectively. Avoidance here includes any solution that misses the edge, regardless of other edges used. Set
+\[
+ t_j=a_j+c_j,\quad B=4^L+1,\quad R=B^2,\qquad
+ u_j=B a_j,\quad w_j=B c_j+t_j .
+\]
+Both digits lie in $[0,R)$ since $t_j\le4^j<B$. Form
+\[
+ U=\sum_{j=0}^L u_jR^{L-j},\qquad W=\sum_{j=0}^L w_jR^{L-j}.
+\]
+
+\begin{lemma}\label{digits}
+The inequality $U>W$ is equivalent to~\eqref{test}.
+\end{lemma}
+\begin{proof}
+Empty lengths give two zero digits. At a nonempty length,
+\[
+ u_j-w_j=B(a_j-c_j)-t_j.
+\]
+Since $0<t_j<B$, this is positive for a strict majority and negative otherwise, including a tie. At the first nonempty length $j=d(A)$, the difference has magnitude at least one digit unit. Each later tail is strictly below $R^{L-j}$, so it cannot change the comparison. If no solution exists, both integers vanish.
+\end{proof}
+
+\paragraph{Membership in $\PP$.}
+Both integers are $\shP$ functions. Use $L+1$ bits for $j$ and $2L$ bits for the directions, requiring every pair after the first $j$ to be zero. Reject $j>L$ and invalid solutions. On a valid word choose one further nonnegative integer in a fixed-width field. Accept precisely when it is less than the corresponding entry below.
+\[
+\begin{array}{c@{\quad}cc}
+ &\text{uses }H_n &\text{avoids }H_n\\
+ U & B R^{L-j} & 0\\
+ W & R^{L-j} & (B+1)R^{L-j}
+\end{array}
+\]
+Use $s=4(L+1)^2$ bits for the last field. Since $B\le4^{L+1}$ and $B+1\le R$, every threshold is at most $R^{L+1}\le2^s$. Exactly as many field values pass as the stated weight. The integer operations take polynomial time.
+
+Each predicate has $p=(L+1)+2L+s$ bits. Further forced zeros can equalize the length across instances of the same input size. Choose a fair side bit and a $p$-bit string. Accept on the first side if the $U$ predicate accepts, and on the second side if the $W$ predicate rejects. The accepting count is $U+2^p-W$ out of $2^{p+1}$. Lemma~\ref{digits} gives the claimed membership, including when a supplied strict solution is checked first. This completes the proof of Theorem~\ref{result}.
+
+\paragraph{An untrusted length claim.}
+One can also require the input to state the exact optimal length $k$ and reject false claims. Reject $k>L$. Keep the digits at $k$. For every $j\ne k$, classify all solutions as avoiding the edge. Their digits become $(0,(B+1)t_j)$. Each nonempty length other than $k$ now gives a strict loss. The same comparison checks both assertions in $\PP$. A claimed optimal word can first be simulated and its length used as $k$. Both variants are $\PP$-hard by Theorem~\ref{counts}.
+
+\section{Scope of the formal verification}\label{scope}
+
+The Lean~4.8.0 module \texttt{MDBUnrestricted} imports the explicit reduction and the comparison for arbitrary boards. The following names are relative to \texttt{MDBudget}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Declaration\\
+\midrule
+Undirected scan and gate index & \texttt{Passage.scan\_ok}, \texttt{Passage.read\_mode}\\
+Both directions of the input map & \texttt{Ballot.correspondence}, \texttt{Ballot.complete}\\
+Crossing criterion and majority & \texttt{Ballot.truth}, \texttt{Ballot.majority}\\
+Explicit cells, word and counts & \texttt{Ballot.delivered}\\
+Comparison at the first feasible length & \texttt{Digits.bounded}\\
+Branch counts, with and without a claim & \texttt{Weighted.tested}, \texttt{Weighted.votes\_ok}\\
+Actual words on a given board & \texttt{AnyBoard.genuine}, \texttt{AnyBoard.unrestricted}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The explicit output includes a verified strict direction word and an array of $n^2$ entries. The formal count uses two-bit direction symbols. The verifier for the constructed boards starts its edge scan at the lower right corner. The construction also bounds a tally of operations on finite tables. This tally records the stated operations, without measuring the running time of a Lean evaluator.
+
+On arbitrary boards the scan begins at the actual blank. The comparison proof checks each length against the legal direction words, including zero padding, selector width and both branch counts. The length-claim variant is \texttt{AnyBoard.verify\_length}. The circuit calculation for Proposition~\ref{both} is separate, in \texttt{MDTwinMargin}, with declarations \texttt{MDFlow.Boolean.Twin.both} and \texttt{MDFlow.Boolean.Twin.margin}.\par The cubic length bound, the polynomial running time on the machine model, circuit simulation and the complexity-class conclusions belong to the mathematical argument. The accompanying verification guide gives a clean build command and a declaration-by-declaration record of dependencies.
+
+\bibliography{references}
+\end{document}

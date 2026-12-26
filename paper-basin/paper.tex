@@ -1,0 +1,389 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newif\ifChinese
+\definecolor{lake}{HTML}{05685D}
+\definecolor{rust}{HTML}{A54A1D}
+\definecolor{navy}{HTML}{193750}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\step}{\operatorname{dist}}
+\newcommand{\peak}{\operatorname{peak}}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{1.1em}
+\Chinesefalse
+\hypersetup{pdftitle={Deep Local Minima of the Manhattan Heuristic in Sliding-Tile Puzzles},pdfauthor={}}
+\ShortHeadings{Deep Local Minima in Sliding-Tile Puzzles}{}
+\firstpageno{1}
+
+\begin{document}
+\title{Deep Local Minima of the Manhattan Heuristic\\ in Sliding-Tile Puzzles}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+On the ordinary $n\times n$ sliding-tile puzzle, both the worst rise needed to improve the Manhattan sum and the worst distance to an improvement are $\Theta(n)$. One solvable board admits descending paths to $2^{\Theta(n^2\log n)}$ distinct strict local minima, yet every descent from it fails to solve the puzzle. Each marked minimum has its own connected region of $2^{\Theta(n\log n)}$ boards below a linear barrier. Starting there, greedy best-first graph search must expand the whole region before it can improve. Enforced hill-climbing with unpruned breadth-first search solves the same board in $2^{\Theta(n)}$ expansions. Both statements hold for every tie rule. On a separate family with only three misplaced tiles we obtain matching expansion bounds for both algorithms and exact formulas for the height and distance. The key to the upper bound is a sequence of score-preserving exchanges confined to one row or column. We use unit slides and the fixed row-major goal throughout. The constructions and bounds are verified in Lean.
+\end{abstract}
+\begin{keywords}
+sliding-tile puzzle, Manhattan distance, local minima, greedy best-first search, enforced hill-climbing
+\end{keywords}
+
+\section{Introduction}
+
+When an entire corner of a puzzle is in order, a solver may have to spoil it to get at the remaining tiles. The Manhattan sum records each such step. A local minimum can therefore be measured in several ways. How much must the score rise? How many moves must pass before it drops? How many other boards are accessible before reaching the required height?
+
+We determine the worst height and distance up to constant factors. We also construct many separated minima below one starting board. A minimum can store disorder far from the blank. Below its escape threshold only a small part of the board can change. Yet even that part contains enough arrangements to force a large search. On each marked board a greedy search expands asymptotically more states before finding one improvement than enforced hill-climbing needs to solve the puzzle.
+
+
+\heading{Prior work}
+\citet[Definition 2]{finkelstein1998} call the distance to a strict improvement the radius of a state. They discuss breadth-first escape, give a $5\times5$ example with Manhattan sum four and observe that the maximum radius grows with puzzle size. Their size-independent bound of 18 concerns a different, row-based heuristic. We give a uniform linear bound for the ordinary sum, a matching order of growth and a search comparison. Section~\ref{sec:corner} analyzes a three-cycle with score four. Their example uses two disjoint transpositions.
+The rise to a strictly better state is the depth studied by \citet{hajek1988}. The least peak on a path to a goal is the high-water mark of \citet{wilt2014}. \citet{wilt2015} report sizes of local regions on a $3\times4$ puzzle under several cost models. Their regions are defined by the need to climb on the way to a goal. We count individual strict minima and specified sublevel components. \citet{heusner2018} analyze which states greedy best-first search may expand. Our search result counts a region that it must exhaust on a family of ordinary square puzzles. Exit distance in planning \citep{hoffmann2005} measures steps to a state of the original score with a better neighbor. In our setting the shortest walk to any better state takes one more step, since each slide changes the score by one.
+
+Enforced hill-climbing repeatedly performs a breadth-first search for a better state \citep[Section 5.1]{hoffmann2001}. We use all legal successors and evaluate the Manhattan sum. We cover both their convention of testing a state on removal from the queue and immediate testing on generation. The complexity comparison concerns the search rule itself. The FF planning system also uses other heuristics and pruning techniques.
+
+For sliding tiles, linear conflict \citep{hansson1992} and last-move reasoning \citep{korf1996} identify extra moves beyond the Manhattan sum. We prove a consistent correction based on rows with a single possible passage. We use that correction to certify failure of descent on the original score. Classical cubic move bounds \citep{parberry1995} constrain solution length. We additionally restrict the largest intermediate score relative to the start. Neither quantity classifies the computational complexity of optimal solution length \citep{demaine2017}.
+
+\section{States, heights and main results}
+
+Rows and columns run from $1$ to $n$, down and right. The goal $T$ has $1,\ldots,n^2-1$ in row order and the blank at $(n,n)$. An edge exchanges the blank and one orthogonally adjacent tile. We work in the component of $T$. Let $d$ denote graph distance and let $\pos_x(a)$ be the cell of tile $a$ in board $x$. The score
+\[
+ M(x)=\sum_{a=1}^{n^2-1}\|\pos_x(a)-\pos_T(a)\|_1
+\]
+omits the blank. Every move changes $M$ by exactly one. In particular, a walk decreasing $M$ at each step is shortest between its endpoints.
+
+For a walk $P$ from $x$ let $\peak(P)=\max_{v\in P}M(v)$. For $x\ne T$ define its escape height $e(x)$ and solution height $s(x)$ by
+\[
+ e(x)=\min_{P:x\to y,\ M(y)<M(x)}\big(\peak(P)-M(x)\big),\qquad
+ s(x)=\min_{P:x\to T}\big(\peak(P)-M(x)\big).
+\]
+For $r>0$, write $\calC_r(x)$ for the component of $x$ induced by $M<M(x)+r$. The inequality is strict. Our basin counts refer to these components.
+
+\begin{theorem}\label{th:height}
+For $n\ge5$, over all solvable non-goal boards,
+\[
+ 2n-4\le\max_x e(x)=\max_x s(x)\le2818n.
+\]
+Every solvable board has a solution of at most $2n+2816n(n^2-1)$ moves with rise at most $2818n$.
+\end{theorem}
+The equality of maxima holds in any finite connected graph with a unique minimum. Repeatedly walk to a strictly better state with rise at most $\max_x e(x)$. Each new starting score is lower, so the concatenation meets the same height bound. We prove the upper bounds in Section~\ref{sec:upper} and the lower bound in Section~\ref{sec:corner}.
+
+
+For $n\ge512$ define
+\begin{align*}
+ q&=\lfloor n/256\rfloor,& p&=\lfloor n/16\rfloor,&
+ N&=(q!)^q,\\
+ m&=8\big(\lfloor(n-2)/8\rfloor-q\big),&
+ R&=m-1,& H&=q^2(4q+2).
+\end{align*}
+For smaller boards we use the same convention $p=\lfloor n/16\rfloor$. When $n\ge512$, we have $R\ge15n/16$, $m+8q+1<n$ and $12p\le R-1$.
+
+\begin{theorem}\label{th:main}
+For every $n\ge512$ there is a solvable board $S$ and $N$ distinct boards $X_1,\ldots,X_N$ with the following simultaneous properties.
+\begin{enumerate}
+\item Every descending walk from $S$ stays at boards $z$ with $M(z)\ge R$ and $d(z,T)\ge M(z)+2R$. Every maximal such walk ends at a strict non-goal local minimum.
+\item Each $X_i$ is reachable from $S$ by strict descent and has $M(X_i)\ge H$. It uniquely minimizes $M$ in the graph ball of radius $2R-1$ about itself. Every walk from $X_i$ to a lower board $y$ has peak at least $M(X_i)+R$ and length at least $2R+M(X_i)-M(y)$.
+\item Every walk between different marked boards has peak at least
+$\max\{M(X_i),M(X_j)\}+R$. Their components $\calC_R(X_i)$ are pairwise disjoint and
+\begin{equation}\label{eq:vol}
+ p^p\le |\calC_{R-1}(X_i)|\le|\calC_R(X_i)|
+ \le R\,16^R(n^2+1)^{\lfloor R/2\rfloor}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The counts are exponential in different quantities. With $\calB=n^2\lceil\log_2(n^2)\rceil$ bits for an explicit board, $2^\calB\le N^{6193152}$. Indeed $(q!)^2\ge q^q$ by pairing $i$ with $q+1-i$. Also $n\le384q\le q^{10}$ and $2^{\lceil\log_2(n^2)\rceil}\le2n^2\le q^{21}$. The exponent $6193152$ is $42\cdot384^2$. There are at most $(n^2)!$ possible boards. Thus the number of distinct minima accessible by descent from a single board has worst-case order $2^{\Theta(\calB)}$, whereas each displayed component has size $2^{\Theta(n\log n)}$.
+
+\begin{theorem}\label{th:gbfs}
+Greedy best-first graph search using $M$, with a full frontier and duplicate elimination, has the following behavior.
+\begin{enumerate}
+\item Starting at $X_i$, the boards expanded before the first expansion at score at least $M(X_i)+R$ are exactly $\calC_R(X_i)$, under every tie rule.
+\item Starting at $S$, for each $i$ there is a legal initial expansion order following a descending path to $X_i$. Under every continuation, all of $\calC_{R-1}(X_i)$ have been expanded by the time the search next expands a board with score at least $M(X_i)+R-1$.
+\end{enumerate}
+\end{theorem}
+Both threshold crossings occur before a goal is generated. The second assertion allows a choice of initial tie decisions for each $i$. It makes no assertion about how often such a prefix occurs.
+
+
+Write $\ell(x)=\min_{M(y)<M(x)} d(x,y)$ for the distance to a strict improvement. In enforced hill-climbing each phase starts a fresh breadth-first graph search from the current board, moves to a first strictly better board, then resets the queue and duplicate table. The algorithm stops at $T$. We count an expansion again if the same board is expanded in another phase.
+
+\begin{theorem}\label{th:distance}
+For $n\ge5$ the maximum $\ell(x)$ over solvable $x\ne T$ lies between $4n-7$ and $67596n$. Enforced hill-climbing from any such $x$ solves the puzzle in exactly $M(x)$ phases, with at most
+\[
+ M(x)\,4^{67596n+1}\le 2^{135196n}
+\]
+expansions. These bounds hold for either test convention and every ordering within a depth.
+For $n\ge512$ and each $X_i$ in Theorem~\ref{th:main},
+\[
+ 2R+1\le\ell(X_i)\le5984n.
+\]
+From $X_i$ the first phase alone expands at least $2^{n-1}$ different boards. Greedy best-first graph search using $M$ expands more than $p^p$ different boards before finding its first strict improvement, for every tie rule.
+\end{theorem}
+
+Thus even for complete solution runs the ratio of greedy to enforced hill-climbing expansions is at least $2^{\Omega(n\log n)}$ on these inputs. We make no optimality requirement on the returned paths.
+
+\section{Two obstructions in the top rows}\label{sec:wall}
+
+The construction uses the same $m$ rows in two different states. In a marked minimum the blank is in the top left corner and every numbered tile in those rows is home. At the common start these rows have an offset first column. We first analyze both arrangements without assumptions on the lower part of the puzzle.
+
+\subsection{A cleared corner}
+
+Call $x$ cleared to row $m$ if the blank is at $(1,1)$ and every other cell through row $m$ is correct. Put
+\[
+ \Delta_x(y)=\sum_{a=1}^{n^2-1}\|\pos_y(a)-\pos_x(a)\|_1 .
+\]
+The sum of all position vectors including the blank is fixed. The triangle inequality gives
+\begin{equation}\label{eq:blank}
+ \|\pos_y(\square)-\pos_x(\square)\|_1\le\Delta_x(y).
+\end{equation}
+Here $\square$ denotes the blank.
+
+\begin{lemma}\label{lem:wall}
+If $x$ is cleared to row $m$, every walk from $x$ staying below $M(x)+m-1$ moves only tiles initially in the first $m$ rows. At each visited board $y$,
+$M(y)=M(x)+\Delta_x(y)$.
+\end{lemma}
+\begin{proof}
+As long as the walk stays in these rows, all tiles that change position started at home. This gives the equality. By~\eqref{eq:blank} the blank then has displacement less than $m-1$, so its row is at most $m-1$. The next move stays within the first $m$ rows. Induct from the initial board.
+\end{proof}
+
+Consequently any other board in $\calC_R(x)$ scores strictly higher. There is no other cleared board in that component, since all lower cells are unchanged. For two cleared boards apply this argument from the one with larger score, reversing a proposed path if necessary. Their separating peak follows. If their components met, joining the two walks would violate the peak bound.
+
+A path from $x$ to a board of score at most $M(x)$, different from $x$, must rise at least $R$ and then descend at least $R+M(x)-M(y)$ steps. This proves the radius and length bounds. Between distinct cleared boards the same calculation gives a length of at least $2R+|M(x)-M(y)|$.
+
+\subsection{A row with one passage}
+
+Say that a row $r$, $2\le r<n$, is blocked if all of its cells in columns $2,\ldots,n$ are correct and some tile whose home row is less than $r$ satisfies either condition below.
+\begin{itemize}
+\item The tile is strictly below row $r$.
+\item The tile occupies row $r$ and the blank is strictly below it.
+\end{itemize}
+In the second case the tile occupies the unique passage at $(r,1)$. Let $c(x)$ count the blocked rows.
+
+\begin{lemma}\label{lem:gate}
+The function $M+2c$ is consistent and admissible. Every descending walk for $M$ preserves every initially blocked row with its original witnessing tile.
+\end{lemma}
+\begin{proof}
+As long as the correct cells of the row stay fixed, a witnessing tile can first reach the row only by pushing the blank below it. The blank cannot return above the row while the tile occupies the passage. Swapping back places the tile below the row again. This proves persistence, including the moment of entry into the passage.
+
+Losing a blocked row requires moving one of its already correct tiles in columns $2,\ldots,n$. Such a move increases $M$ by one and can lose at most one blocked row. If none is lost, $M$ decreases by at most one. Either way $M+2c$ decreases by at most one. Reverse the edge for the other direction. As the function vanishes at $T$, summing along a solution proves admissibility.
+\end{proof}
+The same tile can witness many rows. Each first release is charged to a distinct previously correct position. The witnesses thus need no disjointness.
+
+
+\section{One start and many cleared boards}\label{sec:construction}
+
+Prepare a board $U$ from $T$ by cycling the first $m+1$ entries of column one upward by one. Tile $1$ moves to $(m+1,1)$. The blank is unchanged. This cycle uses $m$ transpositions of consecutive entries, an even number. Lemma~\ref{lem:transport} below realizes each pair by legal slides. We need only reachability for this preparation.
+
+Use the bottom strip of rows $m+1,\ldots,n$ to store $q$ permutations. We give the necessary version of the construction here. The four-row exchanges are shared with the companion manuscript \emph{Exponential Search with a Two-Move Manhattan Gap in the Sliding-Tile Puzzle}. The offset, the choice of preparation and the path to a cleared board are specific to the present argument.
+
+\begin{lemma}\label{lem:strip}
+For each tuple $\pi$ of $q$ permutations on $\{0,\ldots,q-1\}$ there are two blank walks
+\[
+ U \ \xrightarrow{\ f_\pi\ }\ V_\pi\ \xrightarrow{\ g_\pi\ }\ S
+\]
+entirely within the bottom strip. The blank is at $(m+1,1)$ in $V_\pi$ and at $(m+8q+1,3)$ in $S$. The last board is independent of $\pi$. Every numbered tile travels its net grid distance over the two walks. In $V_\pi$, labels initially on data rows determine $\pi$ and contribute at least $H$ to $M$.
+\end{lemma}
+
+\input{sequence.tex}
+
+\heading{Consequences of the strip lemma}
+Relative to $T$, the only tile in the strip starting away from home is tile $1$. Its starting cell $(m+1,1)$ lies on a shortest grid path from its home $(1,1)$ to any possible final cell in the strip. Thus the total increase in $M$ equals the length of the two walks, and every slide increases $M$ by one. In $S$ the rows $2,\ldots,m$ are blocked with tile $1$ as common witness. Lemma~\ref{lem:gate} keeps them blocked along every descent. The last row forces tile $1$ to remain at row at least $m$, so $M\ge R$. The correction yields $d(\cdot,T)\ge M+2R$. Since a descending walk is finite and there are no equal-score edges, every maximal descent stops at a strict local minimum away from the goal.
+
+For each $\pi$, follow $g_\pi$ backwards from $S$ and then take $m$ upward steps along column one, as in Figure~\ref{fig:sequence}. These last steps move the offset tiles down into their homes. Every step of this whole path decreases $M$. The endpoint $X_\pi$ is cleared to row $m$ and retains all data labels used for readout. These labels distinguish the $N$ boards and certify the stated score bound. Lemma~\ref{lem:wall} proves the isolation and separation assertions. This proves parts 1 and 2 of Theorem~\ref{th:main}, conditional on the strip lemma.
+
+\subsection{The two visits to a band}
+
+Here is the construction for Lemma~\ref{lem:strip}. Use one band per permutation. For band $k=0,\ldots,q-1$ set
+\[
+ a=m+3+8k,\quad (A,B,C,F,Q)=(a,a+1,a+2,a+3,a+4).
+\]
+The band boundaries are $a-2$ and $a+6$. In the description of a single band, $\pi$ denotes its own permutation. Consecutive points on one line prescribe all intervening unit steps of the blank.
+
+
+On active data row $X$ a lap visits
+\[
+ (X,u),\ (X,w),\ (Q,w),\ (Q,u+1),\ (X,u+1).
+\]
+At a prescribed column $c$, replace the rightward step out of $(X,c)$ by three steps via $(Y,c),(Y,c+1)$ to $(X,c+1)$, using the adjacent data row $Y$. After every lap, increase $u$ by one and decrease $w$ by one. A tick is two laps with the same prescribed columns. Table~\ref{tab:band} gives the schedule. Restart the tick index at zero in each phase. The shift phase has no detours. In a numbered phase use column $c=b+4j$ at tick $2(q+i-j)$ for each $j=\pi(i)$. These ticks range from $2$ to $4q-2$. Simultaneous columns are at least four apart.
+
+\input{schedule.tex}
+
+For the first visit take the blank from $(a+6,1)$ vertically to $(B,1)$, then right to $(B,4)$. Run phase 1. Put $h_0=4+8q$ and $s_0=9+48q$. From $(B,h_0)$ go one step up, left to $(A,1)$ and up to $(a-2,1)$.
+
+The second visit starts at $(a-2,3)$. Go down to row $a-1$, right to column $h_0+1$ and down to $B$. Run the remaining four phases. After each, advance the blank and $u$ one column right, keeping $w$ fixed, and move vertically to the next active row or, after phase 4, to $a+5$. From $(a+5,s_0)$ go left to column 3 and down to $(a+6,3)$.
+
+
+From $(n,n)$ first go left along the bottom edge, then up column one to $(m+8q+1,1)$. Make all first visits from the lowest band upward. This is $f_\pi$. Go right twice on row $m+1$, then make all second visits from the highest band downward. These moves form $g_\pi$.
+
+\subsection{How the permutation is stored}
+
+In a data row, call two consecutive cells a slot and specify it by the column of its left cell. After a row is active for one tick, translate each of its marked slots two cells left. The initial slots are
+\[
+ A_j:132q+4j,\qquad B_i:144q+1+4i,\qquad
+ C_j:140q+4j,\qquad F_i:144q+1+4i.
+\]
+In a detour at column $c$, a single lap sends the tiles in $(Y,c),(Y,c+1),(X,c+1)$ to $(X,c),(Y,c),(Y,c+1)$, respectively. Applying the rule twice to ordered pairs gives
+\[
+ \begin{aligned}
+ (X,c+1),(X,c+2)&\longrightarrow (Y,c),(Y,c+1),\\
+ (Y,c),(Y,c+1)&\longrightarrow (X,c-1),(X,c).
+ \end{aligned}
+\]
+Each tile travels once left and once vertically. Other interior tiles of $X$ move twice left. Other interior data tiles remain still. The spacing allows each detour to be checked separately.
+
+By Table~\ref{tab:band} the active slot starts each numbered phase at $b+4q+1+4i$ and the inactive one at $b+4j$. At the designated tick, $b+4q+1+4i-4(q+i-j)=c+1$. The indicated pairs therefore exchange contents, preserving order within each pair. Every slot participates exactly once per scheduled exchange involving its row.
+
+For $j=\pi(i)$, follow the four ordered pairs initially in $(A_j,B_i,C_j,F_i)$. Their successive contents, omitting the shift, are
+\[
+\begin{array}{c|cccc}
+ &A_j&B_i&C_j&F_i\\\hline
+ 0&\alpha&\beta&\gamma&\delta\\
+ 1&\alpha&\gamma&\beta&\delta\\
+ 2&\gamma&\alpha&\beta&\delta\\
+ 3&\gamma&\alpha&\delta&\beta\\
+ 4&\gamma&\delta&\alpha&\beta
+\end{array}
+\]
+The first visit puts $\beta$ in $C_{\pi(i)}$ and records each value of $\pi$. The last line exchanges two pairs of slots independently of $\pi$. Each group moves vertically twice in one direction. Horizontal movement is always leftward. The left tiles of the $B_i$ slots contribute
+\[
+ \sum_{i=0}^{q-1}\big(4q+2+4(i-\pi(i))\big)=q(4q+2)
+\]
+at the end of the first visit. Summing over bands gives $H$ once we verify that the connections preserve these labels.
+
+
+\subsection{Checking the turns and the connections}
+
+The main portions of the visits consist of phase 1 and the part of the second visit from the vertical descent at $h_0+1$ through arrival at $(a+5,s_0)$. There are $48q$ laps, with five further advances at the left. Thus $u\le54q$ and $w\ge206q$ throughout. Initial data cells in columns $[120q,200q]$ stay between $120q-\ell$ and $200q$ after $\ell$ laps at tick boundaries. Indeed $120q-\ell\ge72q$, so the tick calculation applies inductively, and all changes of active row are well to the left. All exchanges are between the displayed slots. Other tiles in this range can only move left in their own row.
+
+Now temporarily omit every detour. In the range $u<c\le w$ between laps, a tile is still in its original row. Its column of origin $c_0$ satisfies $c\le c_0\le c+\ell$ off row $Q$ and $c_0\le c$ on row $Q$. To verify this invariant, a plain lap shifts tiles left on the active row and right on $Q$. Vertical shifts at the sides occur in columns $w$ and $u+1$, both retired when the boundaries are updated. In particular the tile from $(X,u+2)$ moves left and then down. Every such vertical shift is the first for its tile, and its tile will no longer move in the main portions. Row changes use one more fresh column, retiring it in the same way. Thus each tile travels exactly its net displacement.
+
+With detours restored, a first difference in position or cost at the end of a tick can involve only tiles on rows $X,Y$ within columns $c,c+1,c+2$ at its start. For the second lap, this follows by tracing an ordinary shift back by one column. The preceding invariant then puts each such tile's original column between $124q$ and $144q+2+48q$, inside the range already checked. This proves both monotone travel and independence of the final board for the main portions.
+
+For completeness, the connecting segments read the following cells outside the main portions. Here a segment reads every cell it enters, excluding its starting blank. Each input tile moves one step opposite the blank.
+\[
+\begin{array}{c|l}
+\text{Visit}&\text{Input sets in order}\\\hline
+1 &[B,a+5]\times\{1\},\quad\{B\}\times[2,4],\quad\{(A,h_0)\},\\
+ &\{A\}\times[1,h_0-1],\quad[a-2,a-1]\times\{1\}\\
+2 &\{(a-1,3)\},\quad\{a-1\}\times[4,h_0+1],\\
+ &\{a+5\}\times[3,s_0-1],\quad\{(a+6,3)\}
+\end{array}
+\]
+The first main portion reads beyond column 4 in rows $B,\ldots,Q$ and writes at columns at least 4. The second reads beyond $h_0$ on $A,\ldots,Q$, together with the final turn at $(a+5,s_0)$. Its outputs in rows $a-1,\ldots,Q$ are beyond $h_0$. Consequently each listed segment reads fresh tiles, and all its outputs escape later reads. For example, the return on $A$ and the approach on $a-1$ end their tile shifts no farther right than column $h_0$.
+
+
+At the shared boundary rows $l=a-2$ and $r=a+6$, the first visit reads only rows in $[l,r)$ and writes in $(l,r]$. Only column one is involved at either boundary. The second visit reads in $(l,r]$ and writes in $[l,r)$, using only column three at the boundaries. Begin with the two rightward steps at the top. Wrap the previous walk by the two visits of the next band below. By induction, the previous walk from $(l,1)$ to $(l,3)$ does not move any tile below $l$ or read $(l,1)$. All tiles shifted by the new first visit finish below $l$, and the second visit reads no outputs of the enclosed walk. The same assertion now holds at $r$. Finally, the approach from $(n,n)$ ends all its tile shifts below the bottom boundary. This proves the required disjointness of label movements and preserves every readout after the first visits. Lemma~\ref{lem:strip} follows.\hfill\BlackBox
+
+\section{How many boards lie below the barrier?}\label{sec:mass}
+
+\subsection{Independent choices in small squares}
+
+Start with any board whose blank is at $(1,1)$. Partition the top left $2p\times2p$ square into $p^2$ squares of side two. In each horizontal pair of rows choose one of the $p$ squares, independently. For each choice, move the blank along a shortest grid path to the chosen square's upper left cell, circle the square clockwise once, and undo the approach. The turn cycles the other three cells. Since the approach never uses these three cells, undoing it restores everything else, even if the approach crosses an earlier mark.
+
+The round trip for a single mark costs at most $2(4p-4)+4$ moves. Its net score increase is at most four, since the three displacements have lengths $1,1,2$. Before the last trip, accumulated net increase is at most $4(p-1)$. Every intermediate score is therefore strictly below $M(x)+12p$. The tile initially at the upper right of each selected square finishes at its lower left. Tiles at the same relative positions in unselected squares are unchanged. The final boards distinguish all $p^p$ choices. As $12p\le R-1$, this proves the lower bound in~\eqref{eq:vol}.
+
+\input{stamp.tex}
+
+\subsection{Counting by total displacement}
+
+The next bound is independent of the solved rows and the goal. It keeps the displacement of the blank separate, which improves the count when the blank has travelled far.
+
+\begin{lemma}\label{lem:count}
+For a fixed board $x$, the number of boards $y$ with $\Delta_x(y)=h$ and blank displacement at least $d\le h$ is at most
+\begin{equation}\label{eq:layer}
+ 16^h\sum_{j=0}^{\lfloor(h-d)/2\rfloor}\binom{n^2}{j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Draw a directed edge from each displaced tile's current cell in $y$ to its original cell in $x$. Starting at the original blank cell, follow edges until reaching the new blank. This chain is empty if the cells coincide. The remaining edges form disjoint cycles with at least two edges each. The chain uses at least $d$ units of grid length. The number of cycles is at most $\lfloor(h-d)/2\rfloor$.
+
+
+Order the cells by row and then column. In each cycle use its largest cell as a root and process the roots in decreasing order. Choose the set of roots, then encode the chain followed by these rooted cycles. Describe each directed edge by unit steps of a fixed shortest grid route. Each step carries its direction and one of three flags. It either continues the edge, ends an edge begun at the current cell, or ends an edge begun at a new root. The flag on the last unit determines the starting point of the entire edge. Thus the decoder reads a word up to the next end flag, obtains its start from the current cell or the next root, and follows that word to recover its endpoint. This endpoint specifies the tile by its cell in $x$ and becomes the next current cell. Initially the current cell is the original blank. Unrecorded tiles stay fixed, leaving a unique blank. There are twelve unit symbols, so $16^h$ bounds the number of words. This proves~\eqref{eq:layer}.
+\end{proof}
+
+For $y\in\calC_R(X_i)$, Lemma~\ref{lem:wall} gives $\Delta_{X_i}(y)<R$. Apply Lemma~\ref{lem:count} with $d=0$. Subsets of size at most $j$ from $n^2$ cells have at most $(n^2+1)^j$ encodings by sorted lists padded with a spare symbol. Summing the resulting bound over the $R$ possible values of $h$ proves~\eqref{eq:vol} and completes Theorem~\ref{th:main}.
+
+\section{A full greedy frontier}\label{sec:front}
+
+Let $F$ be the set of expanded boards. For a start $s$ the pending boards are
+\[
+ \big(\{s\}\cup\{y:\text{some }z\in F\text{ is adjacent to }y\}\big)\setminus F.
+\]
+Stop when $T$ is pending. Otherwise expand any pending board with smallest $M$, adding it to $F$. All ties are permitted. This describes graph search with all generated successors retained until expanded. There is always a legal next choice until the goal is found, by the first unexpanded board on a solution path. Each expansion increases $|F|$, so every run terminates.
+
+If $x$ has been expanded or is the start, selecting a board at height at least $M(x)+r$ requires $\calC_r(x)\subseteq F$. Otherwise the first missing vertex on a path witnessing membership would be pending with lower score.
+
+From $x=X_i$, every board generated at a score strictly below $M(x)+R$ before the first crossing belongs to $\calC_R(x)$. Induct on expansions, extending the path through the generating edge. The goal lies outside the component and has score zero. A crossing must therefore occur. The preceding paragraph proves exact coverage.
+
+Now start at $S$. Along any prescribed decreasing path to $X_i$, each next vertex is fresh and has minimum pending score. Indeed all earlier expansions have score at least that of the current vertex, and each neighbor can improve it by at most one. The goal cannot have been generated on the prefix, since even its endpoint has score at least $H>1$.
+
+
+Write $x=X_i$ again. Just after expanding $x$, any pending board $y$ scoring below $M(x)+R-1$ was generated from a prefix board $v$ scoring at most $M(x)+R-1$. The reversed suffix from $x$ to $v$, followed by the generating edge, stays strictly below $M(x)+R$. Thus $y$ is in the larger component. This remains true of every such pending board until the next expansion at or above $M(x)+R-1$. As the larger component excludes the goal, this expansion must occur, forcing coverage of the smaller component. This proves Theorem~\ref{th:gbfs}.\hfill\BlackBox
+
+\section{A uniform upper bound on the rise}\label{sec:upper}
+
+We use a local fact about arbitrary transpositions of numbered tiles. The proof in Appendix~\ref{app:transport} specifies a route using only the blank. The constants have been kept loose.
+
+\begin{lemma}\label{lem:transport}
+In any $h\times w$ rectangle with $h,w\ge5$, the composition of any two transpositions avoiding the blank is realized by at most $2816(h+w)$ slides within the rectangle, returning the blank to its original cell. The two pairs may intersect.
+\end{lemma}
+
+\begin{proof}
+We now prove the upper bound in Theorem~\ref{th:height}.
+First take the blank to its home in at most $2n$ slides. From a non-goal board with the blank at home, consider an abstract exchange of a misplaced tile and the current occupant of its home. The latter tile's score can increase by at most the distance erased from the former's score, by the triangle inequality. Thus the exchange never increases $M$. It keeps every correct tile fixed and corrects at least one more.
+
+One such exchange cannot finish a solvable board with the blank home. Each slide changes both the permutation sign of all entries and the checkerboard color of the blank. A path returning the blank has even length and even permutation sign. A board one transposition from the goal violates this invariant. We may therefore plan a second exchange. Only the composition of the two exchanges is executed, by Lemma~\ref{lem:transport} with $h=w=n$.
+
+Each resulting segment has length at most $5632n$. Its endpoint scores do not exceed its starting score. A rise of $u$ requires at least $u$ moves before a peak and at least $u$ after it, so the rise is at most $2816n$. At least two fewer tiles are misplaced at the end of each segment. Including the initial positioning of the blank yields total length at most $2n+2816n(n^2-1)$ and rise at most $2818n$.
+\end{proof}
+
+\input{exit-en}
+
+\input{corner-en}
+
+\section{Scope and reproducibility}\label{sec:scope}
+
+The $X_i$ need not exhaust all descent endpoints from $S$. Our expansion bounds apply to the specified searches. They do not imply lower bounds for unrestricted solvers or success probabilities for random restarts or annealing.
+
+The Lean 4.8 proofs use the initial library, propositional extensionality, classical choice and quotient soundness. In namespace \file{Geo.Basin}, \file{districts} gives the component counts and greedy search results. The height bounds and equivalence are \file{Tiny.extremes} and \file{coincident}. See \file{slice\_bound} for displacement counts, \file{Exit.all} for improvement length, \file{EHC.Climb.upper} for total expansions, \file{Exit.solve\_gap} for the comparison and \file{Tiny.sharp} and \file{Tiny.both} for the three-cycle.
+
+
+From \file{landscape} rebuild the dependencies with
+\begin{center}\small\file{python -B -X utf8 verify\_search.py TinySolutions}\end{center}
+The modules \file{GeoRibbon}, \file{GeoCircuit}, \file{BasinTape} and \file{BasinRoute} supply the common geometry. The upper bounds use \file{formal/LocalTransport.lean}.
+
+Independently, \file{check\_geodesic.py} replays all four choices at $n=512$. From a common board scoring $159972$, each descent takes $127242$ moves. The four distinct endpoints all score $32730$ with $488$ cleared rows and the blank at $(1,1)$.
+
+\appendix
+\section{Realizing two transpositions}\label{app:transport}
+
+We prove Lemma~\ref{lem:transport} to give a self-contained upper bound. A net exchange from $a$ to $b$ moves the blank from $a$ to $b$, placing the tile at $b$ in $a$ and restoring all other cells. A net exchange can be reversed. One may use a sequence of these exchanges to approach a site, perform a permutation avoiding every endpoint of the approach, and undo the approach. Disjointness lets the permutation commute with each net exchange.
+
+\heading{Odd distance on a line}
+Use two adjacent parallel lines $x_i,y_i$ with $i=0,\ldots,2k+1$. Starting at $x_0$, move straight to $x_{2k+1}$. This shifts each intervening tile one position left. We need the cyclic shift taking the tile now at $x_{2k}$ to $x_0$ and moving the other $2k$ tiles one place right. For $k=0$ the original move suffices.
+
+Step to $y_{2k+1}$. Visit $y_{2k-1},y_{2k-3},\ldots,y_1$ along this line. At $y_{i+1}$ rotate the three tiles at $x_i,x_{i+1},x_{i+2}$ one position right with the following sixteen blank moves. In a window with rows $(x,y,z)$ and $(u,v,w)$, starting at $v$, visit
+\[
+ u,\ x,\ y,\ z,\ w,\ v,\ y,\ x,\ u,\ v,\ w,\ z,\ y,\ x,\ u,\ v.
+\]
+Inspection gives the desired rotation and restores the lower row. These rotations overlap in one cell and together produce the required shift. Retrace the lower line and step back to $x_{2k+1}$. The cost is at most $2k+1+2+4k+16k\le11(2k+1)$.
+
+
+\heading{Opposite colors}
+Color cells by checkerboard parity. If $x=(i,j)$ and $t=(k,l)$ have opposite colors, transpose the description if needed so the row indices have opposite parity. The column indices have equal parity. If $j=l$ the line construction applies. Otherwise pick a column $b$ of parity opposite to $j$ and a row $a\ne i$ of parity opposite to $k$. Dimensions at least five suffice.
+
+Set $y=(i,b)$, $z=(k,b)$ and $v=(k,j)$. Perform the three odd line exchanges along $x,y,z,t$. Only the cells $x,y,z$ need a correction. Approach from $t$ via $(a,l),(a,b),(a,j)$ to $v$. These four net exchanges avoid $x,y,z$ at their endpoints. Perform the four net exchanges around $v,z,y,x,v$ and undo the approach. This sends the tile originally at $t$ to $x$ and restores $y,z$. At most eight horizontal and eight vertical line exchanges suffice, for cost at most $88(h+w)$.
+
+\heading{Three-cycles}
+A four-edge loop of opposite-color exchanges starting at the blank realizes either orientation of a cycle on three cells when exactly two have color opposite to the blank. Any triple can be split into at most four such triples. To see this, write $(x,y,z)$ for the permutation sending $x$ to $y$, $y$ to $z$ and $z$ to $x$. For a fresh $v$ one may first apply $(v,y,z)$ and then $(x,y,v)$. If one of the original three is opposite, use that cell as $y$ and take $v$ opposite. If all three are opposite, take $v$ the same color as the blank. If none is opposite, a fresh opposite cell splits the problem into two cases with one opposite each. This uses at most $16$ net exchanges per triple.
+
+Finally, a pair of transpositions with a common cell gives a three-cycle or the identity. For disjoint pairs $(a,b)$ and $(c,d)$ insert $(b,c)$ twice between them. Grouping adjacent transpositions gives two triples. The total bound is $32\cdot88(h+w)=2816(h+w)$.\hfill\BlackBox
+
+\input{atlas-en}
+
+\clearpage
+\bibliography{references}
+\end{document}

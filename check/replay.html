@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五阶数字华容道逐步演示 · 24-puzzle replay</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b2d3b;--link:#075e64;--paper:#f2f6f6;--mark:#a33c16}
+body{font:18px/1.76 system-ui,'Microsoft YaHei',sans-serif;color:var(--ink);margin:0 auto;padding:0 max(16px,3vw) 56px;max-width:862px;background:white}
+article[lang="zh"]{line-height:1.96}h1,h2,h3{line-height:1.36;text-wrap:balance}h1{font-size:2em;margin:1em 0 .62em}
+h2{font-size:1.42em;margin:2.1em 0 .85em;scroll-margin-top:5em}
+p{margin:.95em 0}a{color:var(--link);text-underline-offset:3px}strong{color:#0e4851}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:15px;line-height:1.55;padding:12px 0;border-bottom:1px solid #b8c8cd}
+nav a{text-decoration:none;font-weight:650}nav a.active{text-decoration:underline}nav span{display:flex;gap:1.2em}
+pre{font:600 clamp(11px,2.8vw,16px)/1.65 Consolas,monospace;overflow-x:auto;background:var(--paper);padding:1em;white-space:pre}
+code{font-family:inherit}hr{border:0;border-top:1px solid #b8c8cd;margin:2em 0}
+blockquote{color:var(--link);background:var(--paper);padding:.6em 1em;margin:1em 0;border-left:4px solid var(--link)}
+blockquote p{margin:0}li{margin:.32em 0}ul,ol{padding-left:1.5em}
+table{border-collapse:collapse;width:100%;margin:1.25em 0;font-size:.9em;line-height:1.55}td,th{text-align:left;padding:.6em;border-bottom:1px solid #bdced0}
+th{background:var(--paper)}td{vertical-align:top}tr:last-child td{border-bottom:2px solid #86a2a8}
+.demo{border-block:1px solid #a2babd;margin:1.6em 0;padding:.5em 0 1.3em}.demo h3{font-size:1em;margin:.6em 0 1em}
+.play{display:flex;align-items:center;gap:1.8em;flex-wrap:wrap}
+.board{margin:auto;width:min(266px,80vw);display:grid;grid-template-columns:repeat(5,1fr);gap:3px;font:600 18px/1.3 system-ui}
+.board span{aspect-ratio:1;display:grid;place-items:center;background:#e4edef}.board .block{background:#b9dedb}
+.board .warn{background:#f9d2bd;color:#8a2b0c}.board .blank{outline:1px dashed #8ba6a5;outline-offset:-2px;background:white}
+.steps{flex:1;min-width:min(100%,280px);font-size:16px}
+.score{font-weight:650}.steps input{width:100%;accent-color:var(--link);margin:.65em 0}.actions{display:flex;gap:6px;margin:.3em 0}
+button{font:inherit;font-size:14px;cursor:pointer;background:white;color:var(--link);border:1px solid #9ebdbd;padding:5px 9px;border-radius:4px}
+button:hover,button:focus{background:#e6f2f4}button:disabled{opacity:.4;cursor:default}
+.explain{font-size:15px;line-height:1.65;min-height:3.6em;margin:.6em 0 0}
+@media(max-width:580px){body{font-size:16px}h1{font-size:1.6em}h2{font-size:1.26em}pre{font-size:clamp(10px,2.95vw,15px);padding:8px 4px}th,td{padding:.5em .3em;font-size:.96em}nav{font-size:14px}.actions{flex-wrap:wrap}}
+@page{size:A4;margin:18mm 20mm 20mm;@bottom-center{content:counter(page);font:10pt system-ui;color:#617887}}
+@media print{
+#zh-10,#en-10{break-before:page;page-break-before:always}
+article>p:last-child,nav,.demo{display:none!important}body,article[lang="zh"]{max-width:none;margin:0 auto;padding:0;font-size:11.5pt;line-height:1.58}
+h1{font-size:21pt;margin-top:0}h2{font-size:15pt;margin:1.3em 0 .6em}h3{font-size:12pt}
+h1,h2,h3{break-after:avoid;page-break-after:avoid}p{margin:.6em 0;orphans:3;widows:3}
+pre,blockquote,table,tr,li{break-inside:avoid;page-break-inside:avoid}pre{font-size:10.7pt;line-height:1.45;padding:.6em;margin:.65em 0;overflow:visible}
+table{font-size:10pt;margin:.8em 0}a{color:var(--link);text-decoration:none}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+</style></head><body>
+<nav><a href="../README.md">说明 · README</a><span>
+<a href="#zh" lang="zh">中文</a><a href="#en" lang="en">English</a>
+</span></nav><main><article lang="zh" id="zh"><h1>五阶数字华容道</h1><p>M 是所有数字块离目标位置的横向与纵向距离之和。箭头表示空格的移动方向。</p>
+<section class="demo" aria-label="逐步查看 65 步解法">
+<h3>逐步查看 65 步解法</h3><div class="play"><div class="board" role="img"></div>
+<div class="steps"><div class="score" aria-live="polite"></div>
+<input type="range" aria-label="选择步数" min="0" max="65" step="1" value="59">
+<div class="actions">
+<button data-jump="0">起点</button><button data-jump="-">上一步</button>
+<button data-jump="+">下一步</button><button data-jump="65">复原</button></div>
+<div class="actions"><button data-jump="59">第 59 步</button><button data-jump="60">第 60 步</button></div>
+<p class="explain"></p></div></div></section>
+</article><article lang="en" id="en"><h1>The 24-puzzle</h1><p>The score is the sum of the horizontal and vertical distances of all numbered tiles from their goals. Arrows follow the blank.</p>
+<section class="demo" aria-label="Replay the solution">
+<h3>Replay the solution</h3><div class="play"><div class="board" role="img"></div>
+<div class="steps"><div class="score" aria-live="polite"></div>
+<input type="range" aria-label="Move number" min="0" max="65" step="1" value="59">
+<div class="actions">
+<button data-jump="0">Start</button><button data-jump="-">Previous</button>
+<button data-jump="+">Next</button><button data-jump="65">Goal</button></div>
+<div class="actions"><button data-jump="59">Move 59</button><button data-jump="60">Move 60</button></div>
+<p class="explain"></p></div></div></section>
+</article></main>
+<script>
+'use strict';
+const game={"start": [13, 9, 10, 11, 8, 3, 18, 22, 5, 4, 2, 0, 21, 19, 14, 7, 1, 6, 15, 20, 17, 12, 16, 23, 24], "solution": "DRUUURRDLLLULDDRDRUULURRRDLLLULDDDRDRUUUULLDDRULDRDDLURDRRRULURDD"};
+const frames=[game.start];
+for (const dir of game.solution) {
+  const a=frames[frames.length-1].slice(), i=a.indexOf(0), j=i+({U:-5,D:5,L:-1,R:1})[dir];
+  if (j<0||j>=25||Math.abs(i%5-j%5)>1) throw new Error('Invalid slide');
+  [a[i],a[j]]=[a[j],a[i]];
+  frames.push(a);
+}
+const distance=a=>a.reduce((s,v,i)=>v===0?s:s+Math.abs(i%5-(v-1)%5)+Math.abs(Math.floor(i/5)-Math.floor((v-1)/5)),0);
+if(frames.length!==66 || distance(frames[0])!==63 || distance(frames[59])!==4 || distance(frames[60])!==5 || distance(frames[65])!==0) throw new Error('Invalid solution');
+function sync(){
+  const lng=location.hash.startsWith('#en')?'en':'zh';
+  document.documentElement.lang=lng;
+  document.title=lng==='zh'?'五阶数字华容道逐步演示':'24-puzzle replay';
+  document.querySelectorAll('article').forEach(a=>a.hidden=a.id!==lng);
+  document.querySelectorAll('nav span a').forEach(a=>a.classList.toggle('active',a.hash==='#'+lng));
+  const dest=document.getElementById(location.hash.substring(1));
+  if(dest&&dest.tagName==='H2') dest.scrollIntoView();
+  else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',sync);
+let current=59;
+function show(k){
+  current=Math.max(0,Math.min(65,k));
+  const a=frames[current], score=distance(a);
+  document.querySelectorAll('article').forEach(p=>{
+    const cn=p.lang==='zh', board=p.querySelector('.board');
+    const pick=(zh,en)=>cn?zh:en;
+    const d=current?game.solution[current-1]:'';
+    const direction=({R:'→',L:'←',U:'↑',D:'↓'})[d]||'';
+    board.replaceChildren();
+    a.forEach((v,i)=>{
+      const tile=document.createElement('span');
+      tile.textContent=v||'';
+      tile.className=v===0?'blank':current===60&&v===20?'warn':[13,14,18,19].includes(i)?'block':'';
+      board.appendChild(tile);
+    });
+    board.setAttribute('aria-label',a.map(v=>v||pick('空格','blank')).join(', '));
+    p.querySelector('input').value=current;
+    p.querySelector('.score').textContent=pick('已走 '+current+' 步，共 65 步　M = '+score,'Move '+current+' of 65 · Score '+score)+(d?pick('　空格 ',' · Blank ')+direction:'');
+    p.querySelectorAll('button').forEach(b=>{
+      const id=b.dataset.jump;
+      b.disabled=id==='-'?current===0:id==='+'?current===65:Number(id)===current;
+    });
+    const note=current===65?pick('已复原。65 步中，64 步使 M 减少，只有第 60 步使 M 增加。','Solved. The score fell on 64 moves and rose on just one.'):
+      current===60?pick('空格第一次进入浅绿色区域。20 从正确位置向下移了一格，M 从 4 变成 5。','The blank enters the shaded block for the first time. Tile 20 slips below its goal and the score rises from 4 to 5.'):
+      current===59?pick('还剩六步。20 和 24 都在正确的位置上。点“下一步”看看哪个数字块先移动。','Six moves remain. Tiles 20 and 24 are in place. Choose Next to see which one moves.'):
+      current<59?pick('浅绿色区域内的四个数字块还没动过。走完这 '+current+' 步，M 正好减少了 '+current+'。','The four shaded tiles have stayed put. After '+current+' moves the score has fallen by exactly '+current+'.'):
+      pick('剩下的每一步都使一个数字块离目标近一格。再走 '+(65-current)+' 步就能复原。','Every remaining move brings a tile closer to home. This solution takes another '+(65-current)+' move'+(current===64?'':'s')+'.');
+    p.querySelector('.explain').textContent=note;
+  });
+}
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  const x=b.dataset.jump;show(x==='-'?current-1:x==='+'?current+1:Number(x));
+}));
+document.querySelectorAll('input').forEach(r=>r.addEventListener('input',()=>show(Number(r.value))));
+function prepPrint(){
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const link=a.getAttribute('href');
+    if (link.startsWith('http')) return;
+    a.dataset.stored=link;
+    a.removeAttribute('href');
+    if (link.startsWith('../')&&a.closest('li')) {
+      const item=document.createElement('small');
+      item.textContent=' ('+decodeURIComponent(link.split('/')[1])+(link.endsWith('.py')?'/'+link.split('/')[2]:'')+')';
+      a.appendChild(item);
+    }
+  });
+}
+function endPrint(){
+  document.querySelectorAll('a[data-stored]').forEach(a=>{
+    a.setAttribute('href',a.dataset.stored);
+    delete a.dataset.stored;
+    a.querySelector('small')?.remove();
+  });
+}
+window.addEventListener('beforeprint',prepPrint);
+window.addEventListener('afterprint',endPrint);
+show(59);sync();
+</script></body></html>

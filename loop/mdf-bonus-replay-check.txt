@@ -1,0 +1,10 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+独立回放两道题，使用第二次从源码复编的模块。完整的独立复编可运行 mdf_bonus_replay.py
+loop/MDFBonusRender.lean  SHA256=7066fcfdc7460c18cb2284252525af623433bdbc1e42b5ca4ea621be2983b448
+loop/MDFDraw.lean  SHA256=8e2c76ffd2397e733b7de0cdf30213b76775f08cd6d86778fe415818b7a0d9ec
+loop/mdf_bonus_replay.py  SHA256=f8f969daf615a091d2fb4537a8b6dd832db89c6c41089feee5e23feb4b97dd3b
+loop/mdf_priority_replay.py  SHA256=1279b35529c2a58aca8639bbd7c2f1dc2502ca5121c486d690f65cdd773f1143
+loop/mdf_replay.py  SHA256=96d4fc7c2f353b4d1b8067b1e3ee2f55d37b9ee4ef4154975735eff2051eb09b
+{"case":0,"formula":"空公式另附指定解","v":1,"m":0,"T":7,"C":10,"L":42,"X":430,"n":2435,"moved":124746,"M":125624,"backup":125626,"strict":[125624,125624],"different":2,"assignments":[[0],[1]],"given":125624,"remaining":1,"original":[[]]}
+{"case":1,"formula":"一个未用变量另附指定解","v":2,"m":1,"T":15,"C":25,"L":96,"X":2474,"n":5563,"moved":651851,"M":656840,"backup":656842,"strict":[656840,656840,656840],"different":3,"assignments":[[0,0],[0,1],[1,0]],"given":656840,"remaining":2,"original":[[0],[1]]}
+PASS  cases=2

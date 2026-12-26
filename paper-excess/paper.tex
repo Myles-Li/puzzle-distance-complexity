@@ -1,0 +1,1096 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Attaining the Manhattan Bound in Sliding Puzzles},pdfauthor={}}
+\ShortHeadings{Attaining the Manhattan Bound in Sliding Puzzles}{}
+\firstpageno{1}
+\begin{document}
+\title{Attaining the Manhattan Bound in Sliding Puzzles}
+\author{}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+Given a sliding puzzle and a solution two moves longer than the sum of the numbered tiles' Manhattan distances, can one save the two moves? We prove that this question is NP-complete for explicit square boards with a fixed row-order goal. The blank starts at its goal and no tile is more than two cells from home. A formula controls the order of visits to small groups of tiles. One tile initially at home blocks a second execution, and moving it out and back gives the supplied solution. The decision remains NP-complete if the allowed excess is any fixed nonnegative rational percentage of the initial sum, or any fixed polynomial-time computable function of the side bounded by one part in $128$ of the area. For every positive rational $\rho$, testing exact equality to the Manhattan sum plus $\lfloor\rho M\rfloor$ is $\mathrm{DP}$-complete, where $M$ denotes the initial sum. A solution two slides beyond that threshold may be supplied. A second construction gives a bijection between satisfying assignments and solutions attaining $M$. With one such solution given, counting the others is $\#\mathrm{P}$-complete under parsimonious reductions, and testing uniqueness is coNP-complete.
+\end{abstract}
+\begin{keywords}
+sliding puzzles, Manhattan distance, optimality testing, NP-completeness
+\end{keywords}
+
+\section{Can every slide reduce the distance?}\label{mdx:section}
+
+An $n\times n$ board contains distinct unit tiles numbered from $1$ to $n^2-1$ and a single blank. The goal has the numbers in row order and the blank in the lower right corner. One slide swaps the blank with an orthogonally adjacent tile. The input explicitly lists all $n^2$ cells. Write $d(A)$ for the least number of slides from $A$ to the goal, with $d(A)=\infty$ if the goal is unreachable. For a numbered tile $i$ let $p_i$ and $q_i$ be its initial and target positions. Put
+\[
+ M(A)=\sum_{i=1}^{n^2-1}\|p_i-q_i\|_1,
+ \qquad \Delta(A)=\max_{1\le i<n^2}\|p_i-q_i\|_1 ,
+\]
+with the empty maximum taken to be zero. We omit $A$ when unambiguous. Each slide changes $M$ by exactly one. A solution containing $j$ slides that increase $M$ has length $M+2j$. In particular, a solution of length $M$ must be strictly decreasing at every step. We call such a solution \emph{strict}.
+
+A decreasing slide is easy to recognize. Whether a sequence of such slides can finish the puzzle depends on their order. Suppose that a tile must move diagonally by one cell in each direction. It may have two choices for its intermediate cell. A second visit to the chosen cell must occur after the first. We will make that local order encode a choice of when to run a subroutine. A clause will test whether a selected subroutine runs before or after a common interval. One tile initially at home blocks an alternative execution. Moving it out and back supplies a solution for every formula.
+
+\begin{theorem}\label{mdx:main}
+From any CNF formula $\varphi$ with $m$ clauses of size at most three, a polynomial-time algorithm constructs a board $A$ and a legal solution $w$ such that
+\[
+\begin{gathered}
+ n\le 3672m+1755,\quad 28M(A)\le n^2\le56M(A),\quad \Delta(A)\le 2,\quad |w|=M(A)+2,\\
+ d(A)=
+ \begin{cases}
+ M(A) &\text{if $\varphi$ is satisfiable},\\
+ M(A)+2 &\text{otherwise}.
+ \end{cases}
+\end{gathered}
+\]
+The initial blank is at its goal. Deciding whether $d=M$ is NP-complete. Deciding whether a given legal solution of length $M+2$ is optimal is coNP-complete. The hardness results persist with the stated bounds on displacement and with the displayed solution included in the input to either test.
+\end{theorem}
+
+The displacement bound marks a sharp change for the first test. If $\Delta\le 1$ and the blank starts at its goal, the only board admitting a strict solution is the solved board. Indeed, the first slide would have to deliver a tile to its goal, and no numbered tile has that goal cell. The empty solution works on the solved board.
+
+\subsection{Relation to bounded-length hardness}\label{mdx:prior}
+
+The general bounded-length problem is NP-complete \citep{mdx:rw,mdx:dr}. Two features of the earlier reductions help locate the additional difficulty here. Theorem~3 of \citet{mdx:rw} uses a budget equal to the total tile distance plus a formula-dependent allowance for additional moves. Their hardness result for a solution within a fixed additive constant of the optimum concerns the error relative to $d$. Our threshold in Section~\ref{mdx:pad} measures the excess over $M$.
+
+The rectilinear Steiner tree reduction of \citet{mdx:dr} already keeps each tile within distance two. If there are $p$ terminals, each of the $p-1$ rotated triples contributes four to $M$, while the move budget is $18p(2\ell+1)$ for tree-length bound $\ell$. For $p>1$ every neighbor of the initial blank is at home, so no strict solution can even start. In our construction the distance budget is used entirely by the prescribed tile routes in the satisfiable case. The two extra moves in the other case are certified by an explicit run.
+
+Sections~\ref{mdn:section} and~\ref{mdd:section} describe the order constraints and implement them with tiles. Section~\ref{mdg:section} gives a square layout. Section~\ref{mdj:section} accounts for interactions between local boards in an arbitrary strict solution. We prove Theorem~\ref{mdx:main} in Section~\ref{mdx:proof} and then vary the threshold by enlarging the board. Section~\ref{mds:section} adds the excesses of several boards. We use this construction for the exact comparisons in Section~\ref{mdp:section}. Section~\ref{mdb:section} gives an independent-set construction for counting. Section~\ref{mdw:section} makes the choice of a true occurrence unique and preserves every satisfying assignment.
+
+
+\section{Encoding a formula by the order of two visits}\label{mdn:section}
+
+A variable chooses whether to run a list of instructions before or after a common reference interval. A clause selects one of three variables and compares the time of that variable's list with the interval. The construction must also visit the ports for the two unselected occurrences. We implement selection by changing where a subroutine runs, keeping all instructions in the execution.
+
+\subsection{Ports and traces}
+
+A network has one root, $T$ call gates and $C$ clocks. The root has a start output and a finish input. External directed wires pair the outputs bijectively with the inputs, including those of the root. A \emph{trace} records the successive nonroot input ports along a walk that leaves the start, follows the wires and gate transitions, and stops on reaching the finish. A valid trace must visit each nonroot input exactly once and respect the following local rules.
+
+Each call gate has inputs $I_0,I_1,I_R$ and outputs $O_0,O_1,O_C$. Its mode $b\in\{0,1\}$ is fixed throughout the walk. Writing $\bar b=1-b$, its transitions and order requirement are
+\[
+ I_b\longrightarrow O_C,\qquad I_R\longrightarrow O_b,\qquad
+ I_{\bar b}\longrightarrow O_{\bar b},\qquad I_b\text{ before }I_R .
+\]
+We call one distinguished call gate the \emph{guard}. A clock has inputs $I_0,I_1$ and outputs $O_0,O_1$, with $I_i\to O_i$ and $I_0$ required before $I_1$. For fixed modes the next step is deterministic. Thus at most one trace can reach the finish. The local transitions are bijections, so a valid trace also uses every output and all $L=3T+2C+1$ wires exactly once.
+
+\begin{proposition}\label{mdn:compile}
+Given a CNF formula with $m$ clauses of size at most three and $r$ literal occurrences, one can construct in polynomial time a network with
+\[
+ T=6r+2m+9,\qquad C=2r+m+3,\qquad L=22r+8m+34\le 74m+34 .
+\]
+There is a valid trace with guard mode $0$ if and only if the formula is satisfiable. The construction supplies a valid trace with guard mode $1$ for every input.
+\end{proposition}
+
+\begin{proof}
+\emph{Preparing the clauses.}
+Number the $r$ occurrences. Give each variable the index of its first occurrence, leaving unused indices as extra atoms. Introduce one further atom $d$ and add the unit clause $(d)$. Replace each empty clause by $(\neg d)$ and repeat the last literal of each nonempty short clause until it has three positions. This includes the new unit clauses. The resulting $m+1$ triples on $r+1$ atoms are satisfiable exactly when the input is.
+
+Introduce two Boolean variables $x_{i,0},x_{i,1}$ per atom $i$, and one variable $y$ for the guard. Replace a literal requiring $i$ to have value $b$ by the positive variable $x_{i,b}$. Add the two clauses
+\[
+ (x_{i,0}\vee x_{i,1}\vee x_{i,1}),\qquad
+ (\neg x_{i,0}\vee\neg x_{i,1}\vee\neg y)
+\]
+for each $i$. With $y$ true these clauses force exactly one of each pair to be true. Taking the index of the true member as the atom value proves equivalence in both directions. With $y$ false, setting both members of every pair true satisfies all clauses.
+
+\emph{Wiring lists.}
+Give each of these $2(r+1)+1$ variables a call gate. Mode $0$ denotes true (early), mode $1$ false (late). Give each clause $j$ a clock $D_j$ and two more call gates $A_j,B_j$. Let $s_j=0$ for an all-positive clause and $s_j=1$ for an all-negative clause. An instruction $G[i]$ is the port pair $(I_i,O_i)$ of gate $G$. The main list consists, in order, of
+\[
+ \bigl(v[0]\bigr)_{v},\qquad
+ \bigl(D_j[1-s_j]\bigr)_{j},\qquad
+ \bigl(v[1]\bigr)_{v},
+\]
+where $v$ ranges over the variable gates. Use any fixed orders on variables and clauses. Each call gate $G$ has a body list. For a clause on variables $u,v,w$ in that order, insert $A_j[0]$ in the body of $u$, $A_j[1]$ in the body of $v$, and $B_j[1]$ in the body of $w$. Keep distinct instructions even when variable names coincide. The body of $A_j$ consists of $B_j[0]$, and the body of $B_j$ consists of $D_j[s_j]$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  slot/.style={draw,rounded corners=2pt,minimum width=1.65cm,minimum height=.64cm},
+  note/.style={font=\small}]
+\node[note] at (-3.6,1.63) {body of $u$};
+\node[note] at (0,1.63) {body of $v$};
+\node[note] at (3.6,1.63) {body of $w$};
+\node[slot] (a0) at (-3.6,1) {$A_j[0]$};
+\node[slot] (a1) at (0,1) {$A_j[1]$};
+\node[slot] (b1) at (3.6,1) {$B_j[1]$};
+\node[slot] (b0) at (-1.8,-.5) {$B_j[0]$};
+\node[slot] (clk) at (.9,-1.95) {$D_j[s_j]$};
+\draw[->] (a0) -- node[note,left] {$a=0$} (b0);
+\draw[->] (a1) -- node[note,right] {$a=1$} (b0);
+\draw[->] (b0) -- node[note,below left] {$b=0$} (clk);
+\draw[->] (b1) -- node[note,right] {$b=1$} (clk);
+\end{tikzpicture}
+\caption{The call that determines the time of a test. An arrow denotes execution of a body under the indicated mode. Here $a,b$ are the modes of $A_j,B_j$. Every displayed instruction executes once.}\label{mdn:choice}
+\end{figure}
+
+Connect consecutive instructions of each list by wires from the first output to the next input. The main list starts at the root output and ends at the root input. The body of $G$ starts at its $O_C$ and ends at its $I_R$. For an empty list wire the endpoints directly. Every port is now paired exactly once.
+
+\emph{Execution.}
+Fix all modes temporarily and ignore clock order. When $G[i]$ executes with $i$ different from the mode of $G$, it exits at $O_i$. For the matching mode it first runs the body of $G$ and returns through $I_R$ to $O_i$. This assertion follows by induction on the nesting depth, which is at most three. A variable body can call $A_j$ or $B_j$, an $A_j$ body can only call $B_j$, and a $B_j$ body contains just a clock instruction. In particular, execution always returns to the next wire and the call-order rule holds.
+
+Both instructions of every variable occur once in the main list. Thus each variable body runs once, so both instructions of each $A_j$ and the instruction $B_j[1]$ execute once. Each $A_j$ body contributes the single remaining instruction $B_j[0]$. Each $B_j$ body therefore runs once, giving the second visit to $D_j$ in addition to its main-list visit. This proves full coverage. Determinism forces any trace with those modes to have precisely this expansion.
+
+\emph{Testing a clause.}
+As Figure~\ref{mdn:choice} shows, the test $D_j[s_j]$ runs inside $w$ if $B_j$ has mode $1$. Otherwise it runs inside $u$ or $v$ according as $A_j$ has mode $0$ or $1$. All three choices are available separately for each clause. The clock's other visit occurs in the middle interval. Hence the order at the clock is legal exactly when the selected variable has mode $s_j$, which makes the corresponding literal true. Every valid trace supplies one true literal per clause. Conversely choose a true position in each satisfied clause and set its gates to select that position. For the unconditional trace set the guard to mode $1$, all other variable gates to mode $0$, and select the first position of each positive clause and the last of each negative clause.
+
+There are $C=(m+1)+2(r+1)$ clauses after the transformation and $T=2(r+1)+1+2C$ call gates. Substitution gives the stated counts. Variable identifiers may be compared directly in the input, even if they are large integers. The lists have total length $2T+2C$, and after indexing, wiring the lists and following the supplied modes take linear time in the number of ports on a random access machine.
+\end{proof}
+
+\subsection{Subdividing the wires}\label{mdn:subdivision}
+
+A transparent crossing has two channels with $I_i\to O_i$ and no order restriction. Replace every wire, including the two incident to the root, by a chain through a prescribed list of crossing channels. The lists must partition all crossing channels, with the order on each list fixed.
+
+\begin{lemma}\label{mdn:split}
+For fixed modes this substitution induces a bijection of valid traces. If there are $X$ crossings, the expanded trace has $L-1+2X$ entries.
+\end{lemma}
+\begin{proof}
+Insert a wire's list when traversing that wire. Each original wire is used once, so the inserted entries exhaust all crossing channels without repeats. The relative orders at calls and clocks are unchanged. Conversely a walk entering a chain must follow it to the prescribed endpoint because the crossing transitions are fixed. Erasing all crossing entries recovers a valid original trace. The two operations are inverse, including on the initial and final wires.
+\end{proof}
+
+
+\section{From port orders to unit slides}\label{mdd:section}
+
+The call gate uses a single diagonally displaced tile. Each of its two shortest routes passes through a different cell. A visit that deposits the tile in this cell must precede the visit that removes it. The guard blocks one route with a tile already at home. Moving this tile out and back will cost precisely two extra slides.
+
+\subsection{The four local boards}
+
+Coordinates increase to the right and down. In each drawing in Figure~\ref{mdd:fig}, take $P=(0,0)$. A shaded square is a core cell. White squares are input or output ports. The notation $a\mapsto d$ specifies a tile initially at $a$ with goal $d$. The lists below include all local tiles. Their initial cells are precisely the core cells and outputs, and their goals are precisely the core cells and inputs, with no repetition in either list. Every displacement has Manhattan length at most two. Every possible intermediate cell on a shortest tile route is in the core.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=6.8mm,y=-6.8mm,
+  box/.style={draw,minimum size=6.8mm,inner sep=0pt,font=\small},
+  core/.style={box,fill=black!10},fixed/.style={box,fill=black!28},
+  mddtitle/.style={font=\small,inner sep=1pt}]
+\foreach \x in {0,5,14} {
+  \node[core] at (\x,0) {$P$};
+  \node[core] at (\x+1,0) {$Z$};
+  \node[core] at (\x,1) {$R$};
+}
+\foreach \x in {0,14} {\node[core] at (\x+1,1) {$Q$};}
+\foreach \x in {0,5} {
+  \node[box] at (\x,-1) {$I_0$};
+  \node[box] at (\x-1,0) {$O_0$};
+  \node[box] at (\x-1,1) {$O_C$};
+  \node[box] at (\x+2,0) {$I_R$};
+}
+\node[box] at (1,2) {$I_1$};
+\node[box] at (2,1) {$O_1$};
+\node[fixed] at (6,1) {$Q$};
+\node[core] at (6,2) {$E$};
+\node[box] at (6,3) {$I_1$};
+\node[box] at (7,2) {$O_1$};
+\node[core] at (10,0) {$P$};
+\node[fixed] at (11,-1) {$G$};
+\node[box] at (9,0) {$I_0$};
+\node[box] at (11,0) {$O_0$};
+\node[box] at (10,-1) {$I_1$};
+\node[box] at (10,1) {$O_1$};
+\node[box] at (13,0) {$I_1$};
+\node[box] at (13,1) {$I_0$};
+\node[box] at (16,0) {$O_0$};
+\node[box] at (16,1) {$O_1$};
+\node[mddtitle] at (.5,-2) {Call};
+\node[mddtitle] at (5.5,-2) {Guard};
+\node[mddtitle] at (10,-2) {Clock};
+\node[mddtitle] at (14.5,-2) {Crossing};
+\end{tikzpicture}
+\caption{Local cells on the unit grid. The darker cells contain tiles initially at home. Both crossing inputs are on the left. Their two outputs occur in the opposite vertical order.}\label{mdd:fig}
+\end{figure}
+
+For the ordinary call gate use
+\[
+ P\mapsto I_0,\quad Z\mapsto I_R,\quad R\mapsto Z,\quad Q\mapsto I_1,
+ \qquad O_0\mapsto P,\quad O_C\mapsto R,\quad O_1\mapsto Q .
+\]
+For the guard keep the same assignments except that $Q\mapsto I_1$ and $O_1\mapsto Q$ are replaced by
+\[
+ Q\mapsto Q,\qquad E\mapsto I_1,\qquad O_1\mapsto E .
+\]
+Here $E=(1,2)$, $I_1=(1,3)$ and $O_1=(2,2)$. For the clock use
+\[
+ P\mapsto I_0,\qquad O_0\mapsto I_1,\qquad O_1\mapsto P,\qquad G\mapsto G .
+\]
+For the crossing use
+\[
+ P\mapsto I_1,\quad R\mapsto I_0,\quad Q\mapsto P,\quad Z\mapsto R,
+ \qquad O_0\mapsto Z,\quad O_1\mapsto Q .
+\]
+
+A local visit starts with the blank at any input, makes adjacent slides of local tiles, and ends as soon as the blank reaches an output. All intermediate blank positions lie in the core. A visit leaves the local tiles in place for the next visit, which may begin at another input after any number of external moves. Such moves must leave the local tiles untouched. A list of visits succeeds if all local tiles end at home. Its \emph{port word} lists the input and output of each visit in order. A slide is \emph{strict} if it reduces the moved tile's distance to its goal.
+
+\begin{lemma}\label{mdd:local}
+The successful strict port words are exactly the following.
+The ordinary call gate permits both modes $b$ and the guard permits only $b=0$. In either case the three pairs are
+\[
+ (I_b,O_C),\qquad (I_R,O_b),\qquad (I_{1-b},O_{1-b}).
+\]
+The first displayed pair must precede the second, and the third may occupy any of the three positions. The clock requires $(I_0,O_0)$ followed by $(I_1,O_1)$. The crossing accepts the same two pairs in either order.
+
+Each such word determines a unique list of strict visits. The lengths summed over the visits are $8,8,4,8$ for the call gate, guard, clock and crossing, respectively. The guard also realizes each mode-$1$ word in ten slides with one distance increase. All statements hold after translating or independently reflecting the two coordinates.
+\end{lemma}
+
+\begin{proof}
+In a successful strict execution each tile takes a shortest route and stays at its goal once it arrives. Fix the intermediate cell of each diagonal route. In these boards no two such intermediates coincide. If a tile passes through a cell, that cell loses its original tile, receives the passing tile, loses it, and finally receives its permanent occupant, in this order. The two departures are each followed immediately by the corresponding arrival because the blank cannot pause inside the core. A core cell without a passing tile either remains fixed or has just the first departure and the final arrival. These rules pair successive blank steps within visits. We write a visit as a sequence of blank positions, including its two ports.
+
+\emph{Ordinary call gate.}
+The tile at $R$ reaches $Z$ through $P$ or $Q$. Applying the rule at that intermediate cell forces the visits in the corresponding row.
+\[
+\begin{array}{c@{\qquad}ccc}
+ & \text{Call} & \text{Return} & \text{Direct}\\
+ P & I_0\,P\,R\,O_C & I_R\,Z\,P\,O_0 & I_1\,Q\,O_1\\
+ Q & I_1\,Q\,R\,O_C & I_R\,Z\,Q\,O_1 & I_0\,P\,O_0
+\end{array}
+\]
+The call deposits the tile and the return removes it. The direct visit has disjoint cells and may occur anywhere. Sliding along the indicated sequences settles every tile.
+
+\emph{Guard.}
+Strict slides fix $Q$, leaving just the first row with direct visit $I_1\,E\,O_1$. To realize mode $1$, take the following call, return and direct visit, in any order respecting call before return.
+\[
+ I_1\,E\,Q\,R\,O_C,\qquad
+ I_R\,Z\,Q\,E\,O_1,\qquad I_0\,P\,O_0 .
+\]
+The call moves the tile at $Q$ to $E$ and the return restores it. Every other slide is strict.
+
+\emph{Clock.}
+The tile at $O_0$ must reach $I_1$ through $P$ because $G$ remains occupied. This gives $I_0\,P\,O_0$ and then $I_1\,P\,O_1$.
+
+\emph{Crossing.}
+The tiles starting at $Q$ and $Z$ have respective goals $P$ and $R$. Their intermediate cells form a pair in $\{R,Z\}\times\{P,Q\}$. The choice $(Z,Q)$ would require the two tiles to exchange positions on their first moves. With $(R,P)$ each tile must move into the other's intermediate cell on its second move. The first such second move would permanently occupy a cell the other tile still needs to enter or leave. Thus both choices fail. For each remaining choice the order of occupancy gives the following complete visits.
+\[
+\begin{array}{c@{\qquad}cc}
+ & \text{First visit} & \text{Second visit}\\
+ (R,Q) & I_0\,R\,Q\,Z\,O_0 & I_1\,P\,R\,Q\,O_1\\
+ (Z,P) & I_1\,P\,Z\,Q\,O_1 & I_0\,R\,P\,Z\,O_0
+\end{array}
+\]
+Each row can be replayed directly. Its first visit deposits both passing tiles and its second delivers them. This also verifies all asserted lengths. The allowed coordinate changes preserve adjacency, tile goals and distances.
+\end{proof}
+
+\subsection{Opening and closing at one corner}
+
+Let the initial and final blank be $\beta=(0,0)$. The root output is $h=(1,0)$ and its input is $v=(0,1)$. Add the tiles $h\mapsto v$ and $g\mapsto g$ with $g=(1,1)$. All other tiles have shortest-route rectangles avoiding $\beta$ and $g$. Here the rectangle for $x\mapsto z$ consists of the cells $y$ satisfying $\|x-y\|_1+\|y-z\|_1=\|x-z\|_1$.
+
+\begin{lemma}\label{mdd:root}
+In any strict solution the first blank step is $\beta$ to $h$ and the last is $v$ to $\beta$. Removing them leaves a solution of the remaining tile list from $h$ to $v$. Conversely any such solution avoiding $\beta$ and $g$ can be enclosed by these two steps, even if some of its slides increase distance.
+\end{lemma}
+\begin{proof}
+A strict step only shrinks the moved tile's remaining rectangle. Hence no other tile can enter $\beta$. The tile at $h$ must go through $\beta$ since $g$ is occupied. It enters $\beta$ on the first slide and leaves for $v$ on the last, as no strict move from the resulting blank is possible. Conversely the first slide stores the root tile at $\beta$ throughout the given walk and the final slide delivers it. The length and initial Manhattan sum both increase by two.
+\end{proof}
+
+
+\section{Routing the network on a square grid}
+\label{mdg:section}
+
+The two visits to a crossing may be far apart in time.  We therefore
+keep both channels of the crossing in the network, even when two wires
+meet twice.  The construction below fixes the geometry before a mode
+is chosen at any gate.
+
+\begin{theorem}[Grid layout]\label{mdg:layout}
+Let a network have $T$ call gates, including the guard, and
+$C$ clocks.  Put $L=3T+2C+1$, counting the root.  Every bijection
+from its outputs to its inputs has a subdivision by $X$ transparent
+crossings, with
+\[
+ X+L\le L^2,\qquad
+ n=136(T+C)+123.
+\]
+The subdivision has $L+2X$ external paths on the $n$ by $n$ grid.
+Each path starts at its specified output and ends at the next input.
+It is simple, contains at least two cells and uses unit steps.
+The paths are pairwise disjoint, including their endpoints, and
+avoid every gate core, including protected cells.  The cores are
+pairwise disjoint.  All ports and cores are translations and possible
+axis reflections of the prescribed local pieces.  The root has input
+$(0,1)$, output $(1,0)$ and core $\{(0,0),(1,1)\}$.
+
+For the network compiled from $m$ clauses with $r$ literal occurrences,
+\[
+ L=22r+8m+34,\qquad n=1088r+408m+1755.
+\]
+For clauses of length at most three, $408m+1755\le n\le3672m+1755$.
+\end{theorem}
+
+\begin{proof}
+Use zero-based coordinates, increasing to the right and downwards.
+Set $K=8(T+C)+4$.  A column numbered $k$ has abscissa $17k$.
+
+\paragraph{The first 32 rows.}
+Number the call gates first and the clocks second, starting
+with $j=0$.  Place gate $j$ at $(17h,8)$ with $h=8+8j$.  Coordinates
+in the following table are relative to that origin.  Each entry
+$(x,y;d)$ gives a port and its assigned column $h+d$.
+For the guard only, increase the ordinates of $I_1,O_1$ in
+the first two rows by one.
+\[
+\begin{array}{c@{\qquad}rl@{\qquad}rl}
+\toprule
+ &\multicolumn{2}{c}{\text{Input}}&\multicolumn{2}{c}{\text{Output}}\\
+\midrule
+\text{Call} & I_0 &(0,-1;-3) & O_0 &(-1,0;-2)\\
+            & I_1 &(1,2;1) & O_1 &(2,1;2)\\
+            & I_R &(2,0;3) & O_C &(-1,1;-1)\\
+\text{Clock} & I_0 &(-1,0;-1) & O_0 &(1,0;1)\\
+              & I_1 &(0,-1;-2) & O_1 &(0,1;0)\\
+\bottomrule
+\end{array}
+\]
+Draw a lead from each port horizontally to its column, then down to
+row $31$.  For $I_1$ of a call gate first go down to local ordinate
+$5$.  For the root use columns $0,1$ for input and output, respectively.
+Traverse input leads in reverse when following a wire.
+
+Each gate uses a horizontal interval of radius $51$.  Their centers are
+$136$ cells apart, and the leftmost interval starts at $85$, beyond
+the root interval $[0,17]$.  All columns are distinct and less than
+$K$.  Within a gate, on either side, the horizontal runs are at
+distinct heights, with the outermost column reached first as one
+reads downwards.  The vertical runs thus miss later horizontal runs.
+The initial descent of the call input $I_1$ lies at local $x=1$,
+below the core and to the left of both rightward runs from $x=2$.
+For a clock the downward lead at $x=0$ starts below the core.
+The lead at ordinate $-1$ goes left, away from the protected cell
+$(1,-1)$.  These checks also show that the leads miss the cores.
+The two root leads avoid both root cells.
+
+\paragraph{One row per wire.}
+For a wire $e$ write $a_e$ for the column of its output and $b_e$
+for the column of its destination input.  In the lower region use
+blocks of offsets $[-8,8]^2$ centered at
+\[
+  (17k,40+17j),\qquad 0\le k,j<K.
+\]
+Wire $e$ descends column $a_e$ from block row $0$ to row $a_e$,
+crosses this row to column $b_e$, then ascends to row $0$.
+Count each bend once.  Except at crossings, use the central straight
+line or turn at the center of the block.
+
+No row carries two horizontal runs, and no column carries two
+vertical runs, since the wiring is a bijection.  In particular a
+bend cannot be shared.  The only shared blocks are described by
+a horizontal wire $e$, a vertical wire $f$, and one of its two
+columns $k\in\{a_f,b_f\}$, with
+\[
+ a_e<a_f,\qquad
+ \min(a_e,b_e)<k<\max(a_e,b_e).
+\]
+These inequalities exclude self-intersection.  They also give the
+bound on $X$.  Encode such a block by $(e,f)$ if $k=a_f$, and by
+$(f,e)$ if $k=b_f$.  The wire with the smaller output column is
+always the horizontal one, so the code determines the block.
+The $L$ diagonal pairs are unused.
+
+\paragraph{An oriented crossing.}
+First suppose the horizontal wire goes right and the vertical
+wire goes down.  Reserve $\{0,1\}^2$ for the core of the crossing.
+The following four paths use offsets from the block center.
+The arrows include every unit step between their endpoints.
+\[
+\begin{aligned}
+ &(-8,0)\to(-3,0)\to(-3,1)\to(-1,1),\\
+ &(2,0)\to(8,0),\\
+ &(0,-8)\to(0,-2)\to(-1,-2)\to(-1,0),\\
+ &(2,1)\to(2,2)\to(0,2)\to(0,8).
+\end{aligned}
+\]
+The first two paths use the horizontal ports $(-1,1),(2,0)$ and
+the last two use the vertical ports $(-1,0),(2,1)$.  They are
+pairwise disjoint and avoid the core.  In the only common rows
+$0,1$, the first path stays at or to the left of $-3$ in row $0$,
+and the last path starts at $2$ in row $1$.
+Negate the local $x$ coordinates for a leftward run and the local
+$y$ coordinates for an upward run, applying the same reflections
+to the entire piece.
+
+\paragraph{Concatenation.}
+Every path meets its block boundary at the prescribed side midpoint
+whenever it proceeds to another block.  Two consecutive midpoints
+are one step apart, as are the first and last block endpoints in
+row $32$ and their respective lead endpoints in row $31$.  The only
+column whose block square extends to negative abscissas is column
+$0$.  It carries only the final ascent to the root and its bend
+from the right.  Neither uses negative abscissas.  All used cells
+lie below the upper coordinate bound
+$n=17K+55$, since even the last block ends at ordinate
+$40+17(K-1)+8$.
+
+Insert a separate channel mark each time a wire encounters a crossing,
+in traversal order.  Each mark occurs once, since its wire visits that
+block once.  Splitting at these marks makes each new mark the end
+of one connection and the start of one connection.  The old inputs
+and outputs retain the same property.  This gives a bijection on
+the enlarged port set, and suppressing the inserted marks recovers
+the given wiring.  Every resulting connection contains a lead or
+an outgoing part of a crossing, hence at least two cells.  The checks
+above imply global simplicity, disjointness and compatibility with
+the gate pieces.
+
+Finally substitute $T=6r+2m+9$ and $C=2r+m+3$ into $L$ and $n$.
+The bounds follow from $0\le r\le3m$.
+\end{proof}
+
+
+\section{Why the blank must follow the wiring}\label{mdj:section}
+
+The layout guarantees disjoint paths. It still allows unrelated pieces to sit next to one another. In the actual puzzle the blank can cross any shared side. We need to show that a strict solution respects the wiring even though the board has no walls.
+
+\subsection{Filling the remaining cells}
+
+Keep the tile lists of Section~\ref{mdd:section}. For each external path from an output to an input, write its cells in traversal order as $a_0,\ldots,a_\ell$ with $\ell\ge1$. Add the tiles
+\[
+ a_j\mapsto a_{j-1}\qquad(1\le j\le\ell).
+\]
+Call this list a wire segment, with entry $a_0$, exit $a_\ell$ and internal cells $a_1,\ldots,a_{\ell-1}$. Its tiles each have a prescribed single step in a strict solution. With the blank at the entry, their ordered execution takes it to the exit. This works also when the entry and exit are adjacent and $\ell=1$.
+
+The shared port cells are worth checking. A gate output initially holds a gate tile and is the goal of a wire tile. A gate input initially holds a wire tile and is the goal of a gate tile. The root tile $h\mapsto v$ gives exactly this convention at the root. Each internal cell or core cell other than $\beta$ appears once as a source and once as a goal. Place a tile at home in every unused cell. Thus every cell except $\beta$ occurs exactly once on each side of the list, and every assignment has distance at most two.
+
+\begin{proposition}\label{mdj:compile}
+The strict solutions of the assembled board are in bijection with the valid mode assignments having guard mode $0$. A valid trace with guard mode $1$ specifies a solution of length $M+2$. Given the layout and either trace, the corresponding slide sequence can be produced in polynomial time.
+\end{proposition}
+
+\begin{proof}
+\emph{Reading a strict solution.}
+Tiles placed at home stay there. Apply Lemma~\ref{mdd:root} to remove the first and last slides. The remaining walk starts at $h$ and ends at $v$. Regard each nonroot gate and each wire segment as a separate unit. A tile belongs for the entire execution to the unit that supplied it. For a gate, its internal cells are its core.
+
+If a tile moves from $y$ to $x$, the blank moves from $x$ to $y$. In a strict solution the tile stays in the rectangle spanned by its initial and final cells. Since each displacement is at most two, any position strictly between its endpoints must be an internal cell of its own unit. Consequently every blank step assigned to a unit satisfies
+\[
+ x\ \text{is an entry or internal cell},\qquad
+ y\ \text{is an exit or internal cell}.
+\]
+The first alternative for $x$ covers arrival of the tile at its goal, and the exit alternative for $y$ covers departure from its source. Goals and sources in the interior are already included in the internal cells.
+
+Entries together with internal cells are disjoint across units. This determines the unit of the next step from the current blank cell. In particular, after entering the interior of a unit the blank can only continue with that unit. The walk ends at $v$, outside every interior. It therefore breaks uniquely into complete visits. At a shared port, the next visit belongs to the unit on the other side. At $v$ no unit has an entry, so the walk terminates there.
+
+Keep only the visits to a single unit, in their original order. Between visits no tile of that unit moves. These visits thus form a legal local execution ending with all its tiles at home. Each wire segment must occur once, since its first tile has to move and every step along it settles one tile permanently. Lemma~\ref{mdd:local} identifies every gate's port word and its mode when applicable. Reading the visits in global order now gives a valid trace with guard mode $0$. Suppressing the crossing visits recovers the original trace by Lemma~\ref{mdn:split}.
+
+\emph{Playing a trace.}
+Conversely, insert the crossing visits and compute each gate's entire port word before starting. This determines even the route through a crossing whose two visits have widely separated times. Prepare the local visit sequences from Lemma~\ref{mdd:local}. Use the ten-slide sequence at the guard when its mode is $1$. Traverse the trace, taking the next prepared visit of the required unit each time. A wire segment contributes its whole ordered path.
+
+At every step, the real blank is at the prescribed cell and the real tiles of each unit agree with their state after the visits and partial visit already used. Indeed, the next prescribed tile is present by this invariant, and its exchange with the blank updates just its own unit. The exit cell is the next entry cell or $v$. Thus induction verifies the entire run, including the distance increase at the guard if required. The route avoids $\beta$ and $g$. Reinserting the two root slides completes the solution. Every strict visit has length equal to the drop in distance it achieves. The sole increase in the guard-$1$ execution adds two to the resulting length.
+
+For guard mode $0$ the two constructions are inverse. Each valid choice of modes determines the trace, each local port word determines its strict visits, and the real moves recover those words and the modes. Each wire is read once. With the lists already indexed, preparing and interleaving visits takes linear time in the total number of ports and segment cells. Even repeated scans of these finite lists take only polynomial time. A sequence of blank directions and the sequence of visited cells determine one another from the fixed starting corner.
+\end{proof}
+
+
+\subsection{The Manhattan sum as a fraction of the board area}
+\label{mdg:density}
+
+The explicit paths give a quantitative restriction on the hard
+instances.  We can compute their Manhattan sum from the wiring
+without enumerating the numbered tiles.  Retain $a_e,b_e,K,L,X$
+from Section~\ref{mdg:section} and define
+\[
+ D=\sum_e \bigl(2a_e+1+|a_e-b_e|\bigr).
+\]
+Here a shared block is counted once per wire.
+
+\begin{proposition}\label{mdg:amount}
+For the assembled board of any network,
+\[
+ M=17D+343T+164C+78+8X,\qquad
+ 25M\le n^2\le68M.
+\]
+For the networks of Proposition~\ref{mdn:compile}, the stronger restriction
+\[
+ 28M\le n^2\le56M
+\]
+holds independently of satisfiability.
+\end{proposition}
+
+\begin{proof}
+Count all cells on the external paths, including their endpoints.
+Each lead contains one more cell than the Manhattan distance
+between its ends.  The root contributes $31+48=79$ cells.
+In the order $I_0,O_0,I_1,O_1,I_R,O_C$, a call gate contributes
+$76+57+38+55+73+39=338$.  The guard contributes two fewer.
+A clock contributes $40+40+59+23=162$.
+Thus the leads contribute $338T+162C+77$.
+
+Wire $e$ uses two vertical runs of $a_e+1$ blocks, including
+the bends, and $|a_e-b_e|-1$ intervening horizontal blocks.
+This gives $D$ blocks in all.  Each ordinary block contributes
+$17$ cells.  At a crossing the horizontal channel contributes
+$9+7$ cells and the vertical channel contributes $10+10$.
+The replacement of $34$ cells by $36$ adds two per crossing.
+The total number of external cells is therefore
+\[
+ 17D+338T+162C+77+2X.
+\]
+A path of $\ell+1$ cells supplies $\ell$ unit displacements.
+Subtracting the number $L+2X$ of paths cancels the crossing term.
+The local tile lists of the call, clock and crossing gates
+contribute $8,4,8$, respectively, including the same $8$ at the
+guard.  The root contributes $2$.  This proves the formula
+for $M$.
+
+To bound $D$, write $A=\sum_e a_e$.  Gate $j$, counted from zero,
+contributes $23+24j$ if it is a call gate and $17+16j$ otherwise.
+The root contributes $1$.  Summing with the call gates first gives
+\[
+ A=12T^2+16TC+8C^2+11T+9C+1.
+\]
+Each span $|a_e-b_e|$ is at least one.  The $L$ distinct left
+endpoints have sum at least $L(L-1)/2$.  The $L$ distinct distances
+from the right endpoints to column $K-1$ satisfy the same bound.
+Subtract both sums from $L(K-1)$ to bound the sum of the spans.
+Consequently
+\[
+ 2A+2L\le D\le 2A+L+L(K-L).
+\]
+Substitute $K=8(T+C)+4$, $L=3T+2C+1$ and $0\le X\le L^2-L$.
+After expansion we get
+\[
+\begin{aligned}
+ P&=408T^2+544TC+272C^2+819T+538C+146,\\
+ Q&=735T^2+1116TC+508C^2+1030T+724C+180,\\
+ P&\le M\le Q.
+\end{aligned}
+\]
+For $n=136(T+C)+123$, every coefficient of $n^2-25Q$ is positive.
+Moreover $68P-n^2=9248T^2+22236T+3128C-5201$ is positive since
+$T\ge1$.
+
+For a formula, $T-2C=2r+3$ and $3C-T=m$, so $2C\le T\le3C$.
+In $n^2-28Q$ the quadratic terms are
+$-2084T^2+5744TC+4272C^2\ge2748C^2$, using $T\le3C$ twice.
+All lower degree terms are positive.  In $56P-n^2$ the quadratic
+terms are $4352T^2-6528TC-3264C^2\ge1088C^2$, using $T\ge2C$ twice.
+The remainder $12408T-3328C-6953$ is positive for $T\ge2C$ and
+$T\ge1$.  This proves the second pair of bounds.
+\end{proof}
+
+
+\subsection{Constructing the layout tables}
+\label{mdg:algorithm}
+
+Assume the network is available as tables, with constant cost to
+read a wire by its port number and to compare gate numbers.
+We count records.  One record has a fixed number of fields,
+each holding a coordinate, an index, a flag or a pointer.
+An array slot can be read or written in one operation.
+A list is passed by its head pointer and each visit to a list item
+is charged separately.  All addresses use $O(\log n)$ bits.
+
+\begin{proposition}\label{mdg:bill}
+From the network tables, the list of crossings, the mount of
+every gate and crossing, the ordered crossing marks of each wire,
+and all subdivided paths with their successor ports can be
+generated in $O(n^2)$ record operations.
+For a network of Proposition~\ref{mdn:compile} the paths contain
+$P_{\rm ext}$ cells, with
+\[
+       n^2\le64P_{\rm ext},\qquad 28P_{\rm ext}\le n^2.
+\]
+In particular the time bound is optimal in order when the output
+lists every cell of every external path.
+\end{proposition}
+
+\begin{proof}
+Store $a_e,b_e$ for every wire.  Even a full scan of both gate
+lists for each wire costs $O(L^2)$.  Inspect both orientations of
+every ordered pair of wires, including diagonal pairs.  The
+$2L^2$ tests use the stored columns.  Each success creates one
+record with the two wire names, the channel orientation, the
+block address and the reflected placement.  Initialize $K^2$
+empty slots, then put each crossing at address $jK+k$ for its
+block $(k,j)$.  The uniqueness proof in
+Theorem~\ref{mdg:layout} ensures that there is no overwrite.
+
+List the blocks of each wire in traversal order, advancing each
+coordinate by one at a time.  Each block needs one array lookup.
+Starting with the reversed destination lead, attach these blocks
+in reverse traversal order, then attach the source lead.  Store
+a segment as its two endpoints and a singly linked list of its
+internal cells.  At a join, copy only the new prefix and use a
+pointer to the existing suffix.  At a crossing keep the two short
+parts separate and insert a channel mark.  Each lead has at most
+$76$ cells and each block supplies at most $20$ cells and one
+mark per wire.  A final pass emits the marks and segments, passing
+the last input of each segment to the next record.  Thus no scan
+of the crossing list is needed when emitting a segment.  This
+pass also fixes the successor of each output.  The mounts of the
+original gates can be computed by a scan per gate and those of
+the crossings are already stored.
+
+For detail, one implementation assigns the following record
+budgets.  They include the passes to obtain list lengths.
+\[
+\begin{aligned}
+ B_1&=(32(L+1)+1)L+1+32(L+1),\\
+ B_2&=128(L^2+L+1),\\
+ B_3&=4K^2+16X+5,\\
+ B_4&=128((L+1)^2+X+1),\\
+ B_5&=(1024(3K+L+2)+1)L+1,\\
+ B_6&=32(X+L+(L+2X)+1)+16(L+1).
+\end{aligned}
+\]
+These cover the input scans, pair tests, directory, mounts, wire
+traversals and final list assembly, in order.  The factor $3K$
+bounds the blocks of one wire.  The sum simplifies to
+\[
+ 1312L^2+3072KL+4K^2+240X+2578L+471\le5n^2,
+\]
+by $8L\le3K$, $X\le L^2$ and $n=17K+55$.  These constants apply
+to the stated record budget.
+
+Finally, $3D\ge8L^2$ follows by expanding $2A+2L$ above.
+The cell count of Proposition~\ref{mdg:amount} gives
+\[
+ M-P_{\rm ext}=5T+2C+1+6X,\qquad
+ 7M\le8P_{\rm ext}.
+\]
+Indeed, $8P_{\rm ext}-7M=17D+303T+148C+70-40X\ge0$ since $X\le L^2$.
+Combining $7M/8\le P_{\rm ext}\le M$ with the bounds on $M$
+proves both inequalities.
+\end{proof}
+
+
+\section{The two distance values}\label{mdx:proof}
+
+\noindent\textbf{Proof of Theorem~\ref{mdx:main}.}
+Let $r$ be the number of literal occurrences. Use Proposition~\ref{mdn:compile} to obtain the network, and the layout of Section~\ref{mdg:section} to insert the crossings and place the gates. The side length is
+\[
+ n=136(T+C)+123=1088r+408m+1755\le 3672m+1755.
+\]
+At the end of the construction rotate the whole layout by a half-turn and label each numbered tile by the row-order index of its rotated goal. This puts the initial and final blank in the lower right. Rotation preserves all unit slides and Manhattan distances. Proposition~\ref{mdg:amount} proves the bounds on $n^2/M$. The root contributes two to $M$, and every tile travels at most two cells in Manhattan distance between its endpoints.
+
+By Lemma~\ref{mdn:split}, insertion of crossings preserves the valid traces for each choice of modes. Lemma~\ref{mdd:local} makes a strict execution possible at the guard precisely for mode $0$. The root and the global assembly in Section~\ref{mdj:section}, in particular Proposition~\ref{mdj:compile}, therefore give
+\[
+ d(A)=M(A)
+ \ \Longleftrightarrow\
+ \text{there is a valid trace with guard mode $0$}
+ \ \Longleftrightarrow\ \varphi\text{ is satisfiable}.
+\]
+The supplied mode-$1$ trace always executes, introducing exactly one slide that increases $M$. Thus $d(A)\le M(A)+2$. All solution lengths have the same parity as $M(A)$, proving the two asserted values.
+
+There are $O(m+1)$ wires and $O((m+1)^2)$ crossings. One can list the gates and wires, compare the coordinates of all segments, order the crossings on each wire and fill a square array with the tile goals in polynomial time. The modes of the supplied trace are known directly. Traversing each wire once and using the displayed local visits gives a solution word of length $M+2\le 2n^2$. It can be written using four directions. This algorithm neither queries a satisfiability solver nor searches the puzzle's state graph.
+
+We use satisfiability for clauses of size at most three \citep{mdx:karp}. The equivalence proves NP-hardness, even with $w$ supplied. A certificate for $d=M$ is a word of length $M\le 2(n-1)(n^2-1)$, checked by replay. For a valid supplied word of length $M+2$, nonoptimality is equivalent to the existence of a strict solution. Thus the very same construction maps unsatisfiable formulas to optimal words and satisfiable formulas to nonoptimal words. This proves coNP-hardness.
+
+For clarity, the input to the optimality language is a pair $(A,w)$. Require a valid board and a legal solution ending at the prescribed goal, with the stated length and input restrictions. Reject any pair failing a requirement. The complement accepts such a failure deterministically, or on valid pairs guesses and verifies a strictly shorter solution. Hence the language belongs to coNP. The same membership argument works for any explicitly supplied solution, since its length is bounded by the input length. \hfill\BlackBox
+
+\section{Changing the allowed excess}\label{mdx:pad}
+
+There is a general way to make any fixed number of additional moves compulsory. An important point in the reverse direction is that a larger board provides extra space. The proof below allows arbitrary use of that space and then rules it out by counting moves of the original numbered tiles.
+
+\begin{lemma}\label{mdx:frame}
+Let $A$ have side $n$, a blank in the goal corner, and $M(A)>0$. For $t\ge 0$ form $A_t$ of side $N=n+t$. Put the old square in the lower left, keeping every old numbered tile and its goal in the corresponding positions. Put a new blank in the lower right of the large square. Fill all remaining cells, including the old blank cell when $t>0$, with new tiles at home. Relabel according to the new row order. Then $M$ and $\Delta$ are unchanged, every solution of $A$ of length $k$ gives one of $A_t$ of length $k+2t$, and
+\[
+ d(A_t)\ge M(A)+2t,\qquad
+ d(A_t)\le M(A)+2t+1\quad\Longleftrightarrow\quad d(A)=M(A).
+\]
+\end{lemma}
+\begin{proof}
+Translation preserves every old displacement. All new displacements are zero. To lift a solution, take the blank left along the bottom row to the old corner, play the old solution, and reverse the first $t$ moves.
+
+For the converse, every old numbered tile starts and finishes at distance at least $t+1$ from the new corner. The unique cell of the old square at distance at most $t$ from that corner is the old blank cell. The first $t$ moves cannot touch an old tile. Apply the same observation backwards to the last $t$ moves. If the whole solution had length at most $2t$, these two portions would cover it and no old tile could change position, contrary to $M(A)>0$.
+
+The middle portion must therefore do all the work on old numbered tiles. Its length is at least $M(A)$. Under the stated upper bound it has length exactly $M(A)$ by parity, so every middle move brings an old tile closer to its goal. Each old tile stays inside the rectangle spanned by its endpoints, hence inside the old square. Every middle move swaps the blank with one of these tiles, so the blank stays in the old square throughout that nonempty portion. Its two endpoints can only be the old corner, since each is at distance at most $t$ from the new one. Deleting the first and last $t$ moves leaves a strict solution of $A$.
+\end{proof}
+
+\begin{theorem}\label{mdx:threshold}
+For each fixed nonnegative integer $c$, the test $d\le M+c$ is NP-complete. For each fixed rational $0\le\lambda<2$, the test $d\le M+\lfloor\lambda N\rfloor$ on a board of side $N$ is NP-complete. Both results hold with $\Delta\le 2$, with the blank at its goal, and even if a solution of length $M+2t+2$ is supplied, where $t$ is half the permitted excess rounded down. The optimum on the constructed instances is $M+2t$ or $M+2t+2$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{mdx:frame} to the output of Theorem~\ref{mdx:main}. For constant excess take $t=\lfloor c/2\rfloor$. For $\lambda=a/b$, with integers $0\le a<2b$, set
+\[
+ t=\left\lfloor\frac{an}{2b-a}\right\rfloor,\qquad N=n+t.
+\]
+Writing $an=(2b-a)t+u$ with $0\le u<2b-a$ gives $aN=2bt+u$. Hence $\lfloor\lambda N\rfloor$ is either $2t$ or $2t+1$, and $N\le (a+1)n$. The lemma and the lifted solution of length $M+2t+2$ give the two alternatives. Both decision problems have polynomial-length certificates. The hardness argument works for any nonnegative integer allowance $f(N)$ for which one can compute, in polynomial time, a polynomially bounded $t$ with $\lfloor f(n+t)/2\rfloor=t$ and evaluate the threshold in polynomial time.
+\end{proof}
+
+\subsection{Algorithmic consequences and limits}
+
+Parameterizing the permitted excess alone cannot yield a polynomial algorithm on each fixed slice unless $\mathrm{P}=\mathrm{NP}$, since even the slice $c=0$ is NP-complete. For the task of returning a legal solution within one slide of optimum, parity would force an optimal solution. This consequence concerns an output word. A numerical estimate with absolute error one can take the same value $M+1$ on both cases of Theorem~\ref{mdx:main}.
+
+Under the exponential time hypothesis for 3-SAT, none of the fixed tests in Theorems~\ref{mdx:main} and~\ref{mdx:threshold} admits a deterministic algorithm running in $2^{o(N)}$ times a polynomial in input length, even on the instances of the corresponding reduction. Indeed, the final side $N$ is $O(m+1)$ with a constant depending on the chosen test. Such an algorithm would yield $2^{o(m)}$ times a polynomial for 3-SAT by applying the reduction and, for the optimality test, complementing the answer. This contradicts the clause-count formulation obtained by sparsification \citep[Corollary~2]{mdx:ipz}. The exponent here scales with the side of the board. No lower bound exponential in the number of cells follows from this argument.
+
+
+\section{Adding the excesses of several boards}\label{mds:section}
+
+\subsection{A staircase of independent boards}
+
+When a formula is unsatisfiable, its board needs at least one slide that increases the Manhattan sum. To count failures on several boards, the difficulty is to prevent a single detour from paying for two failures. The next construction gives each board a separate region in which to locate the goal of a tile whose move increases the sum.
+
+\begin{theorem}\label{mds:sum}
+Let $A_0,\ldots,A_{k-1}$ be square boards, $k\ge1$, with side lengths $n_i$, initial blanks at their goal corners and $\Delta(A_i)\le 2$. Suppose each comes with a solution of length $M_i+2$, where $M_i=M(A_i)$. For an integer $D\ge\max_i n_i+4k+8$ one can form a board $A_*$ of side $N=(k+1)D+1$ and a solution of length $M_*+2k$ such that the new blank also starts at its goal, $\Delta(A_*)\le2$, and
+\[
+ \begin{aligned}
+ M_* &= M(A_*)=4kD+\sum_{i=0}^{k-1} M_i,\\
+ d(A_*)-M_* &= \sum_{i=0}^{k-1}(d(A_i)-M_i)
+ =2\,\bigl|\{i:d(A_i)>M_i\}\bigr|.
+ \end{aligned}
+\]
+Construction time is polynomial in $N$. In particular one can take $D$ equal to the indicated lower bound.
+\end{theorem}
+
+\begin{proof}
+Index rows and columns from one. From the goal corner $\beta=(N,N)$, go left $kD$ cells. Repeat a step up $D$ cells and a step right $D$ cells $k$ times. Finally go down $kD$ cells back to $\beta$. The resulting simple cycle has length $4kD$. Its successive turns from up to right are
+\[
+ o_i=(N-(i+1)D,\ N-(k-i)D),\qquad 0\le i<k.
+\]
+Place the square $S_i$ of side $n_i$ with lower right corner at $o_i$ and put $U_i=S_i\setminus\{o_i\}$. Each square lies inside the large board, and the cycle meets it only at $o_i$. Indeed, a square extends less than $D$ cells up and left, while the two incident segments extend down and right. For $i<j$, even the nearest rows of $S_i,S_j$ are separated by at least $D-n_i+1>2(k+2)$. In particular their closed Manhattan neighborhoods of radius $k+2$ are disjoint.
+
+Leave $\beta$ blank. List the other cycle cells in order from $H=(N,N-1)$ to $V=(N-1,N)$. At each cell after $H$ put the tile whose goal is its predecessor, and at $H$ put the tile with goal $V$. The latter tile has distance two. The remaining cycle tiles have distance one. At the cells of $U_i$ install the numbered tiles of $A_i$, translating their goals by the same offset. Fill the rest with tiles at home. Number the tiles by their new goals in row order. This accounts for every goal and proves the formula for $M_*$.
+
+Run the blank once around the cycle, inserting a solution of $A_i$ upon arrival at $o_i$. Each insertion returns the blank to $o_i$ and fixes every cell of $U_i$. The tile that started at $H$ moves through $\beta$ to $V$. The supplied solutions give the required word without computing any optimum. Inserting optimal solutions proves the upper bound on $d(A_*)$.
+
+For the reverse bound, consider \emph{any} solution with $j$ increasing slides. If $j>k$, the claim follows. Otherwise record the moved tile at each such slide, with multiplicity. At every time each tile is within distance $2+j\le k+2$ of its own goal. A tile absent from the record follows a shortest path and stays in the rectangle spanned by its endpoints.
+
+Suppose no recorded tile has its goal within distance $k+2$ of $S_i$. All tiles whose goals are in $U_i$ then move strictly and stay in $S_i$. Conversely no tile with a goal outside $U_i$ can occupy $U_i$. Indeed a recorded tile is too far away. For every other tile it suffices to inspect the endpoint rectangle. For tiles of another square the rectangle stays in that square. For a stationary tile or one of displacement one the rectangle consists only of the endpoints. The rectangle for $H$ and $V$ has just two further cells, $\beta$ and $(N-1,N-1)$, both outside all $U_i$.
+
+Now keep only the tiles whose goals are in $U_i$ and project the blank to $o_i$ whenever it is outside $S_i$. A move of a retained tile is a legal decreasing slide in $S_i$. A move of any other tile has both endpoints outside $U_i$, so the projected blank remains at $o_i$. The resulting walk, after deleting repetitions, solves $A_i$ strictly. Consequently each board that has no strict solution requires a recorded tile with goal in its own neighborhood. Those neighborhoods are disjoint, so $j$ is at least the number of such boards. The length is $M_*+2j$, which proves the lower bound.
+\end{proof}
+
+\begin{theorem}\label{mds:exact}
+For each fixed integer $h\ge 1$, deciding $d=M+2h$ is $\mathrm{DP}$-complete. This remains true for boards with the blank at its goal and $\Delta\le 2$, even with a solution of length $M+2h+2$ supplied.
+\end{theorem}
+\begin{proof}
+A language in $\mathrm{DP}$ is the intersection of an NP language and a coNP language \citep{mds:py}. Here one can test $d\le M+2h$ and exclude $d\le M+2h-1$, checking any input restrictions in polynomial time.
+
+Take two formulas $\varphi,\psi$ with clauses of size at most three. The test that $\varphi$ is satisfiable and $\psi$ is unsatisfiable is $\mathrm{DP}$-complete by applying the reduction to three-literal satisfiability separately to the two NP predicates. Rename variables to be disjoint. Form a list containing $\varphi$, $\varphi\wedge\psi$ and $h-1$ contradictory formulas. If $\varphi$ is unsatisfiable the list has $h+1$ failures. If both are satisfiable it has $h-1$. Exactly $h$ failures means that $\varphi$ is satisfiable and $\psi$ is unsatisfiable. Apply Theorem~\ref{mdx:main} separately to these $h+1$ formulas and Theorem~\ref{mds:sum} to the resulting boards. The excess is twice the number of failures, with the claimed solution supplied.
+\end{proof}
+
+For zero excess the test is NP-complete by Theorem~\ref{mdx:main}. An odd exact excess is impossible by parity. For a list of formulas of variable length, the same construction lets one recover the number of unsatisfiable formulas from a single optimal distance by subtracting the Manhattan sum and dividing by two.
+
+
+\subsection{Fitting a quadratic number of turns on one cycle}
+\label{snake:geometry}
+
+We need a cycle with many well-separated sites. All bends, including unused ones, will be built before choosing the number of small squares. This fixes the contribution of the cycle to the Manhattan sum.
+
+\begin{lemma}\label{snake:make}
+Suppose $n\ge1$, $N\ge64$, $4n\le N$ and $256t\le N^2$. On the $N\times N$ board there is a simple cycle through $(N,N)$ with first step west and last step south. It meets one $n\times n$ square and $t$ squares of side three, each exactly at its southeast corner. The distance between any two of these squares is at least seven. The cell $(N-1,N-1)$ belongs to none of them. With $a=\lfloor N/28\rfloor$ and $b=\lfloor N/10\rfloor$ the cycle has length
+\[
+ P=4N-2+a(2N-4+4b).
+\]
+In particular, $10P\le N^2$ for $N\ge1024$.
+\end{lemma}
+
+\begin{proof}
+Rows increase downwards, columns to the right, starting at one. Go west along row $N$ to column one, replacing the step from column $n+2$ to $n+1$ by north, west, south. The last cell before descending is the corner $(N-1,n+1)$ of the large square. Continue north in column one to row $1+18a$.
+
+Traverse the $2a$ rows $r_j=10+9j$, $0\le j<2a$, in decreasing order of $j$. Start eastwards from column one to column $N-1$, then alternate directions between these two columns. At the end of each row go north nine steps, including after the last row. In every row, for $c_i=4+9i$, $0\le i<b$, replace the edge between columns $c_i$ and $c_i+1$ by a three-edge detour one row above it. In either direction this visits $(r_j-1,c_i)$, a possible southeast corner of a small square. From $(1,1)$ follow the top and right boundaries back to $(N,N)$.
+
+The inequalities
+\[
+ 9b+3\le N,\qquad 1+18a+6<N-n,\qquad N\le42a,\qquad N\le12b
+\]
+follow by integer division and the hypotheses. Each elevated segment lies strictly inside columns one and $N-1$. The pairs of rows used for successive traversals are disjoint, and their vertical connectors meet them only at endpoints. The bottom detour stays below the traversals and misses the two vertical boundaries. Hence the cycle is simple. The squares at the proposed sites use rows $r_j-3$ through $r_j-1$ and columns $c_i-2$ through $c_i$. Thus each meets just the left cell of its own elevated segment, and consecutive squares are separated by at least $9-2=7$ in one coordinate. The large square starts at row $N-n$, away from these squares, and its only contact is the stated corner. All squares miss $(N-1,N-1)$.
+
+There are $2ab\ge N^2/252\ge t$ sites. Use the first $t$ in lexicographic order of $(j,i)$. Summing edge counts gives
+\[
+ (N+1)+(N-1-18a)+2a(N-2+2b+9)+2(N-1)=P.
+\]
+Finally $10(2N-4+4b)\le24N$ and $28a\le N$, so $10P\le40N+24N^2/28\le N^2$ for the stated range.
+\end{proof}
+
+
+\subsection{A prescribed excess depending on the side length}
+\label{mdq:stage}
+
+The separation in Theorem~\ref{mds:sum} grows with the number of boards, since a single tile might make many increasing moves. To place a quadratic number of small boards on the same cycle we need a stronger local condition. Each small board below forces an increasing move by one of its \emph{own} tiles. When all such moves have been accounted for, no tile can make two of them.
+
+\begin{lemma}\label{mdq:fixed}
+Let $A$ have side $n$, its blank at the goal corner, $\Delta(A)\le2$ and a supplied solution of length $M(A)+2$. Let $N\ge\max(4n,64)$ and $256t\le N^2$. One can construct, in time polynomial in $N$, a board $B$ of side $N$, with the blank at its goal, $\Delta(B)\le2$ and a supplied solution of length $M(B)+2t+2$, such that
+\[
+ d(B)-M(B)=2t+d(A)-M(A).
+\]
+If the cycle in Section~\ref{snake:geometry} has length $P$, then $M(B)=P+M(A)+4t$.
+\end{lemma}
+
+\begin{proof}
+Use the cycle of Lemma~\ref{snake:make}. Install $A$ at its main turn and $t$ copies of the following board at the other designated turns. Coordinates are local to the $3\times3$ square. Label a tile by the row-order number of its goal. A dot denotes the blank when this square is played on its own.
+\[
+ \begin{array}{ccc}
+  1&5&2\\
+  4&3&6\\
+  7&8&\cdot
+ \end{array}
+ \qquad
+ (3,3)\to(2,3)\to(2,2)\to(1,2)\to(1,3)\to(2,3)\to(3,3).
+\]
+The displayed blank path moves tile $6$ out of its home cell, solves the three-cycle in four moves and restores tile $6$. The three displaced tiles contribute $1+1+2=4$ to the Manhattan sum. Insert the subboards and number the cycle tiles exactly as in Theorem~\ref{mds:sum}. The length of the cycle and the contributions of the subboards give the asserted formula for $M(B)$. An optimal solution for $A$ gives the proposed upper bound. Its supplied solution gives the word of length $M(B)+2t+2$.
+
+Fix a small square. Consider the first move of any of its eight numbered tiles in an arbitrary solution of $B$. Such a move must occur, since the three-cycle is displaced. Until then the eight initial cells are occupied by their original tiles, regardless of how other tiles have moved. Every one of the eight endpoint rectangles is contained in those eight cells. A decreasing move would have to enter the same rectangle and therefore an occupied cell. The first move must increase the sum.
+
+Thus at least $t$ increasing moves are necessary. If there are exactly $t$, each uses a different tile from a different small square. No tile can be more than three cells from home at any time. All recorded goals are in small squares, at distance at least seven from the main square. The projection proof of Theorem~\ref{mds:sum}, now using radius three, gives a strict solution of $A$. If $A$ has no strict solution we need at least $t+1$ increasing moves. This proves the lower bound in both cases.
+\end{proof}
+
+\begin{theorem}\label{mdq:area}
+Let $c(N)$ be a fixed nonnegative integer function computable in time polynomial in $N$. Suppose that for all sufficiently large $N$,
+\[
+             256\lfloor c(N)/2\rfloor\le N^2 .
+\]
+Deciding $d\le M+c(N)$ on explicit square boards of side $N$ is NP-complete. The result holds for $\Delta\le2$, with the blank at its goal and a solution of length $M+2\lfloor c(N)/2\rfloor+2$ supplied. In particular this covers every $c(N)=\lfloor\lambda N^2\rfloor$ with rational $0\le\lambda\le1/128$, and every polynomial-time computable nonnegative integer function $c(N)=o(N^2)$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{mdx:main} and take $N=4n$, increased to a fixed constant if needed to reach the range of the hypothesis. Compute $t=\lfloor c(N)/2\rfloor$ and apply Lemma~\ref{mdq:fixed}. The two possible distances differ by two, and the threshold lies at the smaller distance or one above it. The larger distance is realized by the supplied word in the unsatisfiable case. The construction is polynomial since $N=O(m+1)$, and a word within the bound is a polynomial-length certificate. For the quadratic example, $256t\le128\lambda N^2\le N^2$.
+
+The side remains linear in the clause count. Under the exponential time hypothesis the same $2^{o(N)}$ exclusion therefore holds as in Section~\ref{mdx:pad}. This rules out such a running time also for every fixed nonnegative rational linear rate, including those at least two. The constant $1/128$ records a sufficient packing density of this layout.
+\end{proof}
+
+
+\subsection{Allowances based on the initial Manhattan sum}
+\label{snake:relative}
+
+What if the allowance is a percentage of the initial lower bound, so that it depends on the board being produced? For this question one has to control changes in $M$ itself.
+
+\begin{theorem}\label{snake:fraction}
+Let $f$ be a fixed nonnegative integer function, polynomially bounded in its argument and computable in time polynomial in that argument. Deciding $d\le M+f(M)$ is NP-complete. This includes every fixed nonnegative rational rate $f(M)=\lfloor\rho M\rfloor$. The blank can start at its goal, every tile can start within two steps of home, and a solution of length $M+2\lfloor f(M)/2\rfloor+2$ can be supplied.
+
+For $0\le\rho\le1/16$ the reduction for this rate can keep the side $N$ linear in the clause count and $M=\Theta(N^2)$. Thus the $2^{o(N)}$ exclusion under the exponential time hypothesis in Section~\ref{mdx:pad} also holds in this range.
+\end{theorem}
+
+\begin{proof}
+For the first assertion let $A$ be the board from Theorem~\ref{mdx:main}, with $M_0=M(A)$. Apply Lemma~\ref{mdx:frame} with $t=\lfloor f(M_0)/2\rfloor$. The output still has Manhattan sum $M_0$. The two possible distances are $M_0+2t$ and $M_0+2t+2$, and the longer solution is obtained by lifting the supplied one. The test accepts exactly the satisfiable inputs. The size increase is polynomial by hypothesis. Membership follows by replay, since both $M$ and $f(M)$ are polynomially bounded in the board size.
+
+For the linear side bound, write $\rho=u/v$ with $v>0$ and $16u\le v$. Use the cycle of Lemma~\ref{snake:make} with $N=4n$ and set
+\[
+ S=P+M_0,\qquad t=\left\lfloor\frac{uS}{2v-4u}\right\rfloor.
+\]
+Here $P$ is independent of $t$. As $N\ge7020$, $P\le N^2/10$. Theorem~\ref{mdx:main} gives $N^2/896\le M_0\le N^2/448$, so $256S\le28N^2$. We have $28t\le S$ (immediate if $u=0$, otherwise use $2v-4u\ge28u$). Hence $256t\le N^2$.
+
+Apply Lemma~\ref{mdq:fixed}, giving $M=S+4t$. If $uS=(2v-4u)t+r$, then $uM=2vt+r$ with $0\le r<2v-4u\le2v$. Consequently $\lfloor \lfloor\rho M\rfloor/2\rfloor=t$ for the actual output. The lower distance is at or just below the threshold, the higher one is strictly above it, and the word and density guarantees follow.
+\end{proof}
+
+These are exact comparisons to a multiple of the Manhattan sum. The two possible optimal lengths differ by only two, so their ratio approaches one as $M$ grows. The comparison does not yield hardness of approximating the optimum within a fixed factor greater than one.
+
+
+\section{Exact distances at variable thresholds}\label{mdp:section}
+
+The staircase locates a prescribed number of failures inside one puzzle. We now put the entire staircase on the large cycle or inside a frame. A common issue is that moves in the exterior might be used to solve an interior board. The following lemma deals with both constructions.
+
+\begin{lemma}\label{mdp:shift}
+Let $A$ be the staircase board from Theorem~\ref{mds:sum} on $k$ boards, with side $n$, Manhattan sum $M_0$ and $e$ subboards having no strict solution. There are two ways to obtain a new board $B$ satisfying
+\[
+ d(B)=M(B)+2(t+e).
+\]
+Each preserves $\Delta\le2$ and the initial blank at the goal. Both give a solution of length $M(B)+2(t+k)$ by inserting the supplied words.
+\begin{enumerate}
+\item Use $A$ as the main board of the cycle in Lemma~\ref{snake:make}, with its $t$ auxiliary squares as in Lemma~\ref{mdq:fixed}. Then $M(B)=P+M_0+4t$.
+\item For any $t\ge0$ use the frame of Lemma~\ref{mdx:frame} around $A$. Then $M(B)=M_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The upper bounds follow by lifting an optimal solution of $A$. The supplied words lift in the same way. It remains to rule out shorter solutions.
+
+In the cycle construction consider a solution with $j<t+k$ increasing moves. As in Lemma~\ref{mdq:fixed}, each auxiliary square requires at least one such move of its own. If $t>0$, any particular tile can occur at most $j-(t-1)\le k$ times in the record. For $t=0$ the same bound follows from $j<k$. Thus every tile stays within $k+2$ cells of its goal. This bound depends on the number of logical subboards, however many auxiliary squares we add.
+
+No auxiliary square meets the radius-$(k+2)$ neighborhood of the main board. Indeed, the main board starts at row $N-n$ and the last possible auxiliary row is at most $18\lfloor N/28\rfloor$. The gap is at least $3N/28\ge3n/7>k+2$ since $n=(k+1)D+1$ and $D\ge4k+8$. Also, every exterior tile's endpoint rectangle misses the main square except possibly at its corner. The inner subboards avoid that corner. Hence the endpoint rectangle condition from the proof of Theorem~\ref{mds:sum} still holds for every inner subboard. Its projection argument now gives $e$ distinct recorded tiles in the inner neighborhoods, in addition to the $t$ auxiliary tiles. Thus $j\ge t+e$.
+
+In the frame construction we have $M_0>0$ because the staircase has positive length. By Lemma~\ref{mdx:frame} and parity we may consider a solution of length $M_0+2t+2j$ with $0\le j<k$. Discard the first and last $t$ moves. The old numbered tiles are in their specified initial and goal positions at the two ends of the middle segment, by the distance argument in that lemma. Let $u$ count increasing moves of old tiles in this segment and $v$ count all moves of new tiles. Then
+\[
+                    M_0+2u+v=M_0+2j.
+\]
+In particular $u\le j$ and $v\le2j$. At the start of the segment each new tile lies outside the old board or at its corner, since all other old cells are occupied by old tiles. Every cell of an inner subboard is more than $2k$ steps from any such position. Indeed its coordinates within the old board are between $D+2-\max_i n_i$ and $n-D$ inclusive. No new tile can enter an inner subboard.
+
+Record only the increasing moves of old tiles in the middle segment. Each old tile stays within $k+2$ of its goal. If an inner neighborhood is missed by the record, its numbered tiles stay inside that subboard and move strictly. Other old tiles avoid its noncorner cells by the endpoint rectangle argument. The blank projects to its corner at both ends because its noncorner cells are occupied. Projection therefore gives a strict solution. As before, $u\ge e$ by disjointness, so $j\ge e$.
+\end{proof}
+
+\begin{theorem}\label{mdp:main}
+The following tests on boards of side $N$ are $\mathrm{DP}$-complete. The initial blank may be at the goal, with $\Delta\le2$ and an explicit solution supplied.
+\begin{enumerate}
+\item $d=M+2h(N)$ for a fixed integer function computable in time polynomial in $N$ with $1\le h(N)\le1+N^2/256$ for all sufficiently large $N$.
+\item $d=M+\lfloor\lambda N^2\rfloor$ for every rational $0<\lambda\le1/128$.
+\item $d=M+2h(M)$ for a fixed positive integer function $h$ that is polynomially bounded and computable in time polynomial in its argument.
+\item $d=M+\lfloor\rho M\rfloor$ for every positive rational $\rho$.
+\end{enumerate}
+In all four tests the supplied word can have length exactly two more than the comparison value. The first two reductions, and the fourth when $\rho\le1/16$, can have side linear in the total clause count.
+\end{theorem}
+\begin{proof}
+Membership follows by the two length tests of Theorem~\ref{mds:exact}. For hardness start with the pair $\varphi,\psi$ there. Write $F=\varphi$ and $G=\varphi\wedge\psi$, using disjoint variable sets in the conjunction. The number of failures among $F,G$ is one precisely in the desired case. In order to distinguish rejection by both formulas from the two asymmetric cases, the full table is
+\[
+\begin{array}{cc|cc|c}
+ \varphi \text{ satisfiable} & \psi \text{ satisfiable} &
+ F \text{ fails} & G \text{ fails} & \text{failures}\\ \hline
+ 0 & 0 & 1 & 1 & 2\\
+ 0 & 1 & 1 & 1 & 2\\
+ 1 & 0 & 0 & 1 & 1\\
+ 1 & 1 & 0 & 0 & 0
+\end{array}
+\]
+A failure means that the corresponding formula is unsatisfiable. Its puzzle always has a solution.
+
+For the first test use their two boards in a staircase of side $n$, then the cycle of Lemma~\ref{mdp:shift} at $N=4n$, increased to a fixed constant if necessary. Choose $t=h(N)-1$. The exact distance matches the threshold precisely for one failure. For the second test let $\lambda=a/b$ and take $N=4bn$. Now $aN^2/b$ is a positive even integer. Set $t=aN^2/(2b)-1$, which satisfies $256t\le N^2$. The same equivalence holds. For the third test take the staircase and add a frame of width $h(M_0)-1$. Its Manhattan sum stays $M_0$. In each construction $k=2$, so the supplied word has the claimed length.
+
+For the fourth test let $\rho=a/b$ with positive integers $a,b$. We need the target excess to be exactly $2(t+1)$ for the \emph{final} Manhattan sum. We adjust the sum before building the exterior. Add a third board of side $u+2$ whose bottom two rows form a single rectangular cycle. From the lower right corner, go left to the first column, up, right to the last column and down. Place the tiles along this cycle as in Theorem~\ref{mds:sum}, filling the remaining rows with tiles at home. Its Manhattan sum is $4+2u$, and this circuit is a known strict solution. The board meets the hypothesis of Theorem~\ref{mds:sum} since one can also add an immediate move and its reverse. When writing the supplied solution use the strict circuit. Thus the three boards still contribute only four extra moves, all from the two formula boards.
+
+Fix an integer $q>0$ and a residue parameter $r\in\{0,2\}$. Choose the pitch $D$ before choosing $u$ so it works for every $1\le u\le q$. For example, with $m$ the total original clause count, take $D=3672m+1755+q+22$. Denote the formula boards' Manhattan sums by $M_F,M_G$. Each is even since the supplied solution returns the blank to the same corner in $M_i+2$ steps. The staircase has side $n=4D+1$ and Manhattan sum
+\[
+ M_0=2(J+u),\qquad J=6D+(M_F+M_G)/2+2.
+\]
+Take $u=q-((J-r)\bmod q)$. Then $M_0=2(qH+r)$ for a positive integer $H$. The distance after applying Lemma~\ref{mdp:shift} is $M(B)+2(t+e)$, where $e$ is the number of failures in the table. The chosen solution has length $M(B)+2(t+2)$, since both exterior constructions lift the shorter supplied word too.
+
+For arbitrary $a,b$ use $q=b$, $r=0$ and a frame of width $t=aH-1$. Now $M(B)=M_0=2bH$, hence $aM(B)/b=2(t+1)$. The resulting side is at most $n+an^2$ since $2bH=M_0\le2n^2$.
+
+To retain linear side when $16a\le b$, choose $q=b-2a$, $r=2$ and use the large cycle. Put $x=qn$ and $N=140x-3$. Then $\lfloor N/28\rfloor=5x-1$ and $\lfloor N/10\rfloor=14x-1$, so the cycle length in Lemma~\ref{snake:make} becomes $P=14x(120x+11)$, a multiple of $2q$. Write
+\[
+ S=P+M_0=2qL+4,\qquad t=aL-1.
+\]
+Here $L\ge H\ge1$. We have $28t\le S$ since $q\ge14a$, and $N\ge\max(1024,20n)$. Thus
+\[
+ S\le N^2/10+2n^2\le 28N^2/256,\qquad 256t\le N^2.
+\]
+The final Manhattan sum is $S+4t=2qL+4aL=2bL$, again giving $aM(B)/b=2(t+1)$. For fixed $a,b$ all dimensions are linear in $m+1$ in this construction.
+
+In all four tests, writing $v$ for the comparison value, the three possible distances are $v-2$ when both formulas are satisfiable, $v$ when only $\varphi$ is satisfiable and $v+2$ when $\varphi$ is unsatisfiable. The supplied solution has length $v+2$ in every case.
+\end{proof}
+
+An odd target excess would always give a negative instance by parity. Adjusting the side length or the rectangle width guarantees that each target in the reduction has the required parity.
+
+
+\section{Counting shortest solutions when one is given}\label{mdb:section}
+
+Write $Z(A)$ for the number of strict solutions of a board $A$, counted as words in the four directions of motion of the blank. We will construct boards with a known strict solution. For them $d=M$, and $Z(A)$ counts all shortest solutions. The formula construction of Section~\ref{mdn:section} allows several choices of a true literal. We use a different network to control multiplicities.
+
+\begin{proposition}\label{mdb:bis}
+For a bipartite graph with parts $U,V$ and edge list $E$, there is a polynomial-time construction of a board of side
+\[
+ n=136\bigl(|U|+|V|+1+|E|\bigr)+123
+\]
+with $\Delta\le 2$ and the blank initially at its goal. Its shortest solutions are in bijection with the independent sets of the graph, including the empty set. The maps in both directions take polynomial time. The construction allows isolated vertices and repeated edges.
+\end{proposition}
+
+\begin{proof}
+Take a call gate for every vertex, one additional call gate as guard, and a clock for every edge. In each of two passes visit the guard, all of $U$ and all of $V$, in fixed orders. The first pass uses instruction $G[0]$ at each call gate $G$, the second uses $G[1]$. The guard has an empty body. For $e=uv$ with $u\in U$ and $v\in V$, put the two instructions of its clock $D_e$ in the respective vertex bodies, $D_e[0]$ in $u$ and $D_e[1]$ in $v$. Order the instructions in each body by the given edge list. Wire all lists as in Section~\ref{mdn:section}, connecting the endpoints directly for an empty body.
+
+Each vertex body runs exactly once, in the pass indicated by its mode. Hence every clock input is visited once, and every call precedes its return. The following table gives the order at one edge. Each pair of digits denotes the modes of $u$ and $v$ in that order.
+\[
+\begin{array}{c|cccc}
+  \text{Modes}&00&01&10&11\\ \hline
+  \text{Clock inputs}& I_0,I_1 & I_0,I_1 & I_1,I_0 & I_0,I_1
+\end{array}
+\]
+Within a single pass, $u$ always precedes $v$. Thus the sole obstruction is mode $1$ on the left and mode $0$ on the right. Select exactly the vertices in these respective modes. All clocks respect their orders if and only if the selected vertices form an independent set.
+
+Fix the guard in mode $0$. The selected set now determines every mode, and the execution is unique. Conversely, the modes specify the selected set. The layout in Theorem~\ref{mdg:layout} has the stated side length. Lemma~\ref{mdn:split} and Proposition~\ref{mdj:compile} carry the bijection through crossings and tiles. Given a solution, replay it, read each call's mode from its visits and apply the selection rule. Given a set, expand the two passes and play the resulting trace. In particular the empty set gives a strict solution on every board in this family.
+\end{proof}
+
+\begin{theorem}\label{mdb:count}
+Counting strict solutions is $\#\mathrm{P}$-complete under polynomial-time metric reductions. This remains true with the blank at its goal, $\Delta\le 2$, and a strict solution supplied. In the latter problem the number requested is also the number of shortest solutions.
+\end{theorem}
+
+\begin{proof}
+One may assign value zero to malformed inputs and to invalid supplied words. The syntactic conditions and the supplied word can be checked by replay. For membership, guess exactly two bits for each of the $M$ directions and replay the resulting word. Each accepted direction word has one encoding. The bound $M\le 2(n-1)(n^2-1)$ ensures polynomial verification time, even without the displacement restriction.
+
+Counting independent sets in bipartite graphs is classically hard by complementation of vertex covers \citep{mdb:provan}. To specify the reduction strength precisely, we give a direct construction that recovers a satisfying-assignment count from one answer by selecting consecutive bits. We use the usual counting class $\#\mathrm{P}$ \citep{mdb:valiant}. Counting assignments of a three-literal CNF is complete for this class under parsimonious reductions. Indeed, represent a polynomial-time predicate on a fixed-length witness by a circuit of fan-in at most two. For every gate introduce an output variable and forbid each incorrect input-output tuple by a clause, then require the circuit output to be true. Repeating literals fills short clauses. Each accepting input extends uniquely.
+
+Let a formula have $v$ explicitly listed variables and $m$ clauses of three positions each. Put $\delta=2v+1$ and $B=2^\delta$. Make $2v$ left vertices $(i,b)$, one for each variable and Boolean value. Define $v+m$ groups of left vertices. A variable group consists of its two values. A clause group consists of the three values satisfying its respective literals, allowing repetitions. On the right, place $\delta$ private leaves at each left vertex and $(v+1)\delta$ vertices for each group, each adjacent to all entries of its group. The numbers of right vertices and edges, counting repeated incidences, are
+\[
+ \delta\bigl(2v+(v+1)(v+m)\bigr),\qquad
+ \delta\bigl(2v+(v+1)(2v+3m)\bigr),
+\]
+respectively. The resulting board has side $O((v+m+1)^3)$.
+
+For a fixed subset $S$ of the left vertices, let $u(S)$ count the groups disjoint from $S$. The right vertices free to join $S$ are precisely the leaves of unselected vertices and the copies of missed groups. They may be chosen independently. By Proposition~\ref{mdb:bis} the resulting board has
+\[
+ Z(A)=\sum_{S} B^{\,2v-|S|+(v+1)u(S)} .
+\]
+There are $2^{2v}<B$ summands, so no coefficient produces a carry in base $B$. A missed group makes the exponent at least $v+1$. With all groups hit, the exponent is $v$ exactly when $|S|=v$. Then $S$ contains exactly one value for each variable, and hitting the clause groups says precisely that this assignment satisfies the formula. Thus
+\[
+ \#\mathrm{sat}(\varphi)
+ = \left\lfloor Z(A)/2^{\delta v}\right\rfloor\bmod 2^\delta .
+\]
+The extraction uses one answer of polynomial bit length since $Z(A)\le 4^M$. The empty independent set supplies the required shortest word without any knowledge of the satisfiability of $\varphi$.
+\end{proof}
+
+For example, the formula with the single clause $(x\vee x\vee x)$ has $B=8$. Choosing neither value, only $0$, only $1$, or both gives exponents $6,3,1,0$. Their contributions sum to $262665$. Its base-eight digit in position one, numbering from zero, is $1$ as required.
+
+
+\section{Preserving every satisfying assignment}\label{mdw:section}
+
+The two selectors of a satisfied clause may choose among several true occurrences. Four additional clocks per clause remove this freedom. The side stays linear, and we can classify the decision problem of whether another shortest solution exists.
+
+\begin{theorem}\label{mdw:count}
+Let $F$ have $v$ explicitly listed variables and $m$ clauses of three literal positions each. Repetitions and unused variables are allowed. In polynomial time one can construct a board of side
+\[
+ n=2176v+952m+259
+\]
+with $\Delta\le 2$, the blank at its goal, and a supplied solution of length $M+2$. Its strict solutions are in bijection with the satisfying assignments of $F$, with polynomial-time maps in both directions.
+\end{theorem}
+
+\begin{proof}
+Use the variable pairs and guard of Section~\ref{mdn:section}, starting directly with the $v$ variables of $F$. The resulting $h=m+2v$ clauses are each entirely positive or entirely negative. Keep the call gates, lists and clocks $D_j$ from that construction.
+
+For each selector $G\in\{A_j,B_j\}$ introduce two clocks $E_{G,0},E_{G,1}$. The following table specifies where to splice their instructions into the external wires of $G$. Here $i$ ranges over both candidate indices. Each instruction preserves its channel.
+\[
+\begin{array}{c|c|c}
+  \text{Sign of clause }j & \text{Immediately after }O_C
+      & \text{At candidate }i\\ \hline
+  + & E_{G,0}[0],\,E_{G,1}[0] & E_{G,i}[1]\ \text{after } O_i\\
+  - & E_{G,0}[1],\,E_{G,1}[1] & E_{G,i}[0]\ \text{before } I_i
+\end{array}
+\]
+When a wire receives insertions at both ends, place its source insertions first. All old wires thereby become paths through disjoint sets of new ports. Erasing their inserted entries restores the original walk. Only clock order can exclude a previously valid execution.
+
+Let $b$ be the mode of $G$. The visit to $I_b$ takes the common call exit $O_C$ and, after the body returns, the walk leaves through $O_b$. The check at $E_{G,b}$ therefore succeeds for either sign. The other candidate goes directly from $I_{1-b}$ to $O_{1-b}$. Its check for a positive clause requires $I_b$ to occur first. For a negative clause it requires $I_b$ to occur last. These implications are equivalences, including when both candidates occur in one variable body.
+
+Fix the variable modes. Expand just the variable calls. The resulting list contains $A_j[0],A_j[1],B_j[1]$ once each. Expanding selectors preserves this order. Thus $A_j$ has a unique allowed choice, the earlier of its two candidates in a positive clause and the later one in a negative clause. Its chosen instruction contains the nested execution of $B_j[0]$. Relative to $B_j[1]$, that execution has exactly the position of the chosen $A_j$ instruction. Hence $B_j$ also has a unique choice. This argument works simultaneously in all clauses since the three displayed instructions of every clause retain their order under every expansion.
+
+Consequently $D_j[s_j]$ runs at the earliest of the three positions for a positive clause and the latest for a negative clause. Its comparison with the middle interval succeeds exactly when the clause is true. The order within one interval breaks ties even for repeated literals. At guard mode $0$ the variable pairs are complementary, giving precisely one execution for each satisfying assignment. Every listed variable has a pair, even if it has no original occurrence. With no variables and no clauses only the guard remains. At guard mode $1$ both members of every pair may be set early, and the same deterministic rule gives the supplied solution.
+
+There are $T=2v+1+2h$ call gates and $C=5h$ clocks. The asserted side follows from $n=136(T+C)+123$. Lemma~\ref{mdn:split} and Proposition~\ref{mdj:compile} carry the bijection to direction words. The construction reads the order of the three candidates in each clause and then executes the chosen modes. Replay recovers the variable modes and the original assignment.
+\end{proof}
+
+\begin{theorem}\label{mdw:another}
+Counting strict solutions is $\#\mathrm{P}$-complete under parsimonious reductions, even with an $(M+2)$-step solution supplied. With a strict solution supplied, counting \emph{other} shortest solutions is also $\#\mathrm{P}$-complete under parsimonious reductions. Deciding whether there is another shortest solution is NP-complete and deciding uniqueness is coNP-complete. All these statements allow the restrictions on displacement and the blank in Theorem~\ref{mdw:count}.
+\end{theorem}
+
+\begin{proof}
+The first claim follows from Theorem~\ref{mdw:count} and the three-literal counting source of Theorem~\ref{mdb:count}. A short nonempty clause can be padded by repeating a literal. If empty clauses are allowed, use a fresh variable forced true by a unit clause and replace each empty clause by its negation as a unit clause.
+
+For the remaining claims add a bit $b$ and, for each original clause $(\ell_1,\ell_2,\ell_3)$, one bit $z_j$. Require $\neg b\vee\neg x$ for every original variable $x$. Replace clause $j$ by
+\[
+ (\neg\ell_1\vee z_j),\quad
+ (\neg\ell_2\vee z_j),\quad
+ (\ell_1\vee\ell_2\vee\neg z_j),\quad
+ (b\vee z_j\vee\ell_3).
+\]
+The first three fix $z_j$ uniquely. At $b=0$ the original formula is recovered. At $b=1$ the all-zero original input gives the sole extra assignment. After padding, this uses $v+m+1$ variables and $v+4m$ clauses. Apply Theorem~\ref{mdw:count} and supply the strict solution for that extra assignment. Its length certifies optimality, so the remaining shortest solutions are in bijection with the original satisfying assignments. This proves the hardness claims. For membership, replay the given word and guess a different word of the same length using two bits per direction. Accept precisely the legal solutions. On valid inputs uniqueness is the complement of existence of another shortest solution. Reject malformed input in either decision problem, and assign count zero to it. The complement of uniqueness can check malformation deterministically.
+\end{proof}
+
+
+\section{Verification and examples}\label{mdx:notes}
+
+The Lean proofs check the combinatorial and arithmetic properties of the constructions. The implementation costs on the stated machine model, the complexity class arguments and the use of sparsification are mathematical arguments in this article. We give full names in the first five rows. All later entries are relative to \texttt{MDFlow.Input}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Unit displacement & \texttt{MDPad.tiny}\\
+Staircase & \texttt{MDStair.combined}\\
+Counting & \texttt{MDFlow.Bip.Source.one\_query}\\
+Assignment bijection & \texttt{MDBudget.PriorityBoard.one\_to\_one}\\
+Another solution & \texttt{MDBudget.PriorityBoard.bonus\_count}\\
+Words and assignments & \texttt{Sharp.write\_ok, Sharp.read\_ok}\\
+Two distances & \texttt{Sharp.classification, Sharp.supplied\_ok}\\
+Frame & \texttt{Sharp.constant, Sharp.slope}\\
+Area and ratio & \texttt{Area.compile, Fraction.compare}\\
+Combining formulas & \texttt{Batch.result, Batch.supplied\_ok}\\
+Exact shifts & \texttt{Batch.Expansion.solved, Batch.padded\_exact}\\
+Exact thresholds & \texttt{Pair.fixed, Pair.quadratic}\\
+Exact percentages & \texttt{Tune.percentage, Tune.relative}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Table~\ref{mdx:examples} gives small inputs to the compiler of Proposition~\ref{mdn:compile}. A separate replay of each supplied word checks the exchanges and the final board. For the three satisfiable formulas we also replayed a strict word from each satisfying assignment. The formula compiler may allow multiple true literals as choices. The table therefore makes no assertion about the number of shortest solutions. The smallest side $1755$ is specific to this implementation.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Formula & $m$ & $r$ & $X$ & $n$ & $M$ & $d$\\
+\midrule
+Empty conjunction & 0 & 0 & 207 & 1755 & 72616 & 72616\\
+One empty clause & 1 & 0 & 302 & 2163 & 108090 & 108092\\
+$x$ & 1 & 1 & 668 & 3251 & 241652 & 241652\\
+$x\wedge\neg x$ & 2 & 2 & 1393 & 4747 & 508816 & 508818\\
+$x\vee\neg x$ & 1 & 2 & 1170 & 4339 & 427438 & 427438\\
+\bottomrule
+\end{tabular}
+\caption{Five executions of the formula compiler. The supplied word always has length $M+2$.}\label{mdx:examples}
+\end{table}
+
+For the parsimonious construction, \texttt{MDBudget.Named.issue} accepts a list of integer variable names and clauses of length at most three. It checks the input and produces a row-major board array with a solution. In the same namespace, \texttt{ordinary\_statement} and \texttt{known\_statement} prove the distance claims for the two output modes. The theorem \texttt{costed} verifies both directions of the assignment encoding and bounds the number of record operations.
+
+We separately replayed six instances with the extra clocks, including a contradiction and an unused variable. Two further instances supply a shortest solution. For the empty conjunction with zero or one declared variable they have respectively one and two other shortest solutions. These checks exercise the implementations. The bijection in Theorem~\ref{mdw:count} establishes completeness.
+
+\bibliography{references}
+\end{document}

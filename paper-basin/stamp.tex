@@ -1,0 +1,40 @@
+% 左图示意标记操作，右图示意另一个局面的位移分解。箭头从当前位置指向原位置。
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=19pt,y=-17pt,>=Stealth,font=\footnotesize]
+\begin{scope}
+  \foreach \c in {0,...,8}\draw[navy!23] (\c,0)--(\c,6);
+  \foreach \r in {0,...,6}\draw[navy!23] (0,\r)--(8,\r);
+  \foreach \x/\y in {0/0,6/2,2/4}
+    \filldraw[draw=lake!60,fill=lake!9] (\x,\y) rectangle ++(2,2);
+  \draw[lake,dashed,thick,->] (.5,.5)--(.5,2.5)--(6.35,2.5);
+  \draw[rust,very thick,->] (6.5,2.5)--(7.5,2.5)--(7.5,3.5)--(6.5,3.5)--(6.5,2.65);
+  \draw[navy,fill=white] (.24,.24) rectangle (.76,.76);
+  \node[navy] at (4,6.85) {\ifChinese 选取三个方格\else Marking three squares\fi};
+\end{scope}
+\begin{scope}[shift={(11.5,0)}]
+  \foreach \c in {0,...,8}\draw[navy!23] (\c,0)--(\c,6);
+  \foreach \r in {0,...,6}\draw[navy!23] (0,\r)--(8,\r);
+  \foreach \x/\y in {.5/.5,3.5/.5,3.5/2.5,5.5/2.5,5.5/5.5}
+    \fill[lake] (\x,\y) circle(2.15pt);
+  \draw[lake,thick,->] (.5,.5)--(3.29,.5);
+  \draw[lake,thick,->] (3.5,.5)--(3.5,2.3);
+  \draw[lake,thick,->] (3.5,2.5)--(5.29,2.5);
+  \draw[lake,thick,->] (5.5,2.5)--(5.5,5.29);
+  \foreach \x/\y in {1/3,6/0}
+  {
+     \begin{scope}[shift={(\x,\y)}]
+     \foreach \a/\b in {.5/.5,1.5/.5,.5/1.5}
+        \fill[rust] (\a,\b) circle(2.15pt);
+     \draw[rust,thick,->] (.5,.5)--(1.31,.5);
+     \draw[rust,thick,->] (1.5,.5)--(1.5,1.5)--(.69,1.5);
+     \draw[rust,thick,->] (.5,1.5)--(.5,.7);
+     \end{scope}
+  }
+  \node[navy] at (4,6.85) {\ifChinese 一条开链与两个闭环\else One open chain and two cycles\fi};
+\end{scope}
+\end{tikzpicture}
+\caption{\ifChinese 左图的虚线表示空格到达选中方格的路径，绕一圈后沿原路返回。右图为另一个例子，箭头从数字块的当前位置指向其原位置。折线的转角不计作新顶点。
+\else The dashed approach is undone after circling the square. The separate example on the right directs each edge from a tile's current cell to its original cell. Bends do not introduce vertices.\fi}
+\label{fig:stamp}
+\end{figure}

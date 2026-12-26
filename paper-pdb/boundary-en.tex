@@ -1,0 +1,61 @@
+\section{One boundary bit restores both moves}\label{sec:cut}
+
+Every projection already sees the exact position of the blank. So far we have allowed the price to read the identity class of the moving tile and its direction. We now give it one more argument. For a slide taking the blank from $u$ to $v$, set
+\[
+ \chi(u,v)=
+ \begin{cases}
+ 1 & \text{if exactly one of $u,v$ belongs to $Z$,}\\
+ 0 & \text{otherwise,}
+ \end{cases}
+\]
+where $Z$ is given by~\eqref{port:region}. This bit is a function of the two blank positions in the abstract transition. We keep the abstract states unchanged.
+
+\begin{theorem}\label{th:exact}
+For the same $S$ as in Theorem~\ref{th:budget}, use one singleton pattern for each numbered tile. There is a fixed zero-one cost partition depending only on the identity class and $\chi$ whose sum $H_Z$ equals $d$ on every shortest path from $S$ to $T$.
+\end{theorem}
+
+\heading{The price rule.}
+Distinguish the tile $p_0$ whose home is the cell $A$ of the lowest band's first tooth, local $(8,2)$. At $S$ it occupies the corresponding $C$, local $(9,3)$. Charge every slide with $\chi=1$ to the table for $p_0$, even when the sliding tile is anonymous there. If $\chi=0$, charge only the table for the sliding tile. Thus each real slide costs one in total. Projecting a solution gives admissibility, and prepending one slide gives consistency.
+
+The blank starts and ends outside $Z$. In the table for $p_0$, the tile must move while in $Z$, so the blank must enter $Z$ and leave it again. This costs at least two. To prove the theorem it remains to show that, even when crossings are free, the tile in \emph{each} singleton table must make at least its Manhattan displacement in noncrossing moves.
+
+\subsection{Tiles in the lower construction}
+
+Color the grid like a chessboard and reverse both colors in $Z$. A noncrossing move flips color, and a crossing preserves color. Every tile moved on the lower walk has both endpoints on the same side. If its displacement is one, the colors differ and at least one noncrossing move is necessary.
+
+A tile of displacement two passed through an intersection of $P,Q$ and then took an edge of $Q$. Its destination in $S$ has all four neighbors in $Z$. To check this, the intersections on $y=8j+3$ in the teeth are followed by a step right, to columns $7,\ldots,4k+5$ at the same height. The other intersections are on column 4 between successive bands. They lead to column 3 at height $8j+6$ or column 5 at height $8j+11$. In each case~\eqref{port:region} gives the four neighbors. Thus the first move of that tile from $S$ must be a noncrossing move. Its endpoint colors agree, so it needs at least two. This exhausts the nonzero lower displacements.
+
+\subsection{Tiles in the upper construction}
+
+Both endpoints of each tile moved in the upper construction have row at most $e$. A path might try to save cost by visiting the lower part. We rule this out by exhibiting a map that fixes the upper part, identifies the endpoints of every crossing, and moves by at most one grid step across any edge.
+
+Use actual row and column numbers $(r,c)$, both starting at 1. Map each cell to
+\[
+  \Phi(r,c)=\big(\min(r,e),\,c+\delta(r,c)\big),
+\]
+using the following offsets.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $c=1$ & $2\le c\le6$ & $7\le c\le4k+7$ & $c\ge4k+8$\\
+\midrule
+$r\le e$   & $0$ & $0$ & $0$ & $0$\\
+$r=e+1$   & $1$ & $0$ & $-1$ & $-1$\\
+$r\ge e+2$ & $1$ & $0$ & $-1$ & $-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across a horizontal edge the offset stays fixed or decreases by one as $c$ increases. Each horizontal crossing lies in a row $r\ge e+2$ and passes between consecutive column groups of the table, so it collapses to a point. All vertical edges at or below row $e$ have a common image row and an offset change of at most one. A vertical crossing that reaches row $e+1$ must have $2\le c\le4k+7$, where the last two rows of offsets agree. All deeper vertical crossings have identical offsets as well. This proves the stated properties of $\Phi$.
+
+The image of any tile path between upper endpoints must span their original Manhattan distance. Only noncrossing moves can contribute to that span. Thus the same lower bound holds in the upper part.
+
+\heading{Equality and verification.}
+Summing the singleton bounds and adding the two crossings in the distinguished table gives $H_Z(S)\ge M(S)+2=D$. Admissibility forces equality. For every $x$ on any shortest path, consistency gives
+\[
+ D=H_Z(S)\le\dist(S,x)+H_Z(x)\le\dist(S,x)+d(x)=D.
+\]
+This proves Theorem~\ref{th:exact}. With a supplied optimal solution the graph test accepts at its initial queue and the depth-first test cuts the root. Neither expands a state. This count excludes building and evaluating the tables. This completes Theorem~\ref{th:main}. It gives no tie-breaking guarantee for finding a solution with $H_Z$.\hfill\BlackBox
+
+Each singleton table has at most $n^2(n^2-1)$ entries, one for each ordered pair of distinct positions of the blank and tile. All prices are fixed by $n$ in this family. The separation concerns the arguments of the price function, even though the abstract states contain both positions throughout.

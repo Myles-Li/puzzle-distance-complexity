@@ -1,0 +1,31 @@
+% 五阶三循环示例的最短路区间。纵轴给出各层不同局面的数量。
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.57cm,y=0.127cm,font=\small]
+  \foreach \h in {5,10,15,20} {
+    \draw[navy!14] (-.52,\h)--(16.52,\h);
+    \node[left,navy!90,font=\footnotesize] at (-.55,\h) {\h};
+  }
+  \foreach \k/\h in {0/1,1/2,2/4,3/8,4/14,5/20,6/20,7/20,8/20,9/20,10/20,11/20,12/14,13/8,14/4,15/2,16/1} {
+    \ifnum\k=13
+      \fill[rust] (\k-.35,0) rectangle (\k+.35,\h);
+    \else
+      \ifnum\k>6
+        \ifnum\k<10
+          \fill[navy] (\k-.35,0) rectangle (\k+.35,\h);
+        \else
+          \fill[lake] (\k-.35,0) rectangle (\k+.35,\h);
+        \fi
+      \else
+        \fill[lake] (\k-.35,0) rectangle (\k+.35,\h);
+      \fi
+    \fi
+    \node[below,font=\footnotesize] at (\k,-.35) {\k};
+  }
+  \draw[navy] (-.52,0)--(16.52,0);
+  \node[rust,above,font=\footnotesize] at (13,8) {8};
+\end{tikzpicture}
+\caption{\ifChinese 五阶三循环示例的最短路区间。横轴表示到起点的距离，纵轴表示相应层中不同局面的数量。第 7 至 9 层对应空格转向过程中的三个中间位置，第 13 层的八个局面恰为所有最近的改进局面。
+\else The shortest-path interval for $n=5$. Each bar counts different boards at one distance from $Z$. Layers 7 through 9 are the three intermediate positions of the turn. The eight boards in layer 13 are the first improvements.\fi}
+\label{fig:atlas}
+\end{figure}

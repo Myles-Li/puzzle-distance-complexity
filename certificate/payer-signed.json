@@ -1,0 +1,16 @@
+{
+  "n": 3,
+  "scale": 37,
+  "patterns": 7,
+  "added_singletons": 8,
+  "abstract_states": 8649,
+  "negative_prices": 29,
+  "negative_entries": 1390,
+  "rejected_negative_cycles": 7,
+  "solvable": 181440,
+  "diameter": 31,
+  "dominates_strictly": 181439,
+  "min_gain": 0,
+  "max_gain": 641,
+  "tight_equal": 181440
+}

@@ -1,0 +1,839 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{pict2e}
+\newcommand{\PC}{\operatorname{pc}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\coNP}{\mathrm{coNP}}
+\newcommand{\DP}{\mathrm{DP}}
+\newcommand{\ThetaP}{\Theta_2^{\mathrm P}}
+\newcommand{\Func}{\mathrm{FP}^{\mathrm{NP}[O(\log N)]}}
+\newcommand{\numP}{\#\mathrm P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Unsat}{\operatorname{unsat}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\ind}[1]{\left[#1\right]}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\vnorm}[1]{\lVert#1\rVert_1}
+\hypersetup{pdftitle={The Complexity of Shortest Torus Puzzle Solutions},pdfauthor={}}
+\ShortHeadings{Shortest Torus Puzzle Solutions}{}
+\firstpageno{1}
+
+\begin{document}
+\title{The Complexity of Shortest Torus Puzzle Solutions}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+A move in the Torus Puzzle shifts one row or column of a square array of distinct tiles cyclically by one position. We determine the complexity of finding a shortest solution. For a simple graph on $m$ vertices of maximum degree at most $\Delta\ge 2$, we construct a puzzle of side $3m\Delta+1$ whose distance is exactly $(3\Delta-2)m+2p$, where $p$ is the minimum number of vertex-disjoint paths covering the graph. The distance threshold is NP-complete, exact equality is DP-complete, and optimality of a given solution is coNP-complete. Optimality remains hard when every proper contiguous subword is shortest and the entire word has at most two excess moves. Deciding whether a fixed first move can begin an optimal solution is complete for polynomial time with logarithmically many adaptive NP queries. We also prove a constant inapproximability bound and characterize all shortest words on a family of instances. Their exact multiplicities give counting hardness even with a supplied optimum. The board constructions, reduction inequalities, query transformations and counting identities are formalized in Lean.
+\end{abstract}
+\begin{keywords}
+Torus Puzzle, Loopover, path cover, shortest words, counting
+\end{keywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+A row shift can move many tiles in the right direction at once. A column shift can change which tiles will benefit from the next row shift. This interaction makes a shortest sequence difficult to certify from its individual moves. For example, we will construct a solution such that deleting either its first move or its last leaves a shortest path, yet deciding whether the full solution is shortest encodes the complement of Boolean satisfiability.
+
+The Torus Puzzle, also known as Loopover, has distinct tiles. We study the \emph{push number}, which charges one unit for shifting any one line by one position, in either direction. The problem is to sort a given array to a fixed target. \citet[Section~4, p.~11:19]{CL2026} asked whether the shortest sequence can be found in polynomial time, both for unit shifts and for shifts of arbitrary amplitude. We resolve the unit-shift question on square boards. The input board carries the information in our reductions. Our results give no comparable hardness conclusion for a worst-case distance question in which the input consists only of a side length and a budget.
+
+\subsection{The main idea}
+
+Assign a binary vector to each vertex of a graph. The vector records the incident edges and enough private coordinates to bring its weight to a common value. The distance between two different vectors then records whether the vertices are adjacent. We use the accumulated vertical displacements of the columns to visit these vectors. A right shift at the correct displacement carries out a prescribed cycle of tiles. Visiting all vectors and returning to zero builds the target permutation.
+
+The difficulty is to read a visit order from an arbitrary solution. The displacements may leave the binary cube, and the solver may use unrelated row shifts. We recover signed displacements by following tiles that escape all moves in one direction. We then isolate one row per vertex whenever possible. A row that is isolated forces the correct offsets in all columns with few vertical moves, at the same instant. For the remaining columns we use sparsity of the binary vectors. Every vertex for which isolation fails consumes enough extra horizontal moves to pay for inserting that vertex into the decoded order. This gives an inequality for every word, including words that are far from optimal.
+
+\subsection{Related work}
+
+\citet[Sections~2--4]{Amano2012} studied reachability, local permutations and a metric in which an arbitrary nonzero cyclic shift of a line costs one move. Their Theorem~2 proves NP-hardness for the black-and-white variant under this latter metric. The freedom to rematch tiles of one color and the cost of a long shift both affect the optimization problem. For distinct tiles and unit shifts, \citet[Theorem~12]{CL2026} gave an $O(ab\log\max\{a,b\})$ construction for reachable $a$ by $b$ boards. A polynomial upper bound suffices for our complexity upper bounds.
+
+The closest precedent for the forward construction is the use of binary vectors and cancellations between consecutive conjugations in the hardness proofs for the Rubik's Square and the Rubik's Cube \citep[Sections~3--4]{DER2018}. The present proof has to control cyclic shifts with unbounded intermediate offsets and arbitrary interference between lines. It yields an exact affine function of an optimization value and a decoding algorithm with a cost guarantee.
+
+For optimization complexity we use the metric-reduction perspective of \citet{Krentel1988}. Our comparison of two lists of formulas is related to the use of ordered NP instances in \citet[Theorem~5.2]{Wagner1987}. We give a direct transformation of an adaptive query tree. It applies to arbitrary leaf labels and also to a prescribed opening move. The starting decision problem is satisfiability of CNF formulas with at most three literals per clause \citep{Karp1972}. We state the separate approximation and counting inputs when we use them.
+
+\section{Model and complexity statements}
+\label{sec:model}
+
+Write $[n]=\{0,\ldots,n-1\}$. Each tile is named by its home cell $p\in[n]^2$. A board $P$ is a permutation sending a tile name to its current cell. An array listing the tile in each cell represents the inverse permutation. We write $H_r^+$ and $H_r^-$ for the right and left unit shifts of row $r$, and $V_c^+$ and $V_c^-$ for the down and up unit shifts of column $c$. Indices supplied to a move must lie in $[n]$. The shifted coordinates are taken modulo $n$.
+
+A \emph{word} is a sequence of moves in chronological order. We distinguish different sequences even when they induce the same permutation. Its inverse is obtained by reversing the sequence and changing all signs. A word \emph{generates} $P$ if it produces $P$ from the identity, and \emph{solves} $P$ if it restores the identity from $P$. Inversion exchanges these two sets of words and preserves length. Let $d(P)$ be the length of a shortest solution, or infinity if $P$ is unreachable. Write $sP$ for the result of applying one move $s$ to $P$. A move is \emph{admissible} at a reachable board when some shortest solution starts with it, equivalently
+\begin{equation}
+ d(sP)+1=d(P).
+ \label{eq:opening}
+\end{equation}
+Two words are equivalent if they act identically on all cells. A word is \emph{geodesic} if it is shortest in its equivalence class. Distinctness of the tiles makes this equivalent to being a shortest path between its endpoints from any starting board.
+
+The input length $N$ counts all bits of the explicit board, together with any additional data such as a binary threshold or a word. We use polynomial-time many-one reductions for decisions. A metric reduction of a function $f$ to $g$ computes $f(x)=h(x,g(b(x)))$ with $b,h$ polynomial-time computable. We write $\ThetaP=\mathrm P^{\mathrm{NP}[O(\log N)]}$ for polynomial time with logarithmically many adaptive NP queries. The corresponding function class $\Func$ allows polynomial-length outputs. The class $\DP$ consists of intersections of an NP language with a coNP language. Decision problems below reject unreachable inputs. The distance function may return a distinguished symbol for infinity.
+
+\begin{theorem}\label{thm:menu}
+The following decision problems on square boards are complete for the indicated classes. All the hardness reductions produce reachable boards.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Question & Class \\
+\midrule
+Is $d(P)\le k$? & $\NP$\\
+Is a given solution shortest? & $\coNP$\\
+Is $d(P)=k$? & $\DP$\\
+Can $V_0^+$ start a shortest solution? & $\ThetaP$\\
+Is $d(sP)<d(P)$ for a given move $s$? & $\ThetaP$\\
+Is the second least significant bit of $d(P)$ equal to one? & $\ThetaP$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Computing $d(P)$ is complete for $\Func$ under metric reductions. Optimality remains coNP-hard if every proper contiguous subword is geodesic and the excess length belongs to $\{0,2\}$. Given two down moves in different columns, deciding which is admissible remains $\ThetaP$-hard under the promise that exactly one is. The bit problem remains hard on odd boards of even distance.
+\end{theorem}
+
+The opening and adjacent-board decisions are closely related by~\eqref{eq:opening}. For the hardness instances we obtain a stronger property, namely that the adjacent distances differ by exactly one. Sections~\ref{sec:formula}--\ref{sec:oracle} prove the lower bounds. We begin with the upper bounds.
+
+\begin{lemma}\label{lem:diameter}
+Every reachable board has a solution of length $O(n^3)$. On odd boards the reachable permutations are exactly the even ones. On even boards every permutation is reachable.
+\end{lemma}
+\begin{proof}
+For $n\ge2$, the commutator of a row shift and a column shift implements a three-cycle at their intersection and two chosen orthogonal neighbors. Indeed, the two lines intersect only at the center, so the four moves cancel on all other cells except the two neighbors entering the center under the chosen shifts. Changing the signs chooses the neighbors, and inversion gives the other orientation. This also follows from the local rotation in \citet[Section~2]{Amano2012}.
+
+Two transpositions of grid edges sharing a vertex either cancel, give such a three-cycle, or use collinear edges. In the last case insert two copies of a transposition on a perpendicular edge at the common vertex. The result is a product of two available three-cycles. An arbitrary transposition of cells can be written along a simple grid path between them by advancing along the path and returning along all edges except the last. Both ends of this word use the first edge of the path. Thus two arbitrary transpositions sharing a cell can be expanded starting both paths there. The resulting even-length word of edge transpositions has consecutive edges incident, so pairing the letters costs $O(n)$ unit moves. For two disjoint transpositions insert two copies of a transposition joining one endpoint of each and apply the same argument twice.
+
+An even permutation is the product of at most $n^2-1$ transpositions, an even number. If $n$ is even a single row shift is odd, so one additional move handles odd permutations. For odd $n$ every generator is even. The case $n=1$ is immediate.
+\end{proof}
+
+A solution of polynomial length witnesses the threshold problem, irrespective of the encoding of $k$. For optimality we can test the supplied word and use a shorter word as a witness of failure. Intersecting a threshold test with the complement of the preceding threshold gives equality, taking the threshold at $-1$ to be false. Binary search up to a polynomial bound takes $O(\log N)$ queries. It gives the distance and its bits, and can be run twice to test~\eqref{eq:opening}. These algorithms also give the corresponding upper bounds on the promise domains.
+
+\section{An exact reduction from path cover}
+\label{sec:distance}
+
+Let $G=(V,E)$ be a finite simple undirected graph, with an ordered vertex list of size $m$. A path cover is a partition of $V$ into simple paths. Singletons are allowed. Denote the minimum number of paths by $\PC(G)$. For a nonempty list $\pi$ of distinct vertices put
+\[
+ p_G(\pi)=1+\sum_{i=1}^{|\pi|-1}
+       \ind{\{\pi_i,\pi_{i+1}\}\notin E},
+ \qquad p_G(\varnothing)=0.
+\]
+Call a permutation of $V$ an \emph{order}. Cutting an order at its nonedges gives a cover of size $p_G(\pi)$. Conversely, listing the paths of any cover one after another gives an order with at most that many pieces. Thus $\PC(G)=\min_\pi p_G(\pi)$ over all orders.
+
+\begin{theorem}[Exact reduction]\label{thm:distance}
+Let $\Delta\ge2$ be an integer at least the maximum degree of $G$. Set $M=m\Delta$. For any $n\ge3M+1$ we construct a reachable board $P_G$ of side $n$ with the following properties. An order $\pi$ gives a solution of length
+\begin{equation}
+ C(p_G(\pi)),\qquad C(p)=(3\Delta-2)m+2p .
+ \label{eq:charge}
+\end{equation}
+Conversely, any solution $w$ gives an order $\pi$ with $C(p_G(\pi))\le |w|$. In particular,
+\begin{equation}
+ d(P_G)=(3\Delta-2)m+2\PC(G).
+ \label{eq:distance}
+\end{equation}
+Both algorithms run in time polynomial in the explicit board size and the input lengths.
+\end{theorem}
+
+\subsection{The cycles of the target board}
+\label{sec:cycles}
+
+Use one column per edge, setting a bit for each of the two incident vertices. Give vertex $u$ another $\Delta-\deg(u)$ private columns on which only its own bit is set. Store these columns first, in positions $0,\ldots,D-1$ where $D=M-|E|$, and pad with zero columns. Write $x_u\in\{0,1\}^n$ for the resulting vector. Its weight is $\Delta$, each column is used by at most two vertices, and for $u\ne v$,
+\begin{equation}
+ \vnorm{x_u-x_v}=2\Delta-2\ind{\{u,v\}\in E}.
+ \label{eq:hamming}
+\end{equation}
+Indeed the edge $uv$, if present, is their only possible shared coordinate.
+
+Mark the $M$ rows in $R=\{0,3,\ldots,3(M-1)\}$ and give consecutive groups of $\Delta$ marked rows to the vertices in input order. Let $\rho(r)$ denote the owner of row $r$. For every $r\in R$ form one directed cycle of length $n$,
+\begin{equation}
+ L_r(c)=(r-x_{\rho(r)}(c),c),\qquad
+ P_G(L_r(c))=L_r(c+1).
+ \label{eq:cycles}
+\end{equation}
+All other cells are fixed. The bands $\{r-1,r\}$ are disjoint even across the cyclic boundary, so these instructions define a permutation. Every moved tile changes its column by one. When $m=0$ the board is the identity and the theorem follows at once. In the rest of the proof $M\ge2$ and $n\ge7$.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Marked row, owner & $c=0$ & $c=1$ & $c=2$ & $3\le c\le12$\\
+\midrule
+$0,\ a$ & 12 & 12 & 0 & 0\\
+$3,\ a$ & 2 & 2 & 3 & 3\\
+$6,\ b$ & 5 & 6 & 5 & 6\\
+$9,\ b$ & 8 & 9 & 8 & 9\\
+\bottomrule
+\end{tabular}
+\caption{The graph consisting of one edge $ab$, with $\Delta=2$ and $n=13$. Each entry is the row coordinate of the cycle in~\eqref{eq:cycles} at the indicated column. The first cycle starts $(12,0),(12,1),(0,2)$ and closes from $(0,12)$ to $(12,0)$.}
+\label{tab:cycles}
+\end{table}
+
+\subsection{Generating a board from an order}
+
+It is convenient to generate the board first and then invert the word. Let $y_t(c)$ denote the number of down moves minus up moves in column $c$ before time $t$, as an integer. At time $t$ identify the physical cell $(i+y_t(c),c)$ with the moving coordinate $(i,c)$. A vertical move changes only this identification. A right shift of row $r$ maps
+\[
+ (r-y_t(c),c)\ \longmapsto\ (r-y_t(c+1),c+1)
+\]
+in moving coordinates. When $y_t=x_{\rho(r)}$ this is precisely the cycle $L_r$.
+
+Follow $0,x_{\pi_1},\ldots,x_{\pi_m},0$ in the displacement vector, changing each differing column once between consecutive vectors. At $x_u$ shift each marked row owned by $u$ once to the right. The horizontal actions in the moving coordinates are the disjoint prescribed cycles. Since the displacement returns to zero, the resulting physical permutation is $P_G$. There are $M$ horizontal moves. By~\eqref{eq:hamming} the number of vertical moves is
+\[
+ 2\Delta+(m-1)(2\Delta-2)+2(p_G(\pi)-1)
+   =(2\Delta-2)m+2p_G(\pi).
+\]
+This proves the first direction of Theorem~\ref{thm:distance}. In Table~\ref{tab:cycles} the nonzero portions of the vectors are $110$ and $101$. One generating word is
+\[
+ V_1^+V_0^+\ H_0^+H_3^+\ V_2^+V_1^-\ H_6^+H_9^+\ V_2^-V_0^- .
+\]
+It has length ten. Its inverse is a solution.
+
+\subsection{Recovering signed displacements}
+
+Invert an arbitrary solution and denote the generating word by $w$. If $|w|\ge3M$, return the input order, since $C(p_G(\pi))\le3M$ for every order. Otherwise $|w|+1<n$. Let $h$ and $v$ be its numbers of horizontal and vertical moves.
+
+\begin{lemma}[Net displacement]\label{lem:net}
+If $|w|+1<n$, each column has signed net displacement zero. Each marked row has signed net displacement $+1$ and every other row has zero. All equalities hold over the integers. They still hold when $|w|=n-1$ and $M\ge2$.
+\end{lemma}
+\begin{proof}
+Consider the tiles starting in one column. Until a tile encounters its first horizontal move, it stays in that column. Each horizontal move can therefore be the first such move for at most one of them. At least $n-h$ tiles from the column never move horizontally. Since the target changes the column of every nonfixed tile, all these tiles are fixed. At least one exists, forcing net displacement zero modulo $n$ and hence zero over the integers since $v<n$. The column contains $M$ nonfixed tiles, so $h\ge M$.
+
+By the same argument with the roles interchanged, at least $n-v$ tiles of any initial row never move vertically. Since $n-v>h\ge M\ge D$, one starts in a zero column. There its required horizontal displacement is $1$ for a marked row and $0$ otherwise. This gives the claimed net values modulo $n$. If $|w|+1<n$ no other integer representative is possible. In the boundary case $|w|=n-1$, each marked row requires at least one horizontal move, and there are at least two marked rows. Consequently no one marked row can use $n-1$ moves to realize $1-n$. Zero residues also lift uniquely.
+\end{proof}
+
+\subsection{Isolating the time of a visit}
+
+By Lemma~\ref{lem:net}, the total number $b$ of left shifts satisfies $h=M+2b$. Call a marked row $r$ \emph{clean} if there is no left shift on any of $r-1,r,r+1$. Within these three rows the only horizontal move is then the unique right shift of $r$. The three-row neighborhoods are pairwise disjoint. For each vertex with at least one clean row, choose one such row. Reading their unique right shifts chronologically gives a list $\sigma$ of distinct vertices. Each of the $z=m-|\sigma|$ missing vertices has $\Delta$ nonclean rows. Hence
+\begin{equation}
+ b\ge\Delta z .
+ \label{eq:dirty}
+\end{equation}
+
+\begin{lemma}[Simultaneous recovery]\label{lem:lock}
+Let $v_c$ be the number of vertical moves in column $c$. Under the hypotheses of Lemma~\ref{lem:net}, if $r$ is clean and its right shift is at time $t_r$, then
+\[
+  y_{t_r}(c)=x_{\rho(r)}(c)\quad\text{for every }c\text{ with }v_c\le3 .
+\]
+\end{lemma}
+\begin{proof}
+The displacement of column $c$ starts and ends at zero. Since $v_c\le3$ it is either constant or makes one unit excursion. Its values at any two times differ by at most one. Consider the single moving coordinate
+\[
+       (r-y_{t_r}(c),c).
+\]
+At any time its physical row is within one of $r$. The only horizontal move touching this coordinate is the shift at $t_r$. That shift replaces the tile there by a different one. Vertical moves never change which tile occupies a given moving coordinate. As the final displacement is zero, this coordinate must be a nonfixed cell of $P_G$.
+
+If it belongs to cycle $L_s$, then $r-y_{t_r}(c)\equiv s-x_{\rho(s)}(c)\pmod n$. The cyclic distance of $r$ and $s$ is at most two. The spacing of the marked rows forces $s=r$. Now $y_{t_r}(c)\in\{-1,0,1\}$, $x_{\rho(r)}(c)\in\{0,1\}$ and $n\ge7$, so the two values agree over the integers.
+\end{proof}
+
+The time $t_r$ in this lemma is chosen once for the row. Choosing a different time for each column would not give one common order $\sigma$.
+
+\subsection{Completing the decoder}
+
+For any list $\sigma$ of vertices, let $T_c(\sigma)$ be the total variation of
+\[
+ 0,\ x_{\sigma_1}(c),\ldots,x_{\sigma_{|\sigma|}}(c),\ 0,
+ \qquad T(\sigma)=\sum_{c=0}^{n-1}T_c(\sigma).
+\]
+The empty list has variation zero. If $v_c\le3$, Lemma~\ref{lem:lock} reads these values as a subsequence of the actual displacement history. Hence $T_c(\sigma)\le v_c$. If $v_c\ge4$, at most two entries of the list are one because no vertex of $\sigma$ repeats. This gives the same conclusion directly. Thus
+\begin{equation}
+ T_c(\sigma)\le v_c \quad\text{for every }c,\qquad T(\sigma)\le v.
+ \label{eq:variation}
+\end{equation}
+
+Append the missing vertices to $\sigma$ in input order to obtain $\pi$. Each insertion before the final zero adds at most $2\Delta$ by the triangle inequality. Combining~\eqref{eq:dirty} and~\eqref{eq:variation} yields
+\begin{equation}
+ C(p_G(\pi))=M+T(\pi)
+ \le M+T(\sigma)+2\Delta z
+ \le M+v+2b=|w|.
+ \label{eq:decode}
+\end{equation}
+This proves the converse and the distance formula. To implement decoding, mark the neighborhoods hit by left shifts, select representatives and scan the right shifts once. The forward algorithm writes cycles cell by cell and compares consecutive vectors coordinate by coordinate. All loops are polynomial in the explicit data, proving Theorem~\ref{thm:distance}.
+
+\subsection{A gap for estimating distance}
+
+The next result applies even when the algorithm need only estimate the distance. We use the gap in the proof of \citet[Theorem~5.1, p.~663]{KS2015} for the symmetric $(1,2)$ traveling salesman problem. Here every pairwise cost is one or two, and the graph $G$ of cost-one edges has maximum degree at most three. For every fixed rational $1<\rho<673/672$ it is NP-hard to distinguish an optimum tour cost $\tau\le T$ from $\tau>\rho T$. Indeed the cited proof gives two thresholds with ratio arbitrarily close to $673/672$. Taking their ratio strictly above $\rho$ and rounding the lower threshold down gives the stated form.
+
+\begin{corollary}\label{cor:approx}
+For each fixed $0\le\epsilon<1/2352$, it is NP-hard on reachable boards to distinguish
+\[
+             d(P)\le k\qquad\text{from}\qquad d(P)>(1+\epsilon)k
+\]
+even when $7n/9\le k<n$. Unless $\mathrm P=\NP$, no polynomial-time algorithm always returns an estimate in $[d(P),(1+\epsilon)d(P)]$, or a solution within that factor. The same exclusion holds for estimates with absolute error at most $\alpha n$ for any fixed $0\le\alpha<1/6048$.
+\end{corollary}
+\begin{proof}
+Write $\tau=m+j$ on an instance with $m\ge3$ vertices. Cutting all cost-two edges of an optimum tour, or one arbitrary edge if $j=0$, gives $\PC(G)\le\max(1,j)$. Connecting a cover cyclically uses at most one cost-two edge per path, so in fact $\PC(G)=\max(1,j)$. Taking $\Delta=3$ and $n=9m+1$ in Theorem~\ref{thm:distance} gives
+\begin{equation}
+        5m+2\tau \ \le\ d(P_G)\ \le\ 5m+2\tau+2.
+        \label{eq:tour}
+\end{equation}
+Moreover closing the order decoded from any solution $w$ gives a tour of cost at most $m+p_G(\pi)\le(|w|-5m)/2$.
+
+Choose integers $a,b$ with $b>0$ and $\epsilon<a/b<1/2352$. Set
+\[
+    R=672,\qquad \rho=1+\frac{7a}{2b}+\frac{1}{4Rb}.
+\]
+Since $2352a<b$, this is strictly less than $673/672$. Use the cited gap for this fixed $\rho$. It suffices to consider $m\le T<2m$ and $m\ge4R(a+b)$. The other cases follow from $m\le\tau\le2m$ or are of bounded size and can be solved directly. For these cases one can output Table~\ref{tab:cycles} with $k=11$ for a yes answer. For a no answer use the same $13$ by $13$ construction with the edge removed and $k=11$, which has distance twelve by~\eqref{eq:distance}.
+
+Put $k=5m+2T+2$, which satisfies $7n/9\le k<n$. The yes case follows from~\eqref{eq:tour}. Conversely, if $d(P_G)\le(1+a/b)k$, then
+\[
+ \frac{\tau}{T}
+ \le\frac{(1+a/b)(5m+2T+2)-5m}{2T}
+ \le 1+\frac{7a}{2b}+\frac{1+a/b}{m}\le \rho .
+\]
+Thus $\tau>\rho T$ forces $d(P_G)>(1+a/b)k$. The resulting strict gap rules out the claimed one-sided estimates by comparison with $(1+a/b)k$. Feasible solution lengths give such estimates. For absolute error, choose a rational $\eta$ with $18\alpha/7<\eta<1/2352$ and apply the gap for $\eta$. The two intervals of possible estimates are separated by $(1+\eta/2)k$ because $\alpha n<\eta k/2$.
+\end{proof}
+
+\section{All shortest words and their multiplicities}
+\label{sec:count}
+
+The decoder used one representative row per vertex when available. To count words we need to recover the displacement at \emph{every} horizontal move, including on columns that cost four moves. A private coordinate at each vertex will suffice.
+
+\begin{theorem}[Normal form]\label{thm:normal}
+Suppose $m\ge2$, $\deg(u)<\Delta$ for all vertices, and $n\ge3m\Delta+1$. The shortest generating words for $P_G$ are exactly the words obtained as follows.
+\begin{enumerate}
+\item Choose an order $\pi$ with $p_G(\pi)=\PC(G)$ and visit the displacements
+$0,x_{\pi_1},\ldots,x_{\pi_m},0$ in this order.
+\item Between successive displacements change each differing coordinate once, in any order.
+\item At $x_u$ shift the $\Delta$ rows of $u$ to the right once each, in any order.
+\end{enumerate}
+Every such word determines its order and all the local permutations uniquely. Inversion gives all shortest solutions.
+\end{theorem}
+
+\begin{proof}
+Sufficiency is Theorem~\ref{thm:distance}. For necessity let $w$ be a shortest generating word. We have $|w|\le3M\le n-1$. Lemma~\ref{lem:net} includes the boundary case, so the representative-row argument and~\eqref{eq:decode} apply even at length $3M$.
+
+\paragraph{No vertex is missing.}
+Use $\sigma,z,\pi$ for the representative list, number missing, and completed order. The inequalities
+\[
+ |w|=M+2b+v\ \ge\ M+2\Delta z+\sum_c T_c(\sigma)
+ \ \ge\ C(p_G(\pi))\ \ge\ d(P_G)=|w|
+\]
+are all equalities. In particular $b=\Delta z$ and, by~\eqref{eq:variation}, $v_c=T_c(\sigma)$ for each column.
+
+If $u$ were missing, one of its private columns $c$ would have $v_c=0$. Take any marked row $r$ owned by $u$. If row $r$ had no left shift, its unique right shift would replace the tile in $(r,c)$ exactly once. That cell is fixed by the target, a contradiction. Moreover $(r-1,c)$ belongs to $L_r$ and the tile there must change its column. Because column $c$ never moves, the first horizontal move of this tile must occur in row $r-1$. This row has net displacement zero, so it also has a left shift. We have found two left shifts in one of the $\Delta z$ disjoint neighborhoods that each require at least one, contradicting equality.
+
+Consequently $z=b=0$. The horizontal moves are precisely one right shift of each marked row. Also $v_c=T_c(\sigma)\le4$ for each column, and every private column costs exactly two.
+
+\paragraph{Reading a four-move column.}
+Fix $c$. Its closed displacement history has total variation at most four, hence any two readings differ by at most two. At the shift of row $r$, say at time $t$, consider the moving coordinate $(r-y_t(c),c)$. Its physical row is always within cyclic distance two of $r$. No horizontal move except this one can touch it. It is therefore a nonfixed coordinate, belonging to some $L_s$. As in Lemma~\ref{lem:lock},
+\[
+ r-y_t(c)\equiv s-x_{\rho(s)}(c)\pmod n .
+\]
+The two integers $s-r$ and $x_{\rho(s)}(c)-y_t(c)$ lie respectively in $[-3(M-1),3(M-1)]$ and $[-2,3]$. Their difference has absolute value less than $n$, and the former is a multiple of three. Thus either $s=r$ and the reading is correct, or
+\[
+ s=r+3,\qquad x_{\rho(s)}(c)=1,\qquad y_t(c)=-2 .
+\]
+In the second case take the largest numbered marked row whose bit in column $c$ is one. It cannot use a larger such row, so the reading at its own shift must be $+1$. A single column cannot have readings $-2$ and $+1$. This excludes the second case and proves exact recovery in every column.
+
+\paragraph{Recovering the blocks.}
+Read off the owners of all horizontal moves and compress each run of equal owners to one occurrence. If $u$ appeared twice after compression, a private column of $u$ would have to visit $0,1,0,1,0$ in this order, exceeding its two moves. Thus the compressed list is an order. All its displacement vectors are forced, so the vertical cost is at least the sum of the Hamming distances between successive required vectors, including the endpoints at zero. Adding $M$ gives exactly the lower bound~\eqref{eq:charge} for that order. Optimality forces the order to minimize $p_G$ and each vertical interval to be shortest. Equal readings allow no intervening vertical move. Every differing coordinate is changed once in its required direction. The types and row indices of the moves recover the entire decomposition.
+\end{proof}
+
+Let $E_*(G)$ consist of the vertices that can start an order attaining $\PC(G)$. Reversing an order preserves its cost. Theorem~\ref{thm:normal} therefore gives the full set of admissible opening moves,
+\begin{equation}
+ \{V_c^+:\ \exists u\in E_*(G),\ x_u(c)=1\}.
+ \label{eq:allfirst}
+\end{equation}
+Indeed the last vertex of a generating word may be any vertex of $E_*(G)$, and any column of its support may be changed last. This includes shared columns. We will later need a version requiring only the queried vertex to have a private coordinate.
+
+\begin{corollary}\label{cor:count}
+Under the hypotheses of Theorem~\ref{thm:normal}, write $p=\PC(G)$ and let $A(G)$ count the orders attaining $p$, with reversals counted separately. The number of shortest solutions is
+\begin{align}
+ \#\OPT(P_G)&=A(G)\,F(m,\Delta,p),\label{eq:mult}\\
+ F(m,\Delta,p)&=(\Delta!)^{m+2}
+     \big((2\Delta-2)!\big)^{m-p}
+     \big((2\Delta)!\big)^{p-1}.\notag
+\end{align}
+\end{corollary}
+\begin{proof}
+Each of the $m$ horizontal blocks and the initial and final vertical blocks admits $\Delta!$ permutations. An optimum order has $m-p$ consecutive edges and $p-1$ consecutive nonedges. Their vertical blocks have the lengths in~\eqref{eq:hamming}. All choices are independent and recoverable.
+\end{proof}
+
+For Table~\ref{tab:cycles}, $A(G)=2$ and $F=32$. Of the 64 shortest solutions, 32 start with $V_0^+$, 16 with $V_1^+$ and 16 with $V_2^+$. The shared column is available for either endpoint. A private column determines just one endpoint.
+
+\subsection{Counting with a supplied optimum}
+
+\begin{theorem}\label{thm:count}
+Given a board and $0\le k\le n$, counting the solving words of length at most $k$ is $\numP$-complete under polynomial-time metric reductions. Counting all shortest solutions remains $\numP$-hard when one shortest solution of length $k\le n$ is supplied. On this promise the latter count agrees with a $\numP$ function.
+\end{theorem}
+\begin{proof}
+For membership, use one witness per word. Encode the length and, for each action, the axis, sign and line number. Use fixed widths, zero padding and a check rejecting malformed encodings. Since $k\le n$, the witness and its direct simulation have polynomial size. On the promise, the count up to the supplied length is exactly the shortest-word count.
+
+We use the ASP-completeness of undirected Hamiltonian cycles in grid graphs of maximum degree three \citep[Theorem~18]{Grid2024}. In particular, an arbitrary polynomially balanced polynomial-time witness relation reduces to these cycles with a polynomial-time bijection on solutions. A cycle is counted as an undirected edge set.
+
+When the graph is nonempty, choose the lowest vertex in the leftmost occupied column. It has at most two neighbors. If the vertex is absent or has fewer than two neighbors there is no cycle, so take $H$ to be two isolated vertices $a,b$. Otherwise label the two neighbors $a,b$ in a fixed order and delete the chosen vertex to obtain $H$. The source cycles are in bijection with Hamiltonian orders in $H$ starting at $a$ and ending at $b$. Both endpoints have degree at most two in $H$. Add two new leaves, one at $a$ and one at $b$, to form $G$. Its maximum degree is still at most three. Every Hamiltonian path must have the two new leaves as endpoints. Thus if the source has $B$ cycles, the number of Hamiltonian orders of $G$ is $2B$, accounting for the two directions.
+
+Write $m=|V(G)|$ and use $\Delta=4$, $n=12m+1$, $k=10m+2$. If $B=0$, no word meets the threshold by Theorem~\ref{thm:distance}. If $B>0$, the threshold equals the optimum. In either case the number of words up to $k$ is
+\[
+     2B\,F(m,4,1)=2B\,(4!)^{m+2}(6!)^{m-1}.
+\]
+A single call followed by division by $2F(m,4,1)$ recovers $B$. The divisor has $O(m)$ bits. Its presence is essential because distinct move orders are counted separately.
+
+To supply a known optimum, first add one distinguished witness to the original relation. For example, prefix the original witnesses by a one and use one all-zero string of a prescribed length as the distinguished witness. The bijection supplies a known cycle, and hence an order giving a solution of length exactly $k$. After division subtract one. This argument uses the promise only to identify the shortest-word count with the bounded count.
+\end{proof}
+
+We make no claim of $\numP$ membership for counting all shortest solutions from a board alone. The membership argument for bounded words also depends on a polynomial bound on the permitted word length.
+
+\section{A formula graph with a known two-path cover}
+\label{sec:formula}
+
+We next construct a graph of maximum degree four, with path cover number one or two as determined by a formula. The construction has three useful features. Its size is linear in the number of clauses, an explicit order with exactly two pieces is always known, and the ends of one of its paths can be changed in a controlled way. The last feature will give the stronger promise on a proposed solution.
+
+\subsection{One distinguished clause}
+
+Let $F$ be a list of $\ell$ clauses of at most three literals each. Variables have integer names. We allow repeated literals, both signs of a variable in one clause, the empty clause and the empty formula. Let $w$ be the total number of literal occurrences. Number the occurrences from zero, and give a variable the index of its first occurrence. Retain all $w$ indices, including any unused ones.
+
+In clause $j$, let $A_j$ be the first literal and $B_j$ the disjunction of the rest. Use the false empty disjunction for any empty part. Introduce fresh variables $y_j$ and a last variable $t$. Replace $F$ by
+\begin{equation}
+ (t\lor y_j\lor A_j),\quad (\neg y_j\lor B_j)
+   \quad(0\le j<\ell),\qquad C_*=(\neg t).
+ \label{eq:guard}
+\end{equation}
+Number all the left clauses first, then the right clauses and finally $C_*$. Write $q=w+\ell+1$ for the number of indices and $L=2\ell+1$ for the number of clauses.
+
+The distinguished clause forces $t$ false. The remaining pair for each $j$ then implies $A_j\lor B_j$. Conversely, a satisfying assignment of $F$ extends by taking $t$ false and $y_j=\neg A_j$. An explicit assignment satisfying everything except $C_*$ takes $t$ true and all other variables false. It uses $t$ as the witness for every left clause and $\neg y_j$ for every right clause.
+
+\subsection{A sparse directed graph}
+
+For each variable $i$, list the indices of clauses in which it occurs, in decreasing order and without repetitions. Each entry is called a site. Write $s_i$ for the length of this list and $S=\sum_i s_i$. For each variable use a bidirected chain
+\[
+ L_i,\ G_{i,0},\ A_{i,0},\ B_{i,0},\ G_{i,1},\ \ldots,\
+ A_{i,s_i-1},\ B_{i,s_i-1},\ G_{i,s_i},\ U_i .
+\]
+The chain for $s_i=0$ consists of $L_i,G_{i,0},U_i$. Here $A_{i,k}, B_{i,k}$ denote vertices, distinguished by their double subscripts from the two formula parts. Use connectors $K_0,\ldots,K_q$ with arcs from $K_i$ to both $L_i,U_i$ and from both to $K_{i+1}$. Use a vertex $C_j$ for each clause. At site $(i,k)$ for clause $j$, add the detour
+\[
+ A_{i,k}\longrightarrow C_j\longrightarrow B_{i,k}
+\]
+for a positive literal and the reverse detour for a negative literal. Add both when both signs occur, keeping the direct chain arcs in every case. Figure~\ref{fig:site} illustrates the local construction. Every indegree and outdegree is at most three. Each clause has at most three distinct signed literals, and each contributes only one arc in and one arc out at its clause vertex.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,66)
+\put(11,10){\makebox(0,0){$\cdots$}}
+\put(32,10){\makebox(0,0){$\leftrightarrow$}}
+\put(60,10){\makebox(0,0){$G_{i,k}$}}
+\put(93,10){\makebox(0,0){$\longleftrightarrow$}}
+\put(125,10){\makebox(0,0){$A_{i,k}$}}
+\put(165,10){\makebox(0,0){$\longleftrightarrow$}}
+\put(205,10){\makebox(0,0){$B_{i,k}$}}
+\put(237,10){\makebox(0,0){$\longleftrightarrow$}}
+\put(273,10){\makebox(0,0){$G_{i,k+1}$}}
+\put(306,10){\makebox(0,0){$\leftrightarrow$}}
+\put(325,10){\makebox(0,0){$\cdots$}}
+\put(165,54){\makebox(0,0){$C_j$}}
+\put(131,20){\vector(1,1){26}}
+\put(173,46){\vector(1,-1){26}}
+\end{picture}
+\caption{One positive occurrence site. Each guard $G$ has only two neighbors. At a negative site the two upper arrows are reversed. Sites sharing a clause vertex have disjoint pairs of chain vertices.}
+\label{fig:site}
+\end{figure}
+
+\begin{lemma}\label{lem:sat}
+The directed graph has a Hamiltonian path if and only if $F$ is satisfiable.
+\end{lemma}
+\begin{proof}
+For a satisfying assignment of~\eqref{eq:guard} traverse the chain from $L_i$ to $U_i$ for a true variable and in reverse for a false variable. Join the chains by the connectors. Choose a true literal for each clause and replace the direct arc at its site by the detour through the clause. A site belongs to only one clause, so these choices are compatible.
+
+Conversely, $K_0$ has no predecessor and $K_q$ no successor, so they must be the two ends. Every guard $G_{i,k}$ is internal and has just two distinct neighbors. It uses both chain edges. This fixes one path neighbor of every $A_{i,k}$ and $B_{i,k}$. If a pair does not use its direct edge, the only remaining possible neighbor for each of the two vertices is the same $C_j$. Both must then use it. In particular a path cannot enter a clause at one site and leave at another.
+
+Contract the detours to their direct arcs. Every internal edge of every variable chain is now used, so the path traverses each chain in one direction throughout. Assign true for the direction from $L_i$ to $U_i$, false for the other. Each clause vertex had a detour in a permitted direction, and its literal is true. This satisfies~\eqref{eq:guard} and hence $F$.
+\end{proof}
+
+\subsection{Undirected expansion}
+
+Replace each directed vertex $v$ by a path $I(v),M(v),O(v)$. For each arc $v\to u$ add an undirected edge $O(v)I(u)$. The result $G_F$ is simple and has maximum degree at most four. The vertices $I(K_0)$ and $O(K_q)$ are leaves. Any Hamiltonian path must have these two ends. Each $M(v)$ is internal and uses both incident edges, so reading from $I(K_0)$ forces every triple to be read from $I$ to $O$. This recovers a directed Hamiltonian path. The forward expansion is immediate.
+
+The explicit assignment missing only $C_*$ gives a directed path omitting exactly its clause vertex. Expand this path and append the triple of $C_*$. At the join $O(K_q)$ has no edge to $I(C_*)$. Thus we know an order with exactly two pieces, independently of satisfiability. Counting the $3s_i+3$ chain vertices per variable, the $q+1$ connectors and the $L$ clause vertices gives
+\begin{align}
+ \PC(G_F)&=1+\ind{F\text{ is unsatisfiable}},\label{eq:satcover}\\
+ m_F=|V(G_F)|&=3(3S+4q+L+1)\le108\ell+45 .\label{eq:linear}
+\end{align}
+Here $S\le3L$ and $q\le4\ell+1$. The linear size relies on creating sites only for actual variable-clause incidences.
+
+\subsection{Threshold, optimality and equality}
+
+Use $\Delta=4$ and $n=12m_F+1\le1296\ell+541$. The known two-piece order gives an explicit solution of length $10m_F+4$. By Theorem~\ref{thm:distance},
+\begin{equation}
+ d(P_F)=10m_F+2+2\ind{F\text{ is unsatisfiable}} .
+ \label{eq:satdistance}
+\end{equation}
+The threshold $10m_F+2$ tests satisfiability. The given solution is shortest exactly when $F$ is unsatisfiable. This proves NP-hardness and coNP-hardness, respectively. Increasing the side by one, if desired, changes the parity of the board size while preserving~\eqref{eq:satdistance}.
+
+To prove DP-hardness take formulas $F,H$ and ask whether $F$ is satisfiable and $H$ is unsatisfiable. This pair problem is DP-hard by separately reducing the two NP predicates in a description $A\cap\overline B$ of a DP language. Let $J$ be the conjunction of independent copies of $F,H$, using variable names $2i$ and $2i+1$ respectively. Take the disjoint union of $G_F$ and $G_J$ and let its order be $m$. No path can use both components, so the cover numbers add. Their sum is exactly three if and only if $F$ is satisfiable and $H$ is unsatisfiable. With $\Delta=4$ and $n=12m+1$ the test is $d(P)=10m+6$. In particular the board side is at most $2592\ell_F+1296\ell_H+1081$, where $\ell_F,\ell_H$ are the clause counts.
+
+\section{Optimality despite shortest proper subpaths}
+\label{sec:proper}
+
+A proper contiguous subword of a word is obtained by deleting a prefix and a suffix with positive total length. We allow deletion at just one end. We will make every shorter solution change \emph{both} boundary moves.
+
+\begin{theorem}\label{thm:proper}
+From $F$ we can construct a board of side $15m_F+1$ and a solution $W$ of length $D+2$, where $D=13m_F+2$, with the following properties.
+\begin{enumerate}
+\item The distance is $D$ if $F$ is satisfiable and $D+2$ otherwise.
+\item Any solution keeping the first move of $W$, or keeping its last move, has length at least $D+2$.
+\item Every proper contiguous subword of $W$ is geodesic.
+\end{enumerate}
+Consequently the optimality test is coNP-hard under these promises. It is also coNP-hard on this family to decide whether the first move of the supplied word is admissible.
+\end{theorem}
+
+\subsection{Choosing two nonterminal vertices}
+
+Use $\Delta=5$ for $G_F$, so every vertex has a private column. In the explicit directed path omitting $C_*$ the last variable is $t$ and it is true. The sites are in decreasing clause order, so the first site of $t$ serves $C_*$. It is not used for a detour. Suppress the variable subscript there. The path contains $G_0,A_0,B_0,G_1$ consecutively. Write the full path as $X,B_0,G_1,Y$ and change the list to
+\begin{equation}
+        G_1,Y,\quad X,B_0,C_* .
+ \label{eq:rotation}
+\end{equation}
+The end of $Y$ is the sink and the start of $X$ is the source. Their join is a nonedge. The last arc $B_0\to C_*$ is available because the distinguished literal is negative. On expanding triples we get exactly two pieces, with first vertex $s=I(G_1)$ and last vertex $z_*=O(C_*)$. Neither is one of the mandatory Hamiltonian endpoints $I(K_0),O(K_q)$.
+
+Generate the board using this order. In the first vertical block put the down move of a private column of $s$ first. In the final vertical block put the up move of a private column of $z_*$ last. Vertical moves within a block commute. Invert to obtain $W$. Equations~\eqref{eq:distance} and~\eqref{eq:satcover} give the first assertion of Theorem~\ref{thm:proper} and $|W|=D+2$.
+
+\subsection{Keeping track of unused moves}
+
+For any generating word to which the decoder inequalities apply, keep the notation $\sigma,z,b,v_c$ of Section~\ref{sec:distance}. Applying~\eqref{eq:hamming} to $\sigma$ gives
+\[
+ T(\sigma)=(2\Delta-2)(m-z)+2p_G(\sigma)
+\]
+even when $\sigma$ is empty. Substitution into $|w|=M+2b+\sum_c v_c$ gives the identity
+\begin{align}
+ |w|={}&(3\Delta-2)m+2\bigl(p_G(\sigma)+z\bigr)\notag\\
+       &\quad+2(b-\Delta z)+\sum_c\bigl(v_c-T_c(\sigma)\bigr).
+ \label{eq:slack}
+\end{align}
+The last line is nonnegative term by term.
+
+\begin{proof}
+Take a generating word shorter than $D+2$. Its length plus one is less than $n$ since $m=m_F\ge27$. If $\sigma$ were empty, $p_G(\sigma)+z=m\ge2$, violating~\eqref{eq:slack}. Otherwise $p_G(\sigma)\ge1$, so the identity forces $z=0$ and $p_G(\sigma)=1$. Thus $\sigma$ is a Hamiltonian path. Moreover $v_c\le T_c(\sigma)+1$ for every column. Each private column has $T_c(\sigma)=2$, and Lemma~\ref{lem:lock} applies.
+
+Suppose the word kept the chosen first generating move. On the private column of $s$ the first step leaves zero. The first vertex of $\sigma$ must be one of the two leaves, so its reading there is zero. The displacement thus returns to zero by the first reading, wasting at least two moves in addition to the variation of the readings. This contradicts $v_c\le T_c(\sigma)+1$. If the word kept the last generating move, the last reading in the private column of $z_*$ would be zero. The displacement after that reading must leave zero and return in order to end with the chosen up move. This is the same contradiction. Inversion exchanges first and last, proving the second assertion.
+
+If a proper contiguous subword of $W$ admitted a shorter equivalent word, substituting it would shorten the solution while leaving at least one boundary move unchanged. This proves the third assertion and completes the proof of Theorem~\ref{thm:proper}.
+\end{proof}
+
+The promise rules out any improvement by shortening one proper contiguous subpath. It does not place a lower bound on the number of nodes expanded by an arbitrary search algorithm.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$F$ & $m_F$ & $n_4$ & $d_4$ & $n_5$ & $|W|,\ d_5$\\
+\midrule
+$\top$ & 27 & 325 & 272 & 406 & $355,\ 353$\\
+$\bot$ & 72 & 865 & 724 & 1081 & $940,\ 940$\\
+$(x_3\lor\neg x_7)\land x_7$ & 180 & 2161 & 1802 & 2701 & $2344,\ 2342$\\
+$x_{-42}\land\neg x_{-42}$ & 159 & 1909 & 1594 & 2386 & $2071,\ 2071$\\
+\bottomrule
+\end{tabular}
+\caption{Sizes and distances in the formula construction. Subscripts are the choices of $\Delta$. The empty formula is $\top$ and a single empty clause gives $\bot$. Unused variable indices are retained.}
+\label{tab:sizes}
+\end{table}
+
+Table~\ref{tab:sizes} gives numerical examples of the constructions in Sections~\ref{sec:formula} and~\ref{sec:proper}. Even the empty formula produces a nontrivial graph because of the distinguished clause and the last variable in~\eqref{eq:guard}.
+
+\section{A private column determines a distance change}
+\label{sec:private}
+
+Recall that $u\in E_*(G)$ means some optimum order starts at $u$. Equivalently, some minimum path cover has $u$ as an endpoint of one of its paths, with singletons counted as endpoints. For the reverse implication, place that path first with $u$ at the start and concatenate the other paths. Any reduction in the number of pieces would contradict minimality.
+
+\begin{theorem}\label{thm:jump}
+Assume $m\ge2$, $n\ge3m\Delta+3$, and $c$ is a private column of vertex $u$. Put $P=P_G$ and $s=V_c^+$. Then
+\begin{equation}
+ d(sP)=
+ \begin{cases}
+ d(P)-1 & \text{if }u\in E_*(G),\\
+ d(P)+1 & \text{otherwise}.
+ \end{cases}
+ \label{eq:jump}
+\end{equation}
+This holds for either parity of the side. Vertices other than $u$ need not have private columns.
+\end{theorem}
+\begin{proof}
+If an optimum order starts at $u$, use its reversal to generate the board. The final return to zero contains $V_c^-$. Put it last in its vertical block. The inverse word is a shortest solution starting with $s$, giving the first case of~\eqref{eq:jump}.
+
+Conversely suppose some solution beginning with $s$ has length less than $d(P)+2$. Its inverse $w$ ends in $V_c^-$. Since $d(P)\le3m\Delta$, we have $|w|+1<n$ and may apply~\eqref{eq:slack}. Appending all missing vertices adds at most $z$ pieces, so $p_G(\sigma)+z\ge\PC(G)$. Integrality and nonnegativity in~\eqref{eq:slack} give
+\begin{equation}
+ p_G(\sigma)+z=\PC(G),\qquad v_j\le T_j(\sigma)+1\quad(0\le j<n).
+ \label{eq:oneextra}
+\end{equation}
+In particular this reasoning allows vertices without a clean representative.
+
+The private column $c$ satisfies $T_c(\sigma)\le2$, so $v_c\le3$. If $\sigma$ is empty the bound is $v_c\le1$, impossible because this column has a final move and net displacement zero. Otherwise the last representative has a well-defined reading by Lemma~\ref{lem:lock}. If it is not $u$, that reading is zero. After it, the displacement has to leave zero and return to zero to execute the last move. This adds at least two moves to the variation of the readings, contradicting~\eqref{eq:oneextra}. Hence $\sigma$ ends at $u$. Reverse $\sigma$ and append the missing vertices. This gives an order starting at $u$ with at most $p_G(\sigma)+z=\PC(G)$ pieces.
+
+It follows that if $u\notin E_*(G)$ any solution starting with $s$ has length at least $d(P)+2$. One such solution starts with $s$, immediately undoes it and then solves optimally. Removing $s$ gives the second case of~\eqref{eq:jump}.
+\end{proof}
+
+\paragraph{A fixed move.}
+Let $\tau(i,j)=(i,j-c\bmod n)$ and set $Q=\tau P\tau^{-1}$, relabeling the tiles and their positions together. The target remains the identity. We have $\tau V_j^\pm=V_{j-c}^\pm\tau$ and $\tau H_i^\pm=H_i^\pm\tau$. This gives length-preserving bijections between the corresponding solution sets. In particular the question for $V_c^+$ at $P$ becomes the question for $V_0^+$ at $Q$. The relabeling is performed in constructing the input. No free puzzle moves are introduced.
+
+\section{Comparing two lists by an endpoint}
+\label{sec:ports}
+
+We now reduce a comparison of two numbers of unsatisfiable formulas to an endpoint question in an unweighted graph. The key is to make deletion of a distinguished vertex have a known effect, regardless of satisfiability.
+
+\subsection{Ports and covers}
+
+Use $t_F=O(C_*)$ as a port of the formula graph $G_F$. Upon deleting it, the two leaves $I(K_0),O(K_q)$ remain and $M(C_*)$ becomes a third leaf. A Hamiltonian path is impossible. Conversely the known main path omitting the distinguished triple, together with $I(C_*),M(C_*)$, gives a cover of size two. Thus $\PC(G_F-t_F)=2$.
+
+If $F$ is satisfiable, regard a Hamiltonian path as the main path. Otherwise use the known two-path cover with one main path and an additional path $O(C_*),M(C_*),I(C_*)$ starting at the port. Call the latter a spare path. This describes the existence of covers. Building the graph requires no answers to the formulas.
+
+Let $A$ be the disjoint union of the graphs of $a$ formulas, $u$ of which are unsatisfiable. Write $T_A$ for the ports. Then
+\begin{equation}
+ \PC(A)=a+u,\qquad |T_A|=a,\qquad \PC(A-T_A)=2a .
+ \label{eq:ports}
+\end{equation}
+Some minimum cover consists of $a$ main paths and $u$ spare paths beginning at distinct ports. For a second list use $B,b,v,T_B$ analogously. Empty lists give zero for all corresponding quantities.
+
+\subsection{Joining the ports}
+
+Choose $\lambda,\mu\in\{0,1\}$. If $\lambda=1$, add an isolated two-vertex path $p,p'$ to $A$ and designate $p$ as its port. If $\mu=1$, do the same for $B$ with $q,q'$. Denote the augmented sides by $A',B'$. Each added path counts as a spare path and contributes one to the cover number even after its port is deleted. Join every port of $A'$ to every port of $B'$ to form $J_{\lambda,\mu}$. No other edges are added.
+
+\begin{lemma}\label{lem:compare}
+Set $U=u+\lambda$, $W=v+\mu$. Then
+\begin{equation}
+ \PC(J_{\lambda,\mu})=a+b+\max(U,W).
+ \label{eq:compare}
+\end{equation}
+If $\lambda=1$ then $p\in E_*(J_{\lambda,\mu})$ exactly when $U>W$. If $\mu=1$ then $q\in E_*(J_{\lambda,\mu})$ exactly when $W>U$.
+\end{lemma}
+\begin{proof}
+Pair $\min(U,W)$ spare paths across the sides. Reverse the first path of each pair and join it to the second by the edge between their ports. The resulting paths are disjoint. Together with all unused spare paths and the $a+b$ main paths they achieve the claimed upper bound.
+
+Deleting one vertex from a list increases its number of pieces by at most one. Indeed only the newly consecutive pair can add a break. Deleting the first vertex cannot increase the number at all. Start with any full order with $k$ pieces. Delete all $b+\mu$ ports of $B'$. This removes all joining edges and leaves the disjoint union of $A'$ and $B'-T_{B'}$. By~\eqref{eq:ports},
+\[
+ k+b+\mu\ \ge\ (a+U)+(2b+\mu).
+\]
+Hence $k\ge a+b+U$, and interchanging the sides gives $k\ge a+b+W$.
+
+If the order begins at $p$, first delete $p$ without an increase, then delete the remaining $a$ ports of $A'$. This gives
+\[
+ k+a\ \ge\ (2a+1)+(b+W).
+\]
+For an optimum order it follows that $\max(U,W)\ge W+1$, so $U>W$. Conversely if $U>W$, leave the new path $p,p'$ unpaired and put it first. The same matching construction still attains~\eqref{eq:compare}. The assertion for $q$ follows by interchanging the sides.
+\end{proof}
+
+With $(\lambda,\mu)=(1,0)$ the port $p$ is an optimum endpoint exactly when $u\ge v$. With $(1,1)$ the two ports test $u>v$ and $v>u$, respectively. In the case of equality neither is an optimum endpoint.
+
+\begin{figure}[t]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(300,128)
+\put(75,75){\line(1,0){150}}
+\put(75,25){\line(1,0){150}}
+\put(75,75){\line(3,-1){150}}
+\put(75,25){\line(3,1){150}}
+\put(75,75){\line(0,1){39}}
+\put(225,75){\line(0,1){39}}
+\put(25,25){\line(1,0){50}}
+\put(225,25){\line(1,0){50}}
+\multiput(25,75)(8,0){7}{\line(1,0){4}}
+\multiput(225,75)(8,0){7}{\line(1,0){4}}
+\multiput(75,25)(150,0){2}{\circle*{5}}
+\multiput(75,75)(150,0){2}{\circle*{5}}
+\multiput(75,114)(150,0){2}{\circle*{5}}
+\multiput(25,25)(250,0){2}{\circle*{5}}
+\multiput(25,75)(250,0){2}{\circle*{5}}
+\put(12,75){\makebox(0,0){$a_L$}}
+\put(288,75){\makebox(0,0){$a_R$}}
+\put(60,114){\makebox(0,0){$b_L$}}
+\put(240,114){\makebox(0,0){$b_R$}}
+\put(61,88){\makebox(0,0){$t_L$}}
+\put(239,88){\makebox(0,0){$t_R$}}
+\put(25,12){\makebox(0,0){$p'$}}
+\put(275,12){\makebox(0,0){$q'$}}
+\put(75,12){\makebox(0,0){$p$}}
+\put(225,12){\makebox(0,0){$q$}}
+\end{picture}
+\caption{A ten-vertex example of $J_{1,1}$. Each dashed edge may be present or absent. The crossing of two edges in the middle is not a vertex. Deleting $q,q'$ and their incident edges gives an eight-vertex example of $J_{1,0}$.}
+\label{fig:compare}
+\end{figure}
+
+\subsection{A small comparison and the board size}
+
+In Figure~\ref{fig:compare} a three-vertex graph takes the place of each formula graph. When its dashed edge is present the graph is a path, contributing one main path. With that edge absent it consists of an isolated vertex and an edge, contributing one main path and one spare path. In both cases deletion of the port leaves two singletons. Thus the proof of Lemma~\ref{lem:compare} applies with $a=b=1$ and $u,v$ the indicators for absence of the two dashed edges.
+
+For the eight-vertex graph use $\Delta=5$ and $n=123$. Both $(u,v)=(0,0)$ and $(0,1)$ have distance $110$. The down shift of a private column of $p$ gives distances $109$ and $111$, respectively. For the ten-vertex graph use $\Delta=5$ and $n=153$. The two cases $(0,1)$ and $(1,0)$ both have distance $138$, with the roles of the two specified opening moves reversed.
+
+For the full construction let $L_0$ be the sum of one plus the clause count over all formulas in the two lists. The total order $m$ of the comparison graph satisfies
+\[
+ m\le108L_0+2\lambda+2\mu .
+\]
+There are at most quadratically many edges. Whenever at least one side is augmented, $m\ge2$. Use
+\begin{equation}
+ \Delta=m+2,\qquad n=3m(m+2)+3.
+ \label{eq:compareboard}
+\end{equation}
+Every vertex has a private column, and we can identify one for each specified port directly from the edge and vertex lists. Lemma~\ref{lem:compare} and Theorem~\ref{thm:jump} now translate the comparison to admissibility and to an exact distance difference of one on adjacent boards.
+
+\section{Compiling adaptive queries}
+\label{sec:oracle}
+
+We construct the reductions for $\ThetaP$ and $\Func$ directly from their definitions. A single distance will identify the correct leaf of an adaptive query tree, even when the output written at that leaf is much longer than the binary representation of the distance.
+
+\subsection{Conjunction and disjunction of queries}
+
+For two formulas of width at most three, let $\operatorname{And}(A,B)$ be their conjunction after renaming variables to disjoint sets as in Section~\ref{sec:formula}. Its clause count is the sum of their counts.
+
+To build $\operatorname{Or}(A,B)$, guard every clause of $A$ by a new positive literal $g$ and every clause of $B$ by $\neg g$. For a guard literal $h$ split the underlying clause into its first literal $X$ and its remaining disjunction $Y$, with the empty parts interpreted as false. Write
+\[
+                 (h\lor z\lor X)\land(\neg z\lor Y).
+\]
+For any fixed assignment to the old variables and $g$, this admits a value of $z$ exactly when $h\lor X\lor Y$ holds. The choice $z=Y$ works whenever the latter holds. Identical guarded clauses can share $z$. The choice $g=0$ tests $A$, while $g=1$ tests $B$. Old variable names can be replaced by $2i+1$, the guard named zero, and each auxiliary variable named $2(j+1)$, where $j$ is the first index of its guarded clause. The result has width at most three and twice the sum of the original clause counts.
+
+\subsection{A leaf position identity}
+
+Consider a finite binary tree $T$ with a formula $Q$ at each internal node. Its subtrees $T_0,T_1$ are followed on an unsatisfiable or satisfiable answer, respectively. Let $A(T)$ denote the label at the true leaf. Write $R(T)$ for the list of all leaf labels, recursively listing $T_1$ \emph{before} $T_0$. Let $r(T)$ be the zero-based position of the true leaf in this list. Repeated labels occupy separate positions. In particular
+\[
+ r(T)=
+ \begin{cases}
+ r(T_1) & \text{if }Q\text{ is satisfiable},\\
+ |R(T_1)|+r(T_0) & \text{otherwise}.
+ \end{cases}
+\]
+Let $\Unsat(X)$ count the unsatisfiable formulas in a list $X$, with multiplicities.
+
+Given a Boolean test $f$ on the labels, compile a list $\mathcal C_f(T)$. At a leaf labeled $a$ use the singleton list containing $\top$ if $f(a)=1$ and $\bot$ otherwise. At an internal node concatenate the following two lists, denoting concatenation by $\Vert$,
+\begin{align}
+ \mathcal C_f(T)={}&
+   \bigl(\operatorname{Or}(Q,F):F\in\mathcal C_f(T_0)\bigr)\notag\\
+ &\quad\Vert\ \bigl(\operatorname{And}(Q,F):F\in\mathcal C_f(T_1)\bigr).
+ \label{eq:compiler}
+\end{align}
+The notation enumerates the entries in their original list order, including repetitions. Both subtrees are compiled without deciding $Q$.
+
+\begin{lemma}\label{lem:rank}
+For any tree and any test $f$,
+\begin{align}
+ |\mathcal C_f(T)|&=|R(T)|,\notag\\
+ \Unsat(\mathcal C_f(T))&=r(T)+\ind{f(A(T))=0}.
+ \label{eq:rank}
+\end{align}
+If the tree has depth at most $d$ and every query has at most $B$ clauses, the list length is at most $2^d$ and each formula contains at most $(2B+1)2^d-2B$ clauses.
+\end{lemma}
+\begin{proof}
+At a leaf the assertion follows from the choice of $\top$ or $\bot$. If $Q$ is satisfiable, the first list of~\eqref{eq:compiler} consists entirely of satisfiable formulas and the second preserves the satisfiability of each entry for $T_1$. If $Q$ is unsatisfiable, the second list is entirely unsatisfiable and the first preserves the statuses for $T_0$. Thus the unsatisfiable count is the count for $T_1$ in the first case and the count for $T_0$ plus $|R(T_1)|$ in the second. This proves the identity by induction. The number of leaves is at most $2^d$. Moving one level up transforms a clause bound $b$ into at most $2(B+b)$. Starting from one gives the stated bound.
+\end{proof}
+
+For an input of length $N$ to a polynomial-time machine with $O(\log N)$ adaptive NP queries, simulate the machine on every possible answer prefix. Impose the time and query bounds also on inconsistent prefixes, assigning a default output if a bound is exceeded. This leaves the true computation unchanged. Convert each query by a polynomial-time reduction to satisfiability of width-three formulas. The resulting tree has polynomially many nodes, polynomial-size queries and polynomial-length leaf labels. Lemma~\ref{lem:rank} bounds all the compiled lists by polynomials in $N$. The integer renamings increase the bit length by a constant per level, and the auxiliary indices fit in polynomial space and are computed by scanning the syntax. Hence the entire compilation takes polynomial time in the bit model.
+
+\subsection{Recovering the entire output from one distance}
+
+Let $G(X)$ be the disjoint union of the graphs $G_F$ for the list $X$, with separate copies for repeated entries. Its cover number is $|X|+\Unsat(X)$. With $m=|V(G(X))|$, $\Delta=4$ and $n=12m+3$ we obtain
+\begin{equation}
+ d(P_X)=10m+2|X|+2\Unsat(X).
+ \label{eq:listvalue}
+\end{equation}
+Take $X=\mathcal C_1(T)$ with the constant true test. After one call to the distance function, compute
+\[
+             r=\bigl(d(P_X)-10m-2|X|\bigr)/2 .
+\]
+Both $m$ and $|X|$ are known beforehand. By Lemma~\ref{lem:rank} the label in position $r$ of $R(T)$ is exactly the required output. The postprocessor can reconstruct $R(T)$ from the original input. This proves $\Func$-hardness by a metric reduction on odd boards.
+
+\subsection{Testing an opening move}
+
+For a decision problem take the acceptance test $f$ and use the two lists
+\[
+         X=\mathcal C_{\neg f}(T),\qquad Y=\mathcal C_f(T).
+\]
+Writing $r=r(T)$, their unsatisfiable counts are $(r+1,r)$ on acceptance and $(r,r+1)$ on rejection. Use $J_{1,0}$ of Section~\ref{sec:ports}. In a private column $c$ of the added left port the down move decreases the distance by one on acceptance and increases it by one on rejection. The coordinate translation of Section~\ref{sec:private} fixes this move to $V_0^+$, so only the board need be supplied.
+
+Using $J_{1,1}$ instead, specify the down moves in private columns of its two new ports. These are distinct columns, and exactly one specified move is admissible, the left one precisely on acceptance. The promise concerns the two supplied moves. It allows other admissible moves elsewhere on the board. This proves the claimed $\ThetaP$ lower bounds for opening moves and the adjacent-board comparison.
+
+\subsection{A single distance bit}
+
+Put $Z=\mathcal C_1(T)\Vert\mathcal C_{\neg f}(T)$, $\ell=|R(T)|$ and $\beta=f(A(T))\in\{0,1\}$. Then $|Z|=2\ell$ and $\Unsat(Z)=2r+\beta$. Let $G(Z)$ have $m$ vertices and put $e=m\bmod2$. Add a disjoint edge on two new vertices if $e=1$. The final graph has $m'=m+2e$ vertices and cover number $2\ell+2r+\beta+e$. Use $\Delta=4$ and $n=12m'+3$. We obtain
+\begin{align*}
+ d(P)&=10(m+2e)+2(2\ell+2r+\beta+e)\\
+     &\equiv 2\beta\pmod4 .
+\end{align*}
+The distance is even in both cases, and the board side is odd. Its second least significant distance bit is exactly the acceptance bit. Together with the upper bounds and the earlier reductions this proves Theorem~\ref{thm:menu}.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The reduction uses linear board side for bounded-degree graphs. Even though the sequence bound is only linear in that side, the input gives all $n^2$ tile positions. The lower bounds concern sorting a particular input permutation. Taking a maximum over permutations discards the instance that encodes the graph. Determining the complexity of the corresponding size-only threshold therefore requires a different argument.
+
+The proof also isolates the role of the move metric. Unit cost bounds how far a column can wander between two readings. A single arbitrary-amplitude move would defeat that inference. The gap for distance estimation leaves open how well either distances or solution words can be approximated efficiently. Finally the multiplicity formula uses a private column at every vertex. It would be useful to characterize shortest words when some vertices have no private coordinate.
+
+\clearpage
+\appendix
+\section{Encoding and formal statements}
+\label{app:lean}
+
+\subsection{An explicit encoding}
+
+For $n\ge1$ let $b_n=\lfloor\log_2 n\rfloor+1$. The board is written in row-major order of tile names. Each tile has two $b_n$-bit coordinates, row first, each least significant bit first. A move uses an axis bit (zero for a row), a direction bit (one for positive), and a $b_n$-bit line index. The common output format concatenates
+\[
+ 1^n0,\qquad \mathrm{bin}_{b_n}(k),\qquad
+ \mathrm{bin}_{b_n}(l),\qquad
+ \text{a list of }l\text{ moves},\qquad P.
+\]
+An unused budget or move count is zero. The constructions use $k,l\le n$. The general threshold language allows longer binary budgets. The encoded output has
+\[
+ n+1+2b_n+l(2+b_n)+2n^2b_n
+\]
+bits. A binary self-delimiting header for $n$ would be polynomially equivalent. For the formal size bounds it suffices to use
+\[
+ B_{\rm out}(W)=W+1+2(W+1)+W(2+W+1)+2W^2(W+1)
+\]
+as a bit bound whenever $n\le W$ and $l\le n$. In the notation of Lemma~\ref{lem:rank} put
+\begin{align*}
+ S_0&=2^d\big((2B+1)2^d+1\big),\\
+ M_0(x)&=2+108x,\qquad N_0(x)=3M_0(x)(M_0(x)+2)+3.
+\end{align*}
+For each compiled list the sum of the clause count and the list length is at most $S_0$. By~\eqref{eq:linear}, \eqref{eq:compareboard} and the disjoint unions in Section~\ref{sec:oracle}, valid side bounds $W$ are
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Construction & $W$\\
+\midrule
+Threshold and given two-piece order & $1296\ell+541$\\
+Geodesic proper subwords & $1620\ell+676$\\
+Exact equality & $2592\ell_F+1296\ell_H+1081$\\
+Value from the query tree & $1296S_0+3$\\
+Distance bit & $2592S_0+27$\\
+Single opening or adjacent boards & $N_0(2S_0)$\\
+Two promised openings & $N_0(2S_0+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All graph and board maps are explicit. Sites can be found by scanning clause lists for each variable index. Adjacencies can be enumerated on all vertex pairs and duplicate edges discarded. Disjoint unions can tag labels by even and odd integers, increasing their bit length by a constant per merge. For each board position one can test the cycles in~\eqref{eq:cycles} successively. The generators use no optimum values, which enter only in the statements and proofs of correctness.
+
+\clearpage
+\subsection{Scope of the machine-checked results}
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declarations below \code{LoopLock}\\
+\midrule
+\eqref{eq:distance}, \eqref{eq:decode} & \code{graph_distance}, \code{graphReadSolution_spec}\\
+\eqref{eq:tour}, \ref{cor:approx} & \code{Tours.path_cover_identity}, \code{Tours.gap_672}\\
+\ref{thm:normal}, \eqref{eq:allfirst} & \code{Normal.canonical_solution}, \code{Normal.all_first}\\
+\eqref{eq:mult} & \code{Counting.solution_count}, \code{Paper.tiny_card}\\
+\ref{thm:count} & \code{Counting.packed_count}, \code{Counting.packed_known}\\
+\eqref{eq:satdistance} & \code{Sparse.packed_threshold}, \code{Sparse.packed_optimal}\\
+$\DP$ & \code{SumGraph.packed_pair}\\
+\ref{thm:proper} & \code{Sharp.packed_promise}, \code{Sharp.packed_optimal}\\
+\eqref{eq:jump} & \code{Compare.private_first}, \code{Compare.exact_jump}\\
+\eqref{eq:compare} & \code{Compare.comparator}, \code{Compare.twin_ports}\\
+\eqref{eq:rank} & \code{Query.uCompile}, \code{Query.compile_bound}\\
+\eqref{eq:listvalue} & \code{Query.value_recovers}, \code{Query.value_size}\\
+$\ThetaP$ & \code{Query.oracle_fixed}, \code{Query.oracle_neighbor}\\
+ & \code{Query.oracle_twin}, \code{Query.oracle_bit}\\
+\bottomrule
+\end{tabular}
+\caption{Selected formal statements. Parenthesized numbers refer to equations, and bare numbers to theorems.}
+\label{tab:lean}
+\end{table}
+
+The proofs in Table~\ref{tab:lean} use Lean 4.8.0 and its \code{Init} library. They model moves on cells, show that inversion exchanges generation and solution, and verify the decoder bound for arbitrary legal words. They prove the path-cover identities and map lists of integer-named clauses to bit strings with the stated truth conditions. They check subword replacement by equality of actions. For adaptive queries they take an explicit labeled tree and verify the list identities, bit bounds and recovery rules.
+
+Cardinality is defined by duplicate-free exhaustive lists. The proofs establish uniqueness, the factorial count of permutations, vertical segment counts and their composition in~\eqref{eq:mult}. The counting reductions start at the graph $H$ with specified low-degree endpoints in Theorem~\ref{thm:count}. They verify the leaf construction, reversal factor and encodings with or without a supplied path. Theorem \code{Paper.tiny_card} proves that Table~\ref{tab:cycles} has exactly 64 shortest solutions.
+
+In \code{loop/}, \code{python check_lean.py} rebuilds all dependencies in a fresh directory and checks printed axiom lists against \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Separately, \code{verify_paper.py} replays the 64 words and checks comparison examples by subset dynamic programming and direct application of moves.
+
+The formalization includes the tour identity, solution decoder and large-instance decision gap with explicit rational constants. The text justifies the time bounds, complexity implications and Lemma~\ref{lem:diameter}. The cited completeness and approximation results are external. Lean proves the distance and optimality properties of the constructed instances.
+
+\clearpage
+\bibliography{references}
+\end{document}

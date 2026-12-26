@@ -1,0 +1,82 @@
+\section{One budget for all projections}\label{sec:common}
+
+Give each numbered tile $i$ an integer allowance $w_{i,d}\ge0$ on each axis. Write $w_d=\sum_i w_{i,d}$ and $|w|=w_{\rowaxis}+w_{\colaxis}$. We test this same vector in three ways. Each test can choose its own path. This independence will be essential.
+
+\subsection{Three tests}
+
+\heading{Pattern paths.}
+For every $P$ with $|P|\le b$ require a projected path from $x$ to $T$. Its moves of $i\in P$ on axis $d$ must number at most $w_{i,d}$. Its anonymous moves on that axis must number at most $\sum_{i\notin P}w_{i,d}$. In particular the empty pattern retains the path of the blank.
+
+\heading{Inversions.}
+For vertical motion, read the numbered tiles row by row from the top, omitting the blank. Within every row read from left to right, or within every row from right to left. In each case count pairs ordered differently from the same reading of $T$. Write $\Iv_{\rowaxis}(x)$ for the larger count. For $\Iv_{\colaxis}(x)$ transpose the definition. A horizontal slide preserves both row readings, while a vertical slide carries a tile past precisely $n-1$ numbered tiles in each. Impose
+\begin{equation}\label{eq:invs}
+ \Iv_d(x)\le (n-1)w_d\qquad(d=\rowaxis,\colaxis).
+\end{equation}
+
+\heading{Two free exchanges.}
+Fix $d$ and a protected set $P$ of at most $r$ tiles. For $d=\rowaxis$ we allow one temporary exchange of the blank and an unprotected tile in the same row. For $d=\colaxis$ they must be in the same column. We require a second exchange of the same tile with the blank, at the same two cells in the opposite direction. Both exchanges are free. All other moves are ordinary slides on the fully labeled board. We may also omit both exchanges. Require a path from $x$ to $T$ with \emph{exactly} $w_{i,c}$ ordinary moves of every tile $i$ on each axis $c$. Impose this test separately for both choices of $d$ and every such $P$. This auxiliary relaxation can retain much more information than a projection that forgets a coordinate throughout the board.
+
+\begin{definition}\label{def:joint}
+A vector passing the three tests with $|w|\ge M(x)$ is feasible at $x$. Let $\J_{b,r}(x)$ be its minimum total. The move counts of a genuine solution give a feasible vector, so
+\[
+ M(x)\le\J_{b,r}(x)\le d(x).
+\]
+\end{definition}
+
+Prepending a genuine slide to all paths increases just one allowance by one. No inversion test can increase by more than the corresponding increase on the right of~\eqref{eq:invs}. The Manhattan condition is preserved. Hence $\J_{b,r}$ is consistent. We allow unlimited computation to evaluate it.
+
+\subsection{Consequences for familiar heuristics}
+
+\heading{Direction prices.}
+Each feasible $w$ can be refined to a common integer budget for all four directions. Take any path from the free-exchange test with the empty protected set. Split $w_{i,d}$ into ordinary counts $w^+_{i,d},w^-_{i,d}$ by sign. The two free exchanges involve the same tile and have opposite displacements. Hence the difference $w^+_{i,d}-w^-_{i,d}$ is precisely the signed displacement of tile $i$ from $x$ to $T$ on that axis.
+
+Consider the path supplied by the pattern test for $P$. For each tracked tile its signed count difference is again fixed by the endpoints. For the anonymous class it is the negative of the blank's signed displacement minus the sum for the tracked tiles, since every slide moves a tile in the direction opposite to the blank. This is exactly $\sum_{i\notin P}(w^+_{i,d}-w^-_{i,d})$. Each class has the required difference and at most the allowed sum, so both counts separately satisfy their allowances. This reasoning also covers the empty pattern. The cost of the pattern is at most
+\[
+ \sum_{i,d,\sigma} c\big(\pi_P(i),d,\sigma\big)w^\sigma_{i,d}.
+\]
+Adding these bounds under~\eqref{eq:partition} gives $A(x)\le|w|$. If the tables charge only moves on one axis $d$, the sum is at most $w_d$. Call any such independently chosen sum $A_d(x)$.
+
+For linear conflict on axis $\rowaxis$, connect two tiles if both are in their goal row, these rows coincide, and their order along that row is reversed. Use a transposed graph for $\colaxis$. Write $\tau_d$ for minimum vertex-cover size and let $\LC_d=M_d+2\tau_d$. For $b\ge2$ the singleton tests force $w_{i,d}\ge m_{i,d}$. For every conflict edge the two-tile projection must take one of its endpoints out of its line and back. Tiles with $w_{i,d}\ge m_{i,d}+2$ therefore cover all edges. This proves $\LC_d\le w_d$ and handles shared endpoints.
+
+For walking distance on axis $\rowaxis$, record the row of the blank and of every tile. An abstract move selects a tile on a row adjacent to the blank's row, then exchanges their rows. Define $\WD_{\rowaxis}$ as the minimum number of moves to the corresponding goal. Define $\WD_{\colaxis}$ by transposition. Combining labels that have the same goal row gives the equivalent count representation. A move in the count representation can use any currently available label of its class, and at the end every member has the right row.
+
+Write $\pairtest_d(P,x)$ for the minimum number of ordinary $d$-moves in the free-exchange test, with no allowance imposed. Every allowed path projects to a walking-distance path once the free exchanges and the transverse slides are erased. Hence
+\[
+ \WD_d(x)\le\pairtest_d(P,x)\le w_d.
+\]
+This gives a family of estimates in which each term may use different patterns and prices, reselected at every board.
+\begin{align}
+ B_d(x)&=\max\left\{A_d(x),\LC_d(x),
+ \left\lceil\frac{\Iv_d(x)}{n-1}\right\rceil,\WD_d(x),\pairtest_d(P_d,x)\right\},\nonumber\\
+ h(x)&=\max\{M(x),A(x),B_{\rowaxis}(x)+B_{\colaxis}(x)\}.
+ \label{eq:mix}
+\end{align}
+Any terms besides $M$ may be dropped. If $b\ge2$ and $|P_d|\le r$, this estimate is between $M$ and $\J_{b,r}$. In particular ordinary walking distance can be used without solving either free-exchange test. The inversion term in~\eqref{eq:mix} specifies the rounding convention covered here.
+
+\subsection{A stronger expansion theorem}
+
+Put $e=1+8q$ and
+\[
+ t=\lfloor(n-e)/8\rfloor,\qquad k=\lfloor(n-8)/4\rfloor,\qquad
+ R=q^2(4q+2).
+\]
+For $n\ge512$ we have $5n\le42t$ and $6n\le25(k-1)$. Indeed $e\le1+n/32$, $8t\ge n-e-7$ and $4(k-1)\ge n-15$. Multiplying gives
+\begin{equation}\label{eq:count}
+ n^2/35\le t(k-1)<tk .
+\end{equation}
+
+\begin{theorem}\label{th:budget}
+The same board $S$ works simultaneously for all $b<t(k-1)$ and $r<tk$. At least $N$ distinct states $U$ have $M(U)\ge R$, blank at $(1,1)$ and a shortest path from $S$ to $U$ on which every state $x$, including the two endpoints, satisfies
+\[
+  \dist(S,x)+M(x)=M(S),\qquad d(x)=M(x)+2,\qquad
+  \J_{b,r}(x)=M(x).
+\]
+For every estimate $M\le h\le\J_{b,r}$ with a common integer scale, all the expansion bounds of Theorem~\ref{th:main} follow. Consistency of $h$ is unnecessary.
+\end{theorem}
+
+\heading{Why these paths force expansions.}
+Every prefix of length $g$ on a displayed path has $g=\dist(S,x)$ because the path is shortest. Its key is $L(D-2)$. Consider the first state on a path still awaiting expansion at its optimal cost. Its predecessor, if present, already supplied that cost. The state therefore has a live entry, even if previously expanded at higher cost. Graph search cannot select the goal or complete the verification test while such an entry exists. A parent generating a goal has $h=1$ and key at least $LD$, so the early stopping rule has the same bound.
+
+Tree search at the initial threshold $L(D-2)$ reaches each $U$ on a simple path and cannot succeed. Every subsequent unsuccessful threshold also reaches it. Each iteration is finite by nonnegativity and the depth bound. While the threshold is below $LD$, a first cut on an optimal path has key at most $LD$ by admissibility. The finite increasing sequence of thresholds thus reaches $LD$ and succeeds there. The threshold $LD-1$ for verification also includes every displayed path.
+
+It remains to construct the boards and show feasibility. We work backwards from the goal. The first part gives the unavoidable extra moves. The second part writes the many distinct $U$ and reaches a common $S$. Section~\ref{sec:save} then proves that the Manhattan vector passes every test at each $U$.

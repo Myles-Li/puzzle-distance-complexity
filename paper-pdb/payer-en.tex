@@ -1,0 +1,137 @@
+\section{A quadratic number of tiles can each pay the two extra moves}\label{port:sec}
+
+We start at the row-major goal $T$ and keep the final board fixed. The choice is which numbered tile, among many that finish at home, will leave its cell and come back. The blank goes through that cell to perform two cyclic shifts. Cutting both cycles at the right places makes their joint effect independent of the choice.
+
+\begin{lemma}\label{port:lemma}
+Put $e=1+8q$ for an integer $q\ge0$. Let $t,k\ge1$ be integers with $8t+e\le n$ and $4k+8\le n$. There is a board $V$ with the blank at $(e,1)$ and $tk$ distinct marked tiles at home such that $d(V)=M(V)+2$. For each marked tile there is a shortest path from $T$ to $V$ on which that tile moves out and back and every other tile travels exactly its Manhattan displacement. The blank stays strictly below row $e$ until the last step.
+
+For $q\ge2$ and $n\ge256q$ we may take
+\begin{equation}\label{port:size}
+ t=\left\lfloor\frac{n-e}{8}\right\rfloor,\qquad
+ k=\left\lfloor\frac{n-8}{4}\right\rfloor,\qquad
+ \frac{n^2}{35}\le tk\le\frac{n^2}{32}.
+\end{equation}
+\end{lemma}
+
+\subsection{Two cycles and an exterior path}
+
+Use local coordinates $(x,y)$, with $x$ increasing to the right and $y$ upwards, so the actual row and column are $(n-y,x+1)$. A segment lists every grid cell along it. Direct the cycles $P,Q$ in the direction of \emph{tile} motion and the path $W$ in the direction of \emph{blank} motion. Figure~\ref{port:map} shows two bands with two marked cells per band. In band $j$, write $b=8j$, with $0\le j<t$.
+
+\heading{Cycle $P$.}
+For $i=0,\ldots,k-1$, put $a=4i+8$ and draw the tooth
+\[
+ (a-2,b+4)\longrightarrow(a-2,b+2)\longrightarrow
+ (a,b+2)\longrightarrow(a,b+4).
+\]
+Join successive teeth horizontally. From the last one go up to $(4k+4,b+5)$, then left to $(6,b+5)$. To reach the next band go left to column $4$, up to height $b+12$ and right to column $6$. After the last band close the cycle by going left to column $2$, down to height $4$ and right to $(6,4)$.
+
+\heading{Cycle $Q$.}
+From $(3,b+3)$ go right to column $4k+6$, up to height $b+6$ and left to column $3$. Continue straight up to the start of the next band. At the last band close through $(1,8t-2)$ and $(1,3)$ to $(3,3)$.
+
+\heading{Path $W$.}
+Start at $(n-1,0)$. In each band go from $(n-1,b)$ left to column $6$, up one step, then back to column $n-1$. Ascend on that column to the next band. After the last band go up to height $8t-1$, left to column $0$ and up to $(0,n-e)$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=11pt,y=11pt,>=Stealth,font=\small,line join=round]
+  \fill[ink!6] (.5,1.5) rectangle (5.5,14.5);
+  \foreach \y in {1.5,9.5}
+    \fill[ink!6] (5.5,\y) rectangle (14.5,\y+5);
+  \foreach \u in {0,...,16}
+    \draw[ink!16,line width=.25pt] (0,\u)--(16,\u) (\u,0)--(\u,16);
+  \draw[ink,line width=1.1pt] (16,0)--(6,0)--(6,1)--(16,1)--(16,8)
+    --(6,8)--(6,9)--(16,9)--(16,15)--(0,15)--(0,16);
+  \draw[amber,line width=1.4pt] (6,4)--(6,2)--(8,2)--(8,4)--(10,4)--(10,2)
+    --(12,2)--(12,5)--(4,5)--(4,12)--(6,12)--(6,10)--(8,10)--(8,12)
+    --(10,12)--(10,10)--(12,10)--(12,13)--(2,13)--(2,4)--cycle;
+  \draw[lake,line width=1.15pt] (3,3)--(14,3)--(14,6)--(3,6)--(3,11)
+    --(14,11)--(14,14)--(1,14)--(1,3)--cycle;
+  \foreach \y in {0,8}{
+    \draw[amber,line width=1.3pt,->] (10,\y+5)--(8.7,\y+5);
+    \draw[lake,line width=1.15pt,->] (8.1,\y+3)--(9.75,\y+3);
+    \draw[ink,line width=1.1pt,->] (12,\y)--(10.6,\y);
+    \foreach \x in {9,13} \filldraw[draw=ink,fill=white,line width=1pt] (\x,\y+2) circle(3pt);}
+  \fill[ink] (13,10) circle(1.55pt);
+  \filldraw[draw=ink,fill=white] (15.73,-.27) rectangle (16.27,.27);
+  \filldraw[draw=ink,fill=white] (-.27,15.73) rectangle (.27,16.27);
+  \node[right,ink] at (16.3,0) {$T$};
+  \node[left,ink] at (-.3,16) {$V$};
+  \draw[ink!55,densely dotted] (13.4,10)--(19,10);
+  \draw[ink!15,line width=16pt,line cap=round] (22,14)--(28,14)--(28,8)--(22,8)--cycle;
+  \draw[ink!15,line width=16pt,line cap=round] (28,8)--(28,2);
+  \draw[amber,line width=1.3pt,->] (22,8.9)--(22,13.1) node[midway,left] {$P$};
+  \draw[lake,line width=1.3pt,->] (22.9,14)--(27.1,14) node[midway,above] {$Q$};
+  \draw[ink,dashed,line width=1.15pt,->] (22.9,8)--(27.1,8);
+  \draw[ink,dashed,line width=1.15pt,->] (28,8.9)--(28,13.1);
+  \draw[ink,line width=1.1pt,->] (27.7,7.1)--(27.7,2.9);
+  \draw[ink,line width=1.1pt,->] (28.3,2.9)--(28.3,7.1);
+  \node[right,ink] at (28.4,5) {$+2$};
+  \foreach \x/\y/\lab in {22/8/A,22/14/X,28/14/C,28/8/F,28/2/p}
+    \node[circle,draw=ink,fill=white,inner sep=0pt,minimum size=16pt] at (\x,\y) {$\lab$};
+\end{tikzpicture}
+\caption{The four circles on the left mark possible entrances. The square at $T$ starts the exterior path. The shaded cells form $Z$. On the right, tile $A$ goes to $C$ in two moves, either via $X$ along the cycles or via $F$ along the dashed arrows. Only the selected $F$ makes the round trip to $p$.}
+\label{port:map}
+\end{figure}
+
+Each of the three walks is simple. Within a band the teeth occupy disjoint pairs of vertical lines joined at alternating heights. The two return runs lie above the respective outward runs. The connectors between bands use columns $4,3,n-1$ respectively, and the final returns use columns $2,1,0$. Thus each walk avoids its own earlier cells except for closing a cycle. All cells fit by the size assumptions.
+
+The cycles lie inside the following region, and $W$ misses it.
+\begin{equation}\label{port:region}
+ Z=\{(x,y):1\le x\le4k+6,\ 2\le y\le8t-2,\
+       (x\le5\ \text{or}\ 2\le y\bmod 8\le6)\}.
+\end{equation}
+The cycles intersect only at even columns $6,8,\ldots,4k+4$ on the lines $y=b+3$, and on column $4$ at heights $b+6,b+11$ between consecutive bands. In particular no two intersections are neighbors. Every closed $3\times3$ square centered at an intersection lies in $Z$.
+
+\subsection{The common board and the chosen tile}
+
+Define $V$ by shifting the tiles one step along $P$, then one step along $Q$, and moving the blank along $W$. These shifts specify the intended permutation. We next realize it by legal moves. A tile that moves twice under the shifts passes through an intersection. An immediate reversal would put two adjacent cells on both cycles. Thus every tile travels its exact Manhattan displacement in this description, including the tiles of $W$, each of which moves once. Write $|P|,|Q|,|W|$ for the numbers of edges. Then $M(V)=|P|+|Q|+|W|$.
+
+Mark the tile at $F$ for each pair $j,i$, using the five cells
+\[
+\begin{array}{c|cc}
+ & a & a+1\\ \hline
+ b+3 & X & C\\
+ b+2 & A & F\\
+ b+1 &   & p
+\end{array}
+\qquad
+ P:\ A\to X,\qquad Q:\ X\to C,\qquad p\in W .
+\]
+No $F$ lies on either cycle or on $W$. Choose one mark. When the blank reaches $p$, insert the following excursion and then resume $W$.
+\begin{equation}\label{port:trip}
+ p\to F\to A
+ \xrightarrow[\ |P|-1\ ]{\text{backwards on }P} X
+ \xrightarrow[\ |Q|-1\ ]{\text{backwards on }Q} C
+ \to F\to p .
+\end{equation}
+Starting with the blank at a cycle vertex and traversing all but one edge backwards shifts every tile of that cycle forward one step, leaving the successor of the starting vertex empty. In~\eqref{port:trip} the first traversal omits the tile originally at $A$, which would have arrived at $X$. The second starts with precisely this vacancy. The tile from $A$ waits at $F$ during both traversals and goes to $C$ as required. The marked tile waits at $p$ and returns to $F$. The blank was at $p$ when the excursion began, so this accounts for every tile. The inserted walk has length $|P|+|Q|+2$ and gives the claimed individual travel counts.
+
+\heading{Why the two moves are necessary.}
+For $v\in Z$ let $s(v)$ be the cell occupied in $V$ by the tile from $v$. We have $s(v)\in Z$ and $s(A)=C\ne A$. For every neighbor $u\notin Z$ of $v$,
+\begin{equation}\label{port:fence}
+ \|s(v)-u\|_1=\|s(v)-v\|_1+1 .
+\end{equation}
+This holds immediately for displacement zero or one. For displacement two, write the intended path as $v,z,s(v)$. The intersection $z$ has its entire $3\times3$ neighborhood inside $Z$. Therefore $u,v,z$ lie in that order on a straight line. The last step cannot return to $v$, proving~\eqref{port:fence}. Any path from $T$ to $V$ must bring the blank into $Z$. On first entry the tile at $v$ is still the original one. It moves to $u$, increasing its remaining distance by one. This forces at least $M(V)+2$ moves in all. Finally, in~\eqref{port:size} the floors give $5n\le42t$ and $6n\le25k$, which imply the lower bound by multiplication. The upper bound follows from $8t,4k\le n$. This proves Lemma~\ref{port:lemma}.
+
+\begin{table}[tbp]
+\centering
+\caption{Counts for the construction. The cycle and path rows count edges.}
+\label{port:counts}\par\smallskip
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Quantity & Formula & $n=17$ & $n=512$\\
+\midrule
+$(q,t,k)$ & & $(0,2,2)$ & $(2,61,126)$\\
+Marked tiles & $tk$ & $4$ & $7\,686$\\
+$P$ & $(12k+16)t-10$ & $70$ & $93\,198$\\
+$Q$ & $(8k+22)t-6$ & $70$ & $62\,824$\\
+$W$ & $2(n-7)t+2n-1-e$ & $72$ & $62\,616$\\
+$M(V)$ & $|P|+|Q|+|W|$ & $212$ & $218\,638$\\
+$d(V)$ & $M(V)+2$ & $214$ & $218\,640$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\heading{A hand check.}
+In Figure~\ref{port:map} take $n=17$, $q=0$ and $t=k=2$. For $i=j=1$, the mark at local $(13,10)$ is tile $116$ in row $7$, column $14$. It visits $(8,14)$ and comes back. Tile $115$ moves from $(7,13)$ through $(7,14)$ to $(6,14)$. For any other choice it instead passes through $(6,13)$ at the same cost. Table~\ref{port:counts} follows by adding the band lengths $12k-3$ and $8k+9$, the respective connectors of lengths $11$ and $5$, and the closing segments of lengths $8(t-1)+9$ and $8(t-1)+7$. The path $W$ has $2(n-7)t+n-1$ horizontal steps and $n-e$ vertical steps. The four choices all give length $214$.

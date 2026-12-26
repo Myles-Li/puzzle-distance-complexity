@@ -1,0 +1,70 @@
+\begin{abstract}
+For every $n\ge512$ we construct a solvable sliding-tile board whose optimum exceeds Manhattan distance by two. Every pattern tracking fewer than $n^2/35$ numbered tiles can miss both moves, even with the exact blank position. Prices may depend on tile identity and direction, include anonymous moves, be negative, and be repartitioned among overlapping patterns at each evaluation. Any such partition with finite values is dominated on every solvable board by nonnegative axis prices, using at most one extra singleton table per tile. A common integer budget at Manhattan cost passes all these projections, linear conflicts, inversion counts and walking distance. Graph \Astar{} and the last unsuccessful iteration of tree \IDA{} must each expand at least $(q!)^q$ distinct states for $q=\lfloor n/256\rfloor$, exponentially many in the board's bit length. Now let each price also depend on whether the slide crosses a fixed boundary. On the same boards a fixed sum of singleton pattern databases is then exact along every shortest path. Two standard tests for optimality of a supplied solution go from exponentially many expansions to zero. We verify the construction, the separation and the search bounds in Lean.
+\end{abstract}
+\begin{keywords}
+sliding-tile puzzle, pattern databases, cost partitioning, heuristic search, operator counting
+\end{keywords}
+
+\section{Introduction}
+
+Suppose a puzzle can be solved in two moves more than its Manhattan distance. Somewhere along every solution a tile must move away from home. If one could identify a small set of tiles that always contains such a tile, a pattern database might see the missing cost. We construct boards on which the responsibility for the two moves can be assigned to any one of a quadratic number of tiles. Each of these tiles is already at home.
+
+This observation alone does not address a pattern that charges every move, including moves of tiles whose identities were discarded. Such a pattern still knows where the blank is and can see the length of a detour. Our second step puts a four-move turn near each candidate tile. In the right projection this turn can be replaced by two moves. The new walk has the same projected endpoints and exactly the required horizontal and vertical counts for the anonymous tiles together.
+
+The resulting failure persists throughout many shortest paths from a common start. Every pattern may use a different walk. The same vector of tile counts pays for all of them, so even optimizing the choice of patterns anew at every expansion cannot recover the missing two moves. The number of forced expansions is exponential even if the oracle for evaluating the heuristic is free.
+
+What changes the estimate is a single predicate of a slide. A fixed boundary separates two regions. We charge every crossing to one designated singleton pattern and all other moves to the pattern of the moving tile. A geometric argument shows that giving away every crossing costs no tile any of its Manhattan lower bound. Thus the designated pattern can collect both missing moves.
+
+\subsection{Relation to previous work}
+
+\citet{culberson1998} used exact abstract distances to guide search. Disjoint and dynamically chosen additive patterns exploit the fact that a slide moves only one numbered tile \citep{korf2002,felner2004}. Optimization over sets of small patterns has also been studied directly for sliding tiles \citep{felner2015,heuser2024}. Our common counts are related to cost partitioning and operator-counting constraints in planning \citep{katz2008,pommerening2014}. We impose actual projected paths for every small pattern and show that a common integer count for each tile and direction still misses the cost.
+
+State-dependent cost partitioning and transition cost partitioning already allow different prices for transitions bearing the same operator label \citep{keller2016,drexler2021}. In a sliding-tile encoding that names the two cells in each operator, a cost per operator already has this freedom. We specify the price arguments explicitly. Our separation compares all small patterns under tile-and-direction pricing with singleton patterns given one extra Boolean argument computed from the blank's motion.
+
+We include a minimum-vertex-cover form of linear conflict \citep{hansson1992} and specify the inversion and walking-distance tests explicitly, following the ideas described by \citet{takahashi}. For the search argument we use \Astar{} and \IDA{} \citep{hart1968,korf1985} and the classical role of strict search keys \citep{dechter1985}. \citet{helmert2008} established exponential expansion bounds with bounded additive error in planning. Our question concerns the information available from large, concrete sliding-tile projections.
+
+\heading{Relation to the companion manuscript.}
+The companion manuscript \emph{Exponential Search with a Two-Move Manhattan Gap in the Sliding-Tile Puzzle} supplies the permutation construction in Sections~\ref{up:main}--\ref{up:join} and the search framework. We include their proofs so that this analysis stands alone. The companion's local obstruction suffices for Manhattan distance. Here we construct a different lower part of the board, prove that all the specified abstractions miss its cost, and combine their constraints on the same states.
+
+\section{Search with large patterns}\label{sec:main}
+
+The goal $T$ has numbered tiles $1,\ldots,n^2-1$ in row-major order and the blank at $(n,n)$. Rows increase downwards. A move swaps the blank and one orthogonally adjacent tile. Write $\dist(x,y)$ for distance in the component of $T$, $d(x)=\dist(x,T)$ and $D=d(S)$ for a start $S$. Let $m_{i,d}(x)$ be the absolute displacement of tile $i$ from its home on axis $d$, with $d=\rowaxis$ for vertical and $d=\colaxis$ for horizontal. Set
+\[
+ M_d(x)=\sum_i m_{i,d}(x),\qquad M(x)=M_{\rowaxis}(x)+M_{\colaxis}(x).
+\]
+Each move changes $M$ by one. Thus $d-M$ is even and nonnegative. If $x$ is on a shortest path from $S$ to $T$, then
+\begin{equation}\label{eq:error}
+ 0\le d(x)-M(x)\le D-M(S)
+\end{equation}
+by $M(S)\le\dist(S,x)+M(x)$.
+
+\subsection{The cost of a pattern}
+
+A pattern $P$ retains the positions of its numbered tiles and the exact position of the blank. The other tiles are anonymous. Every adjacent slide is available, with the tile identified by $i$ if $i\in P$ and by $*$ otherwise. Its tag also records its axis $d$ and sign $\sigma\in\{+,-\}$, with $+$ denoting an increase in the moving tile's coordinate. A price table $c$ assigns a nonnegative rational cost to each tag. Write $D_{P,c}(x)$ for the minimum cost from the projection of $x$ to the projection of $T$. A database storing these exact values is a pattern database (PDB). The width $|P|$ excludes the blank.
+
+At a given $x$ choose any finite list of patterns and prices. Repetition and overlap are allowed. Set $\pi_P(i)=i$ on $P$ and $\pi_P(i)=*$ elsewhere. Require
+\begin{equation}\label{eq:partition}
+ \sum_j c_j\big(\pi_{P_j}(i),d,\sigma\big)\le 1\qquad\text{for every $i,d,\sigma$.}
+\end{equation}
+The sum $A(x)=\sum_j D_{P_j,c_j}(x)$ is a lower bound on $d(x)$ because a single real solution projects to each pattern. The list and the prices can depend on $x$. Within one lookup, all occurrences of the same tag have the same price, wherever they occur. In particular a single table can charge one for every move, or several disjoint tables can charge only tracked moves.
+
+\subsection{Search rules}
+
+Use an integer scale $L\ge1$ common to the estimates, so that $H=Lh$ takes nonnegative integer values. A path of length $g$ to $x$ has key $Lg+H(x)$. We count distinct non-goal states expanded, meaning states for which successors are processed.
+\begin{itemize}
+\item Graph \Astar{} selects any minimum key. Retain the best cost per state, discard equal or worse arrivals and reopen on strict improvement. Test the goal at selection. We also allow stopping when a selected parent first generates the goal if $h=1$ on its neighbors.
+\item Tree \IDA{} starts at threshold $H(S)$ and advances to the smallest exceeded key. Check the threshold before the goal. Explore every uncut branch until success. Repetitions on the current path may be pruned. No table is shared across branches.
+\item For a supplied solution of optimal length $D$, the graph test stops once the queue is empty or its minimum key is at least $LD$. The depth-first test exhausts one iteration at threshold $LD-1$. Either test could reject upon finding a shorter solution.
+\end{itemize}
+
+\begin{theorem}\label{th:main}
+For every $n\ge512$ put $q=\lfloor n/256\rfloor$, $N=(q!)^q$ and $\bits=n^2\lceil\log_2(n^2)\rceil$. There is an explicit board $S$ with
+\[
+ D=M(S)+2=\Theta(n^3),\qquad 2^{\bits}\le N^{6\,193\,152}.
+\]
+For every width bound $b$ with $35b<n^2$, simultaneously for every dynamic choice satisfying~\eqref{eq:partition} with $|P_j|\le b$, let $h(x)=\max\{M(x),A(x)\}$. Then $h(S)=M(S)$. Both versions of graph \Astar{}, the last unsuccessful iteration of \IDA{}, and each of the two verification tests expand at least $N$ distinct states, for every allowed order.
+
+If prices may also read a fixed bit of each transition, one fixed collection of singleton PDBs with zero-one prices suffices on the same board. Their sum equals $d(x)$ at every $x$ on every shortest path from $S$ to $T$. Both verification tests then accept an optimal solution with zero expansions.
+\end{theorem}
+
+Here $\bits$ counts bits in an explicit array with one fixed-width field per cell. Equation~\eqref{eq:error} bounds the error of $h$ by two throughout the shortest-path interval. The theorem concerns the stated expansion rules. An algorithm that uses additional pruning, or proves a separate geometric inequality, may finish much sooner. We first strengthen the lower bound. Section~\ref{sec:signed} extends the lower bound to negative prices. Section~\ref{sec:cut} exhibits the single bit that changes the verification cost.
